@@ -24,14 +24,11 @@ mapfile -t files < <(find rtl \( -name '*.v' -o -name '*.sv' \) -type f | sort)
 if [[ ${#files[@]} -eq 0 ]]; then echo "rtl lint: FAIL (no .v/.sv files under rtl/)" >&2; exit 1; fi
 command -v verilator >/dev/null || { echo "rtl lint: verilator not on PATH" >&2; exit 1; }
 
-args=(--lint-only -Wno-MULTITOP "-GISRAM_1RW=1'b1" -GISRAM_AW=10 -GDSRAM_AW=10)
-notes=""
 if [[ ! -r "$CORE" ]]; then
     echo "rtl lint: $CORE missing; run scripts/fetch-cve2.sh && scripts/convert-cve2.sh" >&2; exit 1
 fi
 # warnings are not fatal for the generated file; they are filtered below
-args+=(-Wno-fatal "$CORE")
-notes="${notes}, generated core not gated"
+args=(--lint-only -Wno-MULTITOP "-GISRAM_1RW=1'b1" -GISRAM_AW=10 -GDSRAM_AW=10 -Wno-fatal "$CORE")
 # several independent tops (rst_sync, soc_fabric, ...) besides soc_top
 out="$(mktemp)"; trap 'rm -f "$out"' EXIT
 if ! verilator "${args[@]}" "${files[@]}" >"$out" 2>&1; then cat "$out" >&2; exit 1; fi
@@ -39,4 +36,4 @@ if ! verilator "${args[@]}" "${files[@]}" >"$out" 2>&1; then cat "$out" >&2; exi
 if grep -E '^%(Warning|Error)[^:]*: rtl/' "$out" >&2; then
     echo "rtl lint: FAIL (warnings in rtl/)" >&2; exit 1
 fi
-echo "rtl lint: ok (${#files[@]} files${notes})"
+echo "rtl lint: ok (${#files[@]} files, generated core not gated)"
