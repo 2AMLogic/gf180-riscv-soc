@@ -3,6 +3,19 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 triage role. Newest first.
 
+## Entries
+
+### 2026-12-03
+
+- **PR #139**: chore(loom): resync installed Loom to v0.20.78
+- **PR #137**: refactor: inline the constant lint summary suffix and collapse the two-stage verilator args
+- **Issue #136** (closed): Inline unconditional notes and two-stage args in lint_rtl.sh: leftover scaffolding from removed skip guards
+
+### 2026-12-02
+
+- **PR #129**: chore: drop dangling worktree:return script from package.json
+- **Issue #127** (closed): Remove dangling worktree:return script from package.json: target script was retired
+
 ### 2026-11-30
 
 - **PR #119**: chore(loom): resync installed Loom to v0.20.59
