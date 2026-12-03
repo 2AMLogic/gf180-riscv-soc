@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Failure-path tests for synth/regen.sh's klt response handling (issue #111).
+# Failure-path tests for synth/regen.sh: its klt response handling (issue
+# #111) and its --check comparison (issue #141).
 #
 # Each case runs regen.sh in a scratch copy of the tree against a stub `klt`
 # that replays a scripted stdout/stderr/exit, then asserts regen's exit
-# status and stderr. Stubs (yosys, sv2v, sha256sum, gh) neutralise the
-# everything-else the script touches — the seeded LEF matches the pinned
-# sha256 only through the sha256sum stub, so no real LEF, PDK or network is
-# involved; gh and the real synthesis tools are tripwires that fail the test
-# if regen ever calls them.
+# status, output and the files it leaves behind. Stubs (yosys, sv2v,
+# sha256sum, gh) neutralise the everything-else the script touches — the
+# seeded LEF matches the pinned sha256 only through the sha256sum stub, so no
+# real LEF, PDK or network is involved; gh and the real synthesis tools are
+# tripwires that fail the test if regen ever calls them.
 #
-# Cases (synth/regen.sh klt block):
+# Cases (synth/regen.sh klt block and --check tail):
 #   macro-name rejection  klt error message names the interim blackbox
 #                         declaration -> the reproducibility-gate break text
 #   generic error.message any other klt error JSON -> message echoed to stderr
@@ -19,7 +20,13 @@
 #                         sent the dump to /dev/null
 #   success with stderr   klt succeeds with a warning on stderr -> warning
 #                         replayed, netlist copied into place
-#   --check cleanup       a failing --check removes its mktemp scratch dir
+#   --check klt failure   klt fails under --check -> exit status propagates
+#                         and TMPDIR stays empty
+#   --check equal         klt's netlist equals the committed netlist -> exit
+#                         0, committed netlist unchanged
+#   --check differs       klt's netlist differs -> exit 1, diagnostic names
+#                         klt's netlist where it still lies, committed
+#                         netlist preserved, TMPDIR empty
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -61,14 +68,13 @@ new_scratch() {
     cat > "$scratch/bin/klt" <<'EOF'
 #!/usr/bin/env bash
 # Test stub: replays KLT_STUB_STDOUT/KLT_STUB_STDERR (file paths) and exits
-# KLT_STUB_EXIT; KLT_STUB_NETLIST=1 also writes the run artifact a real
-# successful synthesize leaves behind.
+# KLT_STUB_EXIT; KLT_STUB_NETLIST=<file> also copies that file into place as
+# the run artifact a real successful synthesize leaves behind.
 [[ -n "${KLT_STUB_STDOUT:-}" ]] && cat "$KLT_STUB_STDOUT"
 [[ -n "${KLT_STUB_STDERR:-}" ]] && cat "$KLT_STUB_STDERR" >&2
-if [[ "${KLT_STUB_NETLIST:-0}" == 1 ]]; then
+if [[ -n "${KLT_STUB_NETLIST:-}" ]]; then
     mkdir -p synth/.klt/synthesize/soc-top
-    printf 'module soc_top();\nendmodule\n' \
-        > synth/.klt/synthesize/soc-top/soc_top_synth.v
+    cp "$KLT_STUB_NETLIST" synth/.klt/synthesize/soc-top/soc_top_synth.v
 fi
 exit "${KLT_STUB_EXIT:-0}"
 EOF
@@ -85,19 +91,25 @@ EOF
     printf 'panic: netlist writer crashed\n' > "$scratch/raw-stderr.txt"
     printf 'warn: legacy cell gf180mcu_fd_sc_mcu7t5v0 swapped\n' \
         > "$scratch/success-stderr.txt"
+
+    # Netlists the stub writes as klt's artifact: two that differ.
+    printf 'module soc_top();\nendmodule\n' > "$scratch/netlist-a.v"
+    printf 'module soc_top();\n  wire differs;\nendmodule\n' > "$scratch/netlist-b.v"
 }
 
-# run_regen ARGS... — run regen.sh in the scratch tree; sets regen_rc and
-# regen_stderr. REGEN_ENV (array of NAME=VALUE) carries the stub control
-# vars through env; PATH puts the stubs first, python3 stays the real one.
+# run_regen ARGS... — run regen.sh in the scratch tree; sets regen_rc,
+# regen_stderr and regen_output (stdout and stderr together). REGEN_ENV
+# (array of NAME=VALUE) carries the stub control vars through env; PATH puts
+# the stubs first, python3 stays the real one.
 run_regen() {
     set +e
     ( cd "$scratch" && env PATH="$scratch/bin:$PATH" \
         "${REGEN_ENV[@]}" synth/regen.sh "$@" ) \
-        >/dev/null 2>"$scratch/regen.stderr"
+        >"$scratch/regen.stdout" 2>"$scratch/regen.stderr"
     regen_rc=$?
     set -e
     regen_stderr="$(cat "$scratch/regen.stderr")"
+    regen_output="$(cat "$scratch/regen.stdout" "$scratch/regen.stderr")"
 }
 
 # expect_rc NAME EXPECTED ACTUAL
@@ -110,6 +122,23 @@ expect_rc() {
 expect_stderr() {
     if [[ "$regen_stderr" == *"$2"* ]]; then ok "$1 stderr has '$2'"; else
         bad "$1" "stderr missing '$2'; got: $regen_stderr"; fi
+}
+
+# expect_output NAME SUBSTRING — substring must appear in regen's stdout or
+# stderr (for diagnostics whose stream is the tool's choice, e.g. cmp's).
+expect_output() {
+    if [[ "$regen_output" == *"$2"* ]]; then ok "$1 output has '$2'"; else
+        bad "$1" "output missing '$2'; got: $regen_output"; fi
+}
+
+# expect_tmp_empty NAME — TMPDIR holds nothing after the run: --check makes
+# no scratch copy.
+expect_tmp_empty() {
+    if [[ -z "$(ls -A "$scratch/tmp")" ]]; then
+        ok "$1 leaves TMPDIR empty"
+    else
+        bad "$1" "left behind in tmp/: $(ls -A "$scratch/tmp")"
+    fi
 }
 
 # 1. Macro-name rejection: the interim-declaration break is named, not just
@@ -150,7 +179,7 @@ expect_stderr "unparseable response" "panic: netlist writer crashed"
 # 4. Success with a warning on stderr: warning replayed, netlist copied.
 new_scratch
 REGEN_ENV=("KLT_STUB_STDERR=$scratch/success-stderr.txt"
-    "KLT_STUB_NETLIST=1" "KLT_STUB_EXIT=0")
+    "KLT_STUB_NETLIST=$scratch/netlist-a.v" "KLT_STUB_EXIT=0")
 run_regen
 expect_rc "success with stderr" 0 "$regen_rc"
 expect_stderr "success with stderr" "warn: legacy cell gf180mcu_fd_sc_mcu7t5v0 swapped"
@@ -161,17 +190,52 @@ else
     bad "success with stderr" "netlist not copied into synth/"
 fi
 
-# 5. Failing --check: the mktemp scratch dir is removed by the EXIT trap.
+# 5. klt fails under --check: the exit status propagates and no scratch copy
+#    is left in TMPDIR. --check compares klt's netlist where klt wrote it
+#    (issue #141); it must not go back to copying through mktemp.
 new_scratch
 REGEN_ENV=("TMPDIR=$scratch/tmp" "KLT_STUB_STDOUT=$scratch/generic-error.json"
     "KLT_STUB_EXIT=1")
 run_regen --check
-expect_rc "--check cleanup" 1 "$regen_rc"
-if [[ -z "$(ls -A "$scratch/tmp")" ]]; then
-    ok "--check cleanup scratch dir removed"
+expect_rc "--check klt failure" 1 "$regen_rc"
+expect_tmp_empty "--check klt failure"
+
+# 6. --check with identical bytes: passes, and the committed netlist is
+#    left as it was.
+new_scratch
+cp "$scratch/netlist-a.v" "$scratch/synth/soc_top_synth.v"
+REGEN_ENV=("KLT_STUB_NETLIST=$scratch/netlist-a.v" "KLT_STUB_EXIT=0")
+run_regen --check
+expect_rc "--check equal" 0 "$regen_rc"
+expect_output "--check equal" "regen: netlist reproduces byte-for-byte"
+if cmp -s "$scratch/synth/soc_top_synth.v" "$scratch/netlist-a.v"; then
+    ok "--check equal committed netlist unchanged"
 else
-    bad "--check cleanup" "mktemp dir left behind in tmp/: $(ls -A "$scratch/tmp")"
+    bad "--check equal" "committed netlist changed"
 fi
+
+# 7. --check with differing bytes: fails, the diagnostic names klt's netlist
+#    by a path that still exists after exit, the committed netlist is
+#    preserved, and no scratch copy is left in TMPDIR.
+new_scratch
+cp "$scratch/netlist-a.v" "$scratch/synth/soc_top_synth.v"
+REGEN_ENV=("TMPDIR=$scratch/tmp" "KLT_STUB_NETLIST=$scratch/netlist-b.v"
+    "KLT_STUB_EXIT=0")
+run_regen --check
+expect_rc "--check differs" 1 "$regen_rc"
+expect_output "--check differs" \
+    "synth/.klt/synthesize/soc-top/soc_top_synth.v synth/soc_top_synth.v differ"
+if [[ -f "$scratch/synth/.klt/synthesize/soc-top/soc_top_synth.v" ]]; then
+    ok "--check differs klt netlist still present after exit"
+else
+    bad "--check differs" "klt netlist gone: diagnostic names a dead path"
+fi
+if cmp -s "$scratch/synth/soc_top_synth.v" "$scratch/netlist-a.v"; then
+    ok "--check differs committed netlist preserved"
+else
+    bad "--check differs" "committed netlist overwritten"
+fi
+expect_tmp_empty "--check differs"
 
 echo "----------------------------------------"
 echo "test-regen-failure-paths: $pass passed, $fail failed"

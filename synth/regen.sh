@@ -3,8 +3,9 @@
 # RTL and request.
 #
 #   synth/regen.sh            rewrite the netlist
-#   synth/regen.sh --check    regenerate into a scratch copy and fail if it
-#                             differs byte-for-byte from the committed netlist
+#   synth/regen.sh --check    regenerate and fail if klt's netlist differs
+#                             byte-for-byte from the committed netlist, which
+#                             is left untouched (compared where klt wrote it)
 #
 # Needs on PATH: klt, yosys, sv2v (pinned PIN_SV2V in scripts/setup-env.sh; the
 # request selects sv_frontend "sv2v" because the stamped RTL uses constructs the
@@ -46,10 +47,7 @@ mkdir -p build/synth
 python3 -I synth/gen_boot_rom.py firmware/boot/boot_rom.hex build/synth/boot_rom_const.v
 
 mode="${1:-}"
-out=synth
-if [[ "$mode" == "--check" ]]; then
-    out="$(mktemp -d)"; trap 'rm -rf "$out"' EXIT
-elif [[ -n "$mode" ]]; then
+if [[ -n "$mode" && "$mode" != "--check" ]]; then
     echo "usage: $0 [--check]" >&2; exit 2
 fi
 
@@ -84,9 +82,10 @@ if ! klt synthesize --pdk "$PDK" synth/soc_top.request.json --format json >"$res
     exit 1
 fi
 if [[ -s "$err" ]]; then cat "$err" >&2; fi
-cp synth/.klt/synthesize/soc-top/soc_top_synth.v "$out/soc_top_synth.v"
-
+gen=synth/.klt/synthesize/soc-top/soc_top_synth.v
 if [[ "$mode" == "--check" ]]; then
-    cmp "$out/soc_top_synth.v" synth/soc_top_synth.v
+    cmp "$gen" synth/soc_top_synth.v
     echo "regen: netlist reproduces byte-for-byte"
+else
+    cp "$gen" synth/soc_top_synth.v
 fi
