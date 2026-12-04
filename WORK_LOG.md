@@ -5,6 +5,10 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-04
+
+- **PR #144**: chore(loom): resync installed Loom to v0.20.84
+
 ### 2026-12-03
 
 - **PR #143**: refactor: compare klt's netlist in place in regen.sh --check
