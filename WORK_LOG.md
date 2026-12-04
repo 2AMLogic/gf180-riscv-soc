@@ -7,6 +7,8 @@ triage role. Newest first.
 
 ### 2026-12-03
 
+- **PR #143**: refactor: compare klt's netlist in place in regen.sh --check
+- **Issue #141** (closed): Compare the generated netlist directly in synth/regen.sh --check
 - **PR #139**: chore(loom): resync installed Loom to v0.20.78
 - **PR #137**: refactor: inline the constant lint summary suffix and collapse the two-stage verilator args
 - **Issue #136** (closed): Inline unconditional notes and two-stage args in lint_rtl.sh: leftover scaffolding from removed skip guards
