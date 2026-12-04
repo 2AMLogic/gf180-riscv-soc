@@ -8,12 +8,12 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-03T05:53:04Z (snapshot; compare against live labels)_
+_Generated: 2026-12-04T00:10:01Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-_None._
+- **#144**: chore(loom): resync installed Loom to v0.20.84 *(held: champion merge-risk hold)*
 
 ## Very Important
 
@@ -51,13 +51,13 @@ _None._
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#138**: chore(loom): resync installed Loom to v0.20.77
+_None._
 
 ## Approved (Awaiting Merge)
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-_None._
+- **#144**: chore(loom): resync installed Loom to v0.20.84 *(held: champion merge-risk hold)*
 
 ## Proposed
 
@@ -79,14 +79,14 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 0 |
+| Operator merge-risk holds | 1 |
 | Very important | 1 |
 | Important | 3 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 9 |
-| PRs awaiting review | 1 |
-| Approved PRs awaiting merge | 0 |
+| PRs awaiting review | 0 |
+| Approved PRs awaiting merge | 1 |
 | Curated | 3 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
