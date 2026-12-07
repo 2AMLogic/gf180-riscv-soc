@@ -61,9 +61,12 @@ run_id="$(python3 -I -c '
 import json, re, sys
 path = sys.argv[1]
 try:
-    run_id = json.load(open(path)).get("run_id")
+    request = json.load(open(path))
 except (OSError, ValueError) as e:
     sys.exit(f"regen: {path}: cannot read the klt request: {e}")
+if not isinstance(request, dict):
+    sys.exit(f"regen: {path}: the klt request must be a JSON object; got {type(request).__name__}")
+run_id = request.get("run_id")
 if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", run_id):
     sys.exit(f"regen: {path}: run_id must be a safe directory name (1-64 ASCII letters, digits, underscores or hyphens, starting with a letter or digit); got {run_id!r}")
 print(run_id)

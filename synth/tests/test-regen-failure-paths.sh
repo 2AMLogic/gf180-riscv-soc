@@ -354,8 +354,15 @@ fi
 #     cleanup: the path it would have named is untouched and klt never runs.
 new_scratch
 set_run_id '"../escape"'
-mkdir -p "$scratch/synth/.klt/escape"
+mkdir -p "$scratch/synth/.klt/escape" "$scratch/synth/.klt/synthesize"
 : > "$scratch/synth/.klt/escape/precious.txt"
+# The sentinel must be reachable through the path the ID would name, so a
+# cleanup that ran before validation would remove it.
+if [[ -f "$scratch/synth/.klt/synthesize/../escape/precious.txt" ]]; then
+    ok "unsafe run ID fixture reaches the sentinel through the candidate path"
+else
+    bad "unsafe run ID" "fixture: sentinel is not reachable through the candidate path"
+fi
 REGEN_ENV=()
 run_regen
 expect_rc "unsafe run ID" 1 "$regen_rc"
@@ -393,6 +400,21 @@ run_regen
 expect_rc "unreadable request" 1 "$regen_rc"
 expect_stderr "unreadable request" "synth/soc_top.request.json: cannot read the klt request"
 expect_klt_not_run "unreadable request"
+
+# 14. A request whose JSON root is not an object is named, not a traceback.
+new_scratch
+printf '[]\n' > "$scratch/synth/soc_top.request.json"
+seed_run_dir soc-top
+REGEN_ENV=()
+run_regen
+expect_rc "non-object request" 1 "$regen_rc"
+expect_stderr "non-object request" "synth/soc_top.request.json: the klt request must be a JSON object; got list"
+if [[ -f "$scratch/synth/.klt/synthesize/soc-top/stale-artifact.txt" ]]; then
+    ok "non-object request removes nothing"
+else
+    bad "non-object request" "the previous run directory was removed"
+fi
+expect_klt_not_run "non-object request"
 
 echo "----------------------------------------"
 echo "test-regen-failure-paths: $pass passed, $fail failed"
