@@ -20,8 +20,6 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-SRAM_REPO="2AMLogic/gf180-sram"
-SRAM_COMMIT="d0bacc0fceb6e9400e54e3efe15ec1630711faa9"   # reuse.lock.json, edge gf180-sram
 LEF_SHA256="3cda2519cab4033a7009d5cd665c92035c9e9f2625a6db8222907e352e84b446"
 LEF=build/macro/sram_256x32_array.lef
 PDK="${PDK_VARIANT:-gf180mcuD}"                          # spec/pdk-pin-decision.md
@@ -31,6 +29,39 @@ for t in klt yosys sv2v python3; do
 done
 
 if [[ ! -r "$LEF" || "$(sha256sum "$LEF" | cut -d' ' -f1)" != "$LEF_SHA256" ]]; then
+    # The repo and commit come from the lockfile's consumes edge, read only
+    # here: a cached LEF that matches the pin needs no lockfile.
+    pin="$(python3 -I - reuse.lock.json gf180-sram consumes <<'PY'
+import json, sys
+path, name, kind = sys.argv[1:4]
+try:
+    with open(path) as f:
+        lock = json.load(f)
+except OSError as e:
+    sys.exit(f"regen: cannot read {path}: {e.strerror or e}")
+except ValueError as e:
+    sys.exit(f"regen: {path} is not valid JSON: {e}")
+edges = lock.get("edges") if isinstance(lock, dict) else None
+if not isinstance(edges, list):
+    sys.exit(f"regen: {path} has no edges list")
+hits = [e for e in edges if isinstance(e, dict)
+        and e.get("name") == name and e.get("kind") == kind]
+if not hits:
+    sys.exit(f"regen: {path} has no {kind} edge named {name}")
+if len(hits) > 1:
+    sys.exit(f"regen: {path} has {len(hits)} {kind} edges named {name}; exactly one is expected")
+for field in ("repo", "commit"):
+    value = hits[0].get(field)
+    if not isinstance(value, str) or not value.strip():
+        sys.exit(f"regen: the {kind} edge named {name} in {path} has no {field}")
+print(hits[0]["repo"], hits[0]["commit"], sep="\t")
+PY
+    )" || {
+        echo "regen: $LEF is absent or does not match the pinned sha256; fetching it needs" \
+             "the repo and commit of the gf180-sram consumes edge in reuse.lock.json" >&2
+        exit 1
+    }
+    IFS=$'\t' read -r SRAM_REPO SRAM_COMMIT <<<"$pin"
     mkdir -p "$(dirname "$LEF")"
     gh api -H "Accept: application/vnd.github.raw" \
         "repos/$SRAM_REPO/contents/views/sram_256x32_array.lef?ref=$SRAM_COMMIT" >"$LEF"

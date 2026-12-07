@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Failure-path tests for synth/regen.sh: its klt response handling (issue
-# #111) and its --check comparison (issue #141).
+# #111), its --check comparison (issue #141) and its interim LEF fetch
+# (issue #160).
 #
 # Each case runs regen.sh in a scratch copy of the tree against a stub `klt`
 # that replays a scripted stdout/stderr/exit, then asserts regen's exit
 # status, output and the files it leaves behind. Stubs (yosys, sv2v,
 # sha256sum, gh) neutralise the everything-else the script touches — the
 # seeded LEF matches the pinned sha256 only through the sha256sum stub, so no
-# real LEF, PDK or network is involved; gh and the real synthesis tools are
-# tripwires that fail the test if regen ever calls them.
+# real LEF, PDK or network is involved; the real synthesis tools are tripwires
+# that fail the test if regen ever calls them, and so is gh unless a case
+# gives its stub a log to write: it then only replays a file.
 #
 # Cases (synth/regen.sh klt block and --check tail):
 #   macro-name rejection  klt error message names the interim blackbox
@@ -36,11 +38,42 @@
 #   invalid run ID        a run_id that is not a single safe directory name,
 #                         a missing one, or a request that cannot be read ->
 #                         exit 1 before any cleanup or klt invocation
+#
+# Cases (synth/regen.sh LEF fetch, issue #160). The scratch tree has no
+# reuse.lock.json until a case seeds one, so the cases above also show that a
+# cached LEF with the pinned digest needs neither lockfile nor gh:
+#   cold-cache fetch       no cached LEF -> gh is asked for the repo and
+#                         commit of the scratch lockfile's gf180-sram consumes
+#                         edge, and the cached file is what gh returned
+#   fetched LEF rejected   a stale cached LEF is refetched, and bytes that
+#                         still do not hash to the pin -> exit 1
+#   lockfile missing       no reuse.lock.json -> actionable error, gh never
+#                         called
+#   lockfile not JSON      a truncated lockfile -> same
+#   edge absent            no gf180-sram consumes edge -> same
+#   edge doubled           two such edges -> same
+#   edge without commit    the edge has an empty commit -> same
+#   edge of another kind   an edge named gf180-sram whose kind is not
+#                         consumes does not count -> same
+#   warm cache, no edge    cached LEF matches the pin -> the lockfile is not
+#                         consulted and gh is never called
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
 # synth/regen.sh; must stay in sync with it.
 LEF_SHA256="3cda2519cab4033a7009d5cd665c92035c9e9f2625a6db8222907e352e84b446"
+LEF=build/macro/sram_256x32_array.lef
+
+# The gf180-sram consumes edge a case seeds into the scratch lockfile pins
+# this repo and commit, which nothing in the tree pins: a fetch URL naming
+# them can only have been read from the lockfile.
+PIN_REPO="fixture-org/fixture-sram"
+PIN_COMMIT="0123456789abcdef0123456789abcdef01234567"
+WRONG_SHA256="0000000000000000000000000000000000000000000000000000000000000000"
+FETCH_CALL="$(printf '%s\n' api -H "Accept: application/vnd.github.raw" \
+    "repos/$PIN_REPO/contents/views/sram_256x32_array.lef?ref=$PIN_COMMIT")"
+NEEDS_EDGE="regen: $LEF is absent or does not match the pinned sha256; fetching it needs"
+NEEDS_EDGE+=" the repo and commit of the gf180-sram consumes edge in reuse.lock.json"
 
 pass=0
 fail=0
@@ -55,7 +88,8 @@ ok() { echo "ok - $1"; pass=$((pass + 1)); }
 # bad NAME DETAIL — record a failing assertion.
 bad() { echo "FAIL - $1: $2" >&2; fail=$((fail + 1)); }
 
-# new_scratch — fresh scratch tree with stubs on its bin/ PATH.
+# new_scratch [DIGEST] — fresh scratch tree with stubs on its bin/ PATH; the
+# sha256sum stub reports DIGEST for every file (default: the pin).
 new_scratch() {
     cleanup
     scratch="$(mktemp -d)"
@@ -66,14 +100,27 @@ new_scratch() {
     cp firmware/boot/boot_rom.hex "$scratch/firmware/boot/"
     # The seeded LEF's hash comes from the sha256sum stub below, so regen
     # skips the gh fetch; the seeded CVE2 top skips scripts/fetch-cve2.sh.
-    : > "$scratch/build/macro/sram_256x32_array.lef"
+    : > "$scratch/$LEF"
     : > "$scratch/build/cve2/cve2_top.v"
 
-    for t in yosys sv2v gh; do
+    for t in yosys sv2v; do
         printf '#!/usr/bin/env bash\necho "test-regen: %s must not run" >&2\nexit 1\n' "$t" \
             > "$scratch/bin/$t"
     done
-    printf '#!/usr/bin/env bash\necho "%s  $*"\n' "$LEF_SHA256" > "$scratch/bin/sha256sum"
+    printf '#!/usr/bin/env bash\necho "%s  $*"\n' "${1:-$LEF_SHA256}" > "$scratch/bin/sha256sum"
+
+    cat > "$scratch/bin/gh" <<'EOF'
+#!/usr/bin/env bash
+# Test stub: a tripwire unless GH_STUB_LOG is set; then it appends its
+# arguments, one per line, to that log, replays GH_STUB_STDOUT and exits
+# GH_STUB_EXIT. It never reaches the network.
+if [[ -z "${GH_STUB_LOG:-}" ]]; then
+    echo "test-regen: gh must not run" >&2; exit 1
+fi
+printf '%s\n' "$@" >>"$GH_STUB_LOG"
+[[ -n "${GH_STUB_STDOUT:-}" ]] && cat "$GH_STUB_STDOUT"
+exit "${GH_STUB_EXIT:-0}"
+EOF
 
     cat > "$scratch/bin/klt" <<'EOF'
 #!/usr/bin/env bash
@@ -113,10 +160,46 @@ EOF
     printf 'panic: netlist writer crashed\n' > "$scratch/raw-stderr.txt"
     printf 'warn: legacy cell gf180mcu_fd_sc_mcu7t5v0 swapped\n' \
         > "$scratch/success-stderr.txt"
+    printf 'MACRO sram_256x32_array\nEND sram_256x32_array\n' > "$scratch/fetched.lef"
 
     # Netlists the stub writes as klt's artifact: two that differ.
     printf 'module soc_top();\nendmodule\n' > "$scratch/netlist-a.v"
     printf 'module soc_top();\n  wire differs;\nendmodule\n' > "$scratch/netlist-b.v"
+}
+
+# seed_lockfile COMMIT REPO COPIES [KIND] — write the scratch tree's
+# reuse.lock.json from the real one with its gf180-sram consumes edge replaced
+# by COPIES such edges (0 drops it) that pin COMMIT at REPO and are of KIND
+# (default: consumes).
+seed_lockfile() {
+    python3 -I - reuse.lock.json "$scratch/reuse.lock.json" "$@" <<'PY'
+import json, sys
+src, dst, commit, repo, copies = sys.argv[1:6]
+kind = sys.argv[6] if len(sys.argv) > 6 else "consumes"
+with open(src) as f:
+    lock = json.load(f)
+def is_pin(edge):
+    return edge["name"] == "gf180-sram" and edge["kind"] == "consumes"
+pins = [edge for edge in lock["edges"] if is_pin(edge)]
+if len(pins) != 1:
+    sys.exit(f"reuse.lock.json: expected one gf180-sram consumes edge, found {len(pins)}")
+pin = dict(pins[0], commit=commit, repo=repo, kind=kind)
+lock["edges"] = [edge for edge in lock["edges"] if not is_pin(edge)] + [pin] * int(copies)
+with open(dst, "w") as f:
+    json.dump(lock, f)
+PY
+}
+
+# allow_fetch — let regen call the gh stub for the current scratch tree: it
+# logs its arguments to gh-calls.log and answers with fetched.lef.
+allow_fetch() {
+    REGEN_ENV=("GH_STUB_LOG=$scratch/gh-calls.log" "GH_STUB_STDOUT=$scratch/fetched.lef")
+}
+
+# cold_cache — allow_fetch, after dropping the cached LEF so regen must fetch.
+cold_cache() {
+    rm "$scratch/$LEF"
+    allow_fetch
 }
 
 # run_regen ARGS... — run regen.sh in the scratch tree; sets regen_rc,
@@ -196,6 +279,28 @@ expect_klt_not_run() {
     else
         bad "$1" "klt was invoked (synth/.klt/soc_top.response.json exists)"
     fi
+}
+
+# gh_calls — the arguments of every call regen made to the gh stub, one per
+# line; empty when it made none.
+gh_calls() { cat "$scratch/gh-calls.log" 2>/dev/null || true; }
+
+# expect_gh NAME CALLS — those arguments are exactly CALLS (empty: regen
+# never called gh).
+expect_gh() {
+    local what="not called"
+    [[ -n "$2" ]] && what="called as scripted"
+    if [[ "$(gh_calls)" == "$2" ]]; then ok "$1 gh $what"
+    else bad "$1" "gh calls '$(gh_calls)'; expected '${2:-none}'"; fi
+}
+
+# expect_fetch_refused NAME DIAGNOSTIC — regen exits 1, prints DIAGNOSTIC and
+# the line naming what the fetch needs from the lockfile, and never calls gh.
+expect_fetch_refused() {
+    expect_rc "$1" 1 "$regen_rc"
+    expect_stderr "$1" "$2"
+    expect_stderr "$1" "$NEEDS_EDGE"
+    expect_gh "$1" ""
 }
 
 # 1. Macro-name rejection: the interim-declaration break is named, not just
@@ -415,6 +520,84 @@ else
     bad "non-object request" "the previous run directory was removed"
 fi
 expect_klt_not_run "non-object request"
+
+# 15. Cold cache: with no cached LEF, regen asks gh for the file at the repo
+#    and commit of the scratch lockfile's gf180-sram consumes edge — not the
+#    real pin — and what gh returned is the cached file afterwards.
+new_scratch
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 1
+cold_cache
+REGEN_ENV+=("KLT_STUB_NETLIST=$scratch/netlist-a.v")
+run_regen
+expect_rc "cold-cache fetch" 0 "$regen_rc"
+expect_gh "cold-cache fetch" "$FETCH_CALL"
+if cmp -s "$scratch/$LEF" "$scratch/fetched.lef"; then
+    ok "cold-cache fetch cached LEF is what gh returned"
+else
+    bad "cold-cache fetch" "cached LEF is not what gh returned"
+fi
+
+# 16. A stale cached LEF (wrong digest) is refetched too, and bytes that still
+#    do not hash to the pin are rejected before klt runs.
+new_scratch "$WRONG_SHA256"
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 1
+allow_fetch
+run_regen
+expect_rc "fetched LEF rejected" 1 "$regen_rc"
+expect_stderr "fetched LEF rejected" "regen: $LEF does not match the pinned sha256"
+expect_gh "fetched LEF rejected" "$FETCH_CALL"
+
+# 10-15. A fetch with no usable lockfile edge is refused: the error names the
+#     defect and what the fetch needs, and gh is never called.
+new_scratch
+cold_cache
+run_regen
+expect_fetch_refused "lockfile missing" \
+    "regen: cannot read reuse.lock.json: No such file or directory"
+
+new_scratch
+printf '{"version": 1, "edges": [' > "$scratch/reuse.lock.json"
+cold_cache
+run_regen
+expect_fetch_refused "lockfile not JSON" "regen: reuse.lock.json is not valid JSON"
+
+new_scratch
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 0
+cold_cache
+run_regen
+expect_fetch_refused "edge absent" \
+    "regen: reuse.lock.json has no consumes edge named gf180-sram"
+
+new_scratch
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 2
+cold_cache
+run_regen
+expect_fetch_refused "edge doubled" \
+    "regen: reuse.lock.json has 2 consumes edges named gf180-sram; exactly one is expected"
+
+new_scratch
+seed_lockfile "" "$PIN_REPO" 1
+cold_cache
+run_regen
+expect_fetch_refused "edge without commit" \
+    "regen: the consumes edge named gf180-sram in reuse.lock.json has no commit"
+
+new_scratch
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 1 ported_from
+cold_cache
+run_regen
+expect_fetch_refused "edge of another kind" \
+    "regen: reuse.lock.json has no consumes edge named gf180-sram"
+
+# 23. Warm cache: a cached LEF with the pinned digest is used as is, so a
+#     lockfile without the edge is neither consulted nor a reason to fetch.
+new_scratch
+seed_lockfile "$PIN_COMMIT" "$PIN_REPO" 0
+allow_fetch
+REGEN_ENV+=("KLT_STUB_NETLIST=$scratch/netlist-a.v")
+run_regen
+expect_rc "warm cache without the edge" 0 "$regen_rc"
+expect_gh "warm cache without the edge" ""
 
 echo "----------------------------------------"
 echo "test-regen-failure-paths: $pass passed, $fail failed"
