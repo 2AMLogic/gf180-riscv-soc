@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 10,
-  "summary": "T1 item 10 (Repo hygiene): 10/10 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 10 (Repo hygiene): 6/6 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item10-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 10,
-    "passed_count": 10,
+    "check_count": 6,
+    "passed_count": 6,
     "checks": [
       {
         "check": "present",
@@ -43,63 +43,10 @@
       {
         "check": "command",
         "role": "audit",
-        "name": "stamped-file-hashes",
+        "name": "harness",
         "argv": [
-          "python3",
-          "-I",
-          "verification/tools/check_stamped.py"
-        ],
-        "cwd": ".",
-        "exit_status": 0,
-        "passed": true
-      },
-      {
-        "check": "command",
-        "role": "audit",
-        "name": "lint-records",
-        "argv": [
-          "python3",
-          "-I",
-          "verification/tools/lint_records.py"
-        ],
-        "cwd": ".",
-        "exit_status": 0,
-        "passed": true
-      },
-      {
-        "check": "command",
-        "role": "audit",
-        "name": "lint-records-tests",
-        "argv": [
-          "python3",
-          "-I",
-          "verification/tools/tests/test_lint_records.py"
-        ],
-        "cwd": ".",
-        "exit_status": 0,
-        "passed": true
-      },
-      {
-        "check": "command",
-        "role": "audit",
-        "name": "check-stamped-tests",
-        "argv": [
-          "python3",
-          "-I",
-          "verification/tools/tests/test_check_stamped.py"
-        ],
-        "cwd": ".",
-        "exit_status": 0,
-        "passed": true
-      },
-      {
-        "check": "command",
-        "role": "audit",
-        "name": "lint-rtl-tests",
-        "argv": [
-          "python3",
-          "-I",
-          "verification/tools/tests/test_lint_rtl.py"
+          "scripts/check.sh",
+          "harness"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -129,7 +76,7 @@
         "path": "manifests/item10-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:00d3ce6afd9a3cc478d425891580449e526627dc83e6f059a426742db7806d50"
+      "content_hash": "sha256:2414d4aa4195889fe10b7fa5a9ff58d0d4c6675b6b981a92b3774c642ff4a95b"
     }
   }
 }

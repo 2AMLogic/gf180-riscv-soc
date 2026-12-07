@@ -6,7 +6,12 @@
 # lint needs); this script installs nothing.
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
-#   scripts/check.sh lint     stamped-file hashes, record lint, fixture tests, RTL lint
+#   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
+#                             record lint, fixture tests and the regen
+#                             failure-path tests (bash and python3 only). The
+#                             item-10 attestation runs this group
+#                             (manifests/item10-inventory.json).
+#   scripts/check.sh lint     harness, then the RTL lint
 #   scripts/check.sh smoke    the cocotb smoke
 #   scripts/check.sh all      lint, then the smoke
 #
@@ -29,7 +34,7 @@ stamped() {
     "$PY" -I verification/tools/check_stamped.py
 }
 
-lint() {
+harness() {
     stamped
     step lint-records
     "$PY" -I verification/tools/lint_records.py
@@ -41,6 +46,10 @@ lint() {
     "$PY" -I verification/tools/tests/test_check_stamped.py
     step regen-failure-paths
     synth/tests/test-regen-failure-paths.sh
+}
+
+lint() {
+    harness
     step lint-rtl
     verification/tools/lint_rtl.sh
 }
@@ -52,8 +61,9 @@ smoke() {
 
 case "${1:-}" in
     stamped) stamped ;;
+    harness) harness ;;
     lint) lint ;;
     smoke) smoke ;;
     all) lint; smoke ;;
-    *) echo "usage: $0 stamped|lint|smoke|all" >&2; exit 2 ;;
+    *) echo "usage: $0 stamped|harness|lint|smoke|all" >&2; exit 2 ;;
 esac
