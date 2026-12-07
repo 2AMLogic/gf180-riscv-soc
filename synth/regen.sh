@@ -82,15 +82,36 @@ if [[ -n "$mode" && "$mode" != "--check" ]]; then
     echo "usage: $0 [--check]" >&2; exit 2
 fi
 
-# "soc-top" is the request's own run_id (synth/soc_top.request.json); it names
-# the run directory klt writes the netlist and its debug artifacts into. Both
-# the run directory and the JSON response live under the gitignored synth/.klt/,
-# so a failed run leaves nothing untracked behind.
+# klt writes the netlist and its debug artifacts into the run directory the
+# request's run_id names: <request dir>/.klt/synthesize/<run_id>. Read the ID
+# once, under klt's own rule for it, so the cleanup below and the netlist
+# lookup both follow whatever ID the request carries (issue #161), and an
+# invalid or missing ID is refused before anything is removed.
+req=synth/soc_top.request.json
+run_id="$(python3 -I -c '
+import json, re, sys
+path = sys.argv[1]
+try:
+    request = json.load(open(path))
+except (OSError, ValueError) as e:
+    sys.exit(f"regen: {path}: cannot read the klt request: {e}")
+if not isinstance(request, dict):
+    sys.exit(f"regen: {path}: the klt request must be a JSON object; got {type(request).__name__}")
+run_id = request.get("run_id")
+if not isinstance(run_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", run_id):
+    sys.exit(f"regen: {path}: run_id must be a safe directory name (1-64 ASCII letters, digits, underscores or hyphens, starting with a letter or digit); got {run_id!r}")
+print(run_id)
+' "$req")"
+run_dir=synth/.klt/synthesize/$run_id
+
+# klt refuses to reuse an existing run directory, so the previous run is
+# cleared first. Both the run directory and the JSON response live under the
+# gitignored synth/.klt/, so a failed run leaves nothing untracked behind.
 mkdir -p synth/.klt
-rm -rf synth/.klt/synthesize/soc-top
+rm -rf "$run_dir"
 resp=synth/.klt/soc_top.response.json
 err=synth/.klt/soc_top.synthesize.err
-if ! klt synthesize --pdk "$PDK" synth/soc_top.request.json --format json >"$resp" 2>"$err"; then
+if ! klt synthesize --pdk "$PDK" "$req" --format json >"$resp" 2>"$err"; then
     # klt has written the error JSON to the stdout response on some versions
     # and to stderr on others; read it from whichever carries it.
     msg=""
@@ -113,7 +134,7 @@ if ! klt synthesize --pdk "$PDK" synth/soc_top.request.json --format json >"$res
     exit 1
 fi
 if [[ -s "$err" ]]; then cat "$err" >&2; fi
-gen=synth/.klt/synthesize/soc-top/soc_top_synth.v
+gen="$run_dir/soc_top_synth.v"
 if [[ "$mode" == "--check" ]]; then
     cmp "$gen" synth/soc_top_synth.v
     echo "regen: netlist reproduces byte-for-byte"
