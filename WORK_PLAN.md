@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-07T02:00:30Z (snapshot; compare against live labels)_
+_Generated: 2026-12-08T01:26:15Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -51,7 +51,7 @@ _None._
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#156**: chore(loom): resync installed Loom to v0.20.101
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -65,7 +65,6 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#34**: T1 item 1 (c/4): gf180 soc_sram wrapper and klt synthesize to a gate-level netlist *(curated)* *(held)*
-- **#43**: Decide how the core's clock-gate latch reaches the gf180 library *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
@@ -85,9 +84,9 @@ _None._
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 9 |
-| PRs awaiting review | 1 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
+| Curated | 2 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

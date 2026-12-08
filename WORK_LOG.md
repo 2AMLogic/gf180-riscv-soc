@@ -5,6 +5,18 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-07
+
+- **PR #165**: chore(loom): resync installed Loom to v0.20.108
+- **PR #159**: fix: attest item 10 via a toolchain-free scripts/check.sh harness group
+- **PR #162**: refactor(synth): derive regen.sh's run directory from the request's run_id
+- **PR #164**: chore(loom): resync installed Loom to v0.20.103
+- **PR #163**: refactor(synth): take regen.sh's SRAM pin from reuse.lock.json
+- **PR #156**: chore(loom): resync installed Loom to v0.20.101
+- **Issue #158** (closed): Item-10 inventory re-lists the gate's commands by hand and has drifted: point it at a toolchain-free scripts/check.sh group
+- **Issue #161** (closed): Follow the klt run directory when regenerating the SoC netlist
+- **Issue #160** (closed): Read the SRAM synthesis revision from reuse.lock.json
+
 ### 2026-12-05
 
 - **PR #151**: chore(loom): resync installed Loom to v0.20.92
