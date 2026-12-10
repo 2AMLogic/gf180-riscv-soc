@@ -1,4 +1,20 @@
 HERE := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
+
+.NOTPARALLEL:
+
+ifneq ($(filter soc-negative,$(MAKECMDGOALS)),)
+# Handle the negative control locally without loading its stamped recipe.
+# Forward any other requested goals through the normal runner.
+other_goals := $(filter-out soc-negative,$(MAKECMDGOALS))
+.PHONY: soc-negative $(other_goals)
+export SOC_NEGATIVE_MAKE := $(MAKE)
+soc-negative:
+	@python3 -I "$(HERE)/tools/check_soc_negative.py"
+ifneq ($(other_goals),)
+$(other_goals):
+	$(MAKE) --no-print-directory $@
+endif
+else
 REPO := $(abspath $(HERE)/..)
 include $(HERE)/Makefile
 
@@ -30,8 +46,6 @@ SIM_LEAVES := $(FABRIC_LEAVES) xbar-rst $(addprefix periph-,$(PERIPH_TESTS)) soc
 PEEK_LEAVES := boot boot-1rw soc-gpio soc-timer
 SEAM_LEAVES := $(filter-out $(PEEK_LEAVES),$(FABRIC_LEAVES))
 
-.NOTPARALLEL:
-
 .PHONY: fresh
 fresh:
 	@rm -f $(wildcard $(HERE)/sim_build/*/sim.vvp)
@@ -58,3 +72,4 @@ endif
 .PHONY: seam
 seam:
 	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative
+endif

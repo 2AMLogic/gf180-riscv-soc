@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 198/198 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 199/199 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 198,
-    "passed_count": 198,
+    "check_count": 199,
+    "passed_count": 199,
     "checks": [
       {
         "check": "present",
@@ -191,7 +191,7 @@
         "testbench": "verification/tests/boot/test_boot.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -319,7 +319,7 @@
         "testbench": "verification/tests/periph/test_decode.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -383,7 +383,7 @@
         "testbench": "verification/tests/periph/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -439,7 +439,7 @@
         "testbench": "verification/tests/periph/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -495,7 +495,7 @@
         "testbench": "verification/tests/periph/test_uart.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -647,7 +647,7 @@
         "testbench": "verification/tests/soc/test_banner.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -672,6 +672,14 @@
         "path": "verification/models/soc_sram_i_behavioural.sv",
         "passed": true,
         "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/tools/check_soc_negative.py",
+        "passed": true,
+        "content_hash": "sha256:2322162bc55c204d28e636aa6388c7f608e7d6497c1eaaddc5fcfd112da0cf21"
       },
       {
         "check": "present",
@@ -807,7 +815,7 @@
         "testbench": "verification/tests/soc/test_echo.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -935,7 +943,7 @@
         "testbench": "verification/tests/soc/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -1063,7 +1071,7 @@
         "testbench": "verification/tests/soc/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -1127,7 +1135,7 @@
         "testbench": "verification/tests/xbar/test_rst_sync.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -1247,7 +1255,7 @@
         "testbench": "verification/tests/xbar/test_xbar.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:6d20a349cca9896fdbd85ec2d451a536837a23ac548df48b135313488efad7f8"
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
       },
       {
         "check": "present",
@@ -1654,7 +1662,7 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/tests/soc/test_banner.py",
-        "declared": 20,
+        "declared": 21,
         "passed": true
       },
       {
@@ -1726,7 +1734,7 @@
         "path": "manifests/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:38da8d0fab96c941152a2d6d16e5cc4a5956cde21932c93f2daad1113e70ea74"
+      "content_hash": "sha256:fcdfe4ca728b2bfb5e66d8306484800f2574cc20f390049cbf4009cabbf9dbb7"
     }
   }
 }

@@ -21,6 +21,7 @@ The stamped set and its hashes are pinned in
 | `tests/lib/` | stamped: `obi_bench.py`, `soc_top_bench.py` |
 | `tools/lint_records.py`, `tools/tests/test_lint_records.py`, the `tools/tests/{good,bad}` fixtures | stamped |
 | `GNUmakefile` | local: the runner layer |
+| `tools/check_soc_negative.py` | local: validates the UART negative control's cocotb result |
 | `tools/check_stamped.py`, `tools/tests/test_check_stamped.py` | local |
 | `tools/lint_rtl.sh`, `tools/tests/test_lint_rtl.py` | local, de-stamped ([`../spec/rtl-stamping-decision.md`](../spec/rtl-stamping-decision.md)) |
 | `tools/tests/test_runner_layer.py`, `tools/tests/test_fetch_sram_model.py` | local |
@@ -30,8 +31,8 @@ The stamped set and its hashes are pinned in
 ## Runner
 
 GNU make reads `GNUmakefile` before `Makefile`, so `make -C verification
-<target>` runs the stamped targets unmodified through the local layer. The
-layer
+<target>` runs through the local layer without editing the stamped file.
+The layer
 
 - points the source lists at this repo's layout: the stamped RTL is under
   `rtl/common/`, where the origin keeps it flat under `rtl/`;
@@ -40,6 +41,8 @@ layer
   SRAM), the only configuration the single-port macro serves. The stamped
   default (two-port instruction SRAM, 2048 words) cannot be built here;
 - selects the SRAM model with `SRAM_MODEL` (below);
+- handles `soc-negative` locally, so a prerequisite or simulator failure
+  cannot substitute for the banner test's expected assertion;
 - deletes every compiled simulator under `sim_build/` before each target, so
   each run is compiled from the sources named on its own command line. Both
   models write to the same `sim_build/<suite>` directory, and cocotb would
@@ -82,7 +85,7 @@ boundary. No stamped bench reads the SRAMs back through the core on the seam.
 | `make -C verification periph` | `test_uart`, `test_gpio`, `test_timer`, `test_decode` |
 | `make -C verification boot` | `test_boot` |
 | `make -C verification soc` | `test_banner`, `test_echo`, `test_gpio`, `test_timer` |
-| `make -C verification soc-negative` | `test_banner` with one expected byte perturbed; it must fail |
+| `make -C verification soc-negative` | `test_banner` with one expected byte perturbed; only a fresh failure with that exact mismatch passes the control |
 | `make -C verification seam` | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo` and `soc-negative` with `SRAM_MODEL=seam` |
 | `scripts/check.sh suites` | both groups: the five commands above with the default model, then `seam` |
 

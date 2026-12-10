@@ -3,11 +3,13 @@
     python3 -I verification/tools/tests/test_runner_layer.py
 """
 import re
+import shlex
 import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
 VERIFICATION = Path(__file__).resolve().parents[2]
 
@@ -207,6 +209,79 @@ class SeamModel(LayerTree):
                 self.assertIn("behavioural D-SRAM", r.stderr)
                 self.assertIn("SRAM_MODEL=behavioural", r.stderr)
                 self.assertNotIn("STUB-ARGS", r.stdout)
+
+
+class SocNegative(LayerTree):
+    banner = b"sky130-riscv-soc\n"
+    mismatch = f"transcript {banner!r} != golden {b'r' + banner[1:]!r}"
+
+    def setUp(self):
+        super().setUp()
+        runner = self.root / "verification/tools/check_soc_negative.py"
+        runner.parent.mkdir(parents=True)
+        shutil.copy2(VERIFICATION / "tools/check_soc_negative.py", runner)
+        golden = self.root / "firmware/soc/banner.golden"
+        golden.parent.mkdir(parents=True)
+        golden.write_bytes(self.banner)
+        self.build = self.root / "verification/sim_build"
+
+    def result(self, message=mismatch, *, classname="test_banner", error_type="AssertionError"):
+        suite = ET.Element("testsuite")
+        case = ET.SubElement(suite, "testcase", name="banner_matches_golden", classname=classname)
+        ET.SubElement(case, "failure", error_type=error_type, error_msg=message)
+        return ET.tostring(suite, encoding="unicode")
+
+    def child_result(self, result, *, status=2):
+        self.stub_make = self.executable("stub-negative-make.sh", f"""#!/bin/sh
+set -eu
+if [ "$*" = "--no-print-directory xbar" ]; then
+    echo "stub: forwarded xbar"
+    exit 0
+fi
+test "$SOC_PERTURB" = 1
+test "$2" = soc-banner
+case "$3" in COCOTB_RESULTS_FILE=*) ;; *) exit 1 ;; esac
+printf '%s\n' {shlex.quote(result)} > "${{3#COCOTB_RESULTS_FILE=}}"
+exit {status}
+""")
+
+    def test_cold_start_refuses_missing_cocotb(self):
+        r = self.make("MAKE=make", "PYTHON_BIN=false", "soc-negative", dry=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("cocotb not importable", r.stderr)
+        self.assertTrue((self.build / "soc-negative.log").is_file())
+
+    def test_missing_seam_model_cannot_reuse_a_stale_result(self):
+        self.build.mkdir()
+        results = self.build / "soc-negative.xml"
+        results.write_text(self.result())
+        self.executable("scripts/fetch-sram-model.sh", STUB_MODEL_MISSING)
+        r = self.make("MAKE=make", "SRAM_MODEL=seam", "soc-negative", dry=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("stub: model missing", r.stderr)
+        self.assertFalse(results.exists())
+
+    def test_cold_start_requires_the_expected_mismatch_and_forwards_other_goals(self):
+        self.child_result(self.result())
+        r = self.make("xbar", "soc-negative", dry=False)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertLess(r.stdout.index("stub: forwarded xbar"), r.stdout.index(self.mismatch))
+
+    def test_refuses_wrong_failure_and_unexpected_pass(self):
+        for result, status in (
+            (self.result("timeout after 8680 cycles"), 2),
+            (self.result(classname="test_echo"), 2),
+            (self.result(error_type="RuntimeError"), 2),
+            (self.result(self.mismatch.replace("b'sky", "b'xky")), 2),
+            ("<incomplete", 2),
+            (self.result(), 0),
+            (self.result(), 124),
+        ):
+            with self.subTest(result=result, status=status):
+                self.child_result(result, status=status)
+                r = self.make("soc-negative", dry=False)
+                self.assertNotEqual(r.returncode, 0)
+                self.assertNotIn("perturbed transcript rejected, as required", r.stdout)
 
 
 if __name__ == "__main__":
