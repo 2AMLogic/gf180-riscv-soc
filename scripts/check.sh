@@ -46,6 +46,8 @@ harness() {
     "$PY" -I verification/tools/tests/test_check_stamped.py
     step regen-failure-paths
     synth/tests/test-regen-failure-paths.sh
+    step layout-request
+    "$PY" -I layout/check_layout.py
 }
 
 lint() {

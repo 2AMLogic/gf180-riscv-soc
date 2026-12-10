@@ -20,6 +20,9 @@ Ratified spec and decision records for this block.
   single-port 1RW instruction SRAM, fixed at the origin; fallback rule.
 - [`macro-views-interim-decision.md`](macro-views-interim-decision.md) —
   INTERIM: handling of the missing macro Liberty and macro-level LEF.
+- [`macro-layout-views-decision.md`](macro-layout-views-decision.md) — the
+  macro-level LEF and GDS are pinned (`gf180-sram` `4f336bf`) for layout;
+  supersedes the LEF half of the interim record.
 - [`stamped-harness-decision.md`](stamped-harness-decision.md) — the
   PDK-independent cocotb harness and record linter are adopted unmodified as
   stamped copies; defines the `reuse.lock.json` `stamped` entry schema, and

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "from": "2AMLogic/gf180-sram",
+  "edge": "gf180-sram",
+  "note": "The macro-level views the layout flow places. The commit is the gf180-sram edge in reuse.lock.json; each file is fetched at that commit and its sha256 must match. The array-core LEF (views/sram_256x32_array.lef) is not used.",
+  "files": [
+    {
+      "upstream": "views/sram_256x32.lef",
+      "dest": "sram_256x32.lef",
+      "sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110"
+    },
+    {
+      "upstream": "layout/macro/sram_256x32.gds",
+      "dest": "sram_256x32.gds",
+      "sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c"
+    }
+  ]
+}

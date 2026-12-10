@@ -1,0 +1,99 @@
+{
+  "schema": "gf180-riscv-soc.layout-stage-evidence/1",
+  "status": "INCOMPLETE: floorplan, place and cts completed; detailed routing did not finish. No routed GDS exists and nothing here is signoff.",
+  "klt": "0.10.0",
+  "request": "layout/place_and_route.json",
+  "netlist": "synth/soc_top_synth.v",
+  "pdk": "gf180mcuD open_pdks f6eeac7",
+  "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
+  "liberty_corner": "ss_125C_3v00",
+  "macro_views": "gf180-sram 4f336bf (layout/macro-views.lock.json)",
+  "stages": {
+    "floorplan": {
+      "stage_entry": {
+        "name": "floorplan",
+        "die_area_um2": 4872000.0,
+        "core_area_um2": 4772870.0,
+        "utilization_pct": 82.1667,
+        "worst_slack_ns": -754.229,
+        "total_negative_slack_ns": -1901660.0,
+        "timing_status": "constrained",
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2473
+          }
+        ]
+      },
+      "instances": 41089,
+      "stdcells": 41081,
+      "macros": 8,
+      "macro_area_um2": 3275030.0,
+      "stdcell_area_um2": 646680
+    },
+    "place": {
+      "stage_entry": {
+        "name": "place",
+        "die_area_um2": 4872000.0,
+        "core_area_um2": 4772870.0,
+        "utilization_pct": 83.8106,
+        "worst_slack_ns": -25.3861,
+        "total_negative_slack_ns": -43349.9,
+        "wirelength_um": 1584470.0,
+        "fmax_mhz": 15.2938,
+        "estimated_power_mw": 3.8437,
+        "setup_violation_count": 2292,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.71823,
+        "timing_status": "constrained",
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2473
+          }
+        ]
+      },
+      "instances": 41223,
+      "stdcells": 41215,
+      "macros": 8,
+      "macro_area_um2": 3275030.0,
+      "stdcell_area_um2": 725140
+    },
+    "cts": {
+      "stage_entry": {
+        "name": "cts",
+        "die_area_um2": 4872000.0,
+        "core_area_um2": 4772870.0,
+        "utilization_pct": 84.003,
+        "worst_slack_ns": -26.3362,
+        "total_negative_slack_ns": -45154.2,
+        "wirelength_um": 1637900.0,
+        "fmax_mhz": 15.0747,
+        "estimated_power_mw": 25.6823,
+        "clock_skew_ns": 7.81978,
+        "setup_violation_count": 2292,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.73585,
+        "timing_status": "constrained",
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2473
+          }
+        ]
+      },
+      "instances": 41581,
+      "stdcells": 41573,
+      "macros": 8,
+      "macro_area_um2": 3275030.0,
+      "stdcell_area_um2": 734325
+    }
+  },
+  "route": {
+    "outcome": "not finished",
+    "detail": "detailed routing started on the cts result; DRT violations 22181 (iteration 0), 8797 (1), 7937 (2), then the 50 minute wall-clock cap of the run ended it in iteration 3 with 2 threads. Whether it converges is not established."
+  }
+}
