@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 1,
-  "summary": "T1 item 1 (Design sources): 16/16 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 1 (Design sources): 17/17 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item1-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 16,
-    "passed_count": 16,
+    "check_count": 17,
+    "passed_count": 17,
     "checks": [
       {
         "check": "present",
@@ -22,30 +22,23 @@
       {
         "check": "present",
         "role": "source",
-        "path": "rtl/common/boot_rom.hex",
-        "passed": true,
-        "content_hash": "sha256:04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a"
-      },
-      {
-        "check": "present",
-        "role": "source",
         "path": "rtl/common/boot_rom.sv",
         "passed": true,
-        "content_hash": "sha256:005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927"
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
       },
       {
         "check": "present",
         "role": "source",
-        "path": "rtl/common/obi_err_resp.sv",
+        "path": "rtl/common/gpio.sv",
         "passed": true,
-        "content_hash": "sha256:dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c"
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
       },
       {
         "check": "present",
         "role": "source",
         "path": "rtl/common/obi_xbar.sv",
         "passed": true,
-        "content_hash": "sha256:c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36"
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
       },
       {
         "check": "present",
@@ -59,28 +52,42 @@
         "role": "source",
         "path": "rtl/common/soc_fabric.sv",
         "passed": true,
-        "content_hash": "sha256:0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07"
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
       },
       {
         "check": "present",
         "role": "source",
         "path": "rtl/common/soc_top.sv",
         "passed": true,
-        "content_hash": "sha256:44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e"
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
       },
       {
         "check": "present",
         "role": "source",
         "path": "rtl/soc_sram_d.sv",
         "passed": true,
-        "content_hash": "sha256:90fa27045b6e60eb607f234fff1649c9fecdc354fa24dcc046cb02d8b1b52118"
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
       },
       {
         "check": "present",
         "role": "source",
         "path": "rtl/soc_sram_i.sv",
         "passed": true,
-        "content_hash": "sha256:d98b498499e4dcb26a281e81f3978c9fd096b013fa1ee564dd18e374be858b5f"
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
       },
       {
         "check": "present",
@@ -108,14 +115,14 @@
         "role": "source",
         "path": "synth/soc_top.request.json",
         "passed": true,
-        "content_hash": "sha256:c43189d4e78ffec2978f86bf6d48a8dea5ae8810088e374ffd964b6fea6983ab"
+        "content_hash": "sha256:c71a0ab4c16d45d8cf4965e87d0284addadf3d9378e2329fa03700542b4a74cf"
       },
       {
         "check": "present",
         "role": "derived",
         "path": "synth/soc_top_synth.v",
         "passed": true,
-        "content_hash": "sha256:8875b7417da4ac2bbdc89cf288abbced87d211472781950ba62b24590aeabbab"
+        "content_hash": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
       },
       {
         "check": "recorded_hash",
@@ -148,35 +155,28 @@
             "path": "manifests/item1-inventory.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:cbf57dbda1c31b28727387b67e1348b4ae82a97ca86adeaea258b388fe797d7c"
-        },
-        {
-          "path": {
-            "path": "rtl/common/boot_rom.hex",
-            "scope": "repo"
-          },
-          "content_hash": "sha256:04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a"
+          "content_hash": "sha256:64cd6cc9a9d3489442baf3ffbb5e3203dcf03dd967a856f2486acd4fbafed446"
         },
         {
           "path": {
             "path": "rtl/common/boot_rom.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927"
+          "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
         },
         {
           "path": {
-            "path": "rtl/common/obi_err_resp.sv",
+            "path": "rtl/common/gpio.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c"
+          "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
         },
         {
           "path": {
             "path": "rtl/common/obi_xbar.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36"
+          "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
         },
         {
           "path": {
@@ -190,28 +190,42 @@
             "path": "rtl/common/soc_fabric.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07"
+          "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
         },
         {
           "path": {
             "path": "rtl/common/soc_top.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e"
+          "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+        },
+        {
+          "path": {
+            "path": "rtl/common/timer.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+        },
+        {
+          "path": {
+            "path": "rtl/common/uart.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
         },
         {
           "path": {
             "path": "rtl/soc_sram_d.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:90fa27045b6e60eb607f234fff1649c9fecdc354fa24dcc046cb02d8b1b52118"
+          "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
         },
         {
           "path": {
             "path": "rtl/soc_sram_i.sv",
             "scope": "repo"
           },
-          "content_hash": "sha256:d98b498499e4dcb26a281e81f3978c9fd096b013fa1ee564dd18e374be858b5f"
+          "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
         },
         {
           "path": {
@@ -239,17 +253,17 @@
             "path": "synth/soc_top.request.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:c43189d4e78ffec2978f86bf6d48a8dea5ae8810088e374ffd964b6fea6983ab"
+          "content_hash": "sha256:c71a0ab4c16d45d8cf4965e87d0284addadf3d9378e2329fa03700542b4a74cf"
         },
         {
           "path": {
             "path": "synth/soc_top_synth.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:8875b7417da4ac2bbdc89cf288abbced87d211472781950ba62b24590aeabbab"
+          "content_hash": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
         }
       ],
-      "content_hash": "sha256:e71050cfe5e1b42089619f568c193509ef16ed5764e5040cc8ebdd11d27c0d0f"
+      "content_hash": "sha256:cae7b4c067e915574b6a118b2c979ed6427a69c517da78d169b7beb81701c0c6"
     }
   }
 }

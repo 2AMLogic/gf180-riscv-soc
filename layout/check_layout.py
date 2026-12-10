@@ -40,7 +40,7 @@ macros = req.get("macros", [])
 check(len(macros) == 8, f"expected 8 macros, found {len(macros)}")
 names = [m["instance"] for m in macros]
 check(len(set(names)) == len(names), "duplicate macro instance")
-for prefix in ("u_fabric/u_dsram/g_macro", "u_fabric/g_isram_1rw.u_isram/u_array/g_macro"):
+for prefix in ("u_fabric/u_dsram/u_array/g_macro", "u_fabric/g_isram_1rw.u_isram/u_array/g_macro"):
     for i in range(4):
         want = f"{prefix}\\[{i}\\].u_macro"
         check(want in names, f"macro instance {want} missing")

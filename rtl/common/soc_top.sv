@@ -1,6 +1,6 @@
 // SoC top: CVE2 (converted by scripts/convert-cve2.sh, never edited) wired to
-// the memory fabric, with the reset synchroniser. No peripherals yet: the
-// peripheral window inside soc_fabric answers every access with an OBI error.
+// the memory fabric, with the reset synchroniser. The peripheral window inside
+// soc_fabric holds the UART, GPIO and the machine timer.
 // Core configuration per spec/soc.md: RV32IMC, RV32MFast, debug tied off,
 // boot_addr_i at the boot ROM base (the reset vector).
 module soc_top #(
@@ -10,11 +10,17 @@ module soc_top #(
 ) (
     input  logic clk_i,
     input  logic rst_ni,
+    input  logic uart_rxd_i,
+    output logic uart_txd_o,
+    input  logic [7:0] gpio_i,
+    output logic [7:0] gpio_o,
+    output logic [7:0] gpio_oe_o,
     output logic core_sleep_o
 );
   localparam logic [31:0] BootAddr = 32'h0000_0000;
 
   logic        rst_n;
+  logic        irq_timer, irq_gpio, irq_uart;
 
   logic        instr_req, instr_gnt, instr_rvalid, instr_err;
   logic [31:0] instr_addr, instr_rdata;
@@ -68,9 +74,9 @@ module soc_top #(
       .x_result_ready_o   (),
       .x_result_i         ('0),
       .irq_software_i     (1'b0),
-      .irq_timer_i        (1'b0),
+      .irq_timer_i        (irq_timer),
       .irq_external_i     (1'b0),
-      .irq_fast_i         (16'h0),
+      .irq_fast_i         ({14'h0, irq_gpio, irq_uart}),  // [0] UART, [1] GPIO
       .irq_nm_i           (1'b0),
       .debug_req_i        (1'b0),
       .debug_halted_o     (),
@@ -92,8 +98,6 @@ module soc_top #(
       .i_gnt_o   (instr_gnt),
       .i_addr_i  (instr_addr),
       .i_we_i    (1'b0),
-      .i_be_i    (4'hF),
-      .i_wdata_i (32'h0),
       .i_rvalid_o(instr_rvalid),
       .i_rdata_o (instr_rdata),
       .i_err_o   (instr_err),
@@ -105,6 +109,14 @@ module soc_top #(
       .d_wdata_i (data_wdata),
       .d_rvalid_o(data_rvalid),
       .d_rdata_o (data_rdata),
-      .d_err_o   (data_err)
+      .d_err_o   (data_err),
+      .gpio_i,
+      .gpio_o,
+      .gpio_oe_o,
+      .uart_rxd_i,
+      .uart_txd_o,
+      .irq_uart_o (irq_uart),
+      .irq_gpio_o (irq_gpio),
+      .irq_timer_o(irq_timer)
   );
 endmodule

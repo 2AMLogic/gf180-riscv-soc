@@ -6,9 +6,9 @@
       "name": "sky130-riscv-soc",
       "repo": "2AMLogic/sky130-riscv-soc",
       "kind": "ported_from",
-      "commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "ref": "main",
-      "pinned_on": "2026-10-27"
+      "pinned_on": "2026-12-10"
     },
     {
       "name": "gf180-sram",
@@ -87,91 +87,112 @@
       "path": "rtl/common/soc_top.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "rtl/soc_top.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
     },
     {
       "path": "rtl/common/soc_fabric.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "rtl/soc_fabric.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
     },
     {
       "path": "rtl/common/obi_xbar.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "rtl/obi_xbar.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36"
-    },
-    {
-      "path": "rtl/common/obi_err_resp.sv",
-      "origin_repo": "2AMLogic/sky130-riscv-soc",
-      "origin_path": "rtl/obi_err_resp.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
     },
     {
       "path": "rtl/common/rst_sync.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "rtl/rst_sync.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
     },
     {
       "path": "rtl/common/boot_rom.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "rtl/boot_rom.sv",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
     },
     {
-      "path": "rtl/common/boot_rom.hex",
+      "path": "rtl/common/uart.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
-      "origin_path": "rtl/boot_rom.hex",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a"
+      "origin_path": "rtl/uart.sv",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+    },
+    {
+      "path": "rtl/common/gpio.sv",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "rtl/gpio.sv",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+    },
+    {
+      "path": "rtl/common/timer.sv",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "rtl/timer.sv",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
     },
     {
       "path": "firmware/boot/boot.S",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "firmware/boot/boot.S",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "fde2bce9446f36f9ff1de35bc212577d1f097edc1fb51b25f1d44f41d137235c"
     },
     {
       "path": "firmware/boot/boot_rom.hex",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "firmware/boot/boot_rom.hex",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2"
     },
     {
       "path": "firmware/boot/build.sh",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "firmware/boot/build.sh",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "04a922c1ab3e0a51a843ba266dacf62fe695beae8338f83fb1fc66a328b0600b"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "1ddc5999589516c511ec5f3d024ac5140d15f0937c46e68c977cc9f1fa00a524"
     },
     {
       "path": "firmware/boot/link.ld",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "firmware/boot/link.ld",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "a3a4ba4615ad24671168230341b63ed0dfcdbf7ee526a2f8d90f1a2fe951b1b7"
+    },
+    {
+      "path": "firmware/build-image.sh",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/build-image.sh",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "d897b198fee495c67553e8bded861b55411207823a754590384758352e473623"
     },
     {
       "path": "scripts/fetch-cve2.sh",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "scripts/fetch-cve2.sh",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
-      "sha256": "4ae75f78d257b5745c3362938745f475b05c0005874b0d4ccb5e1bc9c91c739f"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+    },
+    {
+      "path": "scripts/fetch-import.sh",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "scripts/fetch-import.sh",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "5589cdbaf42d6873a66c10876e9c1fd4c77981df56117143b502fb00b1e55b92"
     },
     {
       "path": "scripts/convert-cve2.sh",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "scripts/convert-cve2.sh",
-      "origin_commit": "700b74596f52eccf867f91b30f09d963f4cb9de7",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
     }
   ],

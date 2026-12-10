@@ -6,8 +6,8 @@ are the SRAM seam that the origin leaves per-PDK.
 
 | File | Role |
 |---|---|
-| `soc_sram_d.sv` | data SRAM wrapper: 2**(AW-8) `sram_256x32` macros (default AW=10, 4 KB), `addr[7:0]` to the macro, `addr[AW-1:8]` selects one through `CEN` |
-| `soc_sram_i.sv` | `soc_sram_i_1rw` (the instruction SRAM, same array as `soc_sram_d`; `spec/row-8a-instruction-sram-decision.md`) and `soc_sram_i`, the origin's 1rw1r wrapper, which errors on elaboration because the macro has one port |
+| `soc_sram_i.sv` | `soc_sram_i(AW, USE_PORT1)`, the wrapper the stamped fabric instantiates for both SRAMs. `USE_PORT1=0`, which the fabric selects at `ISRAM_1RW=1` for the instruction SRAM and the data SRAM, is the single-port array; `USE_PORT1=1`, the origin's 1rw1r shape, errors on elaboration because the macro has one port (`spec/row-8a-instruction-sram-decision.md`) |
+| `soc_sram_d.sv` | the single-port macro array behind `soc_sram_i`: 2**(AW-8) `sram_256x32` macros (default AW=10, 4 KB), `addr[7:0]` to the macro, `addr[AW-1:8]` selects one through `CEN` |
 | `sram_256x32_blackbox.v` | hand-written `(* blackbox *)` declaration of the macro, for lint and `klt synthesize` |
 
 **INTERIM.** The macro pin list, polarity and read latency are the ones in
