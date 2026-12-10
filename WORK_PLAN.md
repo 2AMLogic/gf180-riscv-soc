@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-10T05:56:37Z (snapshot; compare against live labels)_
+_Generated: 2026-12-10T13:11:14Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -25,7 +25,7 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
-- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9 *(held)*
+- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9
 - **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid
 
 ## Ready
@@ -44,6 +44,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
+- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9
 - **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid
 
 ## PRs Awaiting Review
@@ -63,7 +64,7 @@ _None._
 Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
-- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9 *(curated)* *(held)*
+- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9 *(curated)*
 - **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid *(curated)*
 
 ## Proposed (Architect / Hermit)
@@ -82,7 +83,7 @@ _None._
 | Very important | 0 |
 | Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 2 |
 | Held, no other bucket | 7 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
