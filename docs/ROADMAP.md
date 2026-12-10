@@ -4,11 +4,12 @@
 gf180mcu open PDK and earns its T1 evidence with `klt`; this file says where
 that stands and what comes next.
 
-**Status as of 2026-11-15, `main` @ `a50ca40`.** `## Now` and the dispatchable
+**Status as of 2026-12-10, `main` @ `32c911e`.** `## Now` and the dispatchable
 list below are as of this anchor, not live: the tracker (open issues and PRs)
-is the live set, and this file is refreshed on each pass. Where this file and
-the verdict of record (`manifests/gf180-riscv-soc.signoff.json`) disagree, the
-record wins.
+is the live set, and this file is refreshed on each pass. Whoever edits
+anchor-governed text moves the anchor (date and `main` SHA) in the same PR.
+Where this file and the verdict of record
+(`manifests/gf180-riscv-soc.signoff.json`) disagree, the record wins.
 
 ## Where it stands
 
@@ -78,10 +79,11 @@ Done and in the tree:
 
 ## Now
 
-Nothing is startable at this anchor. The one open, unclaimed item — #4, the
-T1 gap tracking issue — is curated but awaits human approval (`loom:issue`)
-before a builder can take it; every other open, unblocked item is already
-`loom:building` behind a PR (#65 → PR #76, #79 → PR #84, #80 → PR #85).
+Nothing in the T1 chain is dispatchable at this anchor; the one dispatchable
+item is #171 (`loom:issue`), a `regen.sh` cleanup outside the chain. Open items
+in the T1 chain and their state: #4 (the T1 gap tracker) is curated but not
+approved (`loom:issue` absent); #22 is `loom:operator`; #23 is `loom:building`;
+#24-#27, #29 and #30 are `loom:blocked`.
 
 ## Next
 
@@ -147,13 +149,15 @@ Each is unblocked by the named item.
   zero — so neither file ever lagged pending a merge. Both have since been
   refreshed by merged PRs #78 and #83.
 
-What is blocked is the **design chain**: #43 and the T1 items behind it (#20,
-#22-#27, #29, #30, #34, #35) all wait on the macro views. Everything else open
-falls into one of three buckets at this anchor. Dispatchable today: nothing —
-the only open, unclaimed item is #4, the T1 tracking issue, and it is curated
-but still awaiting human approval. Open but `loom:building` behind a PR:
-#65 (PR #76), #79 (PR #84), #80 (PR #85). Nobody's to dispatch: #50 is a Champion
-digest.
+The **design chain** is no longer waiting on #43, #34, #35 or #20: all four are
+closed. What remains open on it: #22 (`loom:operator`), #23 (`loom:building`)
+and #24-#27, #29, #30 (`loom:blocked`). Everything else open falls into these
+buckets at this anchor. Dispatchable: #171 (`loom:issue`; a `regen.sh` cleanup,
+not part of the T1 chain). Awaiting human approval: #4, the T1 tracking issue,
+which is curated but not `loom:issue`. Nobody's to dispatch: #50 is a Champion
+digest. In flight: #174 is `loom:building` behind this refresh's own PR (#175).
+The former "open but `loom:building` behind a PR" bucket (#65, #79, #80) is
+empty: all three issues are closed and their PRs #76, #84 and #85 are merged.
 
 ## Not planned
 
