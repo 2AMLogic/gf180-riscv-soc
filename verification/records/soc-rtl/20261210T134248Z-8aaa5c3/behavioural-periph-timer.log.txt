@@ -1,0 +1,57 @@
+make: Entering directory '<worktree>/verification'
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/periph TOPLEVEL=timer MODULE=test_timer \
+    VERILOG_SOURCES=<worktree>/rtl/common/timer.sv \
+    SIM_BUILD=<worktree>/verification/sim_build/periph_timer
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/periph_timer/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/periph_timer/results.xml
+make[2]: Entering directory '<worktree>/verification'
+mkdir -p <worktree>/verification/sim_build/periph_timer
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/periph_timer/sim.vvp -s timer -g2012 -f <worktree>/verification/sim_build/periph_timer/cmds.f  <worktree>/rtl/common/timer.sv
+<worktree>/rtl/common/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/rtl/common/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/periph_timer/results.xml
+COCOTB_TEST_MODULES=test_timer COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=timer TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/periph_timer/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910173
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_timer.reset_values (1/8)
+   255.00ns INFO     cocotb.regression                  test_timer.reset_values passed
+   255.00ns INFO     cocotb.regression                  running test_timer.mtime_increments_every_clock (2/8)
+   430.00ns INFO     cocotb.regression                  test_timer.mtime_increments_every_clock passed
+   430.00ns INFO     cocotb.regression                  running test_timer.write_mtime_halves_and_carry (3/8)
+   715.00ns INFO     cocotb.regression                  test_timer.write_mtime_halves_and_carry passed
+   715.00ns INFO     cocotb.regression                  running test_timer.byte_lane_writes_to_64bit_halves (4/8)
+   910.00ns INFO     cocotb.regression                  test_timer.byte_lane_writes_to_64bit_halves passed
+   910.00ns INFO     cocotb.regression                  running test_timer.interrupt_asserts_at_compare_and_clears (5/8)
+  1335.00ns INFO     cocotb.regression                  test_timer.interrupt_asserts_at_compare_and_clears passed
+  1335.00ns INFO     cocotb.regression                  running test_timer.compare_write_near_mtime (6/8)
+  1650.01ns INFO     cocotb.regression                  test_timer.compare_write_near_mtime passed
+  1650.01ns INFO     cocotb.regression                  running test_timer.compare_is_64bit_unsigned (7/8)
+  1785.01ns INFO     cocotb.regression                  test_timer.compare_is_64bit_unsigned passed
+  1785.01ns INFO     cocotb.regression                  running test_timer.unmapped_offsets_error (8/8)
+  1910.01ns INFO     cocotb.regression                  test_timer.unmapped_offsets_error passed
+  1910.01ns INFO     cocotb.regression                  ************************************************************************************************************
+                                                        ** TEST                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ************************************************************************************************************
+                                                        ** test_timer.reset_values                              PASS         255.00           0.00     220525.26  **
+                                                        ** test_timer.mtime_increments_every_clock              PASS         175.00           0.00     235257.44  **
+                                                        ** test_timer.write_mtime_halves_and_carry              PASS         285.00           0.00     257735.37  **
+                                                        ** test_timer.byte_lane_writes_to_64bit_halves          PASS         195.00           0.00     170784.98  **
+                                                        ** test_timer.interrupt_asserts_at_compare_and_clears   PASS         425.00           0.00     247580.44  **
+                                                        ** test_timer.compare_write_near_mtime                  PASS         315.00           0.00     177247.89  **
+                                                        ** test_timer.compare_is_64bit_unsigned                 PASS         135.00           0.00     186813.28  **
+                                                        ** test_timer.unmapped_offsets_error                    PASS         125.00           0.00     176112.87  **
+                                                        ************************************************************************************************************
+                                                        ** TESTS=8 PASS=8 FAIL=0 SKIP=0                                     1910.01           0.01     168481.99  **
+                                                        ************************************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

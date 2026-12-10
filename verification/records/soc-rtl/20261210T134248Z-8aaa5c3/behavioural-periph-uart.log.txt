@@ -1,0 +1,64 @@
+make: Entering directory '<worktree>/verification'
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/periph TOPLEVEL=uart MODULE=test_uart \
+    VERILOG_SOURCES=<worktree>/rtl/common/uart.sv \
+    SIM_BUILD=<worktree>/verification/sim_build/periph_uart
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/periph_uart/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/periph_uart/results.xml
+make[2]: Entering directory '<worktree>/verification'
+mkdir -p <worktree>/verification/sim_build/periph_uart
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/periph_uart/sim.vvp -s uart -g2012 -f <worktree>/verification/sim_build/periph_uart/cmds.f  <worktree>/rtl/common/uart.sv
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/periph_uart/results.xml
+COCOTB_TEST_MODULES=test_uart COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=uart TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/periph_uart/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910171
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_uart.reset_values (1/11)
+    75.00ns INFO     cocotb.regression                  test_uart.reset_values passed
+    75.00ns INFO     cocotb.regression                  running test_uart.register_access_and_errors (2/11)
+   290.00ns INFO     cocotb.regression                  test_uart.register_access_and_errors passed
+   290.00ns INFO     cocotb.regression                  running test_uart.tx_waveform (3/11)
+  3735.00ns INFO     cocotb.regression                  test_uart.tx_waveform passed
+  3735.00ns INFO     cocotb.regression                  running test_uart.tx_status_and_busy_write (4/11)
+  5620.00ns INFO     cocotb.regression                  test_uart.tx_status_and_busy_write passed
+  5620.00ns INFO     cocotb.regression                  running test_uart.rx_frame_and_back_to_back (5/11)
+  9015.00ns INFO     cocotb.regression                  test_uart.rx_frame_and_back_to_back passed
+  9015.00ns INFO     cocotb.regression                  running test_uart.rx_back_to_back_without_gap (6/11)
+ 10980.00ns INFO     cocotb.regression                  test_uart.rx_back_to_back_without_gap passed
+ 10980.00ns INFO     cocotb.regression                  running test_uart.rx_start_glitch_ignored (7/11)
+ 12655.01ns INFO     cocotb.regression                  test_uart.rx_start_glitch_ignored passed
+ 12655.01ns INFO     cocotb.regression                  running test_uart.rx_framing_error (8/11)
+ 16800.01ns INFO     cocotb.regression                  test_uart.rx_framing_error passed
+ 16800.01ns INFO     cocotb.regression                  running test_uart.rx_overrun_keeps_first_byte (9/11)
+ 19355.01ns INFO     cocotb.regression                  test_uart.rx_overrun_keeps_first_byte passed
+ 19355.01ns INFO     cocotb.regression                  running test_uart.interrupts (10/11)
+ 22120.01ns INFO     cocotb.regression                  test_uart.interrupts passed
+ 22120.01ns INFO     cocotb.regression                  running test_uart.divisor_change_while_idle (11/11)
+ 25685.01ns INFO     cocotb.regression                  test_uart.divisor_change_while_idle passed
+ 25685.01ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_uart.reset_values                  PASS          75.00           0.00     108398.62  **
+                                                        ** test_uart.register_access_and_errors    PASS         215.00           0.00     176300.17  **
+                                                        ** test_uart.tx_waveform                   PASS        3445.00           0.01     348782.88  **
+                                                        ** test_uart.tx_status_and_busy_write      PASS        1885.00           0.01     317342.18  **
+                                                        ** test_uart.rx_frame_and_back_to_back     PASS        3395.00           0.01     346801.32  **
+                                                        ** test_uart.rx_back_to_back_without_gap   PASS        1965.00           0.01     197963.33  **
+                                                        ** test_uart.rx_start_glitch_ignored       PASS        1675.00           0.00     362137.07  **
+                                                        ** test_uart.rx_framing_error              PASS        4145.00           0.01     362090.02  **
+                                                        ** test_uart.rx_overrun_keeps_first_byte   PASS        2555.00           0.01     346295.05  **
+                                                        ** test_uart.interrupts                    PASS        2765.00           0.01     335685.15  **
+                                                        ** test_uart.divisor_change_while_idle     PASS        3565.00           0.01     352151.24  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=11 PASS=11 FAIL=0 SKIP=0                     25685.01           0.08     310614.51  **
+                                                        ***********************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

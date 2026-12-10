@@ -1,0 +1,10 @@
+diff -r rtl/common/obi_xbar.sv build/broken-rtl/obi_xbar.sv
+102c102
+<     else if ((a >> (DSRAM_AW + 2)) == (32'h2000_0000 >> (DSRAM_AW + 2))) return T_DSR;  // 0x2000_0000
+---
+>     else if ((a >> (DSRAM_AW + 2)) == (32'h2000_1000 >> (DSRAM_AW + 2))) return T_DSR;  // 0x2000_0000
+diff -r rtl/common/soc_fabric.sv build/broken-rtl/soc_fabric.sv
+178c178
+<   localparam logic [3:0] PageUart = 4'd0, PageGpio = 4'd1, PageTimer = 4'd2;
+---
+>   localparam logic [3:0] PageUart = 4'd0, PageGpio = 4'd5, PageTimer = 4'd2;

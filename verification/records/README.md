@@ -1,0 +1,28 @@
+# records
+
+Append-only evidence. A record is never edited after it lands; a later record
+supersedes it.
+
+```
+records/<kind>/<timestamp>-<sha>/
+    provenance.json     required
+    ...                 logs, diffs, a README explaining them
+```
+
+- `<kind>`: what was run, e.g. `soc-rtl`.
+- `<timestamp>`: UTC, `YYYYMMDDTHHMMSSZ`. `<sha>`: 7-40 hex characters of the
+  commit the run used.
+- `provenance.json` is a JSON object with non-empty values for `commit` (the
+  full SHA), `pdk_revision` (the pinned open_pdks revision), `tool_versions`
+  (an object, tool to version, from `scripts/setup-env.sh`'s pins) and
+  `command` (the command that produced the record).
+
+A record identifies the environment, never the author or the machine: logs
+carry `<worktree>` and `<home>` in place of absolute paths. Every record here
+is RTL-level simulation; none of it is measured.
+
+Check with `python3 -I verification/tools/lint_records.py`.
+
+| Kind | Records | What |
+| --- | --- | --- |
+| `soc-rtl` | `20261210T134248Z-8aaa5c3` | the origin's cocotb suites on this repo's RTL, with both SRAM models and the controls that must fail |

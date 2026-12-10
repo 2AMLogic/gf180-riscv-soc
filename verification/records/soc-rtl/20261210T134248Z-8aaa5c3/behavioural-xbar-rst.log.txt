@@ -1,0 +1,37 @@
+make: Entering directory '<worktree>/verification'
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/xbar TOPLEVEL=rst_sync MODULE=test_rst_sync \
+    VERILOG_SOURCES=<worktree>/rtl/common/rst_sync.sv \
+    SIM_BUILD=<worktree>/verification/sim_build/rst_sync
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/rst_sync/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/rst_sync/results.xml
+make[2]: Entering directory '<worktree>/verification'
+mkdir -p <worktree>/verification/sim_build/rst_sync
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/rst_sync/sim.vvp -s rst_sync -g2012 -f <worktree>/verification/sim_build/rst_sync/cmds.f  <worktree>/rtl/common/rst_sync.sv
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/rst_sync/results.xml
+COCOTB_TEST_MODULES=test_rst_sync COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=rst_sync TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/rst_sync/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910170
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_rst_sync.assert_is_asynchronous (1/2)
+    34.00ns INFO     cocotb.regression                  test_rst_sync.assert_is_asynchronous passed
+    34.00ns INFO     cocotb.regression                  running test_rst_sync.deassert_is_synchronous_after_two_edges (2/2)
+    71.00ns INFO     cocotb.regression                  test_rst_sync.deassert_is_synchronous_after_two_edges passed
+    71.00ns INFO     cocotb.regression                  ***************************************************************************************************************
+                                                        ** TEST                                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************************
+                                                        ** test_rst_sync.assert_is_asynchronous                    PASS          34.00           0.00      93696.67  **
+                                                        ** test_rst_sync.deassert_is_synchronous_after_two_edges   PASS          37.00           0.00     140062.50  **
+                                                        ***************************************************************************************************************
+                                                        ** TESTS=2 PASS=2 FAIL=0 SKIP=0                                          71.00           0.00      51406.83  **
+                                                        ***************************************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

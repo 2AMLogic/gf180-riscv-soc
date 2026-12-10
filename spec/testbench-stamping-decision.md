@@ -90,6 +90,9 @@ The layer leaves three things unrunnable, by design:
 ## Evidence
 
 The run record is `verification/records/soc-rtl/`. It is RTL-level
-simulation: nothing in it is measured, and nothing in it is timing. CI runs
+simulation: nothing in it is measured, and nothing in it is timing. On the
+seam, only `xbar-1rw` exercises the SRAMs: the firmware of the two benches
+that can run there never accesses them, and the three that would read them
+back through the core report through the behavioural D-SRAM. CI runs
 the same benches (`scripts/check.sh suites`) on the distribution's Icarus
 Verilog, which is not the pinned `13.0` ([`stamped-harness-decision.md`](stamped-harness-decision.md)).

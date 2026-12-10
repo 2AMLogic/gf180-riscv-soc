@@ -68,6 +68,12 @@ the seam the layer stops them with a message instead of running them. On the
 seam, `soc-banner` and `soc-echo` check the UART transcript only
 (`SOC_GATE=1`, the stamped switch for a D-SRAM that cannot be peeked).
 
+The banner and echo firmware never access the SRAMs, so on the seam those two
+show only that `soc_top` elaborates and boots with the seam in it. `xbar-1rw`
+is the bench that drives the seam's memory path: the fabric's OBI ports into
+`soc_sram_i`, four macros per side, byte masks through `WEN`, and the 4 KB
+boundary. No stamped bench reads the SRAMs back through the core on the seam.
+
 ### Targets
 
 | Command | Runs |
