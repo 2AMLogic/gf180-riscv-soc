@@ -3,9 +3,9 @@ name: verification
 # The verification gate: the commands live once in scripts/check.sh, and each
 # job calls it. The jobs keep only CI-only setup: the apt tool installs, the
 # sv2v download from the release tagged PIN_SV2V (parsed from
-# scripts/setup-env.sh, like the suites job's PIN_COCOTB), the pinned cocotb
+# scripts/setup-env.sh, like the smoke job's PIN_COCOTB), the pinned cocotb
 # venv, and the CVE2 fetch/convert the RTL lint and the suites need (which
-# also needs iverilog as well as verilator). The suites job also fetches the
+# also needs iverilog as well as verilator). The smoke job also fetches the
 # gf180-sram macro model (scripts/fetch-sram-model.sh) and re-attests T1 item
 # 9 against the committed envelope. iverilog comes from the distro and may
 # not be the pinned version (spec/stamped-harness-decision.md). No path
@@ -48,7 +48,8 @@ jobs:
       - name: Record linter, fixture tests and RTL lint
         run: scripts/check.sh lint
 
-  suites:
+  # Branch protection requires the check name "smoke" for the full cocotb suites.
+  smoke:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4

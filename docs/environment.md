@@ -43,8 +43,9 @@ start, including what each target runs, is in `verification/README.md`.
 (`apt-get install iverilog`), which is **not** guaranteed to be `13.0`. The
 lint job likewise installs sv2v from the release tagged `PIN_SV2V` (parsed the
 same way), plus distro iverilog, and fetches and converts the CVE2 core — the
-RTL lint requires it, so `soc_top.sv` is linted on every CI run. The `suites`
-job installs the same tools, fetches the macro model, runs the cocotb suites
-through `scripts/check.sh suites` and then re-attests T1 item 9
-(`klt signoff --attest 9 --check`). CI does not run `--check`; the
-pinned-version check is a local one. See `spec/stamped-harness-decision.md`.
+RTL lint requires it, so `soc_top.sv` is linted on every CI run. Branch
+protection requires the `smoke` check. That job installs the same tools,
+fetches the macro model, runs the full cocotb suites through
+`scripts/check.sh suites` and then re-attests T1 item 9
+(`klt signoff --attest 9 --check`). The tool-version check
+(`scripts/setup-env.sh --check`) runs locally. See `spec/stamped-harness-decision.md`.

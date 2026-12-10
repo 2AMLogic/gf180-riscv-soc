@@ -11,7 +11,7 @@ case "${1:-}" in
     *) echo "usage: $0 [--check]" >&2; exit 2 ;;
 esac
 
-python3 -I - "$LOCK" <<'PY' || exit 1
+python3 -I - "$LOCK" <<'PY'
 import json, sys
 lock = json.load(open(sys.argv[1]))
 edge = next((e["commit"] for e in lock["edges"] if e["name"] == "gf180-sram"), None)
