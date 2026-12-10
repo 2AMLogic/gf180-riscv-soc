@@ -287,7 +287,7 @@ class MakeTargets(Tree):
         target = self.root / "verification" / "report.json"
         self.assertEqual(json.loads(target.read_text())["status"], "pass")
         self.assertIn(f"report: {target}\n", r.stdout)
-        self.assertEqual([p.name for p in self.request.parent.iterdir()],
+        self.assertEqual(sorted(p.name for p in self.request.parent.iterdir()),
                          ["fv_request.json", "soc_top_archtest.sv"])  # nothing landed in the run directory
 
     def test_the_build_script_gets_the_klt_as_an_absolute_path(self):
