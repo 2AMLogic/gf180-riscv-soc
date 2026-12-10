@@ -7,6 +7,7 @@ Gate-level netlist of `soc_top` against `gf180mcu_fd_sc_mcu7t5v0` with the
 |---|---|
 | `soc_top.request.json` | `klt synthesize` request: `soc_top` at `ISRAM_1RW=1`, `ISRAM_AW=DSRAM_AW=10`, library `gf180mcu_fd_sc_mcu7t5v0`, PDK `gf180mcuD` |
 | `soc_top_synth.v` | the netlist (generated, committed) |
+| `cve2_clock_gate_icg.v` | synthesis-time stand-in for `cve2_clock_gate` (one `icgtp_2`) |
 | `gen_boot_rom.py` | generates the boot ROM constants to `build/synth/boot_rom_const.v` (untracked) from `firmware/boot/boot_rom.hex` |
 | `regen.sh` | regenerates the netlist; `--check` fails if it differs byte-for-byte |
 
@@ -45,12 +46,14 @@ Probe record of what `klt` 0.9.1 does with this request: [`probes/klt-0.9.1.md`]
   [2AMLogic/klayout-tools#5612](https://github.com/2AMLogic/klayout-tools/issues/5612)
   (blackbox-only macro declaration; [klayout-tools#4459](https://github.com/2AMLogic/klayout-tools/issues/4459) was
   resolved by rejecting the name mismatch, closing the request itself).
-- **One cell is not a gf180 cell.** The unmodified core's `cve2_clock_gate`
-  holds a latch, which `klt synthesize` never maps, so the netlist contains one
-  `$_DLATCH_N_`. The request sets `structural.expected_latches` to 1 to record
-  this. Until the clock gate is decided and mapped (a decision for this repo;
-  the core stays unmodified) and `klt` can map or replace it (`2AMLogic/klayout-tools#4458`), this netlist is
-  not ready for place-and-route.
+- **Clock gate is a stand-in.** The stamped `cve2_clock_gate` (a latch klt
+  never maps) is replaced at synthesis by `cve2_clock_gate_icg.v`, one
+  `icgtp_2` cell ([`spec/clock-gate-decision.md`](../spec/clock-gate-decision.md)).
+  The request sets `structural.expected_latches` to 0; the netlist holds only
+  library cells and `sram_256x32`. The stamped RTL is untouched; `regen.sh`
+  strips the module from the converted core into `build/synth/`. CTS and STA
+  of the gate are open (#23), and the origin's tests have not been rerun on
+  this netlist.
 - **Boot ROM.** `boot_rom.sv` is stamped and cannot be read by the Yosys front
   end ( `$readmemh`, plusargs), so the generated `build/synth/boot_rom_const.v`
   replaces it for synthesis:

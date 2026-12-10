@@ -101,7 +101,7 @@ new_scratch() {
     # The seeded LEF's hash comes from the sha256sum stub below, so regen
     # skips the gh fetch; the seeded CVE2 top skips scripts/fetch-cve2.sh.
     : > "$scratch/$LEF"
-    : > "$scratch/build/cve2/cve2_top.v"
+    printf 'module cve2_clock_gate (clk_i);\nendmodule\n' > "$scratch/build/cve2/cve2_top.v"
 
     for t in yosys sv2v; do
         printf '#!/usr/bin/env bash\necho "test-regen: %s must not run" >&2\nexit 1\n' "$t" \

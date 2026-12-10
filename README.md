@@ -83,8 +83,9 @@ integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 `soc_sram_d` wrappers over the `gf180-sram` macro, and `soc_top` is synthesized
 to [`synth/soc_top_synth.v`](synth/soc_top_synth.v). That netlist is a mapping
 corner, not a signoff — `klt synthesize` reports no timing for this design, and
-the unmodified core's `cve2_clock_gate` leaves one unmapped `$_DLATCH_N_` — so
-it is not ready for place-and-route ([`synth/README.md`](synth/README.md)).
+the core's `cve2_clock_gate` is replaced at synthesis by an `icgtp_2` ICG
+([`spec/clock-gate-decision.md`](spec/clock-gate-decision.md)); the netlist's
+gate-level behaviour is not yet re-verified ([`synth/README.md`](synth/README.md)).
 
 ## T1 evidence
 
