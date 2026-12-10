@@ -76,6 +76,12 @@ fetches the macro model, runs the full cocotb suites through
 (`klt signoff --attest 9 --check`). The tool-version check
 (`scripts/setup-env.sh --check`) runs locally. See `spec/stamped-harness-decision.md`.
 
+The `signoff` job runs on Python 3.12 (`.github/workflows/signoff.yml`): its
+item 10 re-attestation runs `scripts/check.sh harness`, which exercises
+`scripts/fetch-import.sh`, and that script uses `hashlib.file_digest`, which
+Python 3.11 introduced. `scripts/check.sh harness` therefore needs python3 3.11
+or later.
+
 CI has none of the ACT4 toolchain, so the architecture tests do not run there:
 their two cold starts are `local_only` in the item 9 inventory, and the
 `--check` re-attestation carries their committed outcome instead of running

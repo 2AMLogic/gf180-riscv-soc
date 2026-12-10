@@ -9,9 +9,10 @@
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
 #                             record lint, fixture tests, the architecture-test
 #                             tools' tests, the regen failure-path tests and the
-#                             layout fetch test (bash, python3, curl, jq, patch
-#                             and make only). The item-10 attestation runs this
-#                             group (manifests/item10-inventory.json).
+#                             layout fetch test (bash, python3 3.11 or later,
+#                             curl, jq, patch and make only). The item-10
+#                             attestation runs this group
+#                             (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
 #                             stamped RTL with the origin's behavioural SRAM
