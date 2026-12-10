@@ -5,11 +5,14 @@ name: verification
 # sv2v download from the release tagged PIN_SV2V (parsed from
 # scripts/setup-env.sh, like the smoke job's PIN_COCOTB), the pinned cocotb
 # venv, and the CVE2 fetch/convert the RTL lint and the suites need (which
-# also needs iverilog as well as verilator). The smoke job also fetches the
-# gf180-sram macro model (scripts/fetch-sram-model.sh) and re-attests T1 item
-# 9 against the committed envelope. iverilog comes from the distro and may
-# not be the pinned version (spec/stamped-harness-decision.md). No path
-# filters.
+# also needs iverilog as well as verilator). The lint and smoke jobs share
+# the simulator installs and the CVE2 fetch/convert: those three steps are
+# anchored where the lint job first uses them and aliased in the smoke job,
+# so the toolchain is changed once, in the lint job. The smoke job also
+# fetches the gf180-sram macro model (scripts/fetch-sram-model.sh) and
+# re-attests T1 item 9 against the committed envelope. iverilog comes from
+# the distro and may not be the pinned version
+# (spec/stamped-harness-decision.md). No path filters.
 on:
   push:
     branches: [main]
@@ -31,9 +34,11 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install Verilator and Icarus Verilog
+      - &install-simulators
+        name: Install Verilator and Icarus Verilog
         run: sudo apt-get update && sudo apt-get install -y verilator iverilog
-      - name: Install sv2v at the pinned version
+      - &install-sv2v
+        name: Install sv2v at the pinned version
         run: |
           pin="$(sed -n 's/^PIN_SV2V="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
           test -n "$pin"
@@ -41,7 +46,8 @@ jobs:
           unzip -q -o /tmp/sv2v.zip -d /tmp/sv2v
           sudo install -m 0755 /tmp/sv2v/sv2v-Linux/sv2v /usr/local/bin/sv2v
           sv2v --version
-      - name: Fetch and convert the CVE2 core
+      - &fetch-cve2
+        name: Fetch and convert the CVE2 core
         run: |
           scripts/fetch-cve2.sh
           scripts/convert-cve2.sh
@@ -53,27 +59,17 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install Verilator and Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y verilator iverilog
-      - name: Install sv2v at the pinned version
-        run: |
-          pin="$(sed -n 's/^PIN_SV2V="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
-          test -n "$pin"
-          curl -fsSL -o /tmp/sv2v.zip "https://github.com/zachjs/sv2v/releases/download/${pin}/sv2v-Linux.zip"
-          unzip -q -o /tmp/sv2v.zip -d /tmp/sv2v
-          sudo install -m 0755 /tmp/sv2v/sv2v-Linux/sv2v /usr/local/bin/sv2v
-          sv2v --version
+      - *install-simulators
+      - *install-sv2v
       - name: Install cocotb at the pinned version
         run: |
           pin="$(sed -n 's/^PIN_COCOTB="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
           test -n "$pin"
           python3 -m venv .venv
           .venv/bin/pip install "cocotb==${pin}"
-      - name: Fetch and convert the CVE2 core, fetch the SRAM macro model
-        run: |
-          scripts/fetch-cve2.sh
-          scripts/convert-cve2.sh
-          scripts/fetch-sram-model.sh
+      - *fetch-cve2
+      - name: Fetch the SRAM macro model
+        run: scripts/fetch-sram-model.sh
       - name: cocotb suites
         run: scripts/check.sh suites
       - name: Re-attest item 9 (testbenches)
