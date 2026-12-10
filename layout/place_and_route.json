@@ -1,0 +1,126 @@
+{
+  "schema": "klt.place_and_route.request/1",
+  "engine": "openroad",
+  "netlist": "../synth/soc_top_synth.v",
+  "hdl_toplevel": "soc_top",
+  "pdk": {
+    "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
+    "corner": "ss_125C_3v00"
+  },
+  "floorplan": {
+    "method": "explicit",
+    "die_area_um": [
+      0,
+      0,
+      2800,
+      1740
+    ],
+    "core_area_um": [
+      10,
+      10,
+      2790,
+      1730
+    ],
+    "site": "GF018hv5v_mcu_sc7"
+  },
+  "io": {
+    "layer_h": "Metal3",
+    "layer_v": "Metal2"
+  },
+  "macros": [
+    {
+      "instance": "u_fabric/u_dsram/g_macro\\[0\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 20.0,
+      "y_um": 20.0,
+      "orientation": "MX",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_macro\\[1\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 709.33,
+      "y_um": 20.0,
+      "orientation": "MX",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_macro\\[2\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 1398.66,
+      "y_um": 20.0,
+      "orientation": "MX",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/u_dsram/g_macro\\[3\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 2087.99,
+      "y_um": 20.0,
+      "orientation": "MX",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[0\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 20.0,
+      "y_um": 1100.0,
+      "orientation": "R0",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[1\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 709.33,
+      "y_um": 1100.0,
+      "orientation": "R0",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[2\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 1398.66,
+      "y_um": 1100.0,
+      "orientation": "R0",
+      "halo": 2,
+      "keepout": 10
+    },
+    {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[3\\].u_macro",
+      "lef": "../build/sram/sram_256x32.lef",
+      "gds": "../build/sram/sram_256x32.gds",
+      "x_um": 2087.99,
+      "y_um": 1100.0,
+      "orientation": "R0",
+      "halo": 2,
+      "keepout": 10
+    }
+  ],
+  "power": {
+    "preset": "gf180mcu_7t_6M",
+    "power_net": "VDD",
+    "ground_net": "VSS",
+    "tapcell": {
+      "distance_um": 15
+    }
+  },
+  "constraints": {
+    "clock_port": "clk_i",
+    "clock_period_ns": 40
+  },
+  "seed": 1,
+  "target_stage": "route"
+}

@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Place and route the SoC: layout/place_and_route.json through `klt
+# place-and-route` on the committed gate-level netlist (synth/soc_top_synth.v),
+# with the 8 gf180-sram macros placed from the pinned macro-level LEF.
+#
+#   layout/run_pnr.sh                      the committed request (target_stage route)
+#   LAYOUT_TARGET_STAGE=cts layout/run_pnr.sh
+#                                          stop earlier; a derived request goes to
+#                                          build/layout/ and the committed one is untouched
+#   LAYOUT_THREADS=2 (default)             OpenROAD threads; shared host, keep it <= 2
+#
+# Needs on PATH: klt at the release in .github/klt-version (any other is
+# refused) and an openroad; the gf180mcuD PDK (spec/pdk-pin-decision.md).
+# Detailed routing of this design runs for well over an hour on 2 threads, so
+# run it where that is allowed. Outputs land in the gitignored layout/.klt/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+for t in klt openroad python3; do
+    command -v "$t" >/dev/null || { echo "run_pnr: $t not on PATH" >&2; exit 1; }
+done
+pin="$(cat .github/klt-version)"
+have="$(klt --version 2>/dev/null || true)"; have="${have%%$'\n'*}"; have="${have##* }"
+[[ "$have" == "$pin" ]] || { echo "run_pnr: klt on PATH is '${have:-unknown}', .github/klt-version pins '$pin'" >&2; exit 1; }
+
+layout/fetch-sram-views.sh
+python3 -I layout/check_layout.py request
+
+req=layout/place_and_route.json
+if [[ -n "${LAYOUT_TARGET_STAGE:-}" ]]; then
+    mkdir -p build/layout
+    python3 -I - "$req" "$LAYOUT_TARGET_STAGE" build/layout/place_and_route.json <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1])); r["target_stage"] = sys.argv[2]
+json.dump(r, open(sys.argv[3], "w"), indent=2)
+PY
+    # relative paths resolve against the request's directory
+    sed -i 's#"\.\./build/#"../../build/#g; s#"\.\./synth/#"../../synth/#g' build/layout/place_and_route.json
+    req=build/layout/place_and_route.json
+fi
+
+rm -rf "$(dirname "$req")/.klt"
+klt place-and-route --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" "$req" --format json

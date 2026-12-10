@@ -1,7 +1,8 @@
 # Decision record: interim handling of missing `gf180-sram` macro views
 
-**Status**: Decided, 2026-10-17 — **INTERIM**, retired when `gf180-sram`
-ships the views
+**Status**: Decided, 2026-10-17 — **INTERIM**. The LEF part is superseded by
+[`macro-layout-views-decision.md`](macro-layout-views-decision.md) (2026-12-10);
+the Liberty part stays in force until STA adopts the macro Liberty (#27)
 **Resolves**: part of #3 (open questions 1 and 2)
 
 ## Gap
