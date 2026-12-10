@@ -27,7 +27,7 @@ pass=0
 fail=0
 scratch=""
 
-cleanup() { [[ -z "$scratch" ]] || rm -rf "$scratch" || :; }
+cleanup() { [[ -z "$scratch" ]] || { chmod -R u+w "$scratch" 2>/dev/null; rm -rf "$scratch"; } || :; }
 trap cleanup EXIT
 
 # ok NAME — record a passing assertion.
@@ -96,10 +96,19 @@ expect_unchanged() {
     entries "$1 adds nothing to the destination" "$out" "${names[@]##*/}"
 }
 
+# tmp_empty NAME — TMPDIR holds nothing: the adapter's private directory is gone.
+tmp_empty() {
+    local got
+    got="$(find "$scratch/tmp" -mindepth 1 -maxdepth 1 | sed 's#.*/##' | tr '\n' ' ')"
+    if [[ -z "$got" ]]; then ok "$1"; else bad "$1" "$scratch/tmp holds '$got'"; fi
+}
+
 # expect_no_leftover NAME — the private directory the fetch verified into is
-# gone: the destination's parent holds nothing but the destination.
+# gone: TMPDIR is empty and the destination's parent holds nothing but the
+# destination.
 expect_no_leftover() {
     local parent
+    tmp_empty "$1 leaves TMPDIR empty"
     parent="$(dirname "$out")"
     entries "$1 leaves no private directory behind" "$parent" "$(basename "$out")"
 }
@@ -308,6 +317,29 @@ run_fetch "${stub[@]}" "FETCH_STUB_EXIT=1" "SRAM_VIEWS_OUT=$out"
 expect_rc "helper fails" 1
 expect_unchanged "helper fails"
 expect_no_leftover "helper fails"
+
+# 7. A writable destination under a read-only parent: the caller can refresh
+#    the views although it cannot create anything beside the destination.
+cp "$ROOT/scripts/fetch-import.sh" "$tree/scripts/"   # the real helper, not case 5's stub
+rm -f "$scratch/bin/curl"                              # and its real curl, not the tripwire
+ro="$scratch/ro/sram"
+mkdir -p "$ro"
+printf 'stale LEF\n' > "$ro/$lef_dest"
+printf 'keep me\n' > "$ro/unrelated.txt"
+chmod 0555 "$scratch/ro"
+if [[ -w "$scratch/ro" ]]; then
+    echo "skip - read-only parent (parent still writable; running as root?)"
+else
+    run_fetch "SRAM_VIEWS_OUT=$ro"
+    expect_rc "read-only parent" 0
+    same_bytes "read-only parent publishes the first view" "$ro/$lef_dest" "$mirror/$commit/$lef"
+    same_bytes "read-only parent publishes the second view" "$ro/$gds_dest" "$mirror/$commit/$gds"
+    expect_eq "read-only parent keeps the unrelated file" "$(cat "$ro/unrelated.txt")" "keep me"
+    entries "read-only parent holds the two views and the unrelated file" "$ro" "$lef_dest" "$gds_dest" unrelated.txt
+    tmp_empty "read-only parent leaves TMPDIR empty"
+    entries "read-only parent adds nothing beside the destination" "$scratch/ro" sram
+fi
+chmod 0755 "$scratch/ro"
 
 echo "----------------------------------------"
 echo "test-fetch-sram-views: $pass passed, $fail failed"

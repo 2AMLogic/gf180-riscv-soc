@@ -17,8 +17,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 IMPORT="2AMLogic/gf180-sram"
 OUT="${SRAM_VIEWS_OUT:-$ROOT/build/sram}"
 
-mkdir -p "$(dirname "$OUT")"
-WORK="$(mktemp -d "$(dirname "$OUT")/.sram-views.XXXXXX")"
+# Stage under TMPDIR, not next to $OUT: a caller may be able to write an
+# existing $OUT but not its parent.
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/sram-views.XXXXXX")"
 trap 'rm -rf "$WORK"' EXIT
 
 # Writes <WORK>/import.json, the descriptor scripts/fetch-import.sh reads, and
