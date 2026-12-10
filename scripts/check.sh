@@ -7,11 +7,10 @@
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
-#                             record lint, fixture tests (the runner layer and
-#                             the SRAM model fetcher need curl) and the regen
-#                             failure-path tests: bash, curl and python3 only.
-#                             The item-10 attestation runs this group
-#                             (manifests/item10-inventory.json).
+#                             record lint, fixture tests, the regen failure-path
+#                             tests and the layout fetch test (bash, python3 and
+#                             curl only). The item-10 attestation runs this
+#                             group (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
 #                             stamped RTL with the origin's behavioural SRAM
@@ -59,6 +58,8 @@ harness() {
     synth/tests/test-regen-failure-paths.sh
     step layout-request
     "$PY" -I layout/check_layout.py
+    step layout-fetch-sram-views
+    layout/tests/test-fetch-sram-views.sh
 }
 
 lint() {
