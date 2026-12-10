@@ -32,6 +32,7 @@ of the GDS. `layout/out/` holds what that job wrote.
 | | |
 |---|---|
 | Toolchain | klt 0.10.0 (pinned in `.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-08688417b66e0c74d` |
+| Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
 | Netlist | `synth/soc_top_synth.v`, sha256 `f43025bef62a…`, the response's `provenance.input.content_hash` |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.81 % at route |
 | Routing | 2 049 850 µm of wire and 182 158 vias; route DRC 0 |
@@ -120,9 +121,12 @@ The runs and their stage entries are recorded in
 [`out/stage-evidence.json`](out/stage-evidence.json).
 
 **What is not established.** The committed GDS is defined on OpenROAD
-`26Q4-1310-g98c6045c72`, the heavy image's engine. A different engine or
-thread count may route differently. The two-thread run is recorded in
-`out/stage-evidence.json` when it ends.
+`26Q4-1310-g98c6045c72`, the heavy image's engine, at 16 threads. A different
+engine or thread count may route differently. A two-thread shard of the same
+flow (`layout/fleet_route.sh 2`, job `rs-20261210T210600Z-6482baf5-s00`) had
+written no GDS when its 7200 s job cap was reached, so whether
+`layout/run_pnr.sh` at its default thread count gives the same bytes is not
+known: reproduce the committed GDS with `layout/submit_route.sh`.
 
 For the short physical check, which runs in under a minute on a dispatch
 worker, use klt 0.10.0, an `openroad` (klt's docker wrapper carries OpenROAD

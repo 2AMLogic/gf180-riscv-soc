@@ -822,5 +822,15 @@
       "flow_errors": 0
     }
   ],
-  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured."
+  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured.",
+  "unfinished_route_attempts": [
+    {
+      "job": "rs-20261210T210600Z-6482baf5-s00",
+      "instance_id": "i-09048bb691166b480",
+      "commit": "6482baf500fcd5d916efb55912e20ab66a6f8763",
+      "threads": 2,
+      "submitted_at": "2026-12-10T21:06:00Z",
+      "outcome": "no GDS within the 7200 s job cap; the shard had reached no terminal state and nothing was collected when this was written (2026-12-10T23:23Z)"
+    }
+  ]
 }
