@@ -44,11 +44,13 @@ Done and in the tree:
   `ported_from` edge pin is `700b745` (#14, #41, #42).
 - Local SRAM wrappers and a hand-written macro black box, marked INTERIM (#44).
 - `synth/soc_top_synth.v`, an interim gate-level netlist (#44, #46). It is in
-  the tree, but it is **not demonstrably reproducible**: its gate,
-  `synth/regen.sh --check`, cannot run on any installable `klt` (#54 — see
-  "Blocked and waiting"). `synth/README.md` states its two limits: one unmapped
-  `$_DLATCH_N_` from the core's clock gate, and a macro declared through the
-  array-core LEF only to satisfy a required field.
+  the tree and its gate, `synth/regen.sh --check`, passes on the pinned `klt`
+  `0.10.0` (#34): it reproduces the committed netlist byte-for-byte there. The
+  netlist also depends on the Yosys build, which this repo does not pin. It
+  carries 5,331 tie cells that drive no load until the pin moves to a release
+  carrying `klayout-tools#9251` (see "Blocked and waiting").
+  `synth/README.md` states the limits: a macro declared through the array-core
+  LEF only to satisfy a required field, and those tie cells.
 - The pre-part-c SRAM lint skip is gone: `LINT_REQUIRE_SRAM` is absent from
   both `verification/tools/lint_rtl.sh` and `verification.yml`, and
   `soc_fabric.sv` is now linted unconditionally (#51, merged as #52). Coverage
@@ -58,7 +60,7 @@ Done and in the tree:
   in `lint_rtl.sh` rather than a skip.
 - `setup-env.sh --check` checks the pinned tool versions it declares, including
   the pinned sv2v version (#62).
-- CI: `verification.yml` and `signoff.yml`; `klt` pinned at `0.8.0`.
+- CI: `verification.yml` and `signoff.yml`; `klt` pinned at `0.10.0` (`.github/klt-version`).
 - The `0.9.1` probe record is in the tree: `synth/probes/klt-0.9.1.md` (#60)
   runs the committed interim synthesis request through `klt` 0.9.1 isolated via
   `uvx` and gets the known rejection — macro validation fails before synthesis
@@ -87,7 +89,7 @@ Each is unblocked by the named item.
 - **Map the clock-gate latch with `klt`, core unmodified** (#43; ruling recorded
   there: no ICG stand-in, no tie-open). Done when `synth/soc_top_synth.v` holds
   only `gf180mcu_fd_sc_mcu7t5v0` cells plus the macro, `.github/klt-version` is
-  bumped, and `spec/clock-gate-decision.md` exists. Needs
+  at a release that accepts the request (`0.10.0`, #34), and `spec/clock-gate-decision.md` exists. Needs
   [`gf180-sram#199`](https://github.com/2AMLogic/gf180-sram/issues/199) (LEF of
   the 1RW macro interface), or a decision on an interim macro view.
 - **Close part c and attest item 1** (#34, #35): design-source inventory
@@ -123,17 +125,15 @@ Each is unblocked by the named item.
 - **A decision on an interim macro view.** `CLAUDE.md` allows a labelled
   stand-in for a missing view only through a decision record; whether to take
   one for synthesis and floorplanning rather than wait is undecided (#43).
-- **The reproducibility gate is red.** `synth/regen.sh --check` fails before
-  synthesis on every installable `klt`: request validation rejects the interim
-  macro declaration that `spec/macro-views-interim-decision.md` ratified,
-  because the black-box module name (`sram_256x32`) and the LEF `MACRO` name
-  (`sram_256x32_array`) differ. The pin in `.github/klt-version`, `0.8.0`,
-  predates that schema; `0.9.0+` all enforce the match; nothing is published in
-  between. No workflow runs the check either — `regen.sh` appears nowhere under
-  `.github/` — so the green `verification` and `klt signoff` runs are not
-  evidence for it. Byte-for-byte reproducibility of `synth/soc_top_synth.v` is
-  **currently undemonstrable**; how to restore the gate is an open operator
-  decision in #54.
+- **Tie cells in the netlist until a pin bump.** The reproducibility gate
+  passes on the pinned `klt` `0.10.0` (#34). `0.10.0` predates
+  [`klayout-tools#9251`](https://github.com/2AMLogic/klayout-tools/pull/9251),
+  which runs `clean` after `hilomap`, so the committed netlist carries 5,331
+  more tie cells that drive no load than a build with that change
+  (`synth/README.md`). They persist until `.github/klt-version` moves to a
+  release that carries it. No workflow runs the check — `regen.sh` appears
+  nowhere under `.github/` — so the green `verification` and `klt signoff`
+  runs are not evidence for it.
 - **Tool gaps: two closed upstream, one open and live.** `klayout-tools#4458`
   and `#4459` are closed, and `synth/README.md` still calls both open — it is
   corrected as part of #43. But `#4459` was closed by *rejecting* the
