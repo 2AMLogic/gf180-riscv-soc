@@ -8,7 +8,8 @@ routing has not finished, so there is no routed GDS yet.**
 |---|---|
 | `place_and_route.json` | the `klt place-and-route` request (klt 0.10.0, `gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`) |
 | `run_pnr.sh` | regenerates everything: fetches the macro views, checks the request, runs klt. `LAYOUT_TARGET_STAGE=cts` stops early |
-| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` |
+| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
+| `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned; with a committed response, `power.pdn: true` |
 | `out/stage-evidence.json` | what the stages through CTS reported (append-only evidence) |
 
