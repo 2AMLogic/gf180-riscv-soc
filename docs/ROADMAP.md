@@ -79,11 +79,11 @@ Done and in the tree:
 
 ## Now
 
-Nothing is dispatchable at this anchor. Open items and their state: #4 (the T1
-gap tracker) is curated but not approved (`loom:issue` absent); #22 is
-`loom:operator`; #23 is `loom:building`; #24-#27, #29 and #30 are `loom:blocked`.
-The one open item carrying `loom:issue` is #171, a `regen.sh` cleanup outside
-the T1 chain.
+Nothing in the T1 chain is dispatchable at this anchor; the one dispatchable
+item is #171 (`loom:issue`), a `regen.sh` cleanup outside the chain. Open items
+in the T1 chain and their state: #4 (the T1 gap tracker) is curated but not
+approved (`loom:issue` absent); #22 is `loom:operator`; #23 is `loom:building`;
+#24-#27, #29 and #30 are `loom:blocked`.
 
 ## Next
 
@@ -151,12 +151,13 @@ Each is unblocked by the named item.
 
 The **design chain** is no longer waiting on #43, #34, #35 or #20: all four are
 closed. What remains open on it: #22 (`loom:operator`), #23 (`loom:building`)
-and #24-#27, #29, #30 (`loom:blocked`). Everything else open falls into three
+and #24-#27, #29, #30 (`loom:blocked`). Everything else open falls into these
 buckets at this anchor. Dispatchable: #171 (`loom:issue`; a `regen.sh` cleanup,
 not part of the T1 chain). Awaiting human approval: #4, the T1 tracking issue,
 which is curated but not `loom:issue`. Nobody's to dispatch: #50 is a Champion
-digest. No open PR is `loom:building`: #65, #79 and #80 are closed, and PRs #76,
-#84 and #85 are merged.
+digest. In flight: #174 is `loom:building` behind this refresh's own PR (#175).
+The former "open but `loom:building` behind a PR" bucket (#65, #79, #80) is
+empty: all three issues are closed and their PRs #76, #84 and #85 are merged.
 
 ## Not planned
 
