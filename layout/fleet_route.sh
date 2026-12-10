@@ -42,7 +42,11 @@ if [[ -r /etc/eda-batch-image.json ]]; then cp /etc/eda-batch-image.json "$out/i
 
 if ! klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"; then
     [[ -d "$PWD/pdk/$pdk" ]] || { echo "fleet_route: no $pdk install on the image and none under pdk/" >&2; exit 1; }
-    export PDK_ROOT="$PWD/pdk"
+    # The deck travels inside the source tree. It moves out of the job's git
+    # root, so the response records it under $PDK_ROOT and not as a repo path.
+    export PDK_ROOT="${EDA_JOB_DIR:-/var/tmp/repo-script-job}/pdk"
+    [[ ! -e "$PDK_ROOT" ]] || { echo "fleet_route: $PDK_ROOT already exists" >&2; exit 1; }
+    mv "$PWD/pdk" "$PDK_ROOT"
     klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"
 fi
 echo "PDK_ROOT ${PDK_ROOT:-}" >> "$out/env.txt"
