@@ -28,6 +28,9 @@ Ratified spec and decision records for this block.
   from `sky130-riscv-soc` `700b745` under `rtl/common/`, `firmware/boot/` and
   `scripts/`, and so may not be edited here; CVE2 is fetched rather than
   stamped, and the SRAM seam is not stamped.
+- [`clock-gate-decision.md`](clock-gate-decision.md) — `cve2_clock_gate` is
+  replaced at synthesis by an `icgtp_2` ICG stand-in (operator ruling
+  2026-12-09); CTS and STA consequences are open items.
 
 Pins to siblings are in [`../reuse.lock.json`](../reuse.lock.json).
 

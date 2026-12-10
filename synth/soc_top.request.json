@@ -3,7 +3,8 @@
   "engine": "yosys",
   "sv_frontend": "sv2v",
   "sources": [
-    "../build/cve2/cve2_top.v",
+    "../build/synth/cve2_top_nogate.v",
+    "cve2_clock_gate_icg.v",
     "../rtl/common/rst_sync.sv",
     "../rtl/common/obi_err_resp.sv",
     "../rtl/common/obi_xbar.sv",
@@ -28,13 +29,12 @@
   },
   "macros": [
     {
-      "lef": "../build/macro/sram_256x32_array.lef",
       "verilog_blackbox": "../rtl/sram_256x32_blackbox.v"
     }
   ],
-  "_comment": "INTERIM (issue #34). macros[].lef is the 322-pin sram_256x32_array LEF at gf180-sram d0bacc0, used only to satisfy the required field (spec/macro-views-interim-decision.md): no pin-level claim comes from it, and its MACRO name differs from the instantiated sram_256x32. Macro pins come from rtl/sram_256x32_blackbox.v (unratified, gf180-sram#197). boot_rom is replaced by build/synth/boot_rom_const.v (generated constants, untracked). expected_latches=1 is the unmodified core's cve2_clock_gate latch, left unmapped by klt; see synth/README.md. Mapping corner is not a signoff corner.",
+  "_comment": "INTERIM (issue #34). The macro is declared by its blackbox only (no LEF; klt 0.10 does not need one for synthesis, so the earlier 322-pin array-LEF stand-in is dropped, #43 prerequisite). Macro pins come from rtl/sram_256x32_blackbox.v (unratified, gf180-sram#197). boot_rom is replaced by build/synth/boot_rom_const.v (generated constants, untracked). cve2_clock_gate is replaced at synthesis by synth/cve2_clock_gate_icg.v (one icgtp_2 ICG; spec/clock-gate-decision.md), so expected_latches=0; the stamped module is stripped from the converted core into build/synth/cve2_top_nogate.v by regen.sh. Mapping corner is not a signoff corner.",
   "structural": {
-    "expected_latches": 1
+    "expected_latches": 0
   },
   "run_id": "soc-top"
 }
