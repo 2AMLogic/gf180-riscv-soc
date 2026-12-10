@@ -77,6 +77,9 @@ jobs:
         run: scripts/check.sh suites
       - name: Re-attest item 9 (testbenches)
         run: |
-          PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff \
+          # KLT removes its own venv from PATH for the cold starts that use cocotb.
+          python3 -m venv "$RUNNER_TEMP/klt"
+          "$RUNNER_TEMP/klt/bin/pip" install "klayout-tools==$(cat .github/klt-version)"
+          PATH="$PWD/.venv/bin:$PATH" "$RUNNER_TEMP/klt/bin/klt" signoff \
               --attest 9 --check manifests/item9.attest.json \
               --inventory manifests/item9-inventory.json
