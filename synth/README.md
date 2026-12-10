@@ -9,23 +9,42 @@ Gate-level netlist of `soc_top` against `gf180mcu_fd_sc_mcu7t5v0` with the
 | `soc_top_synth.v` | the netlist (generated, committed) |
 | `cve2_clock_gate_icg.v` | synthesis-time stand-in for `cve2_clock_gate` (one `icgtp_2`) |
 | `gen_boot_rom.py` | generates the boot ROM constants to `build/synth/boot_rom_const.v` (untracked) from `firmware/boot/boot_rom.hex` |
-| `regen.sh` | regenerates the netlist; `--check` fails if it differs byte-for-byte |
+| `regen.sh` | regenerates the netlist on the pinned `klt`; `--check` fails if it differs byte-for-byte |
 
-Run `synth/regen.sh --check` to reproduce. It needs `klt`, `yosys` and `sv2v`
-(the pinned v0.0.13) on `PATH`; it installs nothing.
+Run `synth/regen.sh --check` to reproduce. It needs on `PATH`: `klt` at the
+release pinned in [`.github/klt-version`](../.github/klt-version) (`0.10.0`;
+`regen.sh` refuses any other `klt`, naming both versions), `yosys` and `sv2v`
+(the pinned v0.0.13). It installs nothing.
 
-**The gate does not pass on the pinned `klt`.** The CI pin (`0.8.0`) predates
-the request schema (`macros`, `sv_frontend` are unknown fields), so
-`regen.sh --check` cannot run on it. The committed netlist was produced by
-`klt 0.10.1.dev1532+g8aabbacf11c3`, a development build, which accepts the
-request as committed: the macro is declared by its blackbox only, with no LEF.
-That is the one build on which the byte-for-byte reproduction is demonstrated
-(`netlist_sha256` in its response equals `sha256sum soc_top_synth.v`). `0.9.x`
-has not been tested against this request, and no installable release is known
-to carry the build above, so reproducibility on a released `klt` is not
-demonstrated. `regen.sh` names the break when it hits it. Tool gap history:
-[2AMLogic/klayout-tools#5612](https://github.com/2AMLogic/klayout-tools/issues/5612),
-tracked here as [#54](https://github.com/2AMLogic/gf180-riscv-soc/issues/54).
+**The gate passes on the pinned `klt`.** The committed netlist was produced
+by `klt 0.10.0`, and `regen.sh --check` reproduces it byte-for-byte there
+(`netlist_sha256` in the response equals `sha256sum soc_top_synth.v`), on
+Yosys `0.67+post` (git sha1 `b8e7da6f`) and `sv2v v0.0.13`. This repo does
+not pin `yosys`, and the netlist also depends on its build. `0.10.0` is the
+first release that runs the committed request (measured 2026-12-10, before
+`regen.sh` checked the pin; such a `klt` is now refused first):
+
+| `klt` | `synth/regen.sh --check` |
+|---|---|
+| `0.8.0` (the pin until #34) | exit 1: `unknown fields 'macros', 'sv_frontend'` |
+| `0.9.1`, `0.9.2` | exit 1: `request.macros[0].lef is required` |
+| `0.10.0` (pinned) | reproduces byte-for-byte |
+
+Tool gap history: the blackbox-only macro declaration was
+[2AMLogic/klayout-tools#5612](https://github.com/2AMLogic/klayout-tools/issues/5612)
+(closed), tracked here as
+[#54](https://github.com/2AMLogic/gf180-riscv-soc/issues/54).
+
+**Tie cells.** `0.10.0` predates
+[klayout-tools#9251](https://github.com/2AMLogic/klayout-tools/pull/9251),
+which runs `clean` after `hilomap`, so it leaves tie cells that drive no load
+in the netlist. The netlist it replaced came from a development build
+(`klt 0.10.1.dev1532`, reproduced byte-for-byte by `0.10.1.dev1554`, whose
+script has that `clean`): 20 761 instances, 1 816 of them tie cells, against
+26 092 and 7 147 here. Every other cell type has the same count in both.
+After `flatten`, one Yosys `clean` removes 6 595 tie cells from this netlist
+and 1 264 from that one, leaving the same 541 `tiel` and 11 `tieh` in both.
+A pin bump to a release that carries #9251 removes the difference.
 
 Probe record of what `klt` 0.9.1 did with the *earlier* request (one that
 declared the array-core LEF, since dropped): [`probes/klt-0.9.1.md`](probes/klt-0.9.1.md).
@@ -44,9 +63,10 @@ It is history, not a description of the committed request.
   the request, and no pin-level claim comes from it. The response reports
   `macro_instance_count` 8 (`sram_256x32`, 4 per side), with `macros[].lib`
   null (no Liberty view of the macro exists; that is the warning it carries).
+  Synthesized alone on the pinned `klt`, each wrapper holds 4 `sram_256x32`
+  (`macro_instance_count` 4) and infers no latch.
   Downstream place-and-route must not take this declaration as the macro's
-  LEF. `regen.sh` still fetches and hash-checks the array LEF; that is removed
-  with #34.
+  LEF. Nothing under `synth/` fetches or uses the array LEF.
 - **Clock gate is a stand-in.** The stamped `cve2_clock_gate` (a latch klt
   never maps) is replaced at synthesis by `cve2_clock_gate_icg.v`, one
   `icgtp_2` cell ([`spec/clock-gate-decision.md`](../spec/clock-gate-decision.md)).

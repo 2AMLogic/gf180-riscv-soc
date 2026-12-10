@@ -126,13 +126,14 @@ scripts/check.sh lint         # stamped-file hashes, record lint, fixture test, 
 scripts/check.sh all          # lint, then the cocotb smoke
 ```
 
-The netlist's intended gate is `synth/regen.sh --check`, which regenerates
-`synth/soc_top_synth.v` and fails if it differs byte-for-byte; it needs `klt`,
-`yosys` and `sv2v` (the pinned v0.0.13) on `PATH` and installs nothing
-([`synth/README.md`](synth/README.md)). **As of 2026-11-14 that gate does not
-run on any installable `klt`**, including the version pinned in
-`.github/klt-version`, so the netlist's byte-for-byte reproducibility is
-presently undemonstrable; see issue #54.
+The netlist's gate is `synth/regen.sh --check`, which regenerates
+`synth/soc_top_synth.v` and fails if it differs byte-for-byte. It needs `klt`
+at the version pinned in `.github/klt-version` (any other `klt` is refused),
+`yosys` and `sv2v` (the pinned v0.0.13) on `PATH`, and installs nothing
+([`synth/README.md`](synth/README.md)). The committed netlist was produced on
+the pinned release and reproduces byte-for-byte there. No workflow runs the
+gate, so the green `verification` and `klt signoff` runs are not evidence for
+it.
 
 Regenerate the verdict of record and the item 10 attestation with the pinned
 `klt` (see T1 evidence above for the record command):
