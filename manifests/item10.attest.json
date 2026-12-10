@@ -24,7 +24,7 @@
         "role": "hygiene",
         "path": ".github/workflows/verification.yml",
         "passed": true,
-        "content_hash": "sha256:bac4b144215c6719595b23b3a166bda686d0e1eab5ad06694e9649dafdca6a53"
+        "content_hash": "sha256:17aa76f9b5d66ecc04e16147c9aec9decc584e4c29dc2108defbe2cdd01e40c9"
       },
       {
         "check": "present",
@@ -38,7 +38,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:5ef4f5450e4467a6651a12215c65190fb7fa08ba78f9566bcc4edfff4a04bf7d"
+        "content_hash": "sha256:be43691fda1e8c09d9803a439b76c2b7f7232347759ea5e330ffa06af2e50426"
       },
       {
         "check": "command",
@@ -65,7 +65,7 @@
         "local_only": true
       }
     ],
-    "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb smoke group needs cocotb and iverilog and is not attested."
+    "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb suites group (scripts/check.sh suites) needs cocotb, iverilog and the converted CVE2 core and is attested as item 9 instead (manifests/item9-inventory.json)."
   },
   "provenance": {
     "klt_version": "0.10.0",
@@ -79,7 +79,7 @@
         "path": "manifests/item10-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:2414d4aa4195889fe10b7fa5a9ff58d0d4c6675b6b981a92b3774c642ff4a95b"
+      "content_hash": "sha256:9626ce1096214f1dad3ffe385b1a70e81d26594f1fd02ee45da146dbbf73a873"
     }
   }
 }

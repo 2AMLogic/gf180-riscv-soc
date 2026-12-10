@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 9,
+  "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. Not in this inventory: the riscv-arch-test suite that the verification plan names, which is not in this repo yet (rows a1-core and a7-firmware-verification-plan are backed by the firmware benches only until it lands; tracked in #22); soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded run is verification/records/soc-rtl/20261210T134248Z-8aaa5c3.",
+  "testbenches": [
+    {
+      "path": "verification/tests/xbar/test_xbar.py",
+      "cold_start": [
+        {
+          "name": "behavioural",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "xbar-1rw"
+          ]
+        },
+        {
+          "name": "seam",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "SRAM_MODEL=seam",
+            "xbar-1rw"
+          ]
+        }
+      ],
+      "sources": [
+        "verification/tests/lib/obi_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "rtl/soc_sram_i.sv",
+        "rtl/soc_sram_d.sv",
+        "scripts/fetch-sram-model.sh"
+      ]
+    },
+    {
+      "path": "verification/tests/xbar/test_rst_sync.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "xbar-rst"
+        ]
+      },
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/rst_sync.sv"
+      ]
+    },
+    {
+      "path": "verification/tests/periph/test_uart.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-uart"
+        ]
+      },
+      "sources": [
+        "verification/tests/periph/periph_bus.py",
+        "verification/tests/lib/obi_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/uart.sv"
+      ]
+    },
+    {
+      "path": "verification/tests/periph/test_gpio.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-gpio"
+        ]
+      },
+      "sources": [
+        "verification/tests/periph/periph_bus.py",
+        "verification/tests/lib/obi_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/gpio.sv"
+      ]
+    },
+    {
+      "path": "verification/tests/periph/test_timer.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-timer"
+        ]
+      },
+      "sources": [
+        "verification/tests/periph/periph_bus.py",
+        "verification/tests/lib/obi_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/timer.sv"
+      ]
+    },
+    {
+      "path": "verification/tests/periph/test_decode.py",
+      "cold_start": [
+        {
+          "name": "behavioural",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "periph-decode"
+          ]
+        },
+        {
+          "name": "seam",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "SRAM_MODEL=seam",
+            "periph-decode"
+          ]
+        }
+      ],
+      "sources": [
+        "verification/tests/periph/periph_bus.py",
+        "verification/tests/lib/obi_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "rtl/soc_sram_i.sv",
+        "rtl/soc_sram_d.sv",
+        "scripts/fetch-sram-model.sh"
+      ]
+    },
+    {
+      "path": "verification/tests/boot/test_boot.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "boot"
+        ]
+      },
+      "sources": [
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "firmware/boot/boot_rom.hex"
+      ]
+    },
+    {
+      "path": "verification/tests/soc/test_banner.py",
+      "cold_start": [
+        {
+          "name": "behavioural",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "soc-banner"
+          ]
+        },
+        {
+          "name": "seam",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "SRAM_MODEL=seam",
+            "soc-banner"
+          ]
+        },
+        {
+          "name": "behavioural-rejects-perturbed-golden",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "soc-negative"
+          ]
+        },
+        {
+          "name": "seam-rejects-perturbed-golden",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "SRAM_MODEL=seam",
+            "soc-negative"
+          ]
+        }
+      ],
+      "sources": [
+        "verification/tests/soc/soc_bench.py",
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "verification/tools/check_soc_negative.py",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "rtl/soc_sram_i.sv",
+        "rtl/soc_sram_d.sv",
+        "scripts/fetch-sram-model.sh",
+        "firmware/soc/banner.hex",
+        "firmware/soc/banner.golden"
+      ]
+    },
+    {
+      "path": "verification/tests/soc/test_echo.py",
+      "cold_start": [
+        {
+          "name": "behavioural",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "soc-echo"
+          ]
+        },
+        {
+          "name": "seam",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "SRAM_MODEL=seam",
+            "soc-echo"
+          ]
+        }
+      ],
+      "sources": [
+        "verification/tests/soc/soc_bench.py",
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "rtl/soc_sram_i.sv",
+        "rtl/soc_sram_d.sv",
+        "scripts/fetch-sram-model.sh",
+        "firmware/soc/echo.hex",
+        "firmware/soc/echo.golden"
+      ]
+    },
+    {
+      "path": "verification/tests/soc/test_gpio.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-gpio"
+        ]
+      },
+      "sources": [
+        "verification/tests/soc/soc_bench.py",
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "firmware/soc/gpio.hex"
+      ]
+    },
+    {
+      "path": "verification/tests/soc/test_timer.py",
+      "cold_start": {
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-timer"
+        ]
+      },
+      "sources": [
+        "verification/tests/soc/soc_bench.py",
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/Makefile",
+        "verification/GNUmakefile",
+        "verification/cocotb.mk",
+        "reuse.lock.json",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv",
+        "firmware/soc/timer.hex"
+      ]
+    }
+  ],
+  "unbenched_rows": [
+    {
+      "row": "b1-pdk",
+      "issue": 27
+    },
+    {
+      "row": "b2-cell-library",
+      "issue": 27
+    },
+    {
+      "row": "b3-core-supply",
+      "issue": 26
+    },
+    {
+      "row": "b5-signoff-fmax",
+      "issue": 30
+    },
+    {
+      "row": "b6-signoff",
+      "issue": 24
+    }
+  ],
+  "pins": {
+    "pdk": {
+      "none": true,
+      "reason": "RTL-level simulation with Icarus Verilog and cocotb reads no PDK view. The block's PDK pin (spec/pdk-pin-decision.md) is consumed by synthesis and layout, not by these benches"
+    },
+    "tools": {
+      "iverilog": "13.0",
+      "cocotb": "2.0.1",
+      "sv2v": "v0.0.13"
+    }
+  }
+}

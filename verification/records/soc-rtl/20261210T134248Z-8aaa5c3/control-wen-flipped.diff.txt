@@ -1,0 +1,4 @@
+60c60
+<                 mem[A] <= (D & ~WEN) | (mem[A] & WEN);
+---
+>                 mem[A] <= (D & WEN) | (mem[A] & ~WEN);

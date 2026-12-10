@@ -1,8 +1,9 @@
-// Data SRAM wrapper, 2**AW x 32 (default AW=10: 4 KB), 1rw, 8-bit write
-// granularity, built from 2**(AW-8) gf180-sram `sram_256x32` macros
-// (spec/sram-instance-plan-decision.md): word address addr0[7:0] goes to the
-// macros, addr0[AW-1:8] selects one macro through CEN. Same OpenRAM-style
-// port as the origin's wrapper (active-low csb/web, one-cycle registered read).
+// Single-port SRAM array behind soc_sram_i (USE_PORT1=0), 2**AW x 32 (default
+// AW=10: 4 KB), 1rw, 8-bit write granularity, built from 2**(AW-8) gf180-sram
+// `sram_256x32` macros (spec/sram-instance-plan-decision.md): word address
+// addr0[7:0] goes to the macros, addr0[AW-1:8] selects one macro through CEN.
+// Same OpenRAM-style port as the origin's wrapper (active-low csb/web,
+// one-cycle registered read).
 //
 // INTERIM (spec/macro-views-interim-decision.md): the macro pin names,
 // polarity and read latency below follow gf180-sram

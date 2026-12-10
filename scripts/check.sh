@@ -3,17 +3,23 @@
 # written once here — each workflow job installs its tools and then calls this
 # script. CI-only setup stays in the workflow (apt installs, the pinned sv2v
 # download, the pinned cocotb venv, and the CVE2 fetch/convert that the RTL
-# lint needs); this script installs nothing.
+# lint and the suites need); this script installs nothing.
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
-#                             record lint, fixture tests and the regen
-#                             failure-path tests (bash and python3 only). The
-#                             item-10 attestation runs this group
-#                             (manifests/item10-inventory.json).
+#                             record lint, fixture tests, the regen failure-path
+#                             tests and the layout fetch test (bash, python3 and
+#                             curl only). The item-10 attestation runs this
+#                             group (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
-#   scripts/check.sh smoke    the cocotb smoke
-#   scripts/check.sh all      lint, then the smoke
+#   scripts/check.sh suites   the cocotb suites: the origin's benches on the
+#                             stamped RTL with the origin's behavioural SRAM
+#                             wrapper (at the gf180 target configuration), then
+#                             the benches that need no behavioural D-SRAM on
+#                             the gf180 SRAM seam with the fetched macro model.
+#                             Needs iverilog, cocotb, the converted CVE2 core
+#                             and scripts/fetch-sram-model.sh
+#   scripts/check.sh all      lint, then the suites
 #
 # Behind `pnpm check:ci|check:all|test|lint`. A missing tool fails the gate; it
 # never skips. Installs nothing: use a venv with the pinned cocotb (.venv is
@@ -44,10 +50,16 @@ harness() {
     "$PY" -I verification/tools/tests/test_lint_rtl.py
     step check-stamped-tests
     "$PY" -I verification/tools/tests/test_check_stamped.py
+    step runner-layer-tests
+    "$PY" -I verification/tools/tests/test_runner_layer.py
+    step fetch-sram-model-tests
+    "$PY" -I verification/tools/tests/test_fetch_sram_model.py
     step regen-failure-paths
     synth/tests/test-regen-failure-paths.sh
     step layout-request
     "$PY" -I layout/check_layout.py
+    step layout-fetch-sram-views
+    layout/tests/test-fetch-sram-views.sh
 }
 
 lint() {
@@ -56,16 +68,18 @@ lint() {
     verification/tools/lint_rtl.sh
 }
 
-smoke() {
-    step cocotb-smoke
-    make -C verification smoke
+suites() {
+    step cocotb-suites
+    make -C verification xbar periph boot soc soc-negative
+    step sram-seam-suites
+    make -C verification seam
 }
 
 case "${1:-}" in
     stamped) stamped ;;
     harness) harness ;;
     lint) lint ;;
-    smoke) smoke ;;
-    all) lint; smoke ;;
-    *) echo "usage: $0 stamped|harness|lint|smoke|all" >&2; exit 2 ;;
+    suites) suites ;;
+    all) lint; suites ;;
+    *) echo "usage: $0 stamped|harness|lint|suites|all" >&2; exit 2 ;;
 esac

@@ -8,8 +8,9 @@ macro and a minimal peripheral set — designed by AI agents driving
 open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: spec ratified (`spec/soc.md`, 2026-10-17); the origin's integration
-RTL is stamped here and synthesized to an interim gate-level netlist that is
-not yet place-and-route ready.** No layout and no timing result.
+RTL and cocotb testbenches are stamped here, the testbenches pass on that
+RTL, and the RTL is synthesized to an interim gate-level netlist that is not
+yet place-and-route ready.** No layout and no timing result.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
@@ -47,7 +48,7 @@ integration test here.
 | From | What | Edge |
 |---|---|---|
 | `sky130-riscv-soc` | SoC integration RTL, memory map, firmware, testbenches | `ported_from` (master) |
-| `gf180-sram` | 256 x 32 (1 kB) single-port synchronous SRAM macro: GDS, LEF abstract, timing view | `consumes` |
+| `gf180-sram` | 256 x 32 (1 kB) single-port synchronous SRAM macro: GDS, LEF abstract, timing view, behavioural Verilog model | `consumes` |
 
 The SRAM interface is the one ratified in `gf180-sram`'s `spec/sram.md` —
 single-port 1RW, one clock, pin interface matching the gf180mcu foundry SRAM
@@ -86,6 +87,10 @@ corner, not a signoff — `klt synthesize` reports no timing for this design, an
 the core's `cve2_clock_gate` is replaced at synthesis by an `icgtp_2` ICG
 ([`spec/clock-gate-decision.md`](spec/clock-gate-decision.md)); the netlist's
 gate-level behaviour is not yet re-verified ([`synth/README.md`](synth/README.md)).
+The origin's cocotb testbenches are stamped under `verification/` and pass on
+that RTL at the gf180 target configuration, in RTL-level simulation
+([`verification/records/`](verification/records/)); the architectural tests
+of the verification plan are not here yet.
 
 ## T1 evidence
 
@@ -115,16 +120,32 @@ manifest cites it under `evidence."10"`. The envelope pins the hash of every
 inventoried file, so any edit to `README.md`, `LICENSE` or a workflow needs
 the envelope regenerated in the same PR (see Reproduce).
 
+Item 9 (testbenches shipped) has its inventory and envelope committed for
+the stamped cocotb testbenches
+([`manifests/item9-inventory.json`](manifests/item9-inventory.json),
+[`manifests/item9.attest.json`](manifests/item9.attest.json)), and the
+`verification` workflow re-attests it on every run. The block manifest does
+not cite it yet: the row stays `unmet` until the `riscv-arch-test` bench that
+the verification plan names is in the repo.
+
 ## Reproduce
 
-Nothing is measured here; today's results are the harness checks, the interim
-gate-level netlist and the graded T1 record. To reproduce them:
+Nothing is measured here; today's results are the harness checks, the cocotb
+suites on the RTL, the interim gate-level netlist and the graded T1 record.
+To reproduce them:
 
 ```
-scripts/setup-env.sh          # pinned cocotb venv (.venv); installs nothing globally
-scripts/check.sh lint         # stamped-file hashes, record lint, fixture test, RTL lint (needs Verilator and the converted CVE2 core: run scripts/fetch-cve2.sh && scripts/convert-cve2.sh first)
-scripts/check.sh all          # lint, then the cocotb smoke
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 && . .venv/bin/activate   # pins: docs/environment.md
+scripts/fetch-cve2.sh && scripts/convert-cve2.sh   # converted CVE2 core (needs sv2v); fetched, never committed
+scripts/fetch-sram-model.sh   # gf180-sram behavioural macro model; fetched, never committed
+scripts/check.sh lint         # stamped-file hashes, record lint, fixture tests, RTL lint (needs Verilator)
+scripts/check.sh suites       # the origin's cocotb suites on this repo's RTL, with both SRAM models
+scripts/check.sh all          # lint, then the suites
 ```
+
+The suites are RTL-level simulation. What each target runs, and what the
+second SRAM model does and does not show, is in
+[`verification/README.md`](verification/README.md).
 
 The netlist's gate is `synth/regen.sh --check`, which regenerates
 `synth/soc_top_synth.v` and fails if it differs byte-for-byte. It needs `klt`
@@ -146,6 +167,17 @@ $KLT signoff --attest 10 --check manifests/item10.attest.json \
   --inventory manifests/item10-inventory.json
 ```
 
+Item 9 is attested the same way. Its cold starts are the suite targets
+themselves, so run it with the pinned cocotb venv, `iverilog`, the converted
+CVE2 core and the macro model in place:
+
+```
+$KLT signoff --attest 9 --inventory manifests/item9-inventory.json \
+  -o manifests/item9.attest.json
+$KLT signoff --attest 9 --check manifests/item9.attest.json \
+  --inventory manifests/item9-inventory.json
+```
+
 If the envelope's `provenance.input.content_hash` changes, update
 `evidence."10".content_hash` in `manifests/gf180-riscv-soc.json` and then
 regenerate the verdict of record. Later T1 issues extend this section as
@@ -161,7 +193,7 @@ verification/  cocotb testbenches (stamped from the origin) + run records
 synth/         klt synthesize request + the generated gate-level netlist
 layout/        GDS + DRC/LVS reports + STA reports (klayout-tools driven)
 measurements/  silicon characterization (empty until tape-out)
-manifests/     block manifest, graded T1 record, item 10 inventory + envelope
+manifests/     block manifest, graded T1 record, item 9 and item 10 inventories + envelopes
 scripts/       environment setup and the check entry point (scripts/check.sh)
 docs/          operational notes (docs/environment.md)
 ```

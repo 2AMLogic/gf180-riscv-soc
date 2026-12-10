@@ -1,0 +1,52 @@
+make: Entering directory '<worktree>/verification'
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/periph TOPLEVEL=gpio MODULE=test_gpio \
+    VERILOG_SOURCES=<worktree>/rtl/common/gpio.sv \
+    SIM_BUILD=<worktree>/verification/sim_build/periph_gpio
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/periph_gpio/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/periph_gpio/results.xml
+make[2]: Entering directory '<worktree>/verification'
+mkdir -p <worktree>/verification/sim_build/periph_gpio
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/periph_gpio/sim.vvp -s gpio -g2012 -f <worktree>/verification/sim_build/periph_gpio/cmds.f  <worktree>/rtl/common/gpio.sv
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/periph_gpio/results.xml
+COCOTB_TEST_MODULES=test_gpio COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=gpio TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/periph_gpio/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910172
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_gpio.reset_values (1/7)
+    85.00ns INFO     cocotb.regression                  test_gpio.reset_values passed
+    85.00ns INFO     cocotb.regression                  running test_gpio.read_write_and_byte_enables (2/7)
+   420.00ns INFO     cocotb.regression                  test_gpio.read_write_and_byte_enables passed
+   420.00ns INFO     cocotb.regression                  running test_gpio.input_has_two_flop_synchroniser (3/7)
+   495.00ns INFO     cocotb.regression                  test_gpio.input_has_two_flop_synchroniser passed
+   495.00ns INFO     cocotb.regression                  running test_gpio.input_change_inside_synchroniser_window (4/7)
+   650.00ns INFO     cocotb.regression                  test_gpio.input_change_inside_synchroniser_window passed
+   650.00ns INFO     cocotb.regression                  running test_gpio.interrupt_assert_and_clear (5/7)
+   885.00ns INFO     cocotb.regression                  test_gpio.interrupt_assert_and_clear passed
+   885.00ns INFO     cocotb.regression                  running test_gpio.interrupt_enable_masks_output_not_pending (6/7)
+  1010.00ns INFO     cocotb.regression                  test_gpio.interrupt_enable_masks_output_not_pending passed
+  1010.00ns INFO     cocotb.regression                  running test_gpio.unmapped_offsets_error (7/7)
+  1165.01ns INFO     cocotb.regression                  test_gpio.unmapped_offsets_error passed
+  1165.01ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_gpio.reset_values                                PASS          85.00           0.00     107158.35  **
+                                                        ** test_gpio.read_write_and_byte_enables                 PASS         335.00           0.00     180998.56  **
+                                                        ** test_gpio.input_has_two_flop_synchroniser             PASS          75.00           0.00     172179.97  **
+                                                        ** test_gpio.input_change_inside_synchroniser_window     PASS         155.00           0.00     225735.11  **
+                                                        ** test_gpio.interrupt_assert_and_clear                  PASS         235.00           0.00     236256.34  **
+                                                        ** test_gpio.interrupt_enable_masks_output_not_pending   PASS         125.00           0.00     224246.36  **
+                                                        ** test_gpio.unmapped_offsets_error                      PASS         155.00           0.00     180839.25  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=7 PASS=7 FAIL=0 SKIP=0                                      1165.01           0.01     141737.18  **
+                                                        *************************************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

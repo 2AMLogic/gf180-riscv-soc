@@ -71,6 +71,40 @@ fetches and converts the core in-job (`verification.yml`, lint-job step "Fetch
 and convert the CVE2 core"), making lint coverage 9 of 9 tracked RTL sources.
 Nothing in this record's original text is reopened by that change.
 
+**Re-pinned** (2026-12-10, #178): the edge is now
+`e0a4e189e3d26ce9c7d640c071e139653820e2ab` (origin `main`, 2026-11-15), for
+the UART, GPIO and timer peripherals and the `ISRAM_1RW=1` fabric of row 8a.
+Stamped at that commit, unmodified:
+
+- `rtl/common/`: `soc_top.sv`, `soc_fabric.sv`, `obi_xbar.sv`, `rst_sync.sv`,
+  `boot_rom.sv`, `uart.sv`, `gpio.sv`, `timer.sv` (origin `rtl/<same name>`).
+  `obi_err_resp.sv` and `boot_rom.hex` are no longer stamped: at this commit
+  the crossbar and the fabric answer errors themselves, and the boot image is
+  `firmware/boot/boot_rom.hex`, which `boot_rom.sv` takes from `INIT_FILE` or
+  `+rom_hex=<path>`.
+- `firmware/boot/`: `boot.S`, `boot_rom.hex`, `build.sh`, `link.ld`, with
+  `firmware/build-image.sh`, which `build.sh` now exec's.
+- `scripts/fetch-cve2.sh`, `scripts/convert-cve2.sh`, with
+  `scripts/fetch-import.sh`, which `fetch-cve2.sh` now exec's.
+
+The harness files keep `origin_commit` `0bd1c151…` (testbench stamping is
+#22). The CVE2 import is unchanged. At this pin the origin has one wrapper,
+`soc_sram_i(AW, USE_PORT1)`, and no `soc_sram_d` or `soc_sram_i_1rw`, so the
+local seam is `rtl/soc_sram_i.sv` on that interface, with `rtl/soc_sram_d.sv`
+as its macro array; both stay unstamped, as before. The RISC-V GCC pointer
+that [`stamped-harness-decision.md`](stamped-harness-decision.md) records as
+unresolved here now sits in `firmware/build-image.sh`; it stays unresolved, as
+that record decides.
+
+**Superseded** (2026-12-10, #22): "The harness files keep `origin_commit`
+`0bd1c151…`" no longer holds. The harness is stamped at `e0a4e18` as well,
+including `verification/Makefile`, and the smoke test is removed;
+`check_soc_rows.py` and `test_fetch_cve2.sh` are still not stamped. The
+origin's `rtl/soc_sram_i.sv` is stamped as
+`verification/models/soc_sram_i_behavioural.sv`, the behavioural wrapper its
+benches read; `rtl/soc_sram_i.sv` and `rtl/soc_sram_d.sv` stay local, as
+before. See [`testbench-stamping-decision.md`](testbench-stamping-decision.md).
+
 ## Evidence
 
 `scripts/fetch-cve2.sh` verified all 32 files and is idempotent (run twice).

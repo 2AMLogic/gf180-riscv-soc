@@ -38,13 +38,13 @@ Tool gap history: the blackbox-only macro declaration was
 **Tie cells.** `0.10.0` predates
 [klayout-tools#9251](https://github.com/2AMLogic/klayout-tools/pull/9251),
 which runs `clean` after `hilomap`, so it leaves tie cells that drive no load
-in the netlist. The netlist it replaced came from a development build
-(`klt 0.10.1.dev1532`, reproduced byte-for-byte by `0.10.1.dev1554`, whose
-script has that `clean`): 20 761 instances, 1 816 of them tie cells, against
-26 092 and 7 147 here. Every other cell type has the same count in both.
-After `flatten`, one Yosys `clean` removes 6 595 tie cells from this netlist
-and 1 264 from that one, leaving the same 541 `tiel` and 11 `tieh` in both.
-A pin bump to a release that carries #9251 removes the difference.
+in the netlist. The same request on a development build whose script has that
+`clean` (`klt 0.10.1.dev1588`, measured 2026-12-10) gives 22 327 instances,
+1 869 of them tie cells, against 27 797 and 7 339 here. Every other cell type
+has the same count in both. After `flatten`, one Yosys `clean` removes
+6 784 tie cells from this netlist and 1 314 from that one, leaving the same
+546 `tiel` and 9 `tieh` in both. A pin bump to a release that carries #9251
+removes the difference.
 
 Probe record of what `klt` 0.9.1 did with the *earlier* request (one that
 declared the array-core LEF, since dropped): [`probes/klt-0.9.1.md`](probes/klt-0.9.1.md).
@@ -62,9 +62,11 @@ It is history, not a description of the committed request.
   LEF. The 322-pin array-core LEF, `MACRO sram_256x32_array`, is not used by
   the request, and no pin-level claim comes from it. The response reports
   `macro_instance_count` 8 (`sram_256x32`, 4 per side), with `macros[].lib`
-  null (no Liberty view of the macro exists; that is the warning it carries).
-  Synthesized alone on the pinned `klt`, each wrapper holds 4 `sram_256x32`
-  (`macro_instance_count` 4) and infers no latch.
+  null (no Liberty view of the macro exists; its excluded area is one of the
+  warnings it carries).
+  Synthesized alone on the pinned `klt`, the wrapper (`soc_sram_i` with
+  `USE_PORT1=0`, `AW=10`) holds 4 `sram_256x32` (`macro_instance_count` 4) and
+  infers no latch.
   Downstream place-and-route must not take this declaration as the macro's
   LEF. Nothing under `synth/` fetches or uses the array LEF.
 - **Clock gate is a stand-in.** The stamped `cve2_clock_gate` (a latch klt
@@ -79,4 +81,11 @@ It is history, not a description of the committed request.
   end ( `$readmemh`, plusargs), so the generated `build/synth/boot_rom_const.v`
   replaces it for synthesis:
   same module name and ports, the image from `firmware/boot/boot_rom.hex`,
-  checked equal to the original over all 1024 addresses in simulation.
+  checked equal to the original over all 1024 addresses in simulation, and
+  checked again on the `e0a4e18` stamp (2026-12-10).
+- **`latch_inferred` warnings, no latch in the netlist.** With the `e0a4e18`
+  stamp the response carries six `latch_inferred` warnings (15 in all). Each
+  is raised by Yosys `proc_dlatch` for the loop variable `b` of `timer`'s
+  `merge` function at its two `always_comb` call sites, after sv2v inlines
+  the function. None reaches the netlist: `structural.latches` is 0 and no
+  latch cell is instantiated, so `expected_latches` 0 still holds.

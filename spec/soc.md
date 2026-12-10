@@ -20,7 +20,7 @@ Sources read for this spec (pinned in [`reuse.lock.json`](../reuse.lock.json)):
 
 | Repo | Role | Commit read |
 |---|---|---|
-| `2AMLogic/sky130-riscv-soc` | origin, `ported_from` | `700b74596f52eccf867f91b30f09d963f4cb9de7` (main, 2026-10-27); re-pinned from `0bd1c151156088072b591d38800feac1da0ae2cc` (2026-10-23) to reach the integration RTL and the row-8a fix (`befb9d8`, an ancestor of the pin). The Part A rows below were read at `0bd1c151…` |
+| `2AMLogic/sky130-riscv-soc` | origin, `ported_from` | `e0a4e189e3d26ce9c7d640c071e139653820e2ab` (main, 2026-11-15); re-pinned from `700b74596f52eccf867f91b30f09d963f4cb9de7` (2026-10-27) to reach the UART, GPIO and timer peripherals while keeping the row-8a single-port instruction SRAM. `700b745` was itself a re-pin from `0bd1c151156088072b591d38800feac1da0ae2cc` (2026-10-23), to reach the integration RTL and the row-8a fix (`befb9d8`, an ancestor of every pin since). The Part A rows below were read at `0bd1c151…` |
 | `2AMLogic/gf180-sram` | `consumes` | `d0bacc0fceb6e9400e54e3efe15ec1630711faa9` (main, 2026-10-17) |
 
 ## Part A — Inherited from `sky130-riscv-soc` (not re-decided here)
@@ -49,12 +49,22 @@ Filling in Part A changes no Part B value.
 | Peripherals | row 9; § Peripherals (boot ROM, UART, 8-bit GPIO, machine timer; SPI XIP stretch) | `0bd1c151…` | Ratified at origin |
 | Clock and reset | row 10; § Clock and reset (one clock `clk_i`, async-assert / sync-deassert reset) | `0bd1c151…` | Ratified at origin |
 | Firmware and verification plan (architectural tests, firmware tests) | § Verification plan (`riscv-arch-test` pinned at `9929db1c…`, cocotb suites, golden UART transcripts) | `0bd1c151…` | Ratified at origin; the Timing and Physical rows of that plan use origin corners, see below |
-| Integration RTL | § "PDK-independent seam", left column (SoC top, crossbar, peripherals, boot ROM source); `rtl/` at the origin | `700b745…` | Ratified at origin; stamped under `rtl/common/` (`soc_top`, `soc_fabric`, `obi_xbar`, `obi_err_resp`, `rst_sync`, `boot_rom`, `boot_rom.hex`), with `firmware/boot/*` and `scripts/{fetch,convert}-cve2.sh`. `soc_sram_*` is not stamped (part c). See [`rtl-stamping-decision.md`](rtl-stamping-decision.md) |
+| Integration RTL | § "PDK-independent seam", left column (SoC top, crossbar, peripherals, boot ROM source); `rtl/` at the origin | `e0a4e18…` | Ratified at origin; stamped under `rtl/common/` (`soc_top`, `soc_fabric`, `obi_xbar`, `rst_sync`, `boot_rom`, `uart`, `gpio`, `timer`), with `firmware/boot/*`, `firmware/build-image.sh`, `scripts/{fetch,convert}-cve2.sh` and `scripts/fetch-import.sh`. `soc_sram_*` is not stamped (part c). See [`rtl-stamping-decision.md`](rtl-stamping-decision.md) |
 
 Re-pin record: `reuse.lock.json` edge `sky130-riscv-soc` moved from
 `f2587409c9cbc504c01c9fe3fa432fc34e49a3bb` (pinned 2026-10-17) to `0bd1c151156088072b591d38800feac1da0ae2cc` (pinned 2026-10-23),
-then to `700b74596f52eccf867f91b30f09d963f4cb9de7` (pinned 2026-10-27). The harness files stamped at `0bd1c151…` keep
-their own `origin_commit` in `stamped`; only the files added by #33 are stamped at `700b745…`.
+then to `700b74596f52eccf867f91b30f09d963f4cb9de7` (pinned 2026-10-27), then to
+`e0a4e189e3d26ce9c7d640c071e139653820e2ab` (pinned 2026-12-10, #178). `e0a4e18` carries the
+UART, GPIO and timer peripherals and the `ISRAM_1RW=1` arbitration of row 8a: at the pin
+`soc_fabric` builds the instruction SRAM on one port of `soc_sram_i` (`USE_PORT1=0`), the
+data side wins and the fetch's grant is held low. The next origin change to `rtl/`
+(`5e9335c`) drops `ISRAM_1RW`, so `e0a4e18` is the last commit on the origin's `main`
+that carries it. Between
+`700b745` and `e0a4e18` the origin's `spec/soc.md` gains a link in row 8a and a pointer to
+its peripheral register map (record 0004) and changes no row value, so no Part A value moves
+with this pin. The harness files stamped at `0bd1c151…` keep
+their own `origin_commit` in `stamped`; the integration RTL, boot firmware and CVE2 scripts
+are stamped at `e0a4e18…`.
 
 ### Origin rows re-derived for gf180
 

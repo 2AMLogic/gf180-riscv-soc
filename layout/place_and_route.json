@@ -29,7 +29,7 @@
   },
   "macros": [
     {
-      "instance": "u_fabric/u_dsram/g_macro\\[0\\].u_macro",
+      "instance": "u_fabric/u_dsram/u_array/g_macro\\[0\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
       "gds": "../build/sram/sram_256x32.gds",
       "x_um": 60.0,
@@ -39,7 +39,7 @@
       "keepout": 10
     },
     {
-      "instance": "u_fabric/u_dsram/g_macro\\[1\\].u_macro",
+      "instance": "u_fabric/u_dsram/u_array/g_macro\\[1\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
       "x_um": 776.8,
       "y_um": 64.0,
@@ -48,7 +48,7 @@
       "keepout": 10
     },
     {
-      "instance": "u_fabric/u_dsram/g_macro\\[2\\].u_macro",
+      "instance": "u_fabric/u_dsram/u_array/g_macro\\[2\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
       "x_um": 1493.6,
       "y_um": 64.0,
@@ -57,7 +57,7 @@
       "keepout": 10
     },
     {
-      "instance": "u_fabric/u_dsram/g_macro\\[3\\].u_macro",
+      "instance": "u_fabric/u_dsram/u_array/g_macro\\[3\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
       "x_um": 2210.4,
       "y_um": 64.0,
