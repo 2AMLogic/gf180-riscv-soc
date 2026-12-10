@@ -45,9 +45,12 @@ for prefix in ("u_fabric/u_dsram/g_macro", "u_fabric/g_isram_1rw.u_isram/u_array
         want = f"{prefix}\\[{i}\\].u_macro"
         check(want in names, f"macro instance {want} missing")
 for m in macros:
-    check(os.path.basename(m["lef"]) == "sram_256x32.lef", f"{m['instance']}: LEF is {m['lef']}")
-    check("array" not in m["lef"], f"{m['instance']}: array-core LEF is forbidden")
-    check(os.path.basename(m.get("gds", "")) == "sram_256x32.gds", f"{m['instance']}: GDS view missing")
+    check(m["lef"] == "../build/sram/sram_256x32.lef",
+          f"{m['instance']}: expected the pinned macro-level LEF, got {m['lef']}")
+# klt 0.10.0 imports the GDS once per declaration, even for a shared master.
+gds_views = [m["gds"] for m in macros if "gds" in m]
+check(gds_views == ["../build/sram/sram_256x32.gds"],
+      "declare the pinned shared SRAM GDS exactly once across the eight instances")
 check(req["pdk"]["cell_library"] == "gf180mcu_fd_sc_mcu7t5v0", "cell library is not spec/cell-library-decision.md's")
 check(req["pdk"].get("corner") == "ss_125C_3v00", "corner is not the slow corner of spec/soc.md")
 check("preset" in req.get("power", {}), "power preset missing: no PDN would be built")

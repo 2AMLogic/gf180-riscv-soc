@@ -4,6 +4,7 @@
 # with the 8 gf180-sram macros placed from the pinned macro-level LEF.
 #
 #   layout/run_pnr.sh                      the committed request (target_stage route)
+#   layout/run_pnr.sh --resume             reuse completed klt stages after an interruption
 #   LAYOUT_TARGET_STAGE=cts layout/run_pnr.sh
 #                                          stop earlier; a derived request goes to
 #                                          build/layout/ and the committed one is untouched
@@ -16,6 +17,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+if [[ $# -gt 1 || ( $# -eq 1 && $1 != --resume ) ]]; then
+    echo "usage: layout/run_pnr.sh [--resume]" >&2
+    exit 2
+fi
+
 for t in klt openroad python3; do
     command -v "$t" >/dev/null || { echo "run_pnr: $t not on PATH" >&2; exit 1; }
 done
@@ -23,8 +29,8 @@ pin="$(cat .github/klt-version)"
 have="$(klt --version 2>/dev/null || true)"; have="${have%%$'\n'*}"; have="${have##* }"
 [[ "$have" == "$pin" ]] || { echo "run_pnr: klt on PATH is '${have:-unknown}', .github/klt-version pins '$pin'" >&2; exit 1; }
 
-layout/fetch-sram-views.sh
-python3 -I layout/check_layout.py request
+layout/fetch-sram-views.sh >&2
+python3 -I layout/check_layout.py request >&2
 
 req=layout/place_and_route.json
 if [[ -n "${LAYOUT_TARGET_STAGE:-}" ]]; then
@@ -39,5 +45,6 @@ PY
     req=build/layout/place_and_route.json
 fi
 
-rm -rf "$(dirname "$req")/.klt"
-klt place-and-route --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" "$req" --format json
+klt place-and-route "$@" --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" "$req" --format json
+LAYOUT_FLOORPLAN_ODB="$(dirname "$req")/.klt/place-and-route/soc_top_floorplan.odb" \
+    openroad -no_init -exit -threads "${LAYOUT_THREADS:-2}" layout/check_macro_grid.tcl >&2
