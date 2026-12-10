@@ -28,7 +28,9 @@
 #
 # Local copy, not stamped (spec/archtest-decision.md): sky130-riscv-soc
 # 92cc92e with the two guards its 0867839 dropped restored, so that a failed
-# download is exit 1 with a FAIL line, as the header above promises.
+# download is exit 1 with a FAIL line, as the header above promises, and with
+# hashlib.file_digest (Python 3.11) replaced by a loop, so the file runs on the
+# Python 3.10 that .github/workflows/signoff.yml pins.
 set -euo pipefail
 
 IMPORT="" LOCK="" OUT="" BASE_URL="" LAYOUT="" LABEL=""
@@ -129,7 +131,10 @@ with tarfile.open(stage / "archive.tar.gz", "r|gz") as archive:
             with archive.extractfile(member) as src, dest.open("xb") as dst:
                 shutil.copyfileobj(src, dst)
             with dest.open("rb") as src:
-                digest = hashlib.file_digest(src, "sha256").hexdigest()
+                hashed = hashlib.sha256()
+                for chunk in iter(lambda: src.read(1 << 20), b""):
+                    hashed.update(chunk)
+                digest = hashed.hexdigest()
             if digest != files[name]:
                 sys.exit(f"FAIL  {name}: sha256 {digest}, lock says {files[name]}")
             dest.chmod(member.mode & 0o777)

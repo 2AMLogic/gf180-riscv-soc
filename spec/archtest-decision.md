@@ -160,10 +160,13 @@ toolchain-free (`scripts/check.sh harness`).
   Without them a failed per-file download exits with `curl`'s status instead of
   the 1 the file's header promises, which fails
   `layout/tests/test-fetch-sram-views.sh`. The fetched-import path at `e0a4e18`
-  has no archive form, so it cannot serve `riscv-arch-test`.
-  `verification/tools/tests/test_fetch_import.py` fails on any other
-  difference from the origin's file. When the origin restores the guards, the
-  file can be stamped again.
+  has no archive form, so it cannot serve `riscv-arch-test`. The file also
+  hashes with a loop instead of `hashlib.file_digest`, which Python 3.11
+  introduced, because CI's `signoff` job runs `scripts/check.sh harness` on
+  Python 3.10. `verification/tools/tests/test_fetch_import.py` fails on any
+  other difference from the origin's file. When the origin restores the
+  guards, the file can be stamped again, and that job then needs Python 3.11
+  or later.
 
 ## Evidence
 

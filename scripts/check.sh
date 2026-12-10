@@ -9,8 +9,9 @@
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
 #                             record lint, fixture tests, the architecture-test
 #                             tools' tests, the regen failure-path tests and the
-#                             layout fetch test (bash, python3 3.11 or later,
-#                             curl, jq, patch and make only). The item-10
+#                             layout fetch test (bash, python3, curl, jq, patch
+#                             and make only; it runs on the Python 3.10 that
+#                             .github/workflows/signoff.yml pins). The item-10
 #                             attestation runs this group
 #                             (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint

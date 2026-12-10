@@ -3,10 +3,7 @@ name: klt signoff
 # The T1 tier state of this block is graded, not hand-read. The committed
 # verdict of record (manifests/gf180-riscv-soc.signoff.json) must still be
 # reproduced by `klt signoff --check` against the block manifest. The
-# klayout-tools version is pinned in one place: .github/klt-version. The job
-# runs on Python 3.12 because the item 10 re-attestation executes
-# scripts/check.sh harness, which exercises scripts/fetch-import.sh, and that
-# script needs hashlib.file_digest (Python 3.11 or later).
+# klayout-tools version is pinned in one place: .github/klt-version.
 
 on:
   push:
@@ -27,7 +24,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.10"
 
       - name: Validate committed JSON parses
         run: |
