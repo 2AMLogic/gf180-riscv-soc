@@ -15,6 +15,7 @@ router's own check; the foundry DRC and LVS decks have not been run on it
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
+| `tests/test-submit-route.sh` | fresh-checkout staging, fleet repository provenance and PDK revision rejection with local fixtures |
 | `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned; and, on the committed route, a completed response with `power.pdn: true` and the input netlist's hash, and a GDS that matches `soc_top.gds.sha256` |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
@@ -85,16 +86,14 @@ OpenROAD logs under `run/`. A shard that does not reach a completed route with
 is full it reports the refusal and the submission is repeated later.
 
 **The deck travels with the job.** The heavy image ships no PDK, so
-`submit_route.sh` cuts the source tarball itself instead of leaving that to
-the submitter: `git archive HEAD`, plus the `gf180mcuD` deck that `klt pdk
-find` resolves on the worker (open_pdks `f6eeac7`), pruned to `SOURCES`, the
-request's cell library and corner, the library's LEF, tech-LEF and GDS views
-and the KLayout tech files. 22 MB unpacked, against 298 MB for the library's
-directory and 934 MB for the whole variant. The job uses it as `PDK_ROOT` only
-when the image resolves no `gf180mcuD` of its own. Because one liberty corner
-travels, the response's `corners` holds `ss_125C_3v00` alone, not the
-library's full set. The flow under test has to be committed first, because the
-tarball is cut from `HEAD`.
+`submit_route.sh` packages `git archive HEAD` and the `gf180mcuD` deck
+resolved on the submission host. It checks the open_pdks `f6eeac7` pin
+before packaging the deck. The bundled files are `SOURCES`, the request's
+Liberty corner, the cell library's LEF, tech-LEF and GDS views, and the
+KLayout tech files. They total 22 MB unpacked. The job checks the same pin
+and uses the carried deck when the image has no matching install. With the
+bundled deck, the response lists one Liberty corner, `ss_125C_3v00`. Commit
+the flow changes before submitting so that `git archive HEAD` includes them.
 
 **The GDS reproduces byte for byte.** Four runs of the committed request on
 independent Spot instances in three Availability Zones wrote the same
@@ -108,12 +107,12 @@ independent Spot instances in three Availability Zones wrote the same
 | `rs-20261210T214928Z-4db0656a-s00` | `4db0656a` | 16 | `us-east-1a` | 1125 | yes, the cited regeneration |
 
 The committed GDS is the third run's. The fourth is the regeneration that
-`manifests/item2.attest.json` cites: `klt signoff --attest 2 --input
-layout/out/soc_top.gds --generator "layout/submit_route.sh"
---regenerated-hash <the hash in soc_top.gds.sha256>`. klt does not run the
-generator; the claim rests on these two runs. Between the two commits only
-`fleet_route.sh` changed, to move the carried deck out of the job's git root,
-so the identical hash also says the deck's location does not reach the GDS.
+`manifests/item2.attest.json` cites. For a new attestation, hash the collected
+file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
+`layout/out/soc_top.gds`, and use the collected file's digest as
+`--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
+Between the two commits, `fleet_route.sh` moved the carried deck out of the
+job's git root. Both deck locations yielded identical GDS files.
 The routed DEF is byte-identical too. The responses differ only in run-scoped
 bookkeeping: OpenROAD log ids and the scripts' hashes, which embed those ids.
 

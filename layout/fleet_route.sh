@@ -8,8 +8,8 @@
 #   layout/fleet_route.sh [THREADS]       THREADS defaults to 16
 #
 # The heavy image ships no PDK (2am#6548), so the submission carries the deck
-# this flow reads under pdk/; an image that resolves gf180mcuD itself is used
-# as is.
+# this flow reads under pdk/. An image deck at the pinned revision takes
+# precedence.
 #
 # Writes build/fleet/: env.txt (tool versions and the deck root), klt-version.json,
 # image.json and pdk.json (the image manifest and the deck klt resolved), the klt
@@ -40,16 +40,21 @@ mkdir -p "$out"
 klt version --format json > "$out/klt-version.json" 2>&1 || true
 if [[ -r /etc/eda-batch-image.json ]]; then cp /etc/eda-batch-image.json "$out/image.json"; fi
 
-if ! klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"; then
-    [[ -d "$PWD/pdk/$pdk" ]] || { echo "fleet_route: no $pdk install on the image and none under pdk/" >&2; exit 1; }
+revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+find_pdk=(klt pdk find --pdk "$pdk" --expect-version "open_pdks $revision" --format json)
+if ! "${find_pdk[@]}" > "$out/pdk.json"; then
+    [[ -d "$PWD/pdk/$pdk" ]] || { echo "fleet_route: no $pdk at open_pdks $revision on the image or bundled under pdk/" >&2; exit 1; }
     # The deck travels inside the source tree. It moves out of the job's git
     # root, so the response records it under $PDK_ROOT and not as a repo path.
     export PDK_ROOT="${EDA_JOB_DIR:-/var/tmp/repo-script-job}/pdk"
     [[ ! -e "$PDK_ROOT" ]] || { echo "fleet_route: $PDK_ROOT already exists" >&2; exit 1; }
     mv "$PWD/pdk" "$PDK_ROOT"
-    klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"
+    "${find_pdk[@]}" --pdk-root "$PDK_ROOT" > "$out/pdk.json" ||
+        { echo "fleet_route: bundled $pdk must be at open_pdks $revision" >&2; exit 1; }
 fi
-echo "PDK_ROOT ${PDK_ROOT:-}" >> "$out/env.txt"
+PDK_ROOT="$(python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])' < "$out/pdk.json")"
+export PDK_ROOT
+echo "PDK_ROOT $PDK_ROOT" >> "$out/env.txt"
 
 LAYOUT_THREADS="$threads" layout/run_pnr.sh > "$out/place_and_route.response.json" 2> "$out/run_pnr.stderr.log"
 

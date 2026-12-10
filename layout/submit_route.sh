@@ -14,7 +14,7 @@
 #
 # The heavy image ships no PDK (2am#6548), so the source tarball is cut here
 # instead of by the submitter: `git archive HEAD` plus, under pdk/, the deck
-# `klt pdk find` resolves on this host, pruned to what the flow reads (SOURCES,
+# `klt pdk find` verifies on this host, pruned to what the flow reads (SOURCES,
 # the request's cell library and corner, its LEF, tech-LEF and GDS views, and
 # the KLayout tech files). The flow under test has to be committed first.
 #
@@ -40,15 +40,21 @@ done
 
 submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
 [[ -f "$submit" ]] || { echo "submit_route: $submit not found; set REPO_SCRIPT_SUBMIT" >&2; exit 1; }
-KLT="uvx --from klayout-tools==$(cat .github/klt-version) klt"
+klt=(uvx --from "klayout-tools==$(cat .github/klt-version)" klt)
+revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+if ! pdk_info="$("${klt[@]}" pdk find --pdk gf180mcuD --expect-version "open_pdks $revision" --format json)"; then
+    echo "submit_route: gf180mcuD must be installed at open_pdks $revision" >&2
+    printf '%s\n' "$pdk_info" >&2
+    exit 1
+fi
+root="$(python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])' <<<"$pdk_info")"
 
+mkdir -p build
 stage="$(mktemp -d "$PWD/build/fleet-stage.XXXXXX")"
 trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/src"
 git archive --format=tar HEAD | tar -x -C "$stage/src"
 
-# shellcheck disable=SC2086
-root="$($KLT pdk find --pdk gf180mcuD --format json | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])')"
 read -r cell corner < <(python3 -I -c '
 import json, sys
 pdk = json.load(open("layout/place_and_route.json"))["pdk"]
@@ -64,7 +70,8 @@ cp "$src/libs.tech/klayout/tech/gf180mcu.lyt" "$src/libs.tech/klayout/tech/gf180
     "$deck/libs.tech/klayout/tech/"
 tar -czf "$stage/source.tar.gz" -C "$stage/src" .
 
-repo="$(git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*/[^/]*\)\.git$#\1#p')"
+repo="$(git remote get-url origin | sed -n 's#.*github\.com[:/]\([^/]*/[^/]*\)$#\1#p')"
+repo="${repo%.git}"
 shards=()
 for _ in $(seq "$repeat"); do shards+=(--shard "$threads"); done
 

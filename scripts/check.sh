@@ -8,8 +8,8 @@
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
 #                             record lint, fixture tests, the regen failure-path
-#                             tests and the layout fetch test (bash, python3 and
-#                             curl only). The item-10 attestation runs this
+#                             tests and the layout flow tests (Bash, Python,
+#                             curl, Git and tar). The item-10 attestation runs this
 #                             group (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
@@ -60,6 +60,8 @@ harness() {
     "$PY" -I layout/check_layout.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
+    step layout-submit-route
+    bash layout/tests/test-submit-route.sh
 }
 
 lint() {

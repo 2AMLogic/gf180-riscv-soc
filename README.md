@@ -199,16 +199,31 @@ If the envelope's `provenance.input.content_hash` changes, update
 regenerate the verdict of record. Later T1 issues extend this section as
 results land.
 
-Item 2's envelope carries a regeneration claim, so regenerate it only after
-`layout/submit_route.sh` has produced a GDS whose sha256 equals the committed
-one ([`layout/README.md`](layout/README.md)), and pass that run's hash. A
-flag-less `--check` re-checks the committed claim as recorded:
+Item 2's envelope carries a regeneration claim. After collecting a fresh
+route, hash the collected GDS and compare it with the committed stream before
+passing the collected hash to klt. See the fleet instructions in
+[`layout/README.md`](layout/README.md).
 
+```sh
+(
+  set -e
+  committed_gds=layout/out/soc_top.gds
+  regenerated_gds=build/fleet-run/s00/files/build/fleet/soc_top.gds
+  regenerated_hash=$(sha256sum "$regenerated_gds")
+  if ! cmp -s "$regenerated_gds" "$committed_gds"; then
+    printf 'Regenerated GDS differs from %s\n' "$committed_gds" >&2
+    exit 1
+  fi
+  $KLT signoff --attest 2 --input "$committed_gds" \
+    --generator "layout/submit_route.sh" \
+    --regenerated-hash "sha256:${regenerated_hash%% *}" \
+    -o manifests/item2.attest.json
+)
 ```
-$KLT signoff --attest 2 --input layout/out/soc_top.gds \
-  --generator "layout/submit_route.sh" \
-  --regenerated-hash "sha256:$(cut -d' ' -f1 layout/out/soc_top.gds.sha256)" \
-  -o manifests/item2.attest.json
+
+To re-check the existing claim as recorded, run the attestation check.
+
+```sh
 $KLT signoff --attest 2 --input layout/out/soc_top.gds --check manifests/item2.attest.json
 ```
 
