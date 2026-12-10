@@ -28,7 +28,7 @@ Ratified spec and decision records for this block.
   stamped copies; defines the `reuse.lock.json` `stamped` entry schema, and
   keeps `scripts/setup-env.sh` as a local gf180 variant.
 - [`rtl-stamping-decision.md`](rtl-stamping-decision.md) — what is stamped
-  from `sky130-riscv-soc` `700b745` under `rtl/common/`, `firmware/boot/` and
+  from `sky130-riscv-soc` `e0a4e18` under `rtl/common/`, `firmware/` and
   `scripts/`, and so may not be edited here; CVE2 is fetched rather than
   stamped, and the SRAM seam is not stamped.
 - [`clock-gate-decision.md`](clock-gate-decision.md) — `cve2_clock_gate` is

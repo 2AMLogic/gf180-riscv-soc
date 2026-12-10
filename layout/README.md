@@ -24,6 +24,11 @@ Macros carry a 2 µm PDN halo and a 10 µm placement keep-out. Power is the
 
 ## Results so far (not signoff)
 
+**These are from the netlist before #178** (`8875b741…`, no UART, GPIO or
+timer). The flow has not been rerun on the netlist regenerated for #178, which
+is about 8.6 % larger in mapped area (630 944 against 580 837 µm² from
+`klt synthesize` at the mapping corner, macros excluded).
+
 Corner `ss_125C_3v00`, klt's in-flow estimate on the post-CTS, pre-route
 layout, macro paths unconstrained (no macro Liberty read; see
 `spec/macro-layout-views-decision.md`): worst setup slack -26.3 ns at a 40 ns
