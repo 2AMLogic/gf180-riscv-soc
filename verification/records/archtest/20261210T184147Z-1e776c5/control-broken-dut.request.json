@@ -1,0 +1,28 @@
+{
+  "schema": "klt.functional_verification.request/1",
+  "engine": "icarus",
+  "sources": [
+    "soc_top_archtest.sv",
+    "<mutated copy>/obi_xbar.sv",
+    "../../../rtl/common/boot_rom.sv",
+    "../../../verification/models/soc_sram_i_behavioural.sv",
+    "../../../rtl/common/uart.sv",
+    "../../../rtl/common/gpio.sv",
+    "../../../rtl/common/timer.sv",
+    "../../../rtl/common/soc_fabric.sv",
+    "../../../rtl/common/rst_sync.sv",
+    "../../../build/cve2/cve2_top.v",
+    "../../../rtl/common/soc_top.sv"
+  ],
+  "hdl_toplevel": "soc_top_archtest",
+  "parameters": {
+    "ISRAM_AW": 17
+  },
+  "testbench": {
+    "module": "test_archtest",
+    "testcase": "rv32i/I/I-add-00"
+  },
+  "env": {
+    "COCOTB_TRUST_INERTIAL_WRITES": "1"
+  }
+}

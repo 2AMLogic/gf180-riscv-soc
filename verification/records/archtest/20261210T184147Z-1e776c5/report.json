@@ -1,0 +1,909 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "soc_top_archtest",
+  "testbench": "test_archtest",
+  "status": "pass",
+  "test_count": 132,
+  "passed_count": 132,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm-00",
+      "status": "passed",
+      "sim_time_ns": 153030.0,
+      "real_time_s": 2.2919607162475586
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_m-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 1.0633721351623535
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_s-00",
+      "status": "passed",
+      "sim_time_ns": 69049.99999999997,
+      "real_time_s": 0.9963951110839844
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_u-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 1.0002117156982422
+    },
+    {
+      "name": "priv/ExceptionsZc/ExceptionsZc-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.55997633934021
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_enable_M-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.0861752033233643
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.102325677871704
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mie_M-00",
+      "status": "passed",
+      "sim_time_ns": 73050.0,
+      "real_time_s": 1.1038544178009033
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mip_M-00",
+      "status": "passed",
+      "sim_time_ns": 73050.0,
+      "real_time_s": 1.0469441413879395
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_trigger_M-00",
+      "status": "passed",
+      "sim_time_ns": 89050.0,
+      "real_time_s": 1.248495101928711
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_wfi_M-00",
+      "status": "passed",
+      "sim_time_ns": 885050.0,
+      "real_time_s": 1.6224370002746582
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_write_stip_sstc-00",
+      "status": "passed",
+      "sim_time_ns": 73050.0,
+      "real_time_s": 1.127204418182373
+    },
+    {
+      "name": "priv/Sm/Sm_csr_insufficient_priv-00",
+      "status": "passed",
+      "sim_time_ns": 145050.0,
+      "real_time_s": 2.0493056774139404
+    },
+    {
+      "name": "priv/Sm/Sm_csr_ro-00",
+      "status": "passed",
+      "sim_time_ns": 2445050.0,
+      "real_time_s": 34.837459564208984
+    },
+    {
+      "name": "priv/Sm/Sm_csr_ro-01",
+      "status": "passed",
+      "sim_time_ns": 2445050.0,
+      "real_time_s": 32.868732929229736
+    },
+    {
+      "name": "priv/Sm/Sm_inst-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.8610565662384033
+    },
+    {
+      "name": "priv/Sm/Sm_mcause-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.8381438255310059
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_access-00",
+      "status": "passed",
+      "sim_time_ns": 437050.0,
+      "real_time_s": 5.940076589584351
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_addr-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 1.0280992984771729
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_cntr-00",
+      "status": "passed",
+      "sim_time_ns": 125050.0,
+      "real_time_s": 2.002035140991211
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-00",
+      "status": "passed",
+      "sim_time_ns": 1849050.0,
+      "real_time_s": 24.728336572647095
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-01",
+      "status": "passed",
+      "sim_time_ns": 989050.0,
+      "real_time_s": 13.726744651794434
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-02",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.839151382446289
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-03",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.8218913078308105
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-04",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.8951385021209717
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-05",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.8259119987487793
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-06",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.8154830932617188
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-07",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.809516191482544
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-08",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.880385398864746
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-09",
+      "status": "passed",
+      "sim_time_ns": 89050.0,
+      "real_time_s": 1.3846006393432617
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-10",
+      "status": "passed",
+      "sim_time_ns": 969050.0,
+      "real_time_s": 14.513254404067993
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-11",
+      "status": "passed",
+      "sim_time_ns": 961050.0,
+      "real_time_s": 14.367427349090576
+    },
+    {
+      "name": "priv/Sm/Sm_misa-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.9258730411529541
+    },
+    {
+      "name": "priv/Sm/Sm_mstatus_sd-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.4610228538513184
+    },
+    {
+      "name": "priv/Sm/Sm_satp_from_m-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.942042350769043
+    },
+    {
+      "name": "priv/Sm/Sm_satp_from_s-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.9661946296691895
+    },
+    {
+      "name": "priv/Sm/Sm_scsr_from_m-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.8667316436767578
+    },
+    {
+      "name": "priv/Sm/Sm_shadow-00",
+      "status": "passed",
+      "sim_time_ns": 57050.0,
+      "real_time_s": 0.8528404235839844
+    },
+    {
+      "name": "priv/Sm/Sm_xret-00",
+      "status": "passed",
+      "sim_time_ns": 293050.0,
+      "real_time_s": 4.087923288345337
+    },
+    {
+      "name": "rv32i/I/I-add-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.454169750213623
+    },
+    {
+      "name": "rv32i/I/I-addi-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.9929120540618896
+    },
+    {
+      "name": "rv32i/I/I-and-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.498302459716797
+    },
+    {
+      "name": "rv32i/I/I-andi-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.9744386672973633
+    },
+    {
+      "name": "rv32i/I/I-auipc-00",
+      "status": "passed",
+      "sim_time_ns": 65050.0,
+      "real_time_s": 0.9978413581848145
+    },
+    {
+      "name": "rv32i/I/I-beq-00",
+      "status": "passed",
+      "sim_time_ns": 161050.0,
+      "real_time_s": 2.3331198692321777
+    },
+    {
+      "name": "rv32i/I/I-bge-00",
+      "status": "passed",
+      "sim_time_ns": 169050.0,
+      "real_time_s": 2.457465648651123
+    },
+    {
+      "name": "rv32i/I/I-bgeu-00",
+      "status": "passed",
+      "sim_time_ns": 169050.0,
+      "real_time_s": 2.5192108154296875
+    },
+    {
+      "name": "rv32i/I/I-blt-00",
+      "status": "passed",
+      "sim_time_ns": 165050.0,
+      "real_time_s": 2.3742425441741943
+    },
+    {
+      "name": "rv32i/I/I-bltu-00",
+      "status": "passed",
+      "sim_time_ns": 169050.0,
+      "real_time_s": 2.4312233924865723
+    },
+    {
+      "name": "rv32i/I/I-bne-00",
+      "status": "passed",
+      "sim_time_ns": 173050.0,
+      "real_time_s": 2.463977575302124
+    },
+    {
+      "name": "rv32i/I/I-fence-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.8623831272125244
+    },
+    {
+      "name": "rv32i/I/I-jal-00",
+      "status": "passed",
+      "sim_time_ns": 385050.0,
+      "real_time_s": 2.0463953018188477
+    },
+    {
+      "name": "rv32i/I/I-jalr-00",
+      "status": "passed",
+      "sim_time_ns": 133050.0,
+      "real_time_s": 1.713575839996338
+    },
+    {
+      "name": "rv32i/I/I-lb-00",
+      "status": "passed",
+      "sim_time_ns": 85050.0,
+      "real_time_s": 1.1553714275360107
+    },
+    {
+      "name": "rv32i/I/I-lbu-00",
+      "status": "passed",
+      "sim_time_ns": 85050.0,
+      "real_time_s": 1.2544245719909668
+    },
+    {
+      "name": "rv32i/I/I-lh-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.125605821609497
+    },
+    {
+      "name": "rv32i/I/I-lhu-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1298837661743164
+    },
+    {
+      "name": "rv32i/I/I-lui-00",
+      "status": "passed",
+      "sim_time_ns": 65050.0,
+      "real_time_s": 0.8867387771606445
+    },
+    {
+      "name": "rv32i/I/I-lw-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.2104363441467285
+    },
+    {
+      "name": "rv32i/I/I-nop-00",
+      "status": "passed",
+      "sim_time_ns": 57050.0,
+      "real_time_s": 0.7768239974975586
+    },
+    {
+      "name": "rv32i/I/I-or-00",
+      "status": "passed",
+      "sim_time_ns": 157049.99999999814,
+      "real_time_s": 2.44482684135437
+    },
+    {
+      "name": "rv32i/I/I-ori-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.9931178092956543
+    },
+    {
+      "name": "rv32i/I/I-sb-00",
+      "status": "passed",
+      "sim_time_ns": 117050.0,
+      "real_time_s": 1.465754508972168
+    },
+    {
+      "name": "rv32i/I/I-sh-00",
+      "status": "passed",
+      "sim_time_ns": 113050.0,
+      "real_time_s": 1.387474775314331
+    },
+    {
+      "name": "rv32i/I/I-sll-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.393956184387207
+    },
+    {
+      "name": "rv32i/I/I-slli-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.4678256511688232
+    },
+    {
+      "name": "rv32i/I/I-slt-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.2752504348754883
+    },
+    {
+      "name": "rv32i/I/I-slti-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.9693446159362793
+    },
+    {
+      "name": "rv32i/I/I-sltiu-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.9327497482299805
+    },
+    {
+      "name": "rv32i/I/I-sltu-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.3033101558685303
+    },
+    {
+      "name": "rv32i/I/I-sra-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.364757537841797
+    },
+    {
+      "name": "rv32i/I/I-srai-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.5088565349578857
+    },
+    {
+      "name": "rv32i/I/I-srl-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.452322244644165
+    },
+    {
+      "name": "rv32i/I/I-srli-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.4301433563232422
+    },
+    {
+      "name": "rv32i/I/I-sub-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.3061130046844482
+    },
+    {
+      "name": "rv32i/I/I-sw-00",
+      "status": "passed",
+      "sim_time_ns": 113050.0,
+      "real_time_s": 1.4415462017059326
+    },
+    {
+      "name": "rv32i/I/I-xor-00",
+      "status": "passed",
+      "sim_time_ns": 157050.0,
+      "real_time_s": 2.3793249130249023
+    },
+    {
+      "name": "rv32i/I/I-xori-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 2.0614380836486816
+    },
+    {
+      "name": "rv32i/M/M-div-00",
+      "status": "passed",
+      "sim_time_ns": 429050.0,
+      "real_time_s": 3.3770458698272705
+    },
+    {
+      "name": "rv32i/M/M-divu-00",
+      "status": "passed",
+      "sim_time_ns": 429050.0,
+      "real_time_s": 3.5589072704315186
+    },
+    {
+      "name": "rv32i/M/M-mul-00",
+      "status": "passed",
+      "sim_time_ns": 173050.0,
+      "real_time_s": 2.6439006328582764
+    },
+    {
+      "name": "rv32i/M/M-mulh-00",
+      "status": "passed",
+      "sim_time_ns": 181050.0,
+      "real_time_s": 2.684751033782959
+    },
+    {
+      "name": "rv32i/M/M-mulhsu-00",
+      "status": "passed",
+      "sim_time_ns": 185050.0,
+      "real_time_s": 2.763596773147583
+    },
+    {
+      "name": "rv32i/M/M-mulhu-00",
+      "status": "passed",
+      "sim_time_ns": 185050.0,
+      "real_time_s": 2.69212007522583
+    },
+    {
+      "name": "rv32i/M/M-rem-00",
+      "status": "passed",
+      "sim_time_ns": 429050.0,
+      "real_time_s": 3.5231213569641113
+    },
+    {
+      "name": "rv32i/M/M-remu-00",
+      "status": "passed",
+      "sim_time_ns": 429050.0,
+      "real_time_s": 3.530395984649658
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lh-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.0621066093444824
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lhu-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.1017827987670898
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lw-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.1138794422149658
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-sh-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1963155269622803
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-sw-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.227903127670288
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.lw-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.2098023891448975
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.lwsp-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1216626167297363
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.sw-00",
+      "status": "passed",
+      "sim_time_ns": 89050.0,
+      "real_time_s": 1.34328293800354
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.swsp-00",
+      "status": "passed",
+      "sim_time_ns": 93050.0,
+      "real_time_s": 1.2903242111206055
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.add-00",
+      "status": "passed",
+      "sim_time_ns": 137050.0,
+      "real_time_s": 2.148664712905884
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.6192514896392822
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi16sp-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.104773998260498
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi4spn-00",
+      "status": "passed",
+      "sim_time_ns": 121050.0,
+      "real_time_s": 1.848886251449585
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.and-00",
+      "status": "passed",
+      "sim_time_ns": 109050.0,
+      "real_time_s": 1.606355905532837
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.andi-00",
+      "status": "passed",
+      "sim_time_ns": 93050.0,
+      "real_time_s": 1.3688573837280273
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.beqz-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 0.9972038269042969
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.bnez-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 0.9510242938995361
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.j-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.0522727966308594
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jal-00",
+      "status": "passed",
+      "sim_time_ns": 133050.0,
+      "real_time_s": 1.1469135284423828
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jalr-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1573951244354248
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jr-00",
+      "status": "passed",
+      "sim_time_ns": 77050.0,
+      "real_time_s": 1.014284610748291
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.li-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1479671001434326
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lui-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1177070140838623
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lw-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 1.034559965133667
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lwsp-00",
+      "status": "passed",
+      "sim_time_ns": 81050.0,
+      "real_time_s": 1.1461458206176758
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.mv-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.3590278625488281
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.nop-00",
+      "status": "passed",
+      "sim_time_ns": 61050.0,
+      "real_time_s": 0.7972540855407715
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.or-00",
+      "status": "passed",
+      "sim_time_ns": 109050.0,
+      "real_time_s": 1.5944764614105225
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.slli-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.5244355201721191
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.srai-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.4152116775512695
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.srli-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.4377379417419434
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.sub-00",
+      "status": "passed",
+      "sim_time_ns": 109050.0,
+      "real_time_s": 1.6026277542114258
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.sw-00",
+      "status": "passed",
+      "sim_time_ns": 97050.0,
+      "real_time_s": 1.262502908706665
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.swsp-00",
+      "status": "passed",
+      "sim_time_ns": 129050.0,
+      "real_time_s": 1.5900013446807861
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.xor-00",
+      "status": "passed",
+      "sim_time_ns": 109050.0,
+      "real_time_s": 1.5724685192108154
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrc-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.5589139461517334
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrci-00",
+      "status": "passed",
+      "sim_time_ns": 85050.0,
+      "real_time_s": 1.2543456554412842
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrs-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.5500099658966064
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrsi-00",
+      "status": "passed",
+      "sim_time_ns": 85050.0,
+      "real_time_s": 1.23496675491333
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrw-00",
+      "status": "passed",
+      "sim_time_ns": 105050.0,
+      "real_time_s": 1.564070224761963
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrwi-00",
+      "status": "passed",
+      "sim_time_ns": 85050.0,
+      "real_time_s": 1.2638113498687744
+    },
+    {
+      "name": "rv32i/Zifencei/Zifencei-fence.i-00",
+      "status": "passed",
+      "sim_time_ns": 69050.0,
+      "real_time_s": 0.9020931720733643
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mul-00",
+      "status": "passed",
+      "sim_time_ns": 177050.0,
+      "real_time_s": 2.595109224319458
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulh-00",
+      "status": "passed",
+      "sim_time_ns": 185050.0,
+      "real_time_s": 2.668928623199463
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulhsu-00",
+      "status": "passed",
+      "sim_time_ns": 189050.0,
+      "real_time_s": 2.675916910171509
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulhu-00",
+      "status": "passed",
+      "sim_time_ns": 185050.0,
+      "real_time_s": 2.5298969745635986
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.0.1",
+    "results_xml": {
+      "path": "verification/sim_build/archtest/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:d2807b8902cc316bf4e9d1398f6e4c83afbef1575cf9de01f59c8658b3cef60b"
+    },
+    "test_log": {
+      "path": "verification/sim_build/archtest/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:b53453135f2e1e999886127d10ae4ae4089d340769687bb13b950886fabe3cba"
+    },
+    "build_log": {
+      "path": "verification/sim_build/archtest/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:6bef7c901cb62cca80ab55097d8db8cf80efe832ad5a70829ef7607f24c959d0"
+    },
+    "random_seed": 1796928338,
+    "source_defines": [],
+    "env": {
+      "COCOTB_TRUST_INERTIAL_WRITES": "1"
+    },
+    "parameters": {
+      "ISRAM_AW": 17
+    },
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "verification/tests/archtest/soc_top_archtest.sv",
+        "scope": "repo",
+        "sha256": "85f3dfd440696bc2163a5487b038ec76c1d93f17f497808a4ea9461947195229"
+      },
+      {
+        "path": "rtl/common/obi_xbar.sv",
+        "scope": "repo",
+        "sha256": "b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "path": "rtl/common/boot_rom.sv",
+        "scope": "repo",
+        "sha256": "c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "scope": "repo",
+        "sha256": "b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "path": "rtl/common/uart.sv",
+        "scope": "repo",
+        "sha256": "446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "path": "rtl/common/gpio.sv",
+        "scope": "repo",
+        "sha256": "a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "path": "rtl/common/timer.sv",
+        "scope": "repo",
+        "sha256": "894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "path": "rtl/common/soc_fabric.sv",
+        "scope": "repo",
+        "sha256": "a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "path": "rtl/common/rst_sync.sv",
+        "scope": "repo",
+        "sha256": "4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "path": "build/cve2/cve2_top.v",
+        "scope": "repo",
+        "sha256": "f2a58b0721e99f53c5121c0a192e54ea26721bd800f95aed955c196250c7ab81"
+      },
+      {
+        "path": "rtl/common/soc_top.sv",
+        "scope": "repo",
+        "sha256": "64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:b57a1dcf9edbea45fc220edc5d8558781d63f8000f0ceba68d02554c457b34cb"
+    },
+    "request_sha256": "5c1314fa51150d522286b9e3314a45c31d7bf91d6eaa7c93632a391fd2a8f71f"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "commit": "1e776c552000e9d5551423b52c442d4df38c5e99",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (pinned; this simulation record reads no PDK view)",
+  "tool_versions": {
+    "iverilog": "13.0",
+    "cocotb": "2.0.1",
+    "sv2v": "v0.0.13",
+    "klt": "0.10.0",
+    "sail": "0.16",
+    "riscv64-unknown-elf-gcc": "16.1.0",
+    "ruby": "3.4.11",
+    "udb": "0.1.17",
+    "udb-gen": "0.1.16",
+    "udb_helpers": "0.1.4",
+    "idlc": "0.1.8",
+    "uv": "0.13.9",
+    "jq": "1.7",
+    "patch": "2.7.6",
+    "act4_python": "3.14.10"
+  },
+  "command": "scripts/setup-env.sh --check-act4 && make -C verification archtest ARCHTEST_REPORT=report.json && make -C verification archtest-negative",
+  "started": "20261210T184147Z",
+  "riscv_arch_test": {
+    "commit": "9929db1c3a84f90f808f39f21678d9cd98776147",
+    "manifest": "reuse.lock.d/riscv-arch-test-9929db1c.json",
+    "manifest_sha256": "46a0e9f98867d49bb04865e32ca309b209100de12cf476f3d17191db0e30f4de",
+    "files": 4610,
+    "symlinks": 108
+  },
+  "generator_patch": {
+    "file": "scripts/patches/act4-9929db1c-mtime.patch",
+    "sha256": "66631ae35ab526aeb4f3d8fd562561c52340852593195b29e4625644ef5273a4",
+    "applied_to": "build/archtest/source (a copy of the fetched tree build/archtest/upstream)",
+    "generator": "generators/testgen/src/testgen/priv/extensions/Sm.py",
+    "generator_sha256": {
+      "fetched": "dde20761c632b99e760405c77c18ff26d0e8a45fdcfde37b2ec39b189027a6a7",
+      "build_copy": "6208d6208f590bb62459e62cd1bf5c98e2b228db968ced07321ed94850974400"
+    }
+  },
+  "converted_core": {
+    "file": "build/cve2/cve2_top.v",
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928",
+    "sha256": "f2a58b0721e99f53c5121c0a192e54ea26721bd800f95aed955c196250c7ab81"
+  },
+  "stamped_from": {
+    "repo": "2AMLogic/sky130-riscv-soc",
+    "archtest_files": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+    "rtl": "e0a4e189e3d26ce9c7d640c071e139653820e2ab"
+  },
+  "configuration": {
+    "ISRAM_AW": 17,
+    "ISRAM_1RW": 0,
+    "DSRAM_AW": 11,
+    "TEST_BASE": "0x10004000",
+    "sram_model": "verification/models/soc_sram_i_behavioural.sv"
+  },
+  "results": {
+    "suite": {
+      "test_count": 132,
+      "passed": 132,
+      "failed": 0,
+      "skipped": 0,
+      "klt_exit": 0,
+      "sim_time_ns": 26210579,
+      "wall_s": 349.5
+    },
+    "negative_control": {
+      "failed": 1,
+      "skipped": 131,
+      "make_exit": 0
+    }
+  },
+  "inputs": {
+    "request_sha256": "5c1314fa51150d522286b9e3314a45c31d7bf91d6eaa7c93632a391fd2a8f71f",
+    "rtl_sources_content_hash": "sha256:b57a1dcf9edbea45fc220edc5d8558781d63f8000f0ceba68d02554c457b34cb",
+    "klt_report_hashes": {
+      "results_xml": "sha256:d2807b8902cc316bf4e9d1398f6e4c83afbef1575cf9de01f59c8658b3cef60b",
+      "test_log": "sha256:b53453135f2e1e999886127d10ae4ae4089d340769687bb13b950886fabe3cba",
+      "build_log": "sha256:6bef7c901cb62cca80ab55097d8db8cf80efe832ad5a70829ef7607f24c959d0"
+    }
+  },
+  "files": {
+    "archtest-negative.json": "03e867cfe284d6fc1363fd112edd1e64b77b914ed7848c78aab704a44c935920",
+    "build_icarus.log.txt": "3884257e9a7827c4c1cae9b0c1e19961224bd3b723f28db9b99967e6ec068400",
+    "control-broken-dut.build_icarus.log.txt": "533909e7f7bbedd4a98027a026f7f3ca87b92b29d96ce5598f890c8ba699238a",
+    "control-broken-dut.diff.txt": "ec0060193ef2efcdbf0b3bc7e31ee0e7489b1e592cdb11b38a8232612f511b9d",
+    "control-broken-dut.json": "0999060206f4ce66144c9c10ef4eda492571a1e818b320c83afd1889c2981df7",
+    "control-broken-dut.request.json": "ee64b67390305737dcd5f59fba1ec8011286c17aae1fdc474b5e25bcf5e398dd",
+    "control-broken-dut.test_icarus.log.txt": "5a4ea8a28b05b6a63b72f84b418ea6ba9f9c88e72a55f87f6a00bd5cfdcae52c",
+    "control-corrupted-image.log.txt": "ea354823380d7c06fd49d4211fe1525bab6eb32d1ff7a93b7d2fa519b396623f",
+    "control-landing-commit-report.json": "670526997d67e6c4e61ee0a46786017f6cc91f80d532bb3f5fb8569b18c55886",
+    "control-missing-core.log.txt": "95a75d76693a56eaec2e3f4d5a3c72ec3dd52be8a9b945893ecb8116448f71b9",
+    "make.log.txt": "3aadf752dde64e7bbb64781095c3d133262ab7d7e25b9ea2ca4c2e0e5ba742f6",
+    "manifest.json": "c4dfd873461ca2799952f7c193cadacf0bb9e62e1012621ed94ee2648159c15d",
+    "negative-make.log.txt": "d89f33dc97c02fb70f69fd5f6ea269eefe13c7d596cc09aef09abb2bdf911a39",
+    "negative-results_icarus.xml": "7c53e4c95e86febc9139bd1eeb0d32ca41cc705e59d04f19ee1e1126448dd140",
+    "negative-test_icarus.log.txt": "01fab8847873475c3799062c4f51eaddc0ee061cf2c1d0f6261b424570f40d70",
+    "report.json": "0b14c62c04cf6576228d103a6acf5cd15382ccfefb9506d416fb678ae5d6d025",
+    "request.json": "b324f6caf4884c4abfdda1f6c2c24c572111cb0b7477404edf460d8192a0cf34",
+    "results_icarus.xml": "4dd341b896d89388970ca4caf2f14af3b4caf2e3032659d805da8f0e08d80195",
+    "setup-env-check.log.txt": "67b77fefef9c478b3e952e67657925c2ce6ed022f90562454434e697f1e3a064",
+    "test_icarus.log.txt": "0391e66d10f2d18dbabea6827807512ec354a4cd1b3600370a025f628e1289ef"
+  }
+}

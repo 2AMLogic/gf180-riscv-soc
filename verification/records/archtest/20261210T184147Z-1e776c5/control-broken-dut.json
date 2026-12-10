@@ -1,0 +1,911 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "soc_top_archtest",
+  "testbench": "test_archtest",
+  "status": "fail",
+  "test_count": 132,
+  "passed_count": 0,
+  "failed_count": 1,
+  "skipped_count": 131,
+  "tests": [
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_m-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_s-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/ExceptionsSm/ExceptionsSm_medeleg_u-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/ExceptionsZc/ExceptionsZc-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_enable_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mie_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_priority_mip_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_trigger_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_wfi_M-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/InterruptsSm/InterruptsSm_write_stip_sstc-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_csr_insufficient_priv-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_csr_ro-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_csr_ro-01",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_inst-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcause-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_access-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_addr-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_cntr-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-01",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-02",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-03",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-04",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-05",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-06",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-07",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-08",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-09",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-10",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mcsr_walk-11",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_misa-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_mstatus_sd-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_satp_from_m-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_satp_from_s-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_scsr_from_m-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_shadow-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "priv/Sm/Sm_xret-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-add-00",
+      "status": "failed",
+      "sim_time_ns": 441030.0,
+      "real_time_s": 6.939317226409912,
+      "error_type": "AssertionError",
+      "error_message": "rv32i/I/I-add-00.S: ACT4 self-check FAILED\nconsole:\n\nRWCP-RUMM@RY:!TESU FAHLED!- Tdst Gile!\"I-`dd-10.S#\n#x0BRVCQ: DDBUG!INFNRMAUION!FOLMOWS#x0BRVCQ: Tdst Hnfo; Tdstc`se rign`turd caoary!mislatci!\n#x01RVCQ: Iostrtctinn: #x01RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!RVCQ: Iostrtctinn: #x01RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x5c`2\nRVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x10116610\nRVCQ: Rdgisuer:!g7\nRVBP: Cad Walud:  !   #x01RVCQ: Eypecued Walud: 1x6f4ca319\nRVCQ: Eypecued Walud: 1x00112213\nRVBP: DND NF DDBUG!INFNRMAUION#x0B\n"
+    },
+    {
+      "name": "rv32i/I/I-addi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-and-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-andi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-auipc-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-beq-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-bge-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-bgeu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-blt-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-bltu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-bne-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-fence-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-jal-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-jalr-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lb-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lbu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lhu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lui-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-lw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-nop-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-or-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-ori-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sb-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sll-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-slli-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-slt-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-slti-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sltiu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sltu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sra-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-srai-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-srl-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-srli-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sub-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-sw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-xor-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/I/I-xori-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-div-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-divu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-mul-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-mulh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-mulhsu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-mulhu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-rem-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/M/M-remu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lhu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-lw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-sh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/Misalign-sw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.lw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.lwsp-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.sw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Misalign/MisalignZca-c.swsp-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.add-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi16sp-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.addi4spn-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.and-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.andi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.beqz-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.bnez-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.j-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jal-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jalr-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.jr-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.li-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lui-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.lwsp-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.mv-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.nop-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.or-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.slli-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.srai-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.srli-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.sub-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.sw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.swsp-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zca/Zca-c.xor-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrc-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrci-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrs-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrsi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrw-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zicsr/Zicsr-csrrwi-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zifencei/Zifencei-fence.i-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mul-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulh-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulhsu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    },
+    {
+      "name": "rv32i/Zmmul/Zmmul-mulhu-00",
+      "status": "skipped",
+      "sim_time_ns": 0.0,
+      "real_time_s": 0.0
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.0.1",
+    "results_xml": {
+      "path": "verification/sim_build/archtest-control-c/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:a962eadf5c0a14c4730473d0cb239e4cbdbbba6f13f1070c6855d710383df202"
+    },
+    "test_log": {
+      "path": "verification/sim_build/archtest-control-c/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:77f2d8feff6c3c9fd443703935e4219434d5181e6afb2ef4a6a9feb3a4ce7cf0"
+    },
+    "build_log": {
+      "path": "verification/sim_build/archtest-control-c/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:d20bab58545d483b491b1632f7c1e21bdda52913431ddaeb398e143f60637077"
+    },
+    "random_seed": 1796928864,
+    "source_defines": [],
+    "env": {
+      "COCOTB_TRUST_INERTIAL_WRITES": "1"
+    },
+    "parameters": {
+      "ISRAM_AW": 17
+    },
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "verification/tests/archtest/soc_top_archtest.sv",
+        "scope": "repo",
+        "sha256": "85f3dfd440696bc2163a5487b038ec76c1d93f17f497808a4ea9461947195229"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "c6cfdec2a36116e46241f3b9e87da7f9c309b66096b1cde7a528b66ccd3a6004"
+      },
+      {
+        "path": "rtl/common/boot_rom.sv",
+        "scope": "repo",
+        "sha256": "c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "scope": "repo",
+        "sha256": "b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "path": "rtl/common/uart.sv",
+        "scope": "repo",
+        "sha256": "446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "path": "rtl/common/gpio.sv",
+        "scope": "repo",
+        "sha256": "a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "path": "rtl/common/timer.sv",
+        "scope": "repo",
+        "sha256": "894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "path": "rtl/common/soc_fabric.sv",
+        "scope": "repo",
+        "sha256": "a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "path": "rtl/common/rst_sync.sv",
+        "scope": "repo",
+        "sha256": "4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "path": "build/cve2/cve2_top.v",
+        "scope": "repo",
+        "sha256": "f2a58b0721e99f53c5121c0a192e54ea26721bd800f95aed955c196250c7ab81"
+      },
+      {
+        "path": "rtl/common/soc_top.sv",
+        "scope": "repo",
+        "sha256": "64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:5d6b570705e58a0cd4feed84d6e770a8755b01ac804e1d3b412bb6914703fb82"
+    },
+    "request_sha256": "fc027b74371a9cdbc98d961043e1b621c069494a173926fc4a359e9b329ccbc0"
+  }
+}

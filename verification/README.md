@@ -182,7 +182,9 @@ What runs, and what it does not:
   ([`../docs/environment.md`](../docs/environment.md)). `scripts/setup-env.sh
   --check-act4` names what is missing. The suite is `local_only` in the item 9
   inventory; what CI runs of it is toolchain-free (`scripts/check.sh
-  harness`).
+  harness`). To attest item 9 where the toolchain is, note that under `klt
+  signoff --attest` a bare `klt` resolves to the attesting `klt`
+  ([`../README.md`](../README.md), Reproduce).
 
 One full run takes about ten minutes on a dispatch worker: four to build, six
 to simulate.

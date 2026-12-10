@@ -102,10 +102,10 @@ and the committed verdict of record is
 [`manifests/gf180-riscv-soc.signoff.json`](manifests/gf180-riscv-soc.signoff.json);
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
-grades 11 T1 items: items 9 (testbenches shipped) and 10 (repo hygiene) `met`,
-item 6 (statistical claims carry Monte Carlo evidence) `not_applicable`, and
-the remaining 8 `unmet`; the tier is `null`. To regenerate the record (exit 3
-is expected while items are unmet):
+grades 11 T1 items: items 1 (design sources), 9 (testbenches shipped) and 10
+(repo hygiene) `met`, item 6 (statistical claims carry Monte Carlo evidence)
+`not_applicable`, and the remaining 7 `unmet`; the tier is `null`. To
+regenerate the record (exit 3 is expected while items are unmet):
 
 ```
 uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff \
@@ -180,17 +180,19 @@ $KLT signoff --attest 10 --check manifests/item10.attest.json \
   --inventory manifests/item10-inventory.json
 ```
 
-Item 9 is attested the same way. Its cold starts are the suite targets
-themselves, so run it with the pinned cocotb venv, `iverilog`, the converted
-CVE2 core and the macro model in place. `klt signoff --attest` takes its own
-environment off the `PATH` of the cold starts it runs, so the attesting `klt`
-and the `klt` the architecture tests run through are two installs of the same
-pinned version: the venv above holds the second, with cocotb beside it. The
+Item 9 is attested the same way, with two differences. Its cold starts are the
+suite targets themselves, so run it with the pinned cocotb venv, `iverilog`,
+the converted CVE2 core and the macro model in place. And under `--attest` a
+bare `klt` inside a cold start resolves to the attesting `klt` itself, so that
+one has to import the pinned cocotb as well, because the architecture tests
+run through it. The cocotb suites still find `cocotb-config` in the venv:
+`klt` takes its own environment off the `PATH` it hands the cold starts. The
 two architecture-test cold starts also need the ACT4 toolchain; on a host
 without it, add `--skip-local-only`, and the `local_only` commands are not run
 and keep the outcome recorded in the committed envelope.
 
 ```
+KLT="uvx --python 3.12 --from klayout-tools==$(cat .github/klt-version) --with cocotb==2.0.1 klt"
 $KLT signoff --attest 9 --inventory manifests/item9-inventory.json \
   -o manifests/item9.attest.json
 $KLT signoff --attest 9 --check manifests/item9.attest.json \

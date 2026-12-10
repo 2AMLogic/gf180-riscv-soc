@@ -1,0 +1,1069 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796928338
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_archtest.priv/ExceptionsSm/ExceptionsSm-00 (1/132)
+153030.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "ExceptionsSm-00.S"
+                                                        
+153030.00ns INFO     cocotb.soc_top_archtest            priv/ExceptionsSm/ExceptionsSm-00.S: ACT4 self-check passed after 7648 clocks
+153030.00ns INFO     cocotb.regression                  test_archtest.priv/ExceptionsSm/ExceptionsSm-00 passed
+153030.00ns INFO     cocotb.regression                  running test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_m-00 (2/132)
+222080.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "ExceptionsSm_medeleg_m-00.S"
+                                                        
+222080.00ns INFO     cocotb.soc_top_archtest            priv/ExceptionsSm/ExceptionsSm_medeleg_m-00.S: ACT4 self-check passed after 3448 clocks
+222080.00ns INFO     cocotb.regression                  test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_m-00 passed
+222080.00ns INFO     cocotb.regression                  running test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_s-00 (3/132)
+291130.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "ExceptionsSm_medeleg_s-00.S"
+                                                        
+291130.00ns INFO     cocotb.soc_top_archtest            priv/ExceptionsSm/ExceptionsSm_medeleg_s-00.S: ACT4 self-check passed after 3448 clocks
+291130.00ns INFO     cocotb.regression                  test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_s-00 passed
+291130.00ns INFO     cocotb.regression                  running test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_u-00 (4/132)
+360180.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "ExceptionsSm_medeleg_u-00.S"
+                                                        
+360180.00ns INFO     cocotb.soc_top_archtest            priv/ExceptionsSm/ExceptionsSm_medeleg_u-00.S: ACT4 self-check passed after 3448 clocks
+360180.00ns INFO     cocotb.regression                  test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_u-00 passed
+360180.00ns INFO     cocotb.regression                  running test_archtest.priv/ExceptionsZc/ExceptionsZc-00 (5/132)
+465230.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "ExceptionsZc-00.S"
+                                                        
+465230.00ns INFO     cocotb.soc_top_archtest            priv/ExceptionsZc/ExceptionsZc-00.S: ACT4 self-check passed after 5248 clocks
+465230.00ns INFO     cocotb.regression                  test_archtest.priv/ExceptionsZc/ExceptionsZc-00 passed
+465230.00ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_enable_M-00 (6/132)
+542280.01ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_enable_M-00.S"
+                                                        
+542280.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_enable_M-00.S: ACT4 self-check passed after 3848 clocks
+542280.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_enable_M-00 passed
+542280.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00 (7/132)
+619330.01ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_priority_mideleg_M-00.S"
+                                                        
+619330.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00.S: ACT4 self-check passed after 3848 clocks
+619330.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00 passed
+619330.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_priority_mie_M-00 (8/132)
+692380.01ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_priority_mie_M-00.S"
+                                                        
+692380.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_priority_mie_M-00.S: ACT4 self-check passed after 3648 clocks
+692380.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_priority_mie_M-00 passed
+692380.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_priority_mip_M-00 (9/132)
+765430.01ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_priority_mip_M-00.S"
+                                                        
+765430.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_priority_mip_M-00.S: ACT4 self-check passed after 3648 clocks
+765430.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_priority_mip_M-00 passed
+765430.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_trigger_M-00 (10/132)
+854480.01ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_trigger_M-00.S"
+                                                        
+854480.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_trigger_M-00.S: ACT4 self-check passed after 4448 clocks
+854480.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_trigger_M-00 passed
+854480.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_wfi_M-00 (11/132)
+1739530.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_wfi_M-00.S"
+                                                         
+1739530.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_wfi_M-00.S: ACT4 self-check passed after 44248 clocks
+1739530.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_wfi_M-00 passed
+1739530.01ns INFO     cocotb.regression                  running test_archtest.priv/InterruptsSm/InterruptsSm_write_stip_sstc-00 (12/132)
+1812580.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "InterruptsSm_write_stip_sstc-00.S"
+                                                         
+1812580.01ns INFO     cocotb.soc_top_archtest            priv/InterruptsSm/InterruptsSm_write_stip_sstc-00.S: ACT4 self-check passed after 3648 clocks
+1812580.01ns INFO     cocotb.regression                  test_archtest.priv/InterruptsSm/InterruptsSm_write_stip_sstc-00 passed
+1812580.01ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_csr_insufficient_priv-00 (13/132)
+1957630.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_csr_insufficient_priv-00.S"
+                                                         
+1957630.01ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_csr_insufficient_priv-00.S: ACT4 self-check passed after 7248 clocks
+1957630.01ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_csr_insufficient_priv-00 passed
+1957630.01ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_csr_ro-00 (14/132)
+4402680.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_csr_ro-00.S"
+                                                         
+4402680.01ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_csr_ro-00.S: ACT4 self-check passed after 122248 clocks
+4402680.01ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_csr_ro-00 passed
+4402680.01ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_csr_ro-01 (15/132)
+6847730.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_csr_ro-01.S"
+                                                         
+6847730.01ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_csr_ro-01.S: ACT4 self-check passed after 122248 clocks
+6847730.01ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_csr_ro-01 passed
+6847730.01ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_inst-00 (16/132)
+6908780.01ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_inst-00.S"
+                                                         
+6908780.01ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_inst-00.S: ACT4 self-check passed after 3048 clocks
+6908780.01ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_inst-00 passed
+6908780.01ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcause-00 (17/132)
+6969830.02ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcause-00.S"
+                                                         
+6969830.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcause-00.S: ACT4 self-check passed after 3048 clocks
+6969830.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcause-00 passed
+6969830.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_access-00 (18/132)
+7406880.02ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_access-00.S"
+                                                         
+7406880.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_access-00.S: ACT4 self-check passed after 21848 clocks
+7406880.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_access-00 passed
+7406880.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_addr-00 (19/132)
+7475930.02ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_addr-00.S"
+                                                         
+7475930.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_addr-00.S: ACT4 self-check passed after 3448 clocks
+7475930.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_addr-00 passed
+7475930.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_cntr-00 (20/132)
+7600980.02ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_cntr-00.S"
+                                                         
+7600980.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_cntr-00.S: ACT4 self-check passed after 6248 clocks
+7600980.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_cntr-00 passed
+7600980.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-00 (21/132)
+9450030.02ns INFO     cocotb.soc_top_archtest            console:
+                                                         
+                                                         RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-00.S"
+                                                         
+9450030.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-00.S: ACT4 self-check passed after 92448 clocks
+9450030.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-00 passed
+9450030.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-01 (22/132)
+10439080.02ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-01.S"
+                                                          
+10439080.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-01.S: ACT4 self-check passed after 49448 clocks
+10439080.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-01 passed
+10439080.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-02 (23/132)
+10556130.02ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-02.S"
+                                                          
+10556130.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-02.S: ACT4 self-check passed after 5848 clocks
+10556130.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-02 passed
+10556130.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-03 (24/132)
+10673180.02ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-03.S"
+                                                          
+10673180.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-03.S: ACT4 self-check passed after 5848 clocks
+10673180.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-03 passed
+10673180.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-04 (25/132)
+10790230.02ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-04.S"
+                                                          
+10790230.02ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-04.S: ACT4 self-check passed after 5848 clocks
+10790230.02ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-04 passed
+10790230.02ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-05 (26/132)
+10907280.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-05.S"
+                                                          
+10907280.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-05.S: ACT4 self-check passed after 5848 clocks
+10907280.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-05 passed
+10907280.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-06 (27/132)
+11024330.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-06.S"
+                                                          
+11024330.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-06.S: ACT4 self-check passed after 5848 clocks
+11024330.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-06 passed
+11024330.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-07 (28/132)
+11141380.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-07.S"
+                                                          
+11141380.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-07.S: ACT4 self-check passed after 5848 clocks
+11141380.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-07 passed
+11141380.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-08 (29/132)
+11258430.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-08.S"
+                                                          
+11258430.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-08.S: ACT4 self-check passed after 5848 clocks
+11258430.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-08 passed
+11258430.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-09 (30/132)
+11347480.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-09.S"
+                                                          
+11347480.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-09.S: ACT4 self-check passed after 4448 clocks
+11347480.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-09 passed
+11347480.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-10 (31/132)
+12316530.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-10.S"
+                                                          
+12316530.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-10.S: ACT4 self-check passed after 48448 clocks
+12316530.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-10 passed
+12316530.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mcsr_walk-11 (32/132)
+13277580.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mcsr_walk-11.S"
+                                                          
+13277580.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mcsr_walk-11.S: ACT4 self-check passed after 48048 clocks
+13277580.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mcsr_walk-11 passed
+13277580.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_misa-00 (33/132)
+13338630.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_misa-00.S"
+                                                          
+13338630.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_misa-00.S: ACT4 self-check passed after 3048 clocks
+13338630.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_misa-00 passed
+13338630.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_mstatus_sd-00 (34/132)
+13435680.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_mstatus_sd-00.S"
+                                                          
+13435680.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_mstatus_sd-00.S: ACT4 self-check passed after 4848 clocks
+13435680.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_mstatus_sd-00 passed
+13435680.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_satp_from_m-00 (35/132)
+13496730.03ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_satp_from_m-00.S"
+                                                          
+13496730.03ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_satp_from_m-00.S: ACT4 self-check passed after 3048 clocks
+13496730.03ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_satp_from_m-00 passed
+13496730.03ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_satp_from_s-00 (36/132)
+13557780.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_satp_from_s-00.S"
+                                                          
+13557780.04ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_satp_from_s-00.S: ACT4 self-check passed after 3048 clocks
+13557780.04ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_satp_from_s-00 passed
+13557780.04ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_scsr_from_m-00 (37/132)
+13618830.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_scsr_from_m-00.S"
+                                                          
+13618830.04ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_scsr_from_m-00.S: ACT4 self-check passed after 3048 clocks
+13618830.04ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_scsr_from_m-00 passed
+13618830.04ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_shadow-00 (38/132)
+13675880.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_shadow-00.S"
+                                                          
+13675880.04ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_shadow-00.S: ACT4 self-check passed after 2848 clocks
+13675880.04ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_shadow-00 passed
+13675880.04ns INFO     cocotb.regression                  running test_archtest.priv/Sm/Sm_xret-00 (39/132)
+13968930.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Sm_xret-00.S"
+                                                          
+13968930.04ns INFO     cocotb.soc_top_archtest            priv/Sm/Sm_xret-00.S: ACT4 self-check passed after 14648 clocks
+13968930.04ns INFO     cocotb.regression                  test_archtest.priv/Sm/Sm_xret-00 passed
+13968930.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-add-00 (40/132)
+14125980.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-add-00.S"
+                                                          
+14125980.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-add-00.S: ACT4 self-check passed after 7848 clocks
+14125980.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-add-00 passed
+14125980.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-addi-00 (41/132)
+14255030.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-addi-00.S"
+                                                          
+14255030.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-addi-00.S: ACT4 self-check passed after 6448 clocks
+14255030.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-addi-00 passed
+14255030.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-and-00 (42/132)
+14412080.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-and-00.S"
+                                                          
+14412080.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-and-00.S: ACT4 self-check passed after 7848 clocks
+14412080.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-and-00 passed
+14412080.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-andi-00 (43/132)
+14541130.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-andi-00.S"
+                                                          
+14541130.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-andi-00.S: ACT4 self-check passed after 6448 clocks
+14541130.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-andi-00 passed
+14541130.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-auipc-00 (44/132)
+14606180.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-auipc-00.S"
+                                                          
+14606180.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-auipc-00.S: ACT4 self-check passed after 3248 clocks
+14606180.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-auipc-00 passed
+14606180.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-beq-00 (45/132)
+14767230.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-beq-00.S"
+                                                          
+14767230.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-beq-00.S: ACT4 self-check passed after 8048 clocks
+14767230.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-beq-00 passed
+14767230.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-bge-00 (46/132)
+14936280.04ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-bge-00.S"
+                                                          
+14936280.04ns INFO     cocotb.soc_top_archtest            rv32i/I/I-bge-00.S: ACT4 self-check passed after 8448 clocks
+14936280.04ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-bge-00 passed
+14936280.04ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-bgeu-00 (47/132)
+15105330.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-bgeu-00.S"
+                                                          
+15105330.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-bgeu-00.S: ACT4 self-check passed after 8448 clocks
+15105330.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-bgeu-00 passed
+15105330.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-blt-00 (48/132)
+15270380.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-blt-00.S"
+                                                          
+15270380.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-blt-00.S: ACT4 self-check passed after 8248 clocks
+15270380.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-blt-00 passed
+15270380.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-bltu-00 (49/132)
+15439430.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-bltu-00.S"
+                                                          
+15439430.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-bltu-00.S: ACT4 self-check passed after 8448 clocks
+15439430.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-bltu-00 passed
+15439430.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-bne-00 (50/132)
+15612480.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-bne-00.S"
+                                                          
+15612480.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-bne-00.S: ACT4 self-check passed after 8648 clocks
+15612480.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-bne-00 passed
+15612480.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-fence-00 (51/132)
+15673530.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-fence-00.S"
+                                                          
+15673530.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-fence-00.S: ACT4 self-check passed after 3048 clocks
+15673530.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-fence-00 passed
+15673530.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-jal-00 (52/132)
+16058580.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-jal-00.S"
+                                                          
+16058580.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-jal-00.S: ACT4 self-check passed after 19248 clocks
+16058580.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-jal-00 passed
+16058580.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-jalr-00 (53/132)
+16191630.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-jalr-00.S"
+                                                          
+16191630.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-jalr-00.S: ACT4 self-check passed after 6648 clocks
+16191630.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-jalr-00 passed
+16191630.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lb-00 (54/132)
+16276680.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lb-00.S"
+                                                          
+16276680.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lb-00.S: ACT4 self-check passed after 4248 clocks
+16276680.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lb-00 passed
+16276680.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lbu-00 (55/132)
+16361730.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lbu-00.S"
+                                                          
+16361730.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lbu-00.S: ACT4 self-check passed after 4248 clocks
+16361730.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lbu-00 passed
+16361730.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lh-00 (56/132)
+16442780.05ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lh-00.S"
+                                                          
+16442780.05ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lh-00.S: ACT4 self-check passed after 4048 clocks
+16442780.05ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lh-00 passed
+16442780.05ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lhu-00 (57/132)
+16523830.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lhu-00.S"
+                                                          
+16523830.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lhu-00.S: ACT4 self-check passed after 4048 clocks
+16523830.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lhu-00 passed
+16523830.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lui-00 (58/132)
+16588880.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lui-00.S"
+                                                          
+16588880.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lui-00.S: ACT4 self-check passed after 3248 clocks
+16588880.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lui-00 passed
+16588880.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-lw-00 (59/132)
+16669930.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-lw-00.S"
+                                                          
+16669930.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-lw-00.S: ACT4 self-check passed after 4048 clocks
+16669930.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-lw-00 passed
+16669930.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-nop-00 (60/132)
+16726980.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-nop-00.S"
+                                                          
+16726980.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-nop-00.S: ACT4 self-check passed after 2848 clocks
+16726980.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-nop-00 passed
+16726980.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-or-00 (61/132)
+16884030.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-or-00.S"
+                                                          
+16884030.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-or-00.S: ACT4 self-check passed after 7848 clocks
+16884030.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-or-00 passed
+16884030.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-ori-00 (62/132)
+17013080.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-ori-00.S"
+                                                          
+17013080.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-ori-00.S: ACT4 self-check passed after 6448 clocks
+17013080.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-ori-00 passed
+17013080.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sb-00 (63/132)
+17130130.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sb-00.S"
+                                                          
+17130130.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sb-00.S: ACT4 self-check passed after 5848 clocks
+17130130.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sb-00 passed
+17130130.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sh-00 (64/132)
+17243180.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sh-00.S"
+                                                          
+17243180.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sh-00.S: ACT4 self-check passed after 5648 clocks
+17243180.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sh-00 passed
+17243180.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sll-00 (65/132)
+17400230.06ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sll-00.S"
+                                                          
+17400230.06ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sll-00.S: ACT4 self-check passed after 7848 clocks
+17400230.06ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sll-00 passed
+17400230.06ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-slli-00 (66/132)
+17497280.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-slli-00.S"
+                                                          
+17497280.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-slli-00.S: ACT4 self-check passed after 4848 clocks
+17497280.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-slli-00 passed
+17497280.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-slt-00 (67/132)
+17654330.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-slt-00.S"
+                                                          
+17654330.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-slt-00.S: ACT4 self-check passed after 7848 clocks
+17654330.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-slt-00 passed
+17654330.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-slti-00 (68/132)
+17783380.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-slti-00.S"
+                                                          
+17783380.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-slti-00.S: ACT4 self-check passed after 6448 clocks
+17783380.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-slti-00 passed
+17783380.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sltiu-00 (69/132)
+17912430.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sltiu-00.S"
+                                                          
+17912430.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sltiu-00.S: ACT4 self-check passed after 6448 clocks
+17912430.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sltiu-00 passed
+17912430.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sltu-00 (70/132)
+18069480.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sltu-00.S"
+                                                          
+18069480.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sltu-00.S: ACT4 self-check passed after 7848 clocks
+18069480.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sltu-00 passed
+18069480.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sra-00 (71/132)
+18226530.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sra-00.S"
+                                                          
+18226530.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sra-00.S: ACT4 self-check passed after 7848 clocks
+18226530.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sra-00 passed
+18226530.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-srai-00 (72/132)
+18323580.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-srai-00.S"
+                                                          
+18323580.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-srai-00.S: ACT4 self-check passed after 4848 clocks
+18323580.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-srai-00 passed
+18323580.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-srl-00 (73/132)
+18480630.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-srl-00.S"
+                                                          
+18480630.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-srl-00.S: ACT4 self-check passed after 7848 clocks
+18480630.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-srl-00 passed
+18480630.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-srli-00 (74/132)
+18577680.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-srli-00.S"
+                                                          
+18577680.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-srli-00.S: ACT4 self-check passed after 4848 clocks
+18577680.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-srli-00 passed
+18577680.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sub-00 (75/132)
+18734730.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sub-00.S"
+                                                          
+18734730.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sub-00.S: ACT4 self-check passed after 7848 clocks
+18734730.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sub-00 passed
+18734730.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-sw-00 (76/132)
+18847780.07ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-sw-00.S"
+                                                          
+18847780.07ns INFO     cocotb.soc_top_archtest            rv32i/I/I-sw-00.S: ACT4 self-check passed after 5648 clocks
+18847780.07ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-sw-00 passed
+18847780.07ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-xor-00 (77/132)
+19004830.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-xor-00.S"
+                                                          
+19004830.08ns INFO     cocotb.soc_top_archtest            rv32i/I/I-xor-00.S: ACT4 self-check passed after 7848 clocks
+19004830.08ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-xor-00 passed
+19004830.08ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-xori-00 (78/132)
+19133880.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "I-xori-00.S"
+                                                          
+19133880.08ns INFO     cocotb.soc_top_archtest            rv32i/I/I-xori-00.S: ACT4 self-check passed after 6448 clocks
+19133880.08ns INFO     cocotb.regression                  test_archtest.rv32i/I/I-xori-00 passed
+19133880.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-div-00 (79/132)
+19562930.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-div-00.S"
+                                                          
+19562930.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-div-00.S: ACT4 self-check passed after 21448 clocks
+19562930.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-div-00 passed
+19562930.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-divu-00 (80/132)
+19991980.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-divu-00.S"
+                                                          
+19991980.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-divu-00.S: ACT4 self-check passed after 21448 clocks
+19991980.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-divu-00 passed
+19991980.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-mul-00 (81/132)
+20165030.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-mul-00.S"
+                                                          
+20165030.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-mul-00.S: ACT4 self-check passed after 8648 clocks
+20165030.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-mul-00 passed
+20165030.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-mulh-00 (82/132)
+20346080.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-mulh-00.S"
+                                                          
+20346080.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-mulh-00.S: ACT4 self-check passed after 9048 clocks
+20346080.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-mulh-00 passed
+20346080.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-mulhsu-00 (83/132)
+20531130.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-mulhsu-00.S"
+                                                          
+20531130.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-mulhsu-00.S: ACT4 self-check passed after 9248 clocks
+20531130.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-mulhsu-00 passed
+20531130.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-mulhu-00 (84/132)
+20716180.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-mulhu-00.S"
+                                                          
+20716180.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-mulhu-00.S: ACT4 self-check passed after 9248 clocks
+20716180.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-mulhu-00 passed
+20716180.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-rem-00 (85/132)
+21145230.08ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-rem-00.S"
+                                                          
+21145230.08ns INFO     cocotb.soc_top_archtest            rv32i/M/M-rem-00.S: ACT4 self-check passed after 21448 clocks
+21145230.08ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-rem-00 passed
+21145230.08ns INFO     cocotb.regression                  running test_archtest.rv32i/M/M-remu-00 (86/132)
+21574280.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "M-remu-00.S"
+                                                          
+21574280.09ns INFO     cocotb.soc_top_archtest            rv32i/M/M-remu-00.S: ACT4 self-check passed after 21448 clocks
+21574280.09ns INFO     cocotb.regression                  test_archtest.rv32i/M/M-remu-00 passed
+21574280.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/Misalign-lh-00 (87/132)
+21651330.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Misalign-lh-00.S"
+                                                          
+21651330.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/Misalign-lh-00.S: ACT4 self-check passed after 3848 clocks
+21651330.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/Misalign-lh-00 passed
+21651330.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/Misalign-lhu-00 (88/132)
+21728380.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Misalign-lhu-00.S"
+                                                          
+21728380.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/Misalign-lhu-00.S: ACT4 self-check passed after 3848 clocks
+21728380.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/Misalign-lhu-00 passed
+21728380.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/Misalign-lw-00 (89/132)
+21805430.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Misalign-lw-00.S"
+                                                          
+21805430.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/Misalign-lw-00.S: ACT4 self-check passed after 3848 clocks
+21805430.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/Misalign-lw-00 passed
+21805430.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/Misalign-sh-00 (90/132)
+21886480.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Misalign-sh-00.S"
+                                                          
+21886480.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/Misalign-sh-00.S: ACT4 self-check passed after 4048 clocks
+21886480.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/Misalign-sh-00 passed
+21886480.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/Misalign-sw-00 (91/132)
+21967530.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Misalign-sw-00.S"
+                                                          
+21967530.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/Misalign-sw-00.S: ACT4 self-check passed after 4048 clocks
+21967530.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/Misalign-sw-00 passed
+21967530.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/MisalignZca-c.lw-00 (92/132)
+22048580.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "MisalignZca-c.lw-00.S"
+                                                          
+22048580.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/MisalignZca-c.lw-00.S: ACT4 self-check passed after 4048 clocks
+22048580.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/MisalignZca-c.lw-00 passed
+22048580.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/MisalignZca-c.lwsp-00 (93/132)
+22129630.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "MisalignZca-c.lwsp-00.S"
+                                                          
+22129630.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/MisalignZca-c.lwsp-00.S: ACT4 self-check passed after 4048 clocks
+22129630.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/MisalignZca-c.lwsp-00 passed
+22129630.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/MisalignZca-c.sw-00 (94/132)
+22218680.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "MisalignZca-c.sw-00.S"
+                                                          
+22218680.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/MisalignZca-c.sw-00.S: ACT4 self-check passed after 4448 clocks
+22218680.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/MisalignZca-c.sw-00 passed
+22218680.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Misalign/MisalignZca-c.swsp-00 (95/132)
+22311730.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "MisalignZca-c.swsp-00.S"
+                                                          
+22311730.09ns INFO     cocotb.soc_top_archtest            rv32i/Misalign/MisalignZca-c.swsp-00.S: ACT4 self-check passed after 4648 clocks
+22311730.09ns INFO     cocotb.regression                  test_archtest.rv32i/Misalign/MisalignZca-c.swsp-00 passed
+22311730.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.add-00 (96/132)
+22448780.09ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.add-00.S"
+                                                          
+22448780.09ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.add-00.S: ACT4 self-check passed after 6848 clocks
+22448780.09ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.add-00 passed
+22448780.09ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.addi-00 (97/132)
+22553830.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.addi-00.S"
+                                                          
+22553830.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.addi-00.S: ACT4 self-check passed after 5248 clocks
+22553830.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.addi-00 passed
+22553830.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.addi16sp-00 (98/132)
+22630880.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.addi16sp-00.S"
+                                                          
+22630880.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.addi16sp-00.S: ACT4 self-check passed after 3848 clocks
+22630880.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.addi16sp-00 passed
+22630880.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.addi4spn-00 (99/132)
+22751930.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.addi4spn-00.S"
+                                                          
+22751930.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.addi4spn-00.S: ACT4 self-check passed after 6048 clocks
+22751930.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.addi4spn-00 passed
+22751930.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.and-00 (100/132)
+22860980.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.and-00.S"
+                                                          
+22860980.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.and-00.S: ACT4 self-check passed after 5448 clocks
+22860980.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.and-00 passed
+22860980.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.andi-00 (101/132)
+22954030.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.andi-00.S"
+                                                          
+22954030.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.andi-00.S: ACT4 self-check passed after 4648 clocks
+22954030.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.andi-00 passed
+22954030.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.beqz-00 (102/132)
+23023080.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.beqz-00.S"
+                                                          
+23023080.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.beqz-00.S: ACT4 self-check passed after 3448 clocks
+23023080.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.beqz-00 passed
+23023080.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.bnez-00 (103/132)
+23092130.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.bnez-00.S"
+                                                          
+23092130.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.bnez-00.S: ACT4 self-check passed after 3448 clocks
+23092130.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.bnez-00 passed
+23092130.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.j-00 (104/132)
+23221180.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.j-00.S"
+                                                          
+23221180.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.j-00.S: ACT4 self-check passed after 6448 clocks
+23221180.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.j-00 passed
+23221180.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.jal-00 (105/132)
+23354230.10ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.jal-00.S"
+                                                          
+23354230.10ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.jal-00.S: ACT4 self-check passed after 6648 clocks
+23354230.10ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.jal-00 passed
+23354230.10ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.jalr-00 (106/132)
+23435280.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.jalr-00.S"
+                                                          
+23435280.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.jalr-00.S: ACT4 self-check passed after 4048 clocks
+23435280.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.jalr-00 passed
+23435280.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.jr-00 (107/132)
+23512330.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.jr-00.S"
+                                                          
+23512330.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.jr-00.S: ACT4 self-check passed after 3848 clocks
+23512330.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.jr-00 passed
+23512330.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.li-00 (108/132)
+23593380.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.li-00.S"
+                                                          
+23593380.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.li-00.S: ACT4 self-check passed after 4048 clocks
+23593380.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.li-00 passed
+23593380.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.lui-00 (109/132)
+23674430.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.lui-00.S"
+                                                          
+23674430.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.lui-00.S: ACT4 self-check passed after 4048 clocks
+23674430.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.lui-00 passed
+23674430.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.lw-00 (110/132)
+23743480.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.lw-00.S"
+                                                          
+23743480.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.lw-00.S: ACT4 self-check passed after 3448 clocks
+23743480.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.lw-00 passed
+23743480.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.lwsp-00 (111/132)
+23824530.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.lwsp-00.S"
+                                                          
+23824530.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.lwsp-00.S: ACT4 self-check passed after 4048 clocks
+23824530.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.lwsp-00 passed
+23824530.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.mv-00 (112/132)
+23921580.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.mv-00.S"
+                                                          
+23921580.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.mv-00.S: ACT4 self-check passed after 4848 clocks
+23921580.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.mv-00 passed
+23921580.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.nop-00 (113/132)
+23982630.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.nop-00.S"
+                                                          
+23982630.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.nop-00.S: ACT4 self-check passed after 3048 clocks
+23982630.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.nop-00 passed
+23982630.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.or-00 (114/132)
+24091680.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.or-00.S"
+                                                          
+24091680.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.or-00.S: ACT4 self-check passed after 5448 clocks
+24091680.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.or-00 passed
+24091680.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.slli-00 (115/132)
+24196730.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.slli-00.S"
+                                                          
+24196730.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.slli-00.S: ACT4 self-check passed after 5248 clocks
+24196730.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.slli-00 passed
+24196730.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.srai-00 (116/132)
+24293780.11ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.srai-00.S"
+                                                          
+24293780.11ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.srai-00.S: ACT4 self-check passed after 4848 clocks
+24293780.11ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.srai-00 passed
+24293780.11ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.srli-00 (117/132)
+24390830.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.srli-00.S"
+                                                          
+24390830.12ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.srli-00.S: ACT4 self-check passed after 4848 clocks
+24390830.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.srli-00 passed
+24390830.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.sub-00 (118/132)
+24499880.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.sub-00.S"
+                                                          
+24499880.12ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.sub-00.S: ACT4 self-check passed after 5448 clocks
+24499880.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.sub-00 passed
+24499880.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.sw-00 (119/132)
+24596930.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.sw-00.S"
+                                                          
+24596930.12ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.sw-00.S: ACT4 self-check passed after 4848 clocks
+24596930.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.sw-00 passed
+24596930.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.swsp-00 (120/132)
+24725980.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.swsp-00.S"
+                                                          
+24725980.12ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.swsp-00.S: ACT4 self-check passed after 6448 clocks
+24725980.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.swsp-00 passed
+24725980.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zca/Zca-c.xor-00 (121/132)
+24835030.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zca-c.xor-00.S"
+                                                          
+24835030.12ns INFO     cocotb.soc_top_archtest            rv32i/Zca/Zca-c.xor-00.S: ACT4 self-check passed after 5448 clocks
+24835030.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zca/Zca-c.xor-00 passed
+24835030.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrc-00 (122/132)
+24940080.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrc-00.S"
+                                                          
+24940080.12ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrc-00.S: ACT4 self-check passed after 5248 clocks
+24940080.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrc-00 passed
+24940080.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrci-00 (123/132)
+25025130.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrci-00.S"
+                                                          
+25025130.12ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrci-00.S: ACT4 self-check passed after 4248 clocks
+25025130.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrci-00 passed
+25025130.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrs-00 (124/132)
+25130180.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrs-00.S"
+                                                          
+25130180.12ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrs-00.S: ACT4 self-check passed after 5248 clocks
+25130180.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrs-00 passed
+25130180.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrsi-00 (125/132)
+25215230.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrsi-00.S"
+                                                          
+25215230.12ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrsi-00.S: ACT4 self-check passed after 4248 clocks
+25215230.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrsi-00 passed
+25215230.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrw-00 (126/132)
+25320280.12ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrw-00.S"
+                                                          
+25320280.12ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrw-00.S: ACT4 self-check passed after 5248 clocks
+25320280.12ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrw-00 passed
+25320280.12ns INFO     cocotb.regression                  running test_archtest.rv32i/Zicsr/Zicsr-csrrwi-00 (127/132)
+25405330.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zicsr-csrrwi-00.S"
+                                                          
+25405330.13ns INFO     cocotb.soc_top_archtest            rv32i/Zicsr/Zicsr-csrrwi-00.S: ACT4 self-check passed after 4248 clocks
+25405330.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zicsr/Zicsr-csrrwi-00 passed
+25405330.13ns INFO     cocotb.regression                  running test_archtest.rv32i/Zifencei/Zifencei-fence.i-00 (128/132)
+25474380.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zifencei-fence.i-00.S"
+                                                          
+25474380.13ns INFO     cocotb.soc_top_archtest            rv32i/Zifencei/Zifencei-fence.i-00.S: ACT4 self-check passed after 3448 clocks
+25474380.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zifencei/Zifencei-fence.i-00 passed
+25474380.13ns INFO     cocotb.regression                  running test_archtest.rv32i/Zmmul/Zmmul-mul-00 (129/132)
+25651430.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zmmul-mul-00.S"
+                                                          
+25651430.13ns INFO     cocotb.soc_top_archtest            rv32i/Zmmul/Zmmul-mul-00.S: ACT4 self-check passed after 8848 clocks
+25651430.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zmmul/Zmmul-mul-00 passed
+25651430.13ns INFO     cocotb.regression                  running test_archtest.rv32i/Zmmul/Zmmul-mulh-00 (130/132)
+25836480.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zmmul-mulh-00.S"
+                                                          
+25836480.13ns INFO     cocotb.soc_top_archtest            rv32i/Zmmul/Zmmul-mulh-00.S: ACT4 self-check passed after 9248 clocks
+25836480.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zmmul/Zmmul-mulh-00 passed
+25836480.13ns INFO     cocotb.regression                  running test_archtest.rv32i/Zmmul/Zmmul-mulhsu-00 (131/132)
+26025530.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zmmul-mulhsu-00.S"
+                                                          
+26025530.13ns INFO     cocotb.soc_top_archtest            rv32i/Zmmul/Zmmul-mulhsu-00.S: ACT4 self-check passed after 9448 clocks
+26025530.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zmmul/Zmmul-mulhsu-00 passed
+26025530.13ns INFO     cocotb.regression                  running test_archtest.rv32i/Zmmul/Zmmul-mulhu-00 (132/132)
+26210580.13ns INFO     cocotb.soc_top_archtest            console:
+                                                          
+                                                          RVCP-SUMMARY: TEST PASSED - Test File "Zmmul-mulhu-00.S"
+                                                          
+26210580.13ns INFO     cocotb.soc_top_archtest            rv32i/Zmmul/Zmmul-mulhu-00.S: ACT4 self-check passed after 9248 clocks
+26210580.13ns INFO     cocotb.regression                  test_archtest.rv32i/Zmmul/Zmmul-mulhu-00 passed
+26210580.13ns INFO     cocotb.regression                  ****************************************************************************************************************************
+                                                          ** TEST                                                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                          ****************************************************************************************************************************
+                                                          ** test_archtest.priv/ExceptionsSm/ExceptionsSm-00                      PASS      153030.00           2.29      66768.16  **
+                                                          ** test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_m-00            PASS       69050.00           1.06      64934.93  **
+                                                          ** test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_s-00            PASS       69050.00           1.00      69299.82  **
+                                                          ** test_archtest.priv/ExceptionsSm/ExceptionsSm_medeleg_u-00            PASS       69050.00           1.00      69035.38  **
+                                                          ** test_archtest.priv/ExceptionsZc/ExceptionsZc-00                      PASS      105050.00           1.56      67340.76  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_enable_M-00             PASS       77050.00           1.09      70936.99  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_priority_mideleg_M-00   PASS       77050.00           1.10      69897.67  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_priority_mie_M-00       PASS       73050.00           1.10      66177.20  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_priority_mip_M-00       PASS       73050.00           1.05      69774.50  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_trigger_M-00            PASS       89050.00           1.25      71325.87  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_wfi_M-00                PASS      885050.00           1.62     545506.54  **
+                                                          ** test_archtest.priv/InterruptsSm/InterruptsSm_write_stip_sstc-00      PASS       73050.00           1.13      64806.35  **
+                                                          ** test_archtest.priv/Sm/Sm_csr_insufficient_priv-00                    PASS      145050.00           2.05      70780.07  **
+                                                          ** test_archtest.priv/Sm/Sm_csr_ro-00                                   PASS     2445050.00          34.84      70184.51  **
+                                                          ** test_archtest.priv/Sm/Sm_csr_ro-01                                   PASS     2445050.00          32.87      74388.33  **
+                                                          ** test_archtest.priv/Sm/Sm_inst-00                                     PASS       61050.00           0.86      70901.27  **
+                                                          ** test_archtest.priv/Sm/Sm_mcause-00                                   PASS       61050.00           0.84      72839.53  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_access-00                              PASS      437050.00           5.94      73576.49  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_addr-00                                PASS       69050.00           1.03      67162.77  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_cntr-00                                PASS      125050.00           2.00      62461.44  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-00                                PASS     1849050.00          24.73      74774.54  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-01                                PASS      989050.00          13.73      72052.77  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-02                                PASS      117050.00           1.84      63643.48  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-03                                PASS      117050.00           1.82      64246.42  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-04                                PASS      117050.00           1.90      61763.30  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-05                                PASS      117050.00           1.83      64104.95  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-06                                PASS      117050.00           1.82      64473.20  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-07                                PASS      117050.00           1.81      64685.80  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-08                                PASS      117050.00           1.88      62247.88  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-09                                PASS       89050.00           1.38      64314.57  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-10                                PASS      969050.00          14.51      66770.00  **
+                                                          ** test_archtest.priv/Sm/Sm_mcsr_walk-11                                PASS      961050.00          14.37      66890.89  **
+                                                          ** test_archtest.priv/Sm/Sm_misa-00                                     PASS       61050.00           0.93      65937.77  **
+                                                          ** test_archtest.priv/Sm/Sm_mstatus_sd-00                               PASS       97050.00           1.46      66426.07  **
+                                                          ** test_archtest.priv/Sm/Sm_satp_from_m-00                              PASS       61050.00           0.94      64806.00  **
+                                                          ** test_archtest.priv/Sm/Sm_satp_from_s-00                              PASS       61050.00           0.97      63186.03  **
+                                                          ** test_archtest.priv/Sm/Sm_scsr_from_m-00                              PASS       61050.00           0.87      70437.03  **
+                                                          ** test_archtest.priv/Sm/Sm_shadow-00                                   PASS       57050.00           0.85      66894.11  **
+                                                          ** test_archtest.priv/Sm/Sm_xret-00                                     PASS      293050.00           4.09      71686.77  **
+                                                          ** test_archtest.rv32i/I/I-add-00                                       PASS      157050.00           2.45      63993.13  **
+                                                          ** test_archtest.rv32i/I/I-addi-00                                      PASS      129050.00           1.99      64754.49  **
+                                                          ** test_archtest.rv32i/I/I-and-00                                       PASS      157050.00           2.50      62862.68  **
+                                                          ** test_archtest.rv32i/I/I-andi-00                                      PASS      129050.00           1.97      65360.35  **
+                                                          ** test_archtest.rv32i/I/I-auipc-00                                     PASS       65050.00           1.00      65190.72  **
+                                                          ** test_archtest.rv32i/I/I-beq-00                                       PASS      161050.00           2.33      69027.74  **
+                                                          ** test_archtest.rv32i/I/I-bge-00                                       PASS      169050.00           2.46      68790.38  **
+                                                          ** test_archtest.rv32i/I/I-bgeu-00                                      PASS      169050.00           2.52      67104.35  **
+                                                          ** test_archtest.rv32i/I/I-blt-00                                       PASS      165050.00           2.37      69516.91  **
+                                                          ** test_archtest.rv32i/I/I-bltu-00                                      PASS      169050.00           2.43      69532.89  **
+                                                          ** test_archtest.rv32i/I/I-bne-00                                       PASS      173050.00           2.46      70231.97  **
+                                                          ** test_archtest.rv32i/I/I-fence-00                                     PASS       61050.00           0.86      70792.20  **
+                                                          ** test_archtest.rv32i/I/I-jal-00                                       PASS      385050.00           2.05     188160.13  **
+                                                          ** test_archtest.rv32i/I/I-jalr-00                                      PASS      133050.00           1.71      77644.65  **
+                                                          ** test_archtest.rv32i/I/I-lb-00                                        PASS       85050.00           1.16      73612.69  **
+                                                          ** test_archtest.rv32i/I/I-lbu-00                                       PASS       85050.00           1.25      67800.01  **
+                                                          ** test_archtest.rv32i/I/I-lh-00                                        PASS       81050.00           1.13      72005.67  **
+                                                          ** test_archtest.rv32i/I/I-lhu-00                                       PASS       81050.00           1.13      71733.04  **
+                                                          ** test_archtest.rv32i/I/I-lui-00                                       PASS       65050.00           0.89      73358.70  **
+                                                          ** test_archtest.rv32i/I/I-lw-00                                        PASS       81050.00           1.21      66959.32  **
+                                                          ** test_archtest.rv32i/I/I-nop-00                                       PASS       57050.00           0.78      73440.06  **
+                                                          ** test_archtest.rv32i/I/I-or-00                                        PASS      157050.00           2.44      64237.68  **
+                                                          ** test_archtest.rv32i/I/I-ori-00                                       PASS      129050.00           1.99      64747.80  **
+                                                          ** test_archtest.rv32i/I/I-sb-00                                        PASS      117050.00           1.47      79856.48  **
+                                                          ** test_archtest.rv32i/I/I-sh-00                                        PASS      113050.00           1.39      81478.96  **
+                                                          ** test_archtest.rv32i/I/I-sll-00                                       PASS      157050.00           2.39      65602.70  **
+                                                          ** test_archtest.rv32i/I/I-slli-00                                      PASS       97050.00           1.47      66118.21  **
+                                                          ** test_archtest.rv32i/I/I-slt-00                                       PASS      157050.00           2.28      69025.37  **
+                                                          ** test_archtest.rv32i/I/I-slti-00                                      PASS      129050.00           1.97      65529.41  **
+                                                          ** test_archtest.rv32i/I/I-sltiu-00                                     PASS      129050.00           1.93      66770.15  **
+                                                          ** test_archtest.rv32i/I/I-sltu-00                                      PASS      157050.00           2.30      68184.48  **
+                                                          ** test_archtest.rv32i/I/I-sra-00                                       PASS      157050.00           2.36      66412.73  **
+                                                          ** test_archtest.rv32i/I/I-srai-00                                      PASS       97050.00           1.51      64320.23  **
+                                                          ** test_archtest.rv32i/I/I-srl-00                                       PASS      157050.00           2.45      64041.34  **
+                                                          ** test_archtest.rv32i/I/I-srli-00                                      PASS       97050.00           1.43      67860.33  **
+                                                          ** test_archtest.rv32i/I/I-sub-00                                       PASS      157050.00           2.31      68101.61  **
+                                                          ** test_archtest.rv32i/I/I-sw-00                                        PASS      113050.00           1.44      78422.74  **
+                                                          ** test_archtest.rv32i/I/I-xor-00                                       PASS      157050.00           2.38      66006.12  **
+                                                          ** test_archtest.rv32i/I/I-xori-00                                      PASS      129050.00           2.06      62601.93  **
+                                                          ** test_archtest.rv32i/M/M-div-00                                       PASS      429050.00           3.38     127048.91  **
+                                                          ** test_archtest.rv32i/M/M-divu-00                                      PASS      429050.00           3.56     120556.67  **
+                                                          ** test_archtest.rv32i/M/M-mul-00                                       PASS      173050.00           2.64      65452.54  **
+                                                          ** test_archtest.rv32i/M/M-mulh-00                                      PASS      181050.00           2.68      67436.42  **
+                                                          ** test_archtest.rv32i/M/M-mulhsu-00                                    PASS      185050.00           2.76      66959.84  **
+                                                          ** test_archtest.rv32i/M/M-mulhu-00                                     PASS      185050.00           2.69      68737.65  **
+                                                          ** test_archtest.rv32i/M/M-rem-00                                       PASS      429050.00           3.52     121781.22  **
+                                                          ** test_archtest.rv32i/M/M-remu-00                                      PASS      429050.00           3.53     121530.28  **
+                                                          ** test_archtest.rv32i/Misalign/Misalign-lh-00                          PASS       77050.00           1.06      72544.51  **
+                                                          ** test_archtest.rv32i/Misalign/Misalign-lhu-00                         PASS       77050.00           1.10      69932.11  **
+                                                          ** test_archtest.rv32i/Misalign/Misalign-lw-00                          PASS       77050.00           1.11      69172.66  **
+                                                          ** test_archtest.rv32i/Misalign/Misalign-sh-00                          PASS       81050.00           1.20      67749.68  **
+                                                          ** test_archtest.rv32i/Misalign/Misalign-sw-00                          PASS       81050.00           1.23      66006.84  **
+                                                          ** test_archtest.rv32i/Misalign/MisalignZca-c.lw-00                     PASS       81050.00           1.21      66994.41  **
+                                                          ** test_archtest.rv32i/Misalign/MisalignZca-c.lwsp-00                   PASS       81050.00           1.12      72258.80  **
+                                                          ** test_archtest.rv32i/Misalign/MisalignZca-c.sw-00                     PASS       89050.00           1.34      66292.81  **
+                                                          ** test_archtest.rv32i/Misalign/MisalignZca-c.swsp-00                   PASS       93050.00           1.29      72113.66  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.add-00                                 PASS      137050.00           2.15      63783.80  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.addi-00                                PASS      105050.00           1.62      64875.65  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.addi16sp-00                            PASS       77050.00           1.10      69742.77  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.addi4spn-00                            PASS      121050.00           1.85      65471.85  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.and-00                                 PASS      109050.00           1.61      67886.57  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.andi-00                                PASS       93050.00           1.37      67976.40  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.beqz-00                                PASS       69050.00           1.00      69243.62  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.bnez-00                                PASS       69050.00           0.95      72605.93  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.j-00                                   PASS      129050.00           1.05     122639.30  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.jal-00                                 PASS      133050.00           1.15     116007.00  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.jalr-00                                PASS       81050.00           1.16      70027.94  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.jr-00                                  PASS       77050.00           1.01      75964.87  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.li-00                                  PASS       81050.00           1.15      70603.07  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.lui-00                                 PASS       81050.00           1.12      72514.53  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.lw-00                                  PASS       69050.00           1.03      66743.35  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.lwsp-00                                PASS       81050.00           1.15      70715.26  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.mv-00                                  PASS       97050.00           1.36      71411.34  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.nop-00                                 PASS       61050.00           0.80      76575.34  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.or-00                                  PASS      109050.00           1.59      68392.35  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.slli-00                                PASS      105050.00           1.52      68910.75  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.srai-00                                PASS       97050.00           1.42      68576.31  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.srli-00                                PASS       97050.00           1.44      67501.87  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.sub-00                                 PASS      109050.00           1.60      68044.50  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.sw-00                                  PASS       97050.00           1.26      76871.11  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.swsp-00                                PASS      129050.00           1.59      81163.45  **
+                                                          ** test_archtest.rv32i/Zca/Zca-c.xor-00                                 PASS      109050.00           1.57      69349.56  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrc-00                             PASS      105050.00           1.56      67386.66  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrci-00                            PASS       85050.00           1.25      67804.28  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrs-00                             PASS      105050.00           1.55      67773.76  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrsi-00                            PASS       85050.00           1.23      68868.25  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrw-00                             PASS      105050.00           1.56      67164.50  **
+                                                          ** test_archtest.rv32i/Zicsr/Zicsr-csrrwi-00                            PASS       85050.00           1.26      67296.44  **
+                                                          ** test_archtest.rv32i/Zifencei/Zifencei-fence.i-00                     PASS       69050.00           0.90      76544.20  **
+                                                          ** test_archtest.rv32i/Zmmul/Zmmul-mul-00                               PASS      177050.00           2.60      68224.49  **
+                                                          ** test_archtest.rv32i/Zmmul/Zmmul-mulh-00                              PASS      185050.00           2.67      69334.94  **
+                                                          ** test_archtest.rv32i/Zmmul/Zmmul-mulhsu-00                            PASS      189050.00           2.68      70648.68  **
+                                                          ** test_archtest.rv32i/Zmmul/Zmmul-mulhu-00                             PASS      185050.00           2.53      73145.27  **
+                                                          ****************************************************************************************************************************
+                                                          ** TESTS=132 PASS=132 FAIL=0 SKIP=0                                             26210580.13         349.52      74990.32  **
+                                                          ****************************************************************************************************************************

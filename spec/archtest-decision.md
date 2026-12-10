@@ -42,7 +42,8 @@ The suite landed at the origin in `534a1a7` (2026-11-26). Run first, as stamped
 from that commit on this repo's RTL, it reproduced the origin's own record of
 that commit (`verification/records/archtest/20261126T222213Z-534a1a7` there):
 131 of 132 tests pass, and `priv/Sm/Sm_mcsr_cntr-00` fails ACT4's self-check on
-test case 547 (`Bad Value: 0x40001fbd`, `Expected Value: 0x0200bfb5`). The cause
+test case 547 (`Bad Value: 0x40001fbd`, `Expected Value: 0x0200bfb5`); its
+report is in the run record, `control-landing-commit-report.json`. The cause
 is not the SoC: ACT4's generator at this pin emits a `cp_mtime_write` case for
 any DUT with an `mtime` address, whether or not it has the `time` CSR, and CVE2
 has neither `time` nor `timeh`. The origin's disposition is its decision record
@@ -166,5 +167,8 @@ toolchain-free (`scripts/check.sh harness`).
 
 ## Evidence
 
-The run record is `verification/records/archtest/`. It is RTL-level
-simulation: nothing in it is measured, and nothing in it is timing.
+The run record is `verification/records/archtest/20261210T184147Z-1e776c5`: the
+cold start from a fresh checkout, 132 of 132 selected tests passing with the
+guard and none skipped, the negative control, and the controls that must fail.
+It is RTL-level simulation: nothing in it is measured, and nothing in it is
+timing.

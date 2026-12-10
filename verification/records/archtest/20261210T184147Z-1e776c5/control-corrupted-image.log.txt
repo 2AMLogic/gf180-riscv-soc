@@ -1,0 +1,6 @@
+archtest-negative: klt exited 1, not 3 (3 = tests ran, one failed)
+ in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3' -- cocotb's Python embed layer objecting to the interpreter it found inside the simulator. That is a lead, not proof that the wheel is wrong: the same line appears when vvp loads another libpython (its wrapper's environment, a preset GPI_USERS), when a bundled vvp sets PYTHONHOME, or with a wheel built for another CPython release. The pre-build wheel-tag check and Python runtime probe raise only on a confirmed mismatch; neither did here."
+  }
+}
+control-corrupted-image rc=1
+image restored: its sha256 matches the manifest again

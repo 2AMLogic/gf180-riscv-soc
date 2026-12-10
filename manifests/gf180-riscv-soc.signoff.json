@@ -5,10 +5,10 @@
   "tier": null,
   "t1_item_count": 11,
   "build_t1_item_count": 11,
-  "t1_met_count": 2,
+  "t1_met_count": 3,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "no_evidence": 8
+    "no_evidence": 7
   },
   "source_doc": "docs/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:6df22f04827861ce3f33e4a8753e1bcee7c78c79fdd806e2d04802efab2f05ca",
@@ -377,10 +377,36 @@
       "partition": null,
       "text": "every claimed measurement's testbench committed, with a documented cold-start invocation a third party can run; pinned PDK revision.",
       "notes": [],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "manifests/item9.attest.json",
+        "command": null,
+        "kind": "generic",
+        "check_status": "pass",
+        "content_hash": "sha256:265f404939562f1f7288c7a980c9dc0e8f8dfa805885532adab98fb792c98e4f",
+        "input_verified": true,
+        "exit_status": 0,
+        "artifact_binding": {
+          "t1_item": 9,
+          "path": {
+            "path": "manifests/item9-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:265f404939562f1f7288c7a980c9dc0e8f8dfa805885532adab98fb792c98e4f",
+          "input_verified": true,
+          "summary": "T1 item 9 (Testbenches shipped): 239/239 attestation checks passed (klt signoff --attest)",
+          "source": "manifests/item9-inventory.json",
+          "attestation": {
+            "producer": "klt signoff --attest",
+            "inventory_schema_version": 1,
+            "check_count": 239,
+            "passed_count": 239,
+            "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The cocotb benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. The riscv-arch-test (ACT4) bench backs spec rows a1-core and a7-firmware-verification-plan: it runs the 132 self-checking images ACT4 selects for the SoC out of 7167 candidates at riscv-arch-test 9929db1c, the pin spec/soc.md names, one cocotb test per image through klt functional-verification, with ACT4's own self-check halt as the verdict. It runs on a RAM that exists only in the testbench, the instruction SRAM 512 KB deep as the RTL's default two-port memory, with the behavioural wrapper for both SRAMs: it exercises the core through the crossbar, boot ROM, UART and timer, and says nothing about the gf180-sram macro, the SRAM seam, the 4 KB regions or the single-port arbitration of row 8a. Its two cold starts need the ACT4 toolchain (Sail, riscv64-unknown-elf-gcc, Ruby with the udb gems, uv, jq, patch), which CI does not have, so they are local_only and carry the outcome recorded where that toolchain is. Every other ACT4 candidate is listed with the reason it is skipped in verification/tests/archtest/selection.txt. Not in this inventory: soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded runs are verification/records/soc-rtl/20261210T134248Z-8aaa5c3 and verification/records/archtest/20261210T184147Z-1e776c5."
+          }
+        }
+      }
     },
     {
       "tier": "T1",
