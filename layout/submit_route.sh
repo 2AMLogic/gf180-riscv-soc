@@ -1,23 +1,28 @@
 #!/usr/bin/env bash
 # Submit the detailed route to the Spot batch fleet and collect it:
-# layout/fleet_route.sh from the committed tree (the job runs `git archive
-# HEAD`, so the flow under test has to be committed first), one shard per
-# --repeat on a heavy-image Spot instance, with the pinned klt installed into
-# the job whatever klt the image carries.
+# layout/fleet_route.sh from the committed tree, one shard per --repeat on a
+# heavy-image Spot instance, with the pinned klt installed into the job
+# whatever klt the image carries.
 #
 #   layout/submit_route.sh                  one shard at 16 threads
 #   layout/submit_route.sh --repeat 2       identical shards, to compare their GDS hashes
 #   layout/submit_route.sh --threads 2      the thread count layout/run_pnr.sh defaults to
-#   layout/submit_route.sh --collect GROUP  collect a group submitted with --no-wait
 #
 # Arguments after those go to repo-script-submit.py unchanged (--no-wait,
 # --out DIR, --issue N, ...). Outputs land under build/fleet-run/sNN/, the
-# route under files/build/fleet/ there.
+# route under files/build/fleet/ there; --no-wait prints the --collect command.
+#
+# The heavy image ships no PDK (2am#6548), so the source tarball is cut here
+# instead of by the submitter: `git archive HEAD` plus, under pdk/, the deck
+# `klt pdk find` resolves on this host, pruned to what the flow reads (SOURCES,
+# the request's cell library and corner, its LEF, tech-LEF and GDS views, and
+# the KLayout tech files). The flow under test has to be committed first.
 #
 # Needs a 2am checkout for infra/aws/repo-script-submit.py: REPO_SCRIPT_SUBMIT
-# names it (default $HOME/GitHub/2am/infra/aws/repo-script-submit.py), and the
-# worker's batch submit role. A launch that finds no capacity is waited out
-# (--wait-for-capacity 600, the worker host rule), never replaced by a local run.
+# names it (default $HOME/GitHub/2am/infra/aws/repo-script-submit.py), the
+# worker's batch submit role and uvx for the pinned klt. A launch that finds no
+# capacity is waited out (--wait-for-capacity 600, the worker host rule), never
+# replaced by a local run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -35,10 +40,35 @@ done
 
 submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
 [[ -f "$submit" ]] || { echo "submit_route: $submit not found; set REPO_SCRIPT_SUBMIT" >&2; exit 1; }
+KLT="uvx --from klayout-tools==$(cat .github/klt-version) klt"
 
+stage="$(mktemp -d "$PWD/build/fleet-stage.XXXXXX")"
+trap 'rm -rf "$stage"' EXIT
+mkdir -p "$stage/src"
+git archive --format=tar HEAD | tar -x -C "$stage/src"
+
+# shellcheck disable=SC2086
+root="$($KLT pdk find --pdk gf180mcuD --format json | python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])')"
+read -r cell corner < <(python3 -I -c '
+import json, sys
+pdk = json.load(open("layout/place_and_route.json"))["pdk"]
+print(pdk["cell_library"], pdk["corner"])')
+deck="$stage/src/pdk/gf180mcuD"
+src="$root/gf180mcuD"
+mkdir -p "$deck/libs.ref/$cell/lib" "$deck/libs.tech/klayout/tech"
+cp "$src/SOURCES" "$deck/"
+[[ ! -e "$src/.config" ]] || cp -r "$src/.config" "$deck/.config"
+cp -r "$src/libs.ref/$cell/lef" "$src/libs.ref/$cell/techlef" "$src/libs.ref/$cell/gds" "$deck/libs.ref/$cell/"
+cp "$src/libs.ref/$cell/lib/${cell}__${corner}.lib" "$deck/libs.ref/$cell/lib/"
+cp "$src/libs.tech/klayout/tech/gf180mcu.lyt" "$src/libs.tech/klayout/tech/gf180mcu.lyp" "$src/libs.tech/klayout/tech/gf180mcu.map" \
+    "$deck/libs.tech/klayout/tech/"
+tar -czf "$stage/source.tar.gz" -C "$stage/src" .
+
+repo="$(git remote get-url origin | sed -n 's#.*github.com[:/]\([^/]*/[^/]*\)\.git$#\1#p')"
 shards=()
 for _ in $(seq "$repeat"); do shards+=(--shard "$threads"); done
 
-exec python3 "$submit" --source-dir "$PWD" --script layout/fleet_route.sh \
-    --output build/fleet --pip "klayout-tools==$(cat .github/klt-version)" \
-    "${shards[@]}" --image-profile heavy --wait-for-capacity 600 --out build/fleet-run "$@"
+python3 "$submit" --tarball "$stage/source.tar.gz" --commit "$(git rev-parse HEAD)" \
+    --repo "$repo" --script layout/fleet_route.sh --output build/fleet \
+    --pip "klayout-tools==$(cat .github/klt-version)" "${shards[@]}" \
+    --image-profile heavy --wait-for-capacity 600 --max-launch-attempts 3 --out build/fleet-run "$@"

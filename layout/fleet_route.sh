@@ -7,16 +7,20 @@
 #
 #   layout/fleet_route.sh [THREADS]       THREADS defaults to 16
 #
-# Writes build/fleet/: env.txt (tool versions), image.json and pdk.json (the
-# image manifest and the deck klt resolved), the klt response, the routed GDS
-# with its sha256, and the flow's Tcl, metrics, DRC reports, DEF, netlist and
-# OpenROAD logs under run/. verdict.json records the gate, and the script
-# exits non-zero when the run did not reach a clean route with the power
-# grid built, so a shard that fell short is not collected as a pass.
+# The heavy image ships no PDK (2am#6548), so the submission carries the deck
+# this flow reads under pdk/; an image that resolves gf180mcuD itself is used
+# as is.
+#
+# Writes build/fleet/: env.txt (tool versions and the deck root), klt-version.json,
+# image.json and pdk.json (the image manifest and the deck klt resolved), the klt
+# response, the routed GDS with its sha256, and the flow's Tcl, metrics, DRC
+# reports, DEF, netlist and OpenROAD logs under run/. verdict.json records the
+# gate, and the script exits non-zero when the run did not reach a clean route
+# with the power grid built, so a shard that fell short is not collected as a
+# pass.
 #
 # Needs on PATH what layout/run_pnr.sh needs (klt at the release pinned in
-# .github/klt-version, openroad, python3, curl) and a gf180mcuD install that
-# `klt pdk find` resolves.
+# .github/klt-version, openroad, python3, curl).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -32,11 +36,16 @@ mkdir -p "$out"
     echo "klt $(klt --version 2>&1 | head -1)"
     echo "openroad $(openroad -version 2>&1 | head -1)"
     echo "yosys $(yosys -V 2>&1 | head -1)"
-    echo "PDK_ROOT ${PDK_ROOT:-}"
 } > "$out/env.txt"
 klt version --format json > "$out/klt-version.json" 2>&1 || true
 if [[ -r /etc/eda-batch-image.json ]]; then cp /etc/eda-batch-image.json "$out/image.json"; fi
-klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"
+
+if ! klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"; then
+    [[ -d "$PWD/pdk/$pdk" ]] || { echo "fleet_route: no $pdk install on the image and none under pdk/" >&2; exit 1; }
+    export PDK_ROOT="$PWD/pdk"
+    klt pdk find --pdk "$pdk" --format json > "$out/pdk.json"
+fi
+echo "PDK_ROOT ${PDK_ROOT:-}" >> "$out/env.txt"
 
 LAYOUT_THREADS="$threads" layout/run_pnr.sh > "$out/place_and_route.response.json" 2> "$out/run_pnr.stderr.log"
 
