@@ -1,65 +1,145 @@
 # SoC place and route
 
 `layout/run_pnr.sh` runs klt on the committed item 1 netlist,
-`synth/soc_top_synth.v`. The revised floorplan passes the VDD and VSS
-connectivity checks and reaches CTS. The routed GDS and T1 item 2 grade
-are pending.
+`synth/soc_top_synth.v`, with the 8 `gf180-sram` macros placed from the
+pinned macro-level LEF and a power grid. The netlist is routed. The routed GDS
+is committed under [`out/`](out/) with its sha256 and the `klt place-and-route`
+response, and T1 item 2 is attested from it. The route is clean by the
+router's own check; the foundry DRC and LVS decks have not been run on it
+(items 3 and 4), and the in-flow timing estimate is short of the 25 MHz target.
 
 | File | What |
 |---|---|
 | `place_and_route.json` | the `klt place-and-route` request (klt 0.10.0, `gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`) |
-| `run_pnr.sh` | regenerates everything: fetches the macro views, checks the request, runs klt. `LAYOUT_TARGET_STAGE=cts` stops early |
+| `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
+| `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
-| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned; with a committed response, `power.pdn: true` |
-| `out/stage-evidence.json` | what the stages through CTS reported (append-only evidence) |
+| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned; and, on the committed route, a completed response with `power.pdn: true` and the input netlist's hash, and a GDS that matches `soc_top.gds.sha256` |
+| `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
+| `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
+| `out/route/` | that run's stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`) and the batch job's `run.json` |
+| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route |
+
+## The committed route
+
+`layout/submit_route.sh` produced it at commit `4db0656a`: one `repo-script`
+shard, job `rs-20261210T213021Z-4db0656a-s00`, on an `m7i.4xlarge` Spot
+instance in `us-east-1b`, 1153 s. The job runs `layout/fleet_route.sh 16`,
+which is `LAYOUT_THREADS=16 layout/run_pnr.sh` followed by an unchanged copy
+of the GDS. `layout/out/` holds what that job wrote.
+
+| | |
+|---|---|
+| Toolchain | klt 0.10.0 (pinned in `.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-08688417b66e0c74d` |
+| Netlist | `synth/soc_top_synth.v`, sha256 `f43025bef62a…`, the response's `provenance.input.content_hash` |
+| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.81 % at route |
+| Routing | 2 049 850 µm of wire and 182 158 vias; route DRC 0 |
+| Antenna | 20 violating nets and 28 pins after repair (308 diodes added); not antenna-clean |
+| Power | `power.pdn: true`; `power.placed.status` `complete` |
+| GDS | `out/soc_top.gds`, 51 100 494 bytes, sha256 `fa9eccd7701f7a47…` |
+
+Detailed routing converged in two passes. The first went 19 142, 6 892, 6 330,
+343, 14, 4, 4, 0 violations over eight iterations. `repair_antennas` then
+added 308 diodes and rerouted, and the final pass went 5 598, 690, 516, 35, 0.
+
+The placed power grid, measured from the routed DEF by klt: 126 276
+components, of which 20 296 are tapcells, 3 516 endcaps and 73 635 fillers.
+VDD carries 875 follow-pin rail segments, 21 332 strap segments and 21 246 PDN
+vias; VSS carries 876, 21 641 and 21 554. `run_pnr.sh` also runs OpenROAD's
+`check_power_grid -floorplanning` on both nets at the floorplan checkpoint,
+after checking that all eight SRAM supply pins sit on their nets: both report
+every shape connected.
+
+Corner `ss_125C_3v00`, klt's in-flow estimate on the routed layout, macro
+paths unconstrained (no macro Liberty is read; see
+[`spec/macro-layout-views-decision.md`](../spec/macro-layout-views-decision.md)):
+worst setup slack -24.2 ns at a 40 ns period over 2 578 violating endpoints,
+worst hold slack +1.73 ns, clock skew 8.3 ns. The in-flow figure is 15.9 MHz.
+That is **below the 25 MHz target** of `spec/soc.md` and above its 12.5 MHz
+fallback, and it is **not a signoff Fmax and not measured**: it is an estimate
+on logic paths only. Post-route STA with the macro Liberty is item 5.
+
+No metal density fill is inserted and no density rule is evaluated (the
+response's `coverage` block). `route_drc_violation_count: 0` is TritonRoute's
+own check, not the foundry deck's.
 
 ## Reproduce the layout
 
-Use klt 0.10.0 (pinned in `.github/klt-version`), KLayout 0.30.14 and OpenROAD
-`26Q3-1510-g6cb3f2b704`. The tested OpenROAD engine is available in
-`openroad/orfs@sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b`.
-Set `PDK_ROOT` to the installation containing `gf180mcuD` at open_pdks
-`f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`. The logic and SRAMs share
-a nominal 3.3 V supply. The logic library is `gf180mcu_fd_sc_mcu7t5v0`
-at `ss_125C_3v00`. Macro Liberty is outside this flow.
-
-From the repository root, on a worker with time for detailed routing:
+The detailed route runs for about 20 minutes on 16 cores, so it goes to the
+Spot batch fleet's heavy image, from a dispatch worker with the 2am checkout:
 
 ```sh
-mkdir -p build/layout
-layout/run_pnr.sh > build/layout/route.response.json
+layout/submit_route.sh                     # one shard at 16 threads
+layout/submit_route.sh --threads 2         # the thread count run_pnr.sh defaults to
+layout/submit_route.sh --repeat 2          # identical shards, to compare their GDS hashes
 ```
 
-The response is JSON on stdout. Diagnostics and the floorplan grid check go
-to stderr. A successful full run writes the GDS, DEF and post-route Verilog in
-`layout/.klt/place-and-route/`. Keep the response only after the command exits
-successfully. `layout/run_pnr.sh --resume` asks klt to reuse validated stage
-checkpoints. An interrupted detailed-route stage starts again from CTS.
+Outputs land under `build/fleet-run/s00/files/build/fleet/`: the response, the
+GDS with its sha256, and the flow's Tcl, metrics, DRC reports, DEF, netlist and
+OpenROAD logs under `run/`. A shard that does not reach a completed route with
+0 route violations and the power grid built exits non-zero
+(`verdict.json` records which check failed). `submit_route.sh` passes
+`--wait-for-capacity 600` and never falls back to a local run; when the fleet
+is full it reports the refusal and the submission is repeated later.
 
-**These are from the netlist before #178** (`8875b741…`, no UART, GPIO or
-timer). The flow has not been rerun on the netlist regenerated for #178, which
-is about 8.6 % larger in mapped area (630 944 against 580 837 µm² from
-`klt synthesize` at the mapping corner, macros excluded).
+**The deck travels with the job.** The heavy image ships no PDK, so
+`submit_route.sh` cuts the source tarball itself instead of leaving that to
+the submitter: `git archive HEAD`, plus the `gf180mcuD` deck that `klt pdk
+find` resolves on the worker (open_pdks `f6eeac7`), pruned to `SOURCES`, the
+request's cell library and corner, the library's LEF, tech-LEF and GDS views
+and the KLayout tech files. 22 MB unpacked, against 298 MB for the library's
+directory and 934 MB for the whole variant. The job uses it as `PDK_ROOT` only
+when the image resolves no `gf180mcuD` of its own. Because one liberty corner
+travels, the response's `corners` holds `ss_125C_3v00` alone, not the
+library's full set. The flow under test has to be committed first, because the
+tarball is cut from `HEAD`.
 
-Corner `ss_125C_3v00`, klt's in-flow estimate on the post-CTS, pre-route
-layout, macro paths unconstrained (no macro Liberty read; see
-`spec/macro-layout-views-decision.md`): worst setup slack -26.3 ns at a 40 ns
-period, 2292 violating endpoints, 7.8 ns clock skew. The in-flow figure
-implies about 15 MHz and is **not** a signoff Fmax and not measured.
-Detailed routing reached 7937 violations in its third iteration before the
-run's wall-clock cap ended it; whether it converges is not established.
+**The GDS reproduces byte for byte.** Four runs of the committed request on
+independent Spot instances in three Availability Zones wrote the same
+`soc_top.gds`, sha256 `fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603`:
 
-The committed route evidence belongs in `layout/out/` as `soc_top.gds`,
-`soc_top.gds.sha256` (from `sha256sum soc_top.gds` in that directory), and
-`place_and_route.response.json`. The harness checks these together, including
-the response's route stage, power grid and input-netlist hash.
+| Job | Commit | Threads | Zone | Wall (s) | Same GDS |
+|---|---|---|---|---|---|
+| `rs-20261210T210530Z-6482baf5-s00` | `6482baf5` | 16 | `us-east-1d` | 1259 | yes |
+| `rs-20261210T212823Z-6482baf5-s00` | `6482baf5` | 16 | `us-east-1b` | 1171 | yes |
+| `rs-20261210T213021Z-4db0656a-s00` | `4db0656a` | 16 | `us-east-1b` | 1153 | yes, committed |
+| `rs-20261210T214928Z-4db0656a-s00` | `4db0656a` | 16 | `us-east-1a` | 1125 | yes, the cited regeneration |
 
-For the short physical check, run `LAYOUT_TARGET_STAGE=floorplan layout/run_pnr.sh`.
-This checks the eight SRAMs' supply-pin assignments and runs OpenROAD's
-`check_power_grid -floorplanning` on both nets. Early-stage artifacts go under
-`build/layout/.klt/`. `python3 -I layout/check_layout.py` checks the committed
-request without EDA tools.
+The committed GDS is the third run's. The fourth is the regeneration that
+`manifests/item2.attest.json` cites: `klt signoff --attest 2 --input
+layout/out/soc_top.gds --generator "layout/submit_route.sh"
+--regenerated-hash <the hash in soc_top.gds.sha256>`. klt does not run the
+generator; the claim rests on these two runs. Between the two commits only
+`fleet_route.sh` changed, to move the carried deck out of the job's git root,
+so the identical hash also says the deck's location does not reach the GDS.
+The routed DEF is byte-identical too. The responses differ only in run-scoped
+bookkeeping: OpenROAD log ids and the scripts' hashes, which embed those ids.
+
+The runs and their stage entries are recorded in
+[`out/stage-evidence.json`](out/stage-evidence.json).
+
+**What is not established.** The committed GDS is defined on OpenROAD
+`26Q4-1310-g98c6045c72`, the heavy image's engine. A different engine or
+thread count may route differently. The two-thread run is recorded in
+`out/stage-evidence.json` when it ends.
+
+For the short physical check, which runs in under a minute on a dispatch
+worker, use klt 0.10.0, an `openroad` (klt's docker wrapper carries OpenROAD
+`26Q3-1510-g6cb3f2b704` from `openroad/orfs@sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b`)
+and `PDK_ROOT` at an installation of `gf180mcuD`, open_pdks `f6eeac7`:
+
+```sh
+LAYOUT_TARGET_STAGE=floorplan layout/run_pnr.sh
+```
+
+The response is JSON on stdout; diagnostics and the grid check go to stderr.
+The derived request and its artifacts go under `build/layout/`. Without
+`LAYOUT_TARGET_STAGE`, `run_pnr.sh` runs the same flow to `route` on this host
+with 2 threads by default and writes the GDS, DEF and post-route Verilog to
+`layout/.klt/place-and-route/`; `--resume` reuses completed stage checkpoints
+after an interruption. `python3 -I layout/check_layout.py` checks the
+committed request and route without EDA tools.
 
 ## Floorplan and macro views
 
@@ -74,20 +154,22 @@ The 47.47 µm gap between macros leaves room for a VDD/VSS strap pair. The
 | --- | --- | --- |
 | VDD | Connected | Connected |
 | VSS | 50 disconnected shapes and 24 disconnected instance pins | Connected |
-| Post-CTS utilization | 84.00% | 71.46% |
+
+The first two columns of numbers below are from the netlist before #178
+(sha256 `8875b741…`), routed on a dispatch worker with 2 threads:
+
+| | Original die | Revised die | Committed route (netlist `f43025be…`) |
+| --- | --- | --- | --- |
+| Utilization after CTS | 84.00 % | 71.46 % | 72.78 % |
+| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet |
 
 At the revised floorplan, the DEF contains 15 Metal3-to-Metal4 via placements
-on each SRAM VDD pin and 15 on each VSS pin. Both grid checks used the same
-OpenROAD engine. These results cover the fixed macros and floorplan grid.
+on each SRAM VDD pin and 15 on each VSS pin. The original-die checks used
+OpenROAD `26Q3-1510-g6cb3f2b704`; the committed route used
+`26Q4-1310-g98c6045c72`.
 
 `fetch-sram-views.sh` checks the macro LEF and GDS against
 `macro-views.lock.json` at the revision in `reuse.lock.json`. All eight
 instances name the macro-level LEF. One entry supplies the GDS for the shared
 master. Declaring that stream eight times in klt 0.10.0 duplicates geometry
 inside the master. [Upstream issue](https://github.com/2AMLogic/klayout-tools/issues/9682)
-
-## Routing evidence
-
-The original 2800 × 1740 µm run is recorded in
-[`out/stage-evidence.json`](out/stage-evidence.json). It reached 7,937
-violations in detailed-routing iteration 2 before its 50-minute limit.
