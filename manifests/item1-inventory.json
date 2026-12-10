@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 1,
+  "description": "Design sources for T1 item 1 only: the committed integration RTL (stamped from sky130-riscv-soc and local, including the interim SRAM blackbox), the synthesis request, clock-gate replacement, boot-ROM generator and boot image, and the gate-level netlist synth/soc_top_synth.v. The CVE2 core is fetched at a pinned revision by scripts/fetch-cve2.sh and is not committed, so it is not an inventory member; its pin is in reuse.lock.json. The netlist's freshness is a recorded digest set (re-synthesis needs yosys and sv2v and is not attested here; synth/regen.sh --check is the byte-for-byte check on the pinned klt). Not item 9 or item 10.",
+  "sources": [
+    "rtl/common/rst_sync.sv",
+    "rtl/common/obi_err_resp.sv",
+    "rtl/common/obi_xbar.sv",
+    "rtl/common/soc_fabric.sv",
+    "rtl/common/soc_top.sv",
+    "rtl/common/boot_rom.sv",
+    "rtl/common/boot_rom.hex",
+    "rtl/soc_sram_d.sv",
+    "rtl/soc_sram_i.sv",
+    "rtl/sram_256x32_blackbox.v",
+    "synth/soc_top.request.json",
+    "synth/cve2_clock_gate_icg.v",
+    "synth/gen_boot_rom.py",
+    "firmware/boot/boot_rom.hex"
+  ],
+  "derived": [
+    {
+      "path": "synth/soc_top_synth.v",
+      "generator": "synth/regen.sh (klt synthesize, yosys, sv2v)",
+      "recorded": {
+        "derived_sha256": "8875b7417da4ac2bbdc89cf288abbced87d211472781950ba62b24590aeabbab",
+        "sources": {
+          "rtl/common/rst_sync.sv": "4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73",
+          "rtl/common/obi_err_resp.sv": "dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c",
+          "rtl/common/obi_xbar.sv": "c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36",
+          "rtl/common/soc_fabric.sv": "0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07",
+          "rtl/common/soc_top.sv": "44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e",
+          "rtl/common/boot_rom.sv": "005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927",
+          "rtl/common/boot_rom.hex": "04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a",
+          "rtl/soc_sram_d.sv": "90fa27045b6e60eb607f234fff1649c9fecdc354fa24dcc046cb02d8b1b52118",
+          "rtl/soc_sram_i.sv": "d98b498499e4dcb26a281e81f3978c9fd096b013fa1ee564dd18e374be858b5f",
+          "rtl/sram_256x32_blackbox.v": "796acf41aad1d0d632651dffd411c8bebfa0b78a3a807db5bd99335abce2ca2f",
+          "synth/soc_top.request.json": "c43189d4e78ffec2978f86bf6d48a8dea5ae8810088e374ffd964b6fea6983ab",
+          "synth/cve2_clock_gate_icg.v": "0ef192ea965ec020e809204bbc95ca9c0f961e73741dfaddd6577e2d2d5bd716",
+          "synth/gen_boot_rom.py": "7b4e16b3c6e07d86eb5cb7cd672a2eb82cc74887969d6a9bb7d0e240b9b1b605",
+          "firmware/boot/boot_rom.hex": "e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2"
+        }
+      }
+    }
+  ]
+}
