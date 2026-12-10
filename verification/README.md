@@ -138,9 +138,12 @@ hashes) and is what the item 10 attestation executes.
 ## Not here yet
 
 The `riscv-arch-test` suite of the spec's verification plan is not in this
-repo. At the origin it runs against a testbench-only instruction SRAM
+repo. It does not exist at the RTL pin: it landed at the origin later
+(`534a1a7`, 2026-11-26), runs against a testbench-only instruction SRAM
 elaborated 512 KB deep, which the macro seam cannot provide (it allows 2 to
-8 KB per side), and it needs a toolchain the origin itself keeps out of CI:
-Sail, a RISC-V GCC 15 or later, and Ruby with the `udb` gems. Both need a
-decision record first. Until it lands, rows `a1-core` and
-`a7-firmware-verification-plan` are exercised by the firmware benches only.
+8 KB per side), and needs a toolchain that CI does not have: Sail, a RISC-V
+GCC 15 or later, and Ruby with the `udb` gems. The origin also reads it at
+`55b568d5`, where `spec/soc.md` names `9929db1c…`. Bringing it here needs
+decision records for that pin, for the toolchain and for the testbench-only
+memory. Until then, rows `a1-core` and `a7-firmware-verification-plan` are
+exercised by the firmware benches only.
