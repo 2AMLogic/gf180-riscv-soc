@@ -7,68 +7,36 @@
 #                             byte-for-byte from the committed netlist, which
 #                             is left untouched (compared where klt wrote it)
 #
-# Needs on PATH: klt, yosys, sv2v (pinned PIN_SV2V in scripts/setup-env.sh; the
-# request selects sv_frontend "sv2v" because the stamped RTL uses constructs the
-# native Yosys front end rejects), curl, python3, gh (to fetch one pinned file).
-# Installs nothing: a missing tool fails.
+# Needs on PATH: klt at the release pinned in .github/klt-version (any other
+# klt is refused: the committed netlist is defined on the pinned one), yosys,
+# sv2v (pinned PIN_SV2V in scripts/setup-env.sh; the request selects
+# sv_frontend "sv2v" because the stamped RTL uses constructs the native Yosys
+# front end rejects) and python3. Installs nothing: a missing tool fails.
 #
-# INTERIM (spec/macro-views-interim-decision.md): klt synthesize requires a LEF
-# for the macro. The only LEF at the pinned gf180-sram commit is the 322-pin
-# array core, so it is fetched, hash-checked and used solely to satisfy that
-# field of older klt. The request no longer passes it (klt 0.10 does not need it,
-# issue #43); the fetch is dropped with #34. No pin-level claim comes from it; the macro pins come from the
-# hand-written rtl/sram_256x32_blackbox.v (unratified, gf180-sram#197).
+# INTERIM (spec/macro-views-interim-decision.md): the macro is declared by its
+# blackbox alone, the hand-written rtl/sram_256x32_blackbox.v (unratified,
+# gf180-sram#197). The request passes no LEF, klt 0.10 needs none for
+# synthesis, and nothing here fetches or uses the 322-pin array-core LEF, so
+# no pin-level claim comes from it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-LEF_SHA256="3cda2519cab4033a7009d5cd665c92035c9e9f2625a6db8222907e352e84b446"
-LEF=build/macro/sram_256x32_array.lef
 PDK="${PDK_VARIANT:-gf180mcuD}"                          # spec/pdk-pin-decision.md
 
 for t in klt yosys sv2v python3; do
     command -v "$t" >/dev/null || { echo "regen: $t not on PATH" >&2; exit 1; }
 done
 
-if [[ ! -r "$LEF" || "$(sha256sum "$LEF" | cut -d' ' -f1)" != "$LEF_SHA256" ]]; then
-    # The repo and commit come from the lockfile's consumes edge, read only
-    # here: a cached LEF that matches the pin needs no lockfile.
-    pin="$(python3 -I - reuse.lock.json gf180-sram consumes <<'PY'
-import json, sys
-path, name, kind = sys.argv[1:4]
-try:
-    with open(path) as f:
-        lock = json.load(f)
-except OSError as e:
-    sys.exit(f"regen: cannot read {path}: {e.strerror or e}")
-except ValueError as e:
-    sys.exit(f"regen: {path} is not valid JSON: {e}")
-edges = lock.get("edges") if isinstance(lock, dict) else None
-if not isinstance(edges, list):
-    sys.exit(f"regen: {path} has no edges list")
-hits = [e for e in edges if isinstance(e, dict)
-        and e.get("name") == name and e.get("kind") == kind]
-if not hits:
-    sys.exit(f"regen: {path} has no {kind} edge named {name}")
-if len(hits) > 1:
-    sys.exit(f"regen: {path} has {len(hits)} {kind} edges named {name}; exactly one is expected")
-for field in ("repo", "commit"):
-    value = hits[0].get(field)
-    if not isinstance(value, str) or not value.strip():
-        sys.exit(f"regen: the {kind} edge named {name} in {path} has no {field}")
-print(hits[0]["repo"], hits[0]["commit"], sep="\t")
-PY
-    )" || {
-        echo "regen: $LEF is absent or does not match the pinned sha256; fetching it needs" \
-             "the repo and commit of the gf180-sram consumes edge in reuse.lock.json" >&2
-        exit 1
-    }
-    IFS=$'\t' read -r SRAM_REPO SRAM_COMMIT <<<"$pin"
-    mkdir -p "$(dirname "$LEF")"
-    gh api -H "Accept: application/vnd.github.raw" \
-        "repos/$SRAM_REPO/contents/views/sram_256x32_array.lef?ref=$SRAM_COMMIT" >"$LEF"
-    [[ "$(sha256sum "$LEF" | cut -d' ' -f1)" == "$LEF_SHA256" ]] \
-        || { echo "regen: $LEF does not match the pinned sha256" >&2; exit 1; }
-fi
+[[ -r .github/klt-version ]] || { echo "regen: .github/klt-version is missing or unreadable" >&2; exit 1; }
+pin="$(cat .github/klt-version)"
+have="$(klt --version 2>/dev/null || true)"
+have="${have%%$'\n'*}"
+have="${have##* }"
+[[ "$have" == "$pin" ]] || {
+    echo "regen: klt on PATH is '${have:-unknown}', but .github/klt-version pins '$pin':" \
+         "the committed netlist is defined on the pinned release, which has to be first on PATH" >&2
+    exit 1
+}
 
 [[ -r build/cve2/cve2_top.v ]] || { scripts/fetch-cve2.sh && scripts/convert-cve2.sh; }
 
@@ -135,12 +103,9 @@ if ! klt synthesize --pdk "$PDK" "$req" --format json >"$resp" 2>"$err"; then
         [[ -n "$msg" ]] || msg="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["error"]["message"])' "$f" 2>/dev/null)" || true
     done
     if [[ "$msg" == *"verilog_blackbox declares module(s)"* ]]; then
-        # The committed request is the interim declaration spec/macro-views-
-        # interim-decision.md ratified; klayout-tools#4459 resolved by rejecting
-        # it, so no installable klt runs this request. Not fixable here (#54).
+        # A klt that insists on a LEF for the macro refuses the committed
+        # request, whose interim declaration is the blackbox alone.
         echo "regen: klt rejects the interim macro declaration: $msg" >&2
-        echo "regen: byte-for-byte netlist reproducibility is currently undemonstrable; the gate waits" >&2
-        echo "regen: on 2AMLogic/klayout-tools#5612 (blackbox-only macro declaration) - see issue #54." >&2
     elif [[ -n "$msg" ]]; then
         echo "regen: klt synthesize failed: $msg" >&2
     else

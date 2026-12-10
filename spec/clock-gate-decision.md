@@ -40,9 +40,10 @@ Substitute `cve2_clock_gate` with
 - **Netlist evidence** (`synth/soc_top_synth.v`): instance
   `u_icg` is `.CLK(clk_i) .E(en_i) .TE(scan_cg_en_i) .Q(clk_o)`;
   `yosys ... select -assert-none t:$dlatch* t:$_DLATCH*` exits 0.
-  `instance_counts_by_type` (klt 0.10.1): 20 753 instances in 80
-  `gf180mcu_fd_sc_mcu7t5v0` cell types, one of them `icgtp_2`, plus 8
-  `sram_256x32`; nothing else.
+  `instance_counts_by_type`: 80 `gf180mcu_fd_sc_mcu7t5v0` cell types, one
+  of them `icgtp_2`, plus 8 `sram_256x32`; nothing else. 20 753 instances
+  on `klt 0.10.1.dev1532`; 26 084 on the pinned `klt 0.10.0`, whose 5 331
+  extra are tie cells with no load ([`synth/README.md`](../synth/README.md)).
 - **Drive strength `_2`**: the gate output is the root of the core clock
   tree, so the smallest `_1` was judged under-driven; `_4` is not warranted
   before CTS. A choice for this mapping only; CTS sizing is open (below).
