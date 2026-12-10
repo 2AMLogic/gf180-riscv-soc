@@ -4,39 +4,51 @@
 #
 #   layout/fetch-sram-views.sh
 #
-# Writes build/sram/ (git-ignored). Files are staged in a temp dir and moved
-# into place only when every hash matches, so a failure leaves no partial tree.
-# Overrides (used by tests): SRAM_VIEWS_BASE_URL, SRAM_VIEWS_OUT.
+# Writes build/sram/ (git-ignored). Only the views named in the lock are
+# replaced there; anything else in the directory is left alone. The download
+# and the digest checks are scripts/fetch-import.sh's: the pin and the hashes
+# are handed to it as a transient fetched-import descriptor and it verifies
+# into a private directory, so the views are moved to the destination only
+# after every one of them has verified and a failure leaves the destination
+# as it was.
+# Overrides (used by the shell test): SRAM_VIEWS_BASE_URL, SRAM_VIEWS_OUT.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+IMPORT="2AMLogic/gf180-sram"
 OUT="${SRAM_VIEWS_OUT:-$ROOT/build/sram}"
 
-mapfile -t ENTRIES < <(python3 -I - "$ROOT/reuse.lock.json" "$ROOT/layout/macro-views.lock.json" <<'PY'
-import json, sys
+# Stage under TMPDIR, not next to $OUT: a caller may be able to write an
+# existing $OUT but not its parent.
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/sram-views.XXXXXX")"
+trap 'rm -rf "$WORK"' EXIT
+
+# Writes <WORK>/import.json, the descriptor scripts/fetch-import.sh reads, and
+# <WORK>/views: "<commit>", then one "<upstream path>\t<destination name>"
+# line per view.
+python3 -I - "$ROOT/reuse.lock.json" "$ROOT/layout/macro-views.lock.json" "$WORK" "$IMPORT" <<'PY'
+import json, os, sys
 lock = json.load(open(sys.argv[1]))
 views = json.load(open(sys.argv[2]))
 edge = next(e for e in lock["edges"] if e["name"] == views["edge"])
-print(edge["commit"])
-for f in views["files"]:
-    print(f["sha256"], f["upstream"], f["dest"])
+files = [{"upstream": f["upstream"], "sha256": f["sha256"]} for f in views["files"]]
+descriptor = {"imports": [{"from": sys.argv[4], "commit": edge["commit"], "mode": "fetched", "files": files}]}
+work = sys.argv[3]
+with open(os.path.join(work, "import.json"), "w") as fh:
+    json.dump(descriptor, fh)
+with open(os.path.join(work, "views"), "w") as fh:
+    print(edge["commit"], file=fh)
+    for f in views["files"]:
+        print(f["upstream"], f["dest"], sep="\t", file=fh)
 PY
-)
-COMMIT="${ENTRIES[0]}"
-BASE="${SRAM_VIEWS_BASE_URL:-https://raw.githubusercontent.com/2AMLogic/gf180-sram}/$COMMIT"
-STAGE="$(mktemp -d)"
-trap 'rm -rf "$STAGE"' EXIT
+mapfile -t ENTRIES < "$WORK/views"
 
-for entry in "${ENTRIES[@]:1}"; do
-    read -r want path dest <<<"$entry"
-    curl -fsS --retry 2 -o "$STAGE/$dest" "$BASE/$path" \
-        || { echo "fetch-sram-views: cannot download $path at $COMMIT" >&2; exit 1; }
-    got="$(sha256sum "$STAGE/$dest" | cut -d' ' -f1)"
-    [[ "$got" == "$want" ]] \
-        || { echo "fetch-sram-views: $path sha256 $got != locked $want" >&2; exit 1; }
-done
+"$ROOT/scripts/fetch-import.sh" --import "$IMPORT" --lock "$WORK/import.json" --out "$WORK/fetched" \
+    --base-url "${SRAM_VIEWS_BASE_URL:-https://raw.githubusercontent.com/$IMPORT}" \
+    --layout tree --label "gf180-sram macro view"
+
 mkdir -p "$OUT"
 for entry in "${ENTRIES[@]:1}"; do
-    read -r _ _ dest <<<"$entry"
-    mv -f "$STAGE/$dest" "$OUT/$dest"
+    IFS=$'\t' read -r upstream dest <<<"$entry"
+    mv -f "$WORK/fetched/$upstream" "$OUT/$dest"
 done
-echo "fetch-sram-views: ${#ENTRIES[@]} entries incl. commit; macro views at $COMMIT verified into $OUT"
+echo "fetch-sram-views: macro views at ${ENTRIES[0]} verified into $OUT"
