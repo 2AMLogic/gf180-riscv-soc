@@ -7,16 +7,16 @@
 groups of four (spec/sram-instance-plan-decision.md), all placed from the
 macro-level LEF (never the array-core LEF), the power preset set, and the
 macro views named in layout/macro-views.lock.json. Also checks that every
-view hash is a sha256. With layout/out/place_and_route.response.json present
-(the routed run's evidence) it additionally requires power.pdn true; absent,
-that is not checked and nothing here claims a routed layout exists.
+view hash is a sha256. With no argument, also check any committed routed
+evidence: the successful route response, power grid and GDS checksum.
 """
+import hashlib
 import json
-import os
 import re
 import sys
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = Path(__file__).resolve().parents[1]
 fails = []
 
 
@@ -25,9 +25,9 @@ def check(cond, msg):
         fails.append(msg)
 
 
-req = json.load(open(os.path.join(ROOT, "layout/place_and_route.json")))
-lock = json.load(open(os.path.join(ROOT, "layout/macro-views.lock.json")))
-reuse = json.load(open(os.path.join(ROOT, "reuse.lock.json")))
+req = json.loads((ROOT / "layout/place_and_route.json").read_text())
+lock = json.loads((ROOT / "layout/macro-views.lock.json").read_text())
+reuse = json.loads((ROOT / "reuse.lock.json").read_text())
 
 edge = next(e for e in reuse["edges"] if e["name"] == lock["edge"])
 check(re.fullmatch(r"[0-9a-f]{40}", edge["commit"]), "gf180-sram edge commit is not a full sha")
@@ -56,10 +56,48 @@ check(req["pdk"].get("corner") == "ss_125C_3v00", "corner is not the slow corner
 check("preset" in req.get("power", {}), "power preset missing: no PDN would be built")
 check(req["floorplan"]["method"] == "explicit", "macro placement needs the explicit floorplan")
 
-resp = os.path.join(ROOT, "layout/out/place_and_route.response.json")
-if os.path.exists(resp):
-    r = json.load(open(resp))
-    check(r.get("power", {}).get("pdn") is True, "committed response: power.pdn is not true")
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def check_routed_evidence():
+    out = ROOT / "layout/out"
+    gds = out / "soc_top.gds"
+    digest = out / "soc_top.gds.sha256"
+    response = out / "place_and_route.response.json"
+    missing = [p.name for p in (gds, digest, response) if not p.is_file()]
+    if len(missing) == 3:
+        # Before item 2 is claimed, a checkout can contain only stage evidence.
+        manifest = json.loads((ROOT / "manifests/gf180-riscv-soc.json").read_text())
+        if "2" not in manifest["evidence"]:
+            return
+    if missing:
+        fails.append("routed evidence missing: " + ", ".join(missing))
+        return
+
+    check(gds.stat().st_size > 0, f"{gds.name} is empty")
+    report = json.loads(response.read_text())
+    check(report.get("status") == "ok" and report.get("stage_reached") == "route"
+          and report.get("hdl_toplevel") == req["hdl_toplevel"] and report.get("gds_path"),
+          "committed response must report a completed soc_top route with a GDS")
+    check(report.get("power", {}).get("pdn") is True, "committed response: power.pdn is not true")
+    netlist = ROOT / "layout" / req["netlist"]
+    source = report.get("provenance", {}).get("input", {})
+    check(source.get("content_hash") == "sha256:" + file_sha256(netlist),
+          "committed response does not match the input netlist")
+    check(digest.read_text().split() == [file_sha256(gds), gds.name],
+          f"{digest.name} does not match {gds.name}")
+
+
+if len(sys.argv) == 1:
+    check_routed_evidence()
+elif sys.argv[1:] != ["request"]:
+    sys.exit("usage: check_layout.py [request]")
 
 if fails:
     print("check_layout: FAIL")

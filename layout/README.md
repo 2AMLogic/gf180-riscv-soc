@@ -28,6 +28,11 @@ to stderr. A successful full run writes the GDS, DEF and post-route Verilog in
 successfully. `layout/run_pnr.sh --resume` asks klt to reuse validated stage
 checkpoints. An interrupted detailed-route stage starts again from CTS.
 
+The committed route evidence belongs in `layout/out/` as `soc_top.gds`,
+`soc_top.gds.sha256` (from `sha256sum soc_top.gds` in that directory), and
+`place_and_route.response.json`. The harness checks these together, including
+the response's route stage, power grid and input-netlist hash.
+
 For the short physical check, run `LAYOUT_TARGET_STAGE=floorplan layout/run_pnr.sh`.
 This checks the eight SRAMs' supply-pin assignments and runs OpenROAD's
 `check_power_grid -floorplanning` on both nets. Early-stage artifacts go under
