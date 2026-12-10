@@ -18,3 +18,11 @@ PROVISIONAL, and the wrappers are governed by
 macro here (CLAUDE.md), so these wrappers do not simulate on their own; the
 SoC must be built with `ISRAM_1RW=1` and 1024-word sides (`ISRAM_AW=DSRAM_AW=10`),
 and `verification/tools/lint_rtl.sh` lints at that configuration.
+
+**Amended** (2026-12-10, #22): `gf180-sram` ships a behavioural Verilog model
+of the macro at the pinned commit (`views/sram_256x32.v`, functional only), so
+the wrappers simulate with that model in place of the blackbox:
+`make -C verification seam` runs the origin's fabric and UART benches over
+them (`spec/testbench-stamping-decision.md`). Nothing above changes: the pin
+list, polarity and read latency stay PROVISIONAL, and the model carries no
+timing.

@@ -20,11 +20,21 @@ The check refuses a tree whose `open_pdks` line differs, including the older
 `c6d73a3` tree under `~/.volare`. The script only checks; it installs and
 fetches nothing.
 
-cocotb goes in a venv, not on the host:
+cocotb goes in a venv, not on the host. The cocotb suites also need the
+converted CVE2 core (sv2v) and the `gf180-sram` behavioural macro model; both
+are fetched or generated locally and never committed:
 
     python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1
     . .venv/bin/activate && scripts/setup-env.sh --check
-    make -C verification smoke
+    scripts/fetch-cve2.sh && scripts/convert-cve2.sh
+    scripts/fetch-sram-model.sh
+    make -C verification xbar periph boot soc soc-negative
+    make -C verification seam
+
+`scripts/fetch-sram-model.sh` takes the macro model from `gf180-sram` at the
+commit pinned in `reuse.lock.json` and checks its sha256 against the lock;
+`--check` verifies an already fetched copy without network. The full cold
+start, including what each target runs, is in `verification/README.md`.
 
 ## CI
 
@@ -33,6 +43,8 @@ cocotb goes in a venv, not on the host:
 (`apt-get install iverilog`), which is **not** guaranteed to be `13.0`. The
 lint job likewise installs sv2v from the release tagged `PIN_SV2V` (parsed the
 same way), plus distro iverilog, and fetches and converts the CVE2 core — the
-RTL lint requires it, so `soc_top.sv` is linted on every CI run. CI does
-not run `--check`; the pinned-version check is a local one. See
-`spec/stamped-harness-decision.md`.
+RTL lint requires it, so `soc_top.sv` is linted on every CI run. The `suites`
+job installs the same tools, fetches the macro model, runs the cocotb suites
+through `scripts/check.sh suites` and then re-attests T1 item 9
+(`klt signoff --attest 9 --check`). CI does not run `--check`; the
+pinned-version check is a local one. See `spec/stamped-harness-decision.md`.

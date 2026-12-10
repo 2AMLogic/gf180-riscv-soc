@@ -3,10 +3,13 @@ name: verification
 # The verification gate: the commands live once in scripts/check.sh, and each
 # job calls it. The jobs keep only CI-only setup: the apt tool installs, the
 # sv2v download from the release tagged PIN_SV2V (parsed from
-# scripts/setup-env.sh, like the smoke job's PIN_COCOTB), the pinned cocotb
-# venv, and the CVE2 fetch/convert the RTL lint needs (which also needs
-# iverilog as well as verilator). iverilog comes from the distro and may not
-# be the pinned version (spec/stamped-harness-decision.md). No path filters.
+# scripts/setup-env.sh, like the suites job's PIN_COCOTB), the pinned cocotb
+# venv, and the CVE2 fetch/convert the RTL lint and the suites need (which
+# also needs iverilog as well as verilator). The suites job also fetches the
+# gf180-sram macro model (scripts/fetch-sram-model.sh) and re-attests T1 item
+# 9 against the committed envelope. iverilog comes from the distro and may
+# not be the pinned version (spec/stamped-harness-decision.md). No path
+# filters.
 on:
   push:
     branches: [main]
@@ -45,17 +48,35 @@ jobs:
       - name: Record linter, fixture tests and RTL lint
         run: scripts/check.sh lint
 
-  smoke:
+  suites:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Install Icarus Verilog
-        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Install Verilator and Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y verilator iverilog
+      - name: Install sv2v at the pinned version
+        run: |
+          pin="$(sed -n 's/^PIN_SV2V="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+          test -n "$pin"
+          curl -fsSL -o /tmp/sv2v.zip "https://github.com/zachjs/sv2v/releases/download/${pin}/sv2v-Linux.zip"
+          unzip -q -o /tmp/sv2v.zip -d /tmp/sv2v
+          sudo install -m 0755 /tmp/sv2v/sv2v-Linux/sv2v /usr/local/bin/sv2v
+          sv2v --version
       - name: Install cocotb at the pinned version
         run: |
           pin="$(sed -n 's/^PIN_COCOTB="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
           test -n "$pin"
           python3 -m venv .venv
           .venv/bin/pip install "cocotb==${pin}"
-      - name: cocotb smoke
-        run: scripts/check.sh smoke
+      - name: Fetch and convert the CVE2 core, fetch the SRAM macro model
+        run: |
+          scripts/fetch-cve2.sh
+          scripts/convert-cve2.sh
+          scripts/fetch-sram-model.sh
+      - name: cocotb suites
+        run: scripts/check.sh suites
+      - name: Re-attest item 9 (testbenches)
+        run: |
+          PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff \
+              --attest 9 --check manifests/item9.attest.json \
+              --inventory manifests/item9-inventory.json

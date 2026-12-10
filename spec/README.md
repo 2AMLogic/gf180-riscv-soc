@@ -31,6 +31,10 @@ Ratified spec and decision records for this block.
   from `sky130-riscv-soc` `e0a4e18` under `rtl/common/`, `firmware/` and
   `scripts/`, and so may not be edited here; CVE2 is fetched rather than
   stamped, and the SRAM seam is not stamped.
+- [`testbench-stamping-decision.md`](testbench-stamping-decision.md) — the
+  origin's cocotb suites, its behavioural SRAM wrapper and the firmware images
+  stamped from `e0a4e18`; the local runner layer that re-points them at this
+  repo, and the two SRAM models the benches run against.
 - [`clock-gate-decision.md`](clock-gate-decision.md) — `cve2_clock_gate` is
   replaced at synthesis by an `icgtp_2` ICG stand-in (operator ruling
   2026-12-09); CTS and STA consequences are open items.
