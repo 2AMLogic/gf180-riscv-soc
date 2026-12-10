@@ -1,0 +1,1740 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 199/199 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/item9-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 199,
+    "passed_count": 199,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/boot/test_boot.py",
+        "passed": true,
+        "content_hash": "sha256:ffa393761ac8a23c4e6e934d76e92113d55a60c51d9fb362b5e7f536123d2a27"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/periph/test_decode.py",
+        "passed": true,
+        "content_hash": "sha256:def7c1437798e2e0b51eb0468135e83ef2cd0eef7d5db51ff2e77ce349a44ca4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/periph/test_gpio.py",
+        "passed": true,
+        "content_hash": "sha256:0337d41a8d201a6cf76efc5e04de914151107454f211de69959045ef4ab54014"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/periph/test_timer.py",
+        "passed": true,
+        "content_hash": "sha256:eec348420b9b677c550538f4f344669814f742364bc7b781349de61f8c432617"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/periph/test_uart.py",
+        "passed": true,
+        "content_hash": "sha256:8d6584adb7b9e360d0d2ef46e123c853983d8db00286f0181a4ed6c96a299c1d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/soc/test_banner.py",
+        "passed": true,
+        "content_hash": "sha256:50f9164b0506f691e964b2a9e8a7803d16c22ce3dba6ff7d6c69b8a0730e618b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/soc/test_echo.py",
+        "passed": true,
+        "content_hash": "sha256:d21c1b20cfb65ff68292e46768af0bacb14dc1227f2978e5e51a621055a360bd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/soc/test_gpio.py",
+        "passed": true,
+        "content_hash": "sha256:fa08275369699c4780efee021f793c46097677068bbad46a36948d7593a5611e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/soc/test_timer.py",
+        "passed": true,
+        "content_hash": "sha256:62138ae37d57412011a7f8b34ad9c4887f85b672a93df08d8c06cf17f8a46210"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/xbar/test_rst_sync.py",
+        "passed": true,
+        "content_hash": "sha256:45f887886605e071fc438fa79b6e1edc6378567b9cf848e2d177464edcbc9c49"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/xbar/test_xbar.py",
+        "passed": true,
+        "content_hash": "sha256:e9e79f2be3f88f88e2155c1d47f9263a5ea5a13fccb55304e74db713e9dd0391"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "firmware/boot/boot_rom.hex",
+        "passed": true,
+        "content_hash": "sha256:e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "firmware/soc/banner.golden",
+        "passed": true,
+        "content_hash": "sha256:adf6e7e6e5e22745b10be637412ed4a91b6b19275789c4683c578f69ffae8c55"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "firmware/soc/banner.hex",
+        "passed": true,
+        "content_hash": "sha256:2011a7b95b82a11eee90026f30ad9061deb48e3e3e3062cfe861c0be1f5fa366"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "path": "verification/tools/check_soc_negative.py",
+        "passed": true,
+        "content_hash": "sha256:2322162bc55c204d28e636aa6388c7f608e7d6497c1eaaddc5fcfd112da0cf21"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "firmware/soc/echo.golden",
+        "passed": true,
+        "content_hash": "sha256:921645dddb9714ee273a3cbf03a83252e3c78181cf71dc8fff663320303ccde5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "firmware/soc/echo.hex",
+        "passed": true,
+        "content_hash": "sha256:97c2a6f9ad14288aa1f71f5e21773d38b4790dbf744338a051599c07723e8a04"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "firmware/soc/gpio.hex",
+        "passed": true,
+        "content_hash": "sha256:26d24758411eaeacc482098af8ec2c873340c8cfc6b92baea80ac79a229268a0"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "firmware/soc/timer.hex",
+        "passed": true,
+        "content_hash": "sha256:8d567eb9781e8dd609127910567c31274ffc529b003f2e8d57e7ee58f1e36569"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "verification/tests/lib/obi_bench.py",
+        "passed": true,
+        "content_hash": "sha256:43c738a2cb3965b751955dc20d5c9b4eee962e4d1a6a19e4e52afa846a200423",
+        "testbenches": [
+          "verification/tests/periph/test_decode.py",
+          "verification/tests/periph/test_gpio.py",
+          "verification/tests/periph/test_timer.py",
+          "verification/tests/periph/test_uart.py",
+          "verification/tests/xbar/test_xbar.py"
+        ]
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "verification/tests/lib/soc_top_bench.py",
+        "passed": true,
+        "content_hash": "sha256:f5dcfeb8c1c5cb5b5b2694326629a99eb7ceda00cc577ee6823702b68ba83d70",
+        "testbenches": [
+          "verification/tests/boot/test_boot.py",
+          "verification/tests/soc/test_banner.py",
+          "verification/tests/soc/test_echo.py",
+          "verification/tests/soc/test_gpio.py",
+          "verification/tests/soc/test_timer.py"
+        ]
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "verification/tests/periph/periph_bus.py",
+        "passed": true,
+        "content_hash": "sha256:d2eec29e25cbe9762c26823997bcf545c03b28e14f93045c494caf1a66e37622",
+        "testbenches": [
+          "verification/tests/periph/test_decode.py",
+          "verification/tests/periph/test_gpio.py",
+          "verification/tests/periph/test_timer.py",
+          "verification/tests/periph/test_uart.py"
+        ]
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "verification/tests/soc/soc_bench.py",
+        "passed": true,
+        "content_hash": "sha256:b3f2a63c0eb1df9fe56d97b7739dcbb076b91d271af0c1a41df14e68cbe1d2a5",
+        "testbenches": [
+          "verification/tests/soc/test_banner.py",
+          "verification/tests/soc/test_echo.py",
+          "verification/tests/soc/test_gpio.py",
+          "verification/tests/soc/test_timer.py"
+        ]
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "boot"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "name": "behavioural",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-decode"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "SRAM_MODEL=seam",
+          "periph-decode"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-gpio"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-timer"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "periph-uart"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "name": "behavioural",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-banner"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "name": "behavioural-rejects-perturbed-golden",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-negative"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "SRAM_MODEL=seam",
+          "soc-banner"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "name": "seam-rejects-perturbed-golden",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "SRAM_MODEL=seam",
+          "soc-negative"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "name": "behavioural",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-echo"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "SRAM_MODEL=seam",
+          "soc-echo"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-gpio"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "soc-timer"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "xbar-rst"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "name": "behavioural",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "xbar-1rw"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "SRAM_MODEL=seam",
+          "xbar-1rw"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "unbenched_row",
+        "role": "row",
+        "row": "b1-pdk",
+        "issue": 27,
+        "passed": true
+      },
+      {
+        "check": "unbenched_row",
+        "role": "row",
+        "row": "b2-cell-library",
+        "issue": 27,
+        "passed": true
+      },
+      {
+        "check": "unbenched_row",
+        "role": "row",
+        "row": "b3-core-supply",
+        "issue": 26,
+        "passed": true
+      },
+      {
+        "check": "unbenched_row",
+        "role": "row",
+        "row": "b5-signoff-fmax",
+        "issue": 30,
+        "passed": true
+      },
+      {
+        "check": "unbenched_row",
+        "role": "row",
+        "row": "b6-signoff",
+        "issue": 24,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "declared": 16,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/periph/test_decode.py",
+        "declared": 16,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/periph/test_gpio.py",
+        "declared": 7,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/periph/test_timer.py",
+        "declared": 7,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/periph/test_uart.py",
+        "declared": 7,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/soc/test_banner.py",
+        "declared": 21,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/soc/test_echo.py",
+        "declared": 20,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "declared": 16,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "declared": 16,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/xbar/test_rst_sync.py",
+        "declared": 7,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/xbar/test_xbar.py",
+        "declared": 16,
+        "passed": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "none": true,
+          "reason": "RTL-level simulation with Icarus Verilog and cocotb reads no PDK view. The block's PDK pin (spec/pdk-pin-decision.md) is consumed by synthesis and layout, not by these benches"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.0.1",
+          "iverilog": "13.0",
+          "sv2v": "v0.0.13"
+        }
+      }
+    ],
+    "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. Not in this inventory: the riscv-arch-test suite that the verification plan names, which is not in this repo yet (rows a1-core and a7-firmware-verification-plan are backed by the firmware benches only until it lands; tracked in #22); soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded run is verification/records/soc-rtl/20261210T134248Z-8aaa5c3."
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "manifests/item9-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:fcdfe4ca728b2bfb5e66d8306484800f2574cc20f390049cbf4009cabbf9dbb7"
+    }
+  }
+}

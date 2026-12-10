@@ -1,0 +1,30 @@
+{
+  "commit": "8aaa5c32c3c82f41288dd8543791edc0628ee128",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7 (pinned; this simulation record reads no PDK view)",
+  "tool_versions": {
+    "iverilog": "13.0",
+    "cocotb": "2.0.1",
+    "sv2v": "v0.0.13",
+    "verilator": "5.050"
+  },
+  "command": "scripts/fetch-cve2.sh && scripts/convert-cve2.sh && scripts/fetch-sram-model.sh; for t in xbar-fabric xbar-1rw xbar-rst periph-uart periph-gpio periph-timer periph-decode boot soc-banner soc-echo soc-gpio soc-timer; do make -C verification $t; done; make -C verification soc-negative; for t in xbar-1rw periph-decode soc-banner soc-echo; do make -C verification SRAM_MODEL=seam $t; done; make -C verification SRAM_MODEL=seam soc-negative",
+  "converted_core": {
+    "file": "build/cve2/cve2_top.v",
+    "sha256": "f2a58b0721e99f53c5121c0a192e54ea26721bd800f95aed955c196250c7ab81",
+    "cve2_commit": "d7f21568028a1114be663599bd42145dccf28928"
+  },
+  "sram_model": {
+    "file": "build/sram-model/sram_256x32.v",
+    "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732",
+    "gf180_sram_commit": "4f336bf83c19ea3e927da18601be46c8791a8837"
+  },
+  "stamped_from": {
+    "repo": "2AMLogic/sky130-riscv-soc",
+    "commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab"
+  },
+  "configuration": {
+    "ISRAM_1RW": 1,
+    "ISRAM_AW": 10,
+    "DSRAM_AW": 10
+  }
+}

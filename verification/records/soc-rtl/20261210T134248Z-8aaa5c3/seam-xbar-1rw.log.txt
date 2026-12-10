@@ -1,0 +1,84 @@
+make: Entering directory '<worktree>/verification'
+ok    1 SRAM model file(s) match reuse.lock.json in <worktree>/build/sram-model
+COMPILE_ARGS="-Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10" \
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/xbar TOPLEVEL=soc_fabric MODULE=test_xbar \
+    VERILOG_SOURCES="<worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/build/sram-model/sram_256x32.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv" \
+    FABRIC_ISRAM_1RW=1 FABRIC_SRAM_AW=10 \
+    PLUSARGS=+rom_hex=<worktree>/verification/sim_build/xbar_rom.hex \
+    SIM_BUILD=<worktree>/verification/sim_build/xbar_1rw \
+    COCOTB_RESULTS_FILE=<worktree>/verification/sim_build/xbar_1rw/results.xml
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/xbar_1rw/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/xbar_1rw/results.xml
+make[2]: Entering directory '<worktree>/verification'
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/xbar_1rw/sim.vvp -s soc_fabric -g2012 -Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10 -f <worktree>/verification/sim_build/xbar_1rw/cmds.f -f <worktree>/verification/sim_build/xbar_1rw/cmds.f  <worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/build/sram-model/sram_256x32.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv
+Command File: Warning: default timescale is being set multiple times.
+                     : using the last valid +timescale found.
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/rtl/common/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f <worktree>/verification/sim_build/xbar_1rw/results.xml
+COCOTB_TEST_MODULES=test_xbar COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_fabric TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/xbar_1rw/sim.vvp  +rom_hex=<worktree>/verification/sim_build/xbar_rom.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910234
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_xbar.rom_reachable_by_both_managers (1/13)
+   195.00ns INFO     cocotb.regression                  test_xbar.rom_reachable_by_both_managers passed
+   195.00ns INFO     cocotb.regression                  running test_xbar.isram_reach_and_partial_writes (2/13)
+   410.00ns INFO     cocotb.regression                  test_xbar.isram_reach_and_partial_writes passed
+   410.00ns INFO     cocotb.regression                  running test_xbar.dsram_reachable_by_data_manager_only (3/13)
+   585.00ns INFO     cocotb.regression                  test_xbar.dsram_reachable_by_data_manager_only passed
+   585.00ns INFO     cocotb.regression                  running test_xbar.peripheral_window_errors_and_forbidden_accesses (4/13)
+  1000.00ns INFO     cocotb.regression                  test_xbar.peripheral_window_errors_and_forbidden_accesses passed
+  1000.00ns INFO     cocotb.regression                  running test_xbar.unmapped_addresses_error_and_complete (5/13)
+  1855.00ns INFO     cocotb.regression                  test_xbar.unmapped_addresses_error_and_complete passed
+  1855.00ns INFO     cocotb.regression                  running test_xbar.rom_contention_gives_instruction_manager_priority (6/13)
+  1980.01ns INFO     cocotb.regression                  test_xbar.rom_contention_gives_instruction_manager_priority passed
+  1980.01ns INFO     cocotb.regression                  skipping test_xbar.isram_write_and_fetch_in_same_cycle (7/13)
+  1980.01ns INFO     cocotb.regression                  running test_xbar.back_to_back_and_error_between_accesses (8/13)
+  2175.01ns INFO     cocotb.regression                  test_xbar.back_to_back_and_error_between_accesses passed
+  2175.01ns INFO     cocotb.regression                  running test_xbar.sram_boundary_errors_and_does_not_alias (9/13)
+                                                            First address past each SRAM errors and leaves the memory untouched.
+  2630.01ns INFO     cocotb.regression                  test_xbar.sram_boundary_errors_and_does_not_alias passed
+  2630.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_same_cycle_store_and_fetch (10/13)
+  2735.01ns INFO     cocotb.regression                  test_xbar.isram_1rw_same_cycle_store_and_fetch passed
+  2735.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response (11/13)
+  2840.01ns INFO     cocotb.regression                  test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response passed
+  2840.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_fetch_stream_with_store_no_starvation (12/13)
+  3155.01ns INFO     cocotb.regression                  test_xbar.isram_1rw_fetch_stream_with_store_no_starvation passed
+  3155.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_reset_mid_contention (13/13)
+  3290.01ns INFO     cocotb.regression                  test_xbar.isram_1rw_reset_mid_contention passed
+  3290.01ns INFO     cocotb.regression                  ***********************************************************************************************************************
+                                                        ** TEST                                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************************
+                                                        ** test_xbar.rom_reachable_by_both_managers                        PASS         195.00           0.00      76898.20  **
+                                                        ** test_xbar.isram_reach_and_partial_writes                        PASS         215.00           0.00     119773.59  **
+                                                        ** test_xbar.dsram_reachable_by_data_manager_only                  PASS         175.00           0.00     121846.48  **
+                                                        ** test_xbar.peripheral_window_errors_and_forbidden_accesses       PASS         415.00           0.00     126096.51  **
+                                                        ** test_xbar.unmapped_addresses_error_and_complete                 PASS         855.00           0.01     127239.92  **
+                                                        ** test_xbar.rom_contention_gives_instruction_manager_priority     PASS         125.00           0.00     115126.92  **
+                                                        ** test_xbar.isram_write_and_fetch_in_same_cycle                   SKIP           0.00           0.00          -.--  **
+                                                        ** test_xbar.back_to_back_and_error_between_accesses               PASS         195.00           0.00     108430.24  **
+                                                        ** test_xbar.sram_boundary_errors_and_does_not_alias               PASS         455.00           0.00     119799.64  **
+                                                        ** test_xbar.isram_1rw_same_cycle_store_and_fetch                  PASS         105.00           0.00     120923.10  **
+                                                        ** test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response   PASS         105.00           0.00     121189.30  **
+                                                        ** test_xbar.isram_1rw_fetch_stream_with_store_no_starvation       PASS         315.00           0.00     114737.80  **
+                                                        ** test_xbar.isram_1rw_reset_mid_contention                        PASS         135.00           0.00     123739.30  **
+                                                        ***********************************************************************************************************************
+                                                        ** TESTS=13 PASS=12 FAIL=0 SKIP=1                                              3290.01           0.03     101659.09  **
+                                                        ***********************************************************************************************************************
+WARNING: <worktree>/rtl/common/boot_rom.sv:30: $readmemh(<worktree>/verification/sim_build/xbar_rom.hex): Not enough words in the file for the requested range [0:1023].
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

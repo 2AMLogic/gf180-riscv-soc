@@ -24,63 +24,161 @@
       "path": "verification/Makefile",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/Makefile",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
-      "sha256": "736dea4cab89883f4476ce76816878bb919bbfa9a410069360fe39262d839252"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
     },
     {
       "path": "verification/cocotb.mk",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/cocotb.mk",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
-      "sha256": "bd111ae8dd2d7f62f9c162a9dbf214ab8447946c6103438b5cf85fd2e910e3c3"
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
     },
     {
-      "path": "verification/tests/smoke/dut.v",
+      "path": "verification/models/soc_sram_i_behavioural.sv",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
-      "origin_path": "verification/tests/smoke/dut.v",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
-      "sha256": "bea2789c115276700ef671989e03158be3162cc1fdc91ff814233f1a1756842d"
+      "origin_path": "rtl/soc_sram_i.sv",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
     },
     {
-      "path": "verification/tests/smoke/test_smoke.py",
+      "path": "verification/tests/boot/test_boot.py",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
-      "origin_path": "verification/tests/smoke/test_smoke.py",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
-      "sha256": "3d0f191429b322199806d2e0c52511717f317f8ccc9a98946110ca9a322ec5ad"
+      "origin_path": "verification/tests/boot/test_boot.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "ffa393761ac8a23c4e6e934d76e92113d55a60c51d9fb362b5e7f536123d2a27"
+    },
+    {
+      "path": "verification/tests/lib/obi_bench.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/lib/obi_bench.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "43c738a2cb3965b751955dc20d5c9b4eee962e4d1a6a19e4e52afa846a200423"
+    },
+    {
+      "path": "verification/tests/lib/soc_top_bench.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/lib/soc_top_bench.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "f5dcfeb8c1c5cb5b5b2694326629a99eb7ceda00cc577ee6823702b68ba83d70"
+    },
+    {
+      "path": "verification/tests/periph/periph_bus.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/periph/periph_bus.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "d2eec29e25cbe9762c26823997bcf545c03b28e14f93045c494caf1a66e37622"
+    },
+    {
+      "path": "verification/tests/periph/test_decode.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/periph/test_decode.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "def7c1437798e2e0b51eb0468135e83ef2cd0eef7d5db51ff2e77ce349a44ca4"
+    },
+    {
+      "path": "verification/tests/periph/test_gpio.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/periph/test_gpio.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "0337d41a8d201a6cf76efc5e04de914151107454f211de69959045ef4ab54014"
+    },
+    {
+      "path": "verification/tests/periph/test_timer.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/periph/test_timer.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "eec348420b9b677c550538f4f344669814f742364bc7b781349de61f8c432617"
+    },
+    {
+      "path": "verification/tests/periph/test_uart.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/periph/test_uart.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "8d6584adb7b9e360d0d2ef46e123c853983d8db00286f0181a4ed6c96a299c1d"
+    },
+    {
+      "path": "verification/tests/soc/soc_bench.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/soc/soc_bench.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "b3f2a63c0eb1df9fe56d97b7739dcbb076b91d271af0c1a41df14e68cbe1d2a5"
+    },
+    {
+      "path": "verification/tests/soc/test_banner.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/soc/test_banner.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "50f9164b0506f691e964b2a9e8a7803d16c22ce3dba6ff7d6c69b8a0730e618b"
+    },
+    {
+      "path": "verification/tests/soc/test_echo.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/soc/test_echo.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "d21c1b20cfb65ff68292e46768af0bacb14dc1227f2978e5e51a621055a360bd"
+    },
+    {
+      "path": "verification/tests/soc/test_gpio.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/soc/test_gpio.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "fa08275369699c4780efee021f793c46097677068bbad46a36948d7593a5611e"
+    },
+    {
+      "path": "verification/tests/soc/test_timer.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/soc/test_timer.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "62138ae37d57412011a7f8b34ad9c4887f85b672a93df08d8c06cf17f8a46210"
+    },
+    {
+      "path": "verification/tests/xbar/test_rst_sync.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/xbar/test_rst_sync.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "45f887886605e071fc438fa79b6e1edc6378567b9cf848e2d177464edcbc9c49"
+    },
+    {
+      "path": "verification/tests/xbar/test_xbar.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/xbar/test_xbar.py",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "e9e79f2be3f88f88e2155c1d47f9263a5ea5a13fccb55304e74db713e9dd0391"
     },
     {
       "path": "verification/tools/lint_records.py",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/lint_records.py",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "2c9f425f2230deb215d2729d169b1ff269e80ad5a8d880c605aa3021570c0cdb"
     },
     {
       "path": "verification/tools/tests/test_lint_records.py",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/tests/test_lint_records.py",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "a05817867aba7a8053b095262adeeb8fe3f88f81be2b7972c49e1c0b14ca9e08"
     },
     {
       "path": "verification/tools/tests/good/lint-fixture/20261018T000000Z-0123456789ab/provenance.json",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/tests/good/lint-fixture/20261018T000000Z-0123456789ab/provenance.json",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "5af6b5896181c5f2e3f7a354f2c230918dbf7f866ed7a93650577ab629b1e603"
     },
     {
       "path": "verification/tools/tests/bad/missing-key/20261018T000000Z-0123456789ab/provenance.json",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/tests/bad/missing-key/20261018T000000Z-0123456789ab/provenance.json",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "5ab6b6dc93afb7eb19f5b732b138ca2bf9d22d1605e8518e183c55e164560b2a"
     },
     {
       "path": "verification/tools/tests/bad/bad-name/not-a-timestamp/.keep",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/tests/bad/bad-name/not-a-timestamp/.keep",
-      "origin_commit": "0bd1c151156088072b591d38800feac1da0ae2cc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
@@ -173,6 +271,90 @@
       "origin_path": "firmware/build-image.sh",
       "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "d897b198fee495c67553e8bded861b55411207823a754590384758352e473623"
+    },
+    {
+      "path": "firmware/soc/banner.S",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/banner.S",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "1540998192e33672a49014125bfd3eb984ebe4d8514c3e00829a4a84439bc93c"
+    },
+    {
+      "path": "firmware/soc/banner.golden",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/banner.golden",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "adf6e7e6e5e22745b10be637412ed4a91b6b19275789c4683c578f69ffae8c55"
+    },
+    {
+      "path": "firmware/soc/banner.hex",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/banner.hex",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "2011a7b95b82a11eee90026f30ad9061deb48e3e3e3062cfe861c0be1f5fa366"
+    },
+    {
+      "path": "firmware/soc/build.sh",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/build.sh",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "f88193a6fad29db42476b5ffae1397f9008892d1926bfe78d52cede9786b8da3"
+    },
+    {
+      "path": "firmware/soc/echo.S",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/echo.S",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "f5f8e1e91b2ba8964623c0685cc96e790c18ead56ad4234fc2b03c4b61b1cf3f"
+    },
+    {
+      "path": "firmware/soc/echo.golden",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/echo.golden",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "921645dddb9714ee273a3cbf03a83252e3c78181cf71dc8fff663320303ccde5"
+    },
+    {
+      "path": "firmware/soc/echo.hex",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/echo.hex",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "97c2a6f9ad14288aa1f71f5e21773d38b4790dbf744338a051599c07723e8a04"
+    },
+    {
+      "path": "firmware/soc/gpio.S",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/gpio.S",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "7d015d8d7de56075a24da572b73dcd06f24aa970f07d1a8a62b3b2e1277866d0"
+    },
+    {
+      "path": "firmware/soc/gpio.hex",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/gpio.hex",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "26d24758411eaeacc482098af8ec2c873340c8cfc6b92baea80ac79a229268a0"
+    },
+    {
+      "path": "firmware/soc/soc.inc",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/soc.inc",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "b38f243c91706fdcbc54cceeccbbd02e8ac4c9a9abfbd1eb87c7a8b98b2f5784"
+    },
+    {
+      "path": "firmware/soc/timer.S",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/timer.S",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "b566bc9e2283166cc8f15d1efc173bfce1ce3c166a9600a21877f9188616b3df"
+    },
+    {
+      "path": "firmware/soc/timer.hex",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "firmware/soc/timer.hex",
+      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
+      "sha256": "8d567eb9781e8dd609127910567c31274ffc529b003f2e8d57e7ee58f1e36569"
     },
     {
       "path": "scripts/fetch-cve2.sh",
@@ -329,6 +511,17 @@
         {
           "upstream": "vendor/lowrisc_ip/ip/prim/rtl/prim_ram_1p_pkg.sv",
           "sha256": "4492e3f0a6615703239364fa2f52a41e0bf73c5335916b7cd82a311a9af09147"
+        }
+      ]
+    },
+    {
+      "from": "2AMLogic/gf180-sram",
+      "commit": "4f336bf83c19ea3e927da18601be46c8791a8837",
+      "mode": "fetched",
+      "files": [
+        {
+          "upstream": "views/sram_256x32.v",
+          "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732"
         }
       ]
     }

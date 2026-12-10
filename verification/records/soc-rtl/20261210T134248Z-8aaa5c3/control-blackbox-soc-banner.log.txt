@@ -1,0 +1,44 @@
+make: Entering directory '<worktree>/verification'
+ok    1 SRAM model file(s) match reuse.lock.json in <worktree>/build/sram-model
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/soc TOPLEVEL=soc_top MODULE=test_banner \
+    VERILOG_SOURCES="<worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/rtl/sram_256x32_blackbox.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv <worktree>/rtl/common/rst_sync.sv <worktree>/build/cve2/cve2_top.v <worktree>/rtl/common/soc_top.sv" \
+    PLUSARGS=+rom_hex=<worktree>/firmware/soc/banner.hex \
+    SIM_BUILD=<worktree>/verification/sim_build/soc_banner
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/soc_banner/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/soc_banner/results.xml
+make[2]: Entering directory '<worktree>/verification'
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/soc_banner/sim.vvp -s soc_top -g2012 -Psoc_top.ISRAM_1RW=1 -Psoc_top.ISRAM_AW=10 -Psoc_top.DSRAM_AW=10 -f <worktree>/verification/sim_build/soc_banner/cmds.f -f <worktree>/verification/sim_build/soc_banner/cmds.f  <worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/rtl/sram_256x32_blackbox.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv <worktree>/rtl/common/rst_sync.sv <worktree>/build/cve2/cve2_top.v <worktree>/rtl/common/soc_top.sv
+Command File: Warning: default timescale is being set multiple times.
+                     : using the last valid +timescale found.
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/rtl/common/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f <worktree>/verification/sim_build/soc_banner/results.xml
+COCOTB_TEST_MODULES=test_banner COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/soc_banner/sim.vvp  +rom_hex=<worktree>/firmware/soc/banner.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910302
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_banner.banner_matches_golden (1/1)
+1476100.00ns INFO     cocotb.regression                  test_banner.banner_matches_golden passed
+1476100.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                         ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *******************************************************************************************
+                                                         ** test_banner.banner_matches_golden   PASS     1476100.00          19.25      76684.84  **
+                                                         *******************************************************************************************
+                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                 1476100.00          19.25      76682.44  **
+                                                         *******************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+make: Leaving directory '<worktree>/verification'

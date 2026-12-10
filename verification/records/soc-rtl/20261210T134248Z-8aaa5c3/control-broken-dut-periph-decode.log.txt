@@ -1,0 +1,78 @@
+make: Entering directory '<worktree>/verification'
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/periph TOPLEVEL=soc_fabric MODULE=test_decode \
+    VERILOG_SOURCES="<worktree>/build/broken-rtl/obi_xbar.sv <worktree>/build/broken-rtl/boot_rom.sv <worktree>/verification/models/soc_sram_i_behavioural.sv <worktree>/build/broken-rtl/uart.sv <worktree>/build/broken-rtl/gpio.sv <worktree>/build/broken-rtl/timer.sv <worktree>/build/broken-rtl/soc_fabric.sv" \
+    PLUSARGS=+rom_hex=<worktree>/verification/sim_build/xbar_rom.hex \
+    SIM_BUILD=<worktree>/verification/sim_build/periph_decode
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/periph_decode/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/periph_decode/results.xml
+make[2]: Entering directory '<worktree>/verification'
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/periph_decode/sim.vvp -s soc_fabric -g2012 -Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10 -f <worktree>/verification/sim_build/periph_decode/cmds.f -f <worktree>/verification/sim_build/periph_decode/cmds.f  <worktree>/build/broken-rtl/obi_xbar.sv <worktree>/build/broken-rtl/boot_rom.sv <worktree>/verification/models/soc_sram_i_behavioural.sv <worktree>/build/broken-rtl/uart.sv <worktree>/build/broken-rtl/gpio.sv <worktree>/build/broken-rtl/timer.sv <worktree>/build/broken-rtl/soc_fabric.sv
+Command File: Warning: default timescale is being set multiple times.
+                     : using the last valid +timescale found.
+<worktree>/build/broken-rtl/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/build/broken-rtl/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/build/broken-rtl/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/build/broken-rtl/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/build/broken-rtl/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/build/broken-rtl/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f <worktree>/verification/sim_build/periph_decode/results.xml
+COCOTB_TEST_MODULES=test_decode COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_fabric TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/periph_decode/sim.vvp  +rom_hex=<worktree>/verification/sim_build/xbar_rom.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910300
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_decode.pages_reach_their_peripheral (1/6)
+    45.00ns WARNING  ..ral.pages_reach_their_peripheral Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/periph/test_decode.py", line 21, in pages_reach_their_peripheral
+                                                            assert not await b.write(GPIO + G_OUT, 0xA5)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+    45.00ns WARNING  cocotb.regression                  test_decode.pages_reach_their_peripheral failed
+    45.00ns INFO     cocotb.regression                  running test_decode.unused_pages_error (2/6)
+   330.00ns WARNING  ..d_pages_error.unused_pages_error Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/periph/test_decode.py", line 43, in unused_pages_error
+                                                            assert (await b.read(GPIO + G_OUT)) == (0, False)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+   330.00ns WARNING  cocotb.regression                  test_decode.unused_pages_error failed
+   330.00ns INFO     cocotb.regression                  running test_decode.unmapped_offsets_inside_mapped_pages_error (3/6)
+   445.00ns INFO     cocotb.regression                  test_decode.unmapped_offsets_inside_mapped_pages_error passed
+   445.00ns INFO     cocotb.regression                  running test_decode.bounded_latency_no_hang (4/6)
+                                                            Back-to-back mixed accesses: each is granted at once and answered one cycle later.
+   620.00ns INFO     cocotb.regression                  test_decode.bounded_latency_no_hang passed
+   620.00ns INFO     cocotb.regression                  running test_decode.interrupt_lines (5/6)
+   705.00ns WARNING  .. interrupt_lines.interrupt_lines Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/periph/test_decode.py", line 73, in interrupt_lines
+                                                            assert int(dut.irq_gpio_o.value) == 1
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+   705.00ns WARNING  cocotb.regression                  test_decode.interrupt_lines failed
+   705.00ns INFO     cocotb.regression                  running test_decode.instruction_manager_cannot_reach_window (6/6)
+   780.00ns INFO     cocotb.regression                  test_decode.instruction_manager_cannot_reach_window passed
+   780.00ns INFO     cocotb.regression                  ****************************************************************************************************************
+                                                        ** TEST                                                    STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************************
+                                                        ** test_decode.pages_reach_their_peripheral                 FAIL          45.00           0.00      32745.26  **
+                                                        ** test_decode.unused_pages_error                           FAIL         285.00           0.00     129048.54  **
+                                                        ** test_decode.unmapped_offsets_inside_mapped_pages_error   PASS         115.00           0.00     136680.35  **
+                                                        ** test_decode.bounded_latency_no_hang                      PASS         175.00           0.00     135076.04  **
+                                                        ** test_decode.interrupt_lines                              FAIL          85.00           0.00     130448.53  **
+                                                        ** test_decode.instruction_manager_cannot_reach_window      PASS          75.00           0.00     150082.44  **
+                                                        ****************************************************************************************************************
+                                                        ** TESTS=6 PASS=3 FAIL=3 SKIP=0                                          780.00           0.01      65418.48  **
+                                                        ****************************************************************************************************************
+WARNING: <worktree>/build/broken-rtl/boot_rom.sv:30: $readmemh(<worktree>/verification/sim_build/xbar_rom.hex): Not enough words in the file for the requested range [0:1023].
+make[2]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: <worktree>/verification/sim_build/periph_decode/results.xml] Error 3
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: Leaving directory '<worktree>/verification'
+make: *** [<worktree>/verification/Makefile:94: periph-decode] Error 2
+make: Leaving directory '<worktree>/verification'

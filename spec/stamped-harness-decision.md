@@ -37,6 +37,15 @@ pins it in its own `scripts/setup-env.sh`. The local `scripts/setup-env.sh`
 pins the tools this repo's own verification uses, and is the source of truth
 for those only; `docs/environment.md` says the same.
 
+**Amended** (2026-12-10, #22): the harness is re-stamped at `e0a4e18`, the
+RTL pin, and the placeholder smoke DUT is removed with it.
+[`testbench-stamping-decision.md`](testbench-stamping-decision.md) records
+what is stamped, the local runner layer that re-points it at this repo, and
+the two SRAM models the benches run against. `scripts/setup-env.sh` stays the
+local gf180 variant and gains no pin: the suites add the converted CVE2 core
+(already covered by `PIN_SV2V`) and the `gf180-sram` behavioural macro model,
+a fetched view at the edge commit, not a tool.
+
 ## CI and pinned versions
 
 CI (`.github/workflows/verification.yml`) installs cocotb at the pin but uses

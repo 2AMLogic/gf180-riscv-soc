@@ -1,0 +1,132 @@
+make: Entering directory '<worktree>/verification'
+ok    1 SRAM model file(s) match reuse.lock.json in <worktree>/build/sram-model
+COMPILE_ARGS="-Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10" \
+make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/xbar TOPLEVEL=soc_fabric MODULE=test_xbar \
+    VERILOG_SOURCES="<worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/rtl/sram_256x32_blackbox.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv" \
+    FABRIC_ISRAM_1RW=1 FABRIC_SRAM_AW=10 \
+    PLUSARGS=+rom_hex=<worktree>/verification/sim_build/xbar_rom.hex \
+    SIM_BUILD=<worktree>/verification/sim_build/xbar_1rw \
+    COCOTB_RESULTS_FILE=<worktree>/verification/sim_build/xbar_1rw/results.xml
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/xbar_1rw/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/xbar_1rw/results.xml
+make[2]: Entering directory '<worktree>/verification'
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/xbar_1rw/sim.vvp -s soc_fabric -g2012 -Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10 -f <worktree>/verification/sim_build/xbar_1rw/cmds.f -f <worktree>/verification/sim_build/xbar_1rw/cmds.f  <worktree>/rtl/common/obi_xbar.sv <worktree>/rtl/common/boot_rom.sv <worktree>/rtl/soc_sram_i.sv <worktree>/rtl/soc_sram_d.sv <worktree>/rtl/sram_256x32_blackbox.v <worktree>/rtl/common/uart.sv <worktree>/rtl/common/gpio.sv <worktree>/rtl/common/timer.sv <worktree>/rtl/common/soc_fabric.sv
+Command File: Warning: default timescale is being set multiple times.
+                     : using the last valid +timescale found.
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:100: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/obi_xbar.sv:103: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a[31:0]').
+<worktree>/rtl/common/timer.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/rtl/common/timer.sv:43: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'mtime_n[63:0]').
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f <worktree>/verification/sim_build/xbar_1rw/results.xml
+COCOTB_TEST_MODULES=test_xbar COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_fabric TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/xbar_1rw/sim.vvp  +rom_hex=<worktree>/verification/sim_build/xbar_rom.hex 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796910301
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_xbar.rom_reachable_by_both_managers (1/13)
+   195.00ns INFO     cocotb.regression                  test_xbar.rom_reachable_by_both_managers passed
+   195.00ns INFO     cocotb.regression                  running test_xbar.isram_reach_and_partial_writes (2/13)
+   270.00ns WARNING  ..s.isram_reach_and_partial_writes unsupported format string passed to NoneType.__format__
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 106, in isram_reach_and_partial_writes
+                                                            assert not err and rd == 0xAABBCCDD, f"{m}: {rd:#x}"
+                                                                                                        ^^^^^^^
+                                                        TypeError: unsupported format string passed to NoneType.__format__
+   270.00ns WARNING  cocotb.regression                  test_xbar.isram_reach_and_partial_writes failed
+   270.00ns INFO     cocotb.regression                  running test_xbar.dsram_reachable_by_data_manager_only (3/13)
+   365.00ns WARNING  ..m_reachable_by_data_manager_only Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 127, in dsram_reachable_by_data_manager_only
+                                                            assert not err and rd == 0x12345678
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+   365.00ns WARNING  cocotb.regression                  test_xbar.dsram_reachable_by_data_manager_only failed
+   365.00ns INFO     cocotb.regression                  running test_xbar.peripheral_window_errors_and_forbidden_accesses (4/13)
+   780.00ns INFO     cocotb.regression                  test_xbar.peripheral_window_errors_and_forbidden_accesses passed
+   780.00ns INFO     cocotb.regression                  running test_xbar.unmapped_addresses_error_and_complete (5/13)
+  1635.00ns INFO     cocotb.regression                  test_xbar.unmapped_addresses_error_and_complete passed
+  1635.00ns INFO     cocotb.regression                  running test_xbar.rom_contention_gives_instruction_manager_priority (6/13)
+  1760.01ns INFO     cocotb.regression                  test_xbar.rom_contention_gives_instruction_manager_priority passed
+  1760.01ns INFO     cocotb.regression                  skipping test_xbar.isram_write_and_fetch_in_same_cycle (7/13)
+  1760.01ns INFO     cocotb.regression                  running test_xbar.back_to_back_and_error_between_accesses (8/13)
+  1905.01ns WARNING  .._back_and_error_between_accesses [(2953248769, False), (0, True), (None, False), (0, True), (None, False)]
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 235, in back_to_back_and_error_between_accesses
+                                                            assert got == [(ROM_IMG[1], False), (0, True), (0x1111_1111, False), (0, True),
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: [(2953248769, False), (0, True), (None, False), (0, True), (None, False)]
+  1905.01ns WARNING  cocotb.regression                  test_xbar.back_to_back_and_error_between_accesses failed
+  1905.01ns INFO     cocotb.regression                  running test_xbar.sram_boundary_errors_and_does_not_alias (9/13)
+                                                            First address past each SRAM errors and leaves the memory untouched.
+  2160.01ns WARNING  ..undary_errors_and_does_not_alias past-the-end access aliased into the SRAM
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 263, in sram_boundary_errors_and_does_not_alias
+                                                            assert not err and rd == 0xA5A5_0001, "past-the-end access aliased into the SRAM"
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: past-the-end access aliased into the SRAM
+  2160.01ns WARNING  cocotb.regression                  test_xbar.sram_boundary_errors_and_does_not_alias failed
+  2160.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_same_cycle_store_and_fetch (10/13)
+  2245.01ns WARNING  ..m_1rw_same_cycle_store_and_fetch response is one cycle after the grant
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 283, in isram_1rw_same_cycle_store_and_fetch
+                                                            assert f.resp["i"] == (0x0BADF00D, False), "response is one cycle after the grant"
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: response is one cycle after the grant
+  2245.01ns WARNING  cocotb.regression                  test_xbar.isram_1rw_same_cycle_store_and_fetch failed
+  2245.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response (11/13)
+  2340.01ns WARNING  .._vs_fetch_and_one_cycle_response data response one cycle after its grant
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 298, in isram_1rw_data_read_vs_fetch_and_one_cycle_response
+                                                            assert f.resp["d"] == (0x2222_2222, False), "data response one cycle after its grant"
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError: data response one cycle after its grant
+  2340.01ns WARNING  cocotb.regression                  test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response failed
+  2340.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_fetch_stream_with_store_no_starvation (12/13)
+  2635.01ns WARNING  .._stream_with_store_no_starvation Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 327, in isram_1rw_fetch_stream_with_store_no_starvation
+                                                            assert [d for d, _ in fetched] == [0xC0DE_0000 + (k % 8) for k in range(len(fetched))]
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+  2635.01ns WARNING  cocotb.regression                  test_xbar.isram_1rw_fetch_stream_with_store_no_starvation failed
+  2635.01ns INFO     cocotb.regression                  running test_xbar.isram_1rw_reset_mid_contention (13/13)
+  2750.01ns WARNING  ..n.isram_1rw_reset_mid_contention Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/xbar/test_xbar.py", line 347, in isram_1rw_reset_mid_contention
+                                                            assert not err and rd == 0x0123_4567
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                        AssertionError
+  2750.01ns WARNING  cocotb.regression                  test_xbar.isram_1rw_reset_mid_contention failed
+  2750.01ns INFO     cocotb.regression                  ***********************************************************************************************************************
+                                                        ** TEST                                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************************
+                                                        ** test_xbar.rom_reachable_by_both_managers                        PASS         195.00           0.00      81284.96  **
+                                                        ** test_xbar.isram_reach_and_partial_writes                        FAIL          75.00           0.00      95672.99  **
+                                                        ** test_xbar.dsram_reachable_by_data_manager_only                  FAIL          95.00           0.00     103468.94  **
+                                                        ** test_xbar.peripheral_window_errors_and_forbidden_accesses       PASS         415.00           0.00     126169.63  **
+                                                        ** test_xbar.unmapped_addresses_error_and_complete                 PASS         855.00           0.01     130437.93  **
+                                                        ** test_xbar.rom_contention_gives_instruction_manager_priority     PASS         125.00           0.00     115126.92  **
+                                                        ** test_xbar.isram_write_and_fetch_in_same_cycle                   SKIP           0.00           0.00          -.--  **
+                                                        ** test_xbar.back_to_back_and_error_between_accesses               FAIL         145.00           0.00     102231.31  **
+                                                        ** test_xbar.sram_boundary_errors_and_does_not_alias               FAIL         255.00           0.00     117082.38  **
+                                                        ** test_xbar.isram_1rw_same_cycle_store_and_fetch                  FAIL          85.00           0.00     101542.53  **
+                                                        ** test_xbar.isram_1rw_data_read_vs_fetch_and_one_cycle_response   FAIL          95.00           0.00     106882.75  **
+                                                        ** test_xbar.isram_1rw_fetch_stream_with_store_no_starvation       FAIL         295.00           0.00     111944.24  **
+                                                        ** test_xbar.isram_1rw_reset_mid_contention                        FAIL         115.00           0.00     111267.58  **
+                                                        ***********************************************************************************************************************
+                                                        ** TESTS=13 PASS=4 FAIL=8 SKIP=1                                               2750.01           0.03      86696.00  **
+                                                        ***********************************************************************************************************************
+WARNING: <worktree>/rtl/common/boot_rom.sv:30: $readmemh(<worktree>/verification/sim_build/xbar_rom.hex): Not enough words in the file for the requested range [0:1023].
+make[2]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: <worktree>/verification/sim_build/xbar_1rw/results.xml] Error 8
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: Leaving directory '<worktree>/verification'
+make: *** [<worktree>/verification/Makefile:62: xbar-1rw] Error 2
+make: Leaving directory '<worktree>/verification'

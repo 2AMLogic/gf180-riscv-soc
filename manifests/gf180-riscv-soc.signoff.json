@@ -397,7 +397,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:2414d4aa4195889fe10b7fa5a9ff58d0d4c6675b6b981a92b3774c642ff4a95b",
+        "content_hash": "sha256:9626ce1096214f1dad3ffe385b1a70e81d26594f1fd02ee45da146dbbf73a873",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -406,7 +406,7 @@
             "path": "manifests/item10-inventory.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:2414d4aa4195889fe10b7fa5a9ff58d0d4c6675b6b981a92b3774c642ff4a95b",
+          "content_hash": "sha256:9626ce1096214f1dad3ffe385b1a70e81d26594f1fd02ee45da146dbbf73a873",
           "input_verified": true,
           "summary": "T1 item 10 (Repo hygiene): 6/6 attestation checks passed (klt signoff --attest)",
           "source": "manifests/item10-inventory.json",
@@ -415,7 +415,7 @@
             "inventory_schema_version": 1,
             "check_count": 6,
             "passed_count": 6,
-            "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb smoke group needs cocotb and iverilog and is not attested."
+            "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb suites group (scripts/check.sh suites) needs cocotb, iverilog and the converted CVE2 core and is attested as item 9 instead (manifests/item9-inventory.json)."
           }
         }
       }

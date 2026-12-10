@@ -96,6 +96,15 @@ that [`stamped-harness-decision.md`](stamped-harness-decision.md) records as
 unresolved here now sits in `firmware/build-image.sh`; it stays unresolved, as
 that record decides.
 
+**Superseded** (2026-12-10, #22): "The harness files keep `origin_commit`
+`0bd1c151…`" no longer holds. The harness is stamped at `e0a4e18` as well,
+including `verification/Makefile`, and the smoke test is removed;
+`check_soc_rows.py` and `test_fetch_cve2.sh` are still not stamped. The
+origin's `rtl/soc_sram_i.sv` is stamped as
+`verification/models/soc_sram_i_behavioural.sv`, the behavioural wrapper its
+benches read; `rtl/soc_sram_i.sv` and `rtl/soc_sram_d.sv` stay local, as
+before. See [`testbench-stamping-decision.md`](testbench-stamping-decision.md).
+
 ## Evidence
 
 `scripts/fetch-cve2.sh` verified all 32 files and is idempotent (run twice).
