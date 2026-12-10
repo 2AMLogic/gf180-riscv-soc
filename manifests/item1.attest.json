@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 1,
+  "summary": "T1 item 1 (Design sources): 16/16 attestation checks passed (klt signoff --attest)",
+  "source": "manifests/item1-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 16,
+    "passed_count": 16,
+    "checks": [
+      {
+        "check": "present",
+        "role": "source",
+        "path": "firmware/boot/boot_rom.hex",
+        "passed": true,
+        "content_hash": "sha256:e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/boot_rom.hex",
+        "passed": true,
+        "content_hash": "sha256:04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/obi_err_resp.sv",
+        "passed": true,
+        "content_hash": "sha256:dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:90fa27045b6e60eb607f234fff1649c9fecdc354fa24dcc046cb02d8b1b52118"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:d98b498499e4dcb26a281e81f3978c9fd096b013fa1ee564dd18e374be858b5f"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/sram_256x32_blackbox.v",
+        "passed": true,
+        "content_hash": "sha256:796acf41aad1d0d632651dffd411c8bebfa0b78a3a807db5bd99335abce2ca2f"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "synth/cve2_clock_gate_icg.v",
+        "passed": true,
+        "content_hash": "sha256:0ef192ea965ec020e809204bbc95ca9c0f961e73741dfaddd6577e2d2d5bd716"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "synth/gen_boot_rom.py",
+        "passed": true,
+        "content_hash": "sha256:7b4e16b3c6e07d86eb5cb7cd672a2eb82cc74887969d6a9bb7d0e240b9b1b605"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "synth/soc_top.request.json",
+        "passed": true,
+        "content_hash": "sha256:c43189d4e78ffec2978f86bf6d48a8dea5ae8810088e374ffd964b6fea6983ab"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "synth/soc_top_synth.v",
+        "passed": true,
+        "content_hash": "sha256:8875b7417da4ac2bbdc89cf288abbced87d211472781950ba62b24590aeabbab"
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "synth/soc_top_synth.v",
+        "generator": "synth/regen.sh (klt synthesize, yosys, sv2v)",
+        "passed": true
+      }
+    ],
+    "description": "Design sources for T1 item 1 only: the committed integration RTL (stamped from sky130-riscv-soc and local, including the interim SRAM blackbox), the synthesis request, clock-gate replacement, boot-ROM generator and boot image, and the gate-level netlist synth/soc_top_synth.v. The CVE2 core is fetched at a pinned revision by scripts/fetch-cve2.sh and is not committed, so it is not an inventory member; its pin is in reuse.lock.json. The netlist's freshness is a recorded digest set (re-synthesis needs yosys and sv2v and is not attested here; synth/regen.sh --check is the byte-for-byte check on the pinned klt). Not item 9 or item 10."
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "paths": [
+        {
+          "path": {
+            "path": "firmware/boot/boot_rom.hex",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2"
+        },
+        {
+          "path": {
+            "path": "manifests/item1-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:cbf57dbda1c31b28727387b67e1348b4ae82a97ca86adeaea258b388fe797d7c"
+        },
+        {
+          "path": {
+            "path": "rtl/common/boot_rom.hex",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:04374b68dcacfa29e1d21b3aa1b532c97a4fb67baec43bb973659e18519e4b0a"
+        },
+        {
+          "path": {
+            "path": "rtl/common/boot_rom.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:005f6f17a6213b079967e3b3ec4c8bb4b4c332edeabb201b2878be921511c927"
+        },
+        {
+          "path": {
+            "path": "rtl/common/obi_err_resp.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:dd3f640b9c89fb852cf3f63f35e15e577c8a98c3e1dcf7858ac95a80b97dca4c"
+        },
+        {
+          "path": {
+            "path": "rtl/common/obi_xbar.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:c8d6550767a35e807333503d3b9b18c7929643ee66cd7fbd3f8018caca2f4f36"
+        },
+        {
+          "path": {
+            "path": "rtl/common/rst_sync.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+        },
+        {
+          "path": {
+            "path": "rtl/common/soc_fabric.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:0acc6fa1e8780deb3df9438f505e6ae82cec3a82f8244b870fb75d84fe371c07"
+        },
+        {
+          "path": {
+            "path": "rtl/common/soc_top.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:44d0ae348b437e5eed56e281305828ef4b3a059d45c95d84c27b2242a55dff8e"
+        },
+        {
+          "path": {
+            "path": "rtl/soc_sram_d.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:90fa27045b6e60eb607f234fff1649c9fecdc354fa24dcc046cb02d8b1b52118"
+        },
+        {
+          "path": {
+            "path": "rtl/soc_sram_i.sv",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:d98b498499e4dcb26a281e81f3978c9fd096b013fa1ee564dd18e374be858b5f"
+        },
+        {
+          "path": {
+            "path": "rtl/sram_256x32_blackbox.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:796acf41aad1d0d632651dffd411c8bebfa0b78a3a807db5bd99335abce2ca2f"
+        },
+        {
+          "path": {
+            "path": "synth/cve2_clock_gate_icg.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:0ef192ea965ec020e809204bbc95ca9c0f961e73741dfaddd6577e2d2d5bd716"
+        },
+        {
+          "path": {
+            "path": "synth/gen_boot_rom.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:7b4e16b3c6e07d86eb5cb7cd672a2eb82cc74887969d6a9bb7d0e240b9b1b605"
+        },
+        {
+          "path": {
+            "path": "synth/soc_top.request.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:c43189d4e78ffec2978f86bf6d48a8dea5ae8810088e374ffd964b6fea6983ab"
+        },
+        {
+          "path": {
+            "path": "synth/soc_top_synth.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:8875b7417da4ac2bbdc89cf288abbced87d211472781950ba62b24590aeabbab"
+        }
+      ],
+      "content_hash": "sha256:e71050cfe5e1b42089619f568c193509ef16ed5764e5040cc8ebdd11d27c0d0f"
+    }
+  }
+}
