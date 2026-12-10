@@ -1,5 +1,5 @@
 # Run on klt's floorplan checkpoint, when all eight SRAMs are fixed.
-read_db $::env(LAYOUT_FLOORPLAN_ODB)
+read_db $::env(OPENROAD_LAYOUT_FLOORPLAN_ODB)
 set srams {}
 foreach inst [[ord::get_db_block] getInsts] {
     if {[[$inst getMaster] getName] eq "sram_256x32"} {

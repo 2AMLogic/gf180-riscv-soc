@@ -46,5 +46,7 @@ PY
 fi
 
 klt place-and-route "$@" --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" "$req" --format json
-LAYOUT_FLOORPLAN_ODB="$(dirname "$req")/.klt/place-and-route/soc_top_floorplan.odb" \
+# OPENROAD_* is the one prefix klt's docker `openroad` wrapper forwards by
+# name; a bare openroad sees it too.
+OPENROAD_LAYOUT_FLOORPLAN_ODB="$(dirname "$req")/.klt/place-and-route/soc_top_floorplan.odb" \
     openroad -no_init -exit -threads "${LAYOUT_THREADS:-2}" layout/check_macro_grid.tcl >&2
