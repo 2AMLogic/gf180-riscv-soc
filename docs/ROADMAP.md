@@ -47,10 +47,11 @@ Done and in the tree:
   the tree and its gate, `synth/regen.sh --check`, passes on the pinned `klt`
   `0.10.0` (#34): it reproduces the committed netlist byte-for-byte there. The
   netlist also depends on the Yosys build, which this repo does not pin. It
-  carries 5,331 tie cells that drive no load until the pin moves to a release
-  carrying `klayout-tools#9251` (see "Blocked and waiting").
-  `synth/README.md` states the limits: a macro declared through the array-core
-  LEF only to satisfy a required field, and those tie cells.
+  carries 5,331 more tie cells (7,147 in all) that drive no load than a build
+  with `klayout-tools#9251` would, until the pin moves to a release carrying
+  that change (see "Blocked and waiting"). `synth/README.md` states the limits:
+  the macro is declared by its blackbox only and the request passes no LEF, so
+  no pin-level claim comes from the netlist, and those tie cells.
 - The pre-part-c SRAM lint skip is gone: `LINT_REQUIRE_SRAM` is absent from
   both `verification/tools/lint_rtl.sh` and `verification.yml`, and
   `soc_fabric.sv` is now linted unconditionally (#51, merged as #52). Coverage
@@ -65,8 +66,8 @@ Done and in the tree:
   runs the committed interim synthesis request through `klt` 0.9.1 isolated via
   `uvx` and gets the known rejection — macro validation fails before synthesis
   starts, exit 1, byte-identical to the message #54 records — with the pin and
-  the committed netlist unchanged. The record decides nothing; how the gate is
-  restored stays with #54.
+  the committed netlist unchanged. The record decides nothing; #54 is closed and
+  the gate has since been restored on `klt` `0.10.0` (see above).
 - README status brought in line with the record: the status line, T1 paragraph
   and repo layout match the tree, with `manifests/item10.attest.json` and the
   verdict of record regenerated in the same PR (#58, merged as #69).
@@ -134,15 +135,13 @@ Each is unblocked by the named item.
   release that carries it. No workflow runs the check — `regen.sh` appears
   nowhere under `.github/` — so the green `verification` and `klt signoff`
   runs are not evidence for it.
-- **Tool gaps: two closed upstream, one open and live.** `klayout-tools#4458`
-  and `#4459` are closed, and `synth/README.md` still calls both open — it is
-  corrected as part of #43. But `#4459` was closed by *rejecting* the
-  blackbox-name-vs-LEF-`MACRO`-name shape this repo ratified, which is what
-  turned the gate above red and opened a new gap:
-  [`klayout-tools#5612`](https://github.com/2AMLogic/klayout-tools/issues/5612)
-  — no way to declare a macro by blackbox alone, so a design whose macro has no
-  LEF yet cannot be synthesized at all. That one is open, and the gate waits on
-  it.
+- **Tool gaps: all closed upstream.** `klayout-tools#4458`, `#4459` and
+  `#5612` are closed, and so is #54 here. `#4459` was closed by *rejecting* the
+  blackbox-name-vs-LEF-`MACRO`-name shape this repo ratified, which turned the
+  gate red and opened `#5612` (no way to declare a macro by blackbox alone);
+  that is now closed too, and the gate passes on the pinned `klt` `0.10.0`
+  (the tie-cell caveat above remains). `synth/README.md` records the
+  blackbox-only declaration as `#5612`.
 - **Housekeeping.** PR #38 (generated `WORK_PLAN.md`/`WORK_LOG.md` update) was
   closed unmerged as superseded — its net content delta against `main` was
   zero — so neither file ever lagged pending a merge. Both have since been
@@ -153,8 +152,8 @@ What is blocked is the **design chain**: #43 and the T1 items behind it (#20,
 falls into one of three buckets at this anchor. Dispatchable today: nothing —
 the only open, unclaimed item is #4, the T1 tracking issue, and it is curated
 but still awaiting human approval. Open but `loom:building` behind a PR:
-#65 (PR #76), #79 (PR #84), #80 (PR #85). Nobody's to dispatch: #54 needs an
-operator ruling, and #50 is a Champion digest.
+#65 (PR #76), #79 (PR #84), #80 (PR #85). Nobody's to dispatch: #50 is a Champion
+digest.
 
 ## Not planned
 
