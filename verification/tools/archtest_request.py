@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Print the stamped ACT4 request with its sources re-pointed at this repo.
+
+    python3 -I verification/tools/archtest_request.py REQUEST.json [--testcase NAME]
+
+verification/tests/archtest/fv_request.json is stamped, so it names the origin's
+sources: the RTL flat under rtl/, and rtl/soc_sram_i.sv as the behavioural SRAM
+wrapper. Neither is where this repo keeps them. The stamped RTL is under
+rtl/common/, rtl/soc_sram_i.sv is here the gf180 macro seam, and the behavioural
+wrapper the bench loads its images through is
+verification/models/soc_sram_i_behavioural.sv. The request is not edited
+(spec/archtest-decision.md): this tool rewrites the path of each source that
+moved and changes nothing else.
+
+    ../../../rtl/<name>.sv      -> ../../../rtl/common/<name>.sv
+    ../../../rtl/soc_sram_i.sv  -> ../../../verification/models/soc_sram_i_behavioural.sv
+
+Paths stay relative to the request's own directory, verification/tests/archtest,
+so the result is piped to `klt functional-verification -` from there: a request
+read on stdin resolves its paths against the working directory. Every source
+must exist beside the request; one that does not is exit 1.
+
+`--testcase NAME` sets `testbench.testcase`, cocotb's testcase filter, so one
+test runs alone (the negative control does that).
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ORIGIN_RTL = "../../../rtl/"
+MACRO_SEAM = ORIGIN_RTL + "soc_sram_i.sv"
+BEHAVIOURAL = "../../../verification/models/soc_sram_i_behavioural.sv"
+
+
+def re_point(request_path, testcase=None):
+    """The request at request_path as an object, its sources re-pointed."""
+    here = Path(request_path).resolve().parent
+    request = json.loads(Path(request_path).read_text())
+    sources = []
+    for source in request["sources"]:
+        if source == MACRO_SEAM:
+            source = BEHAVIOURAL
+        elif source.startswith(ORIGIN_RTL):
+            source = ORIGIN_RTL + "common/" + source[len(ORIGIN_RTL):]
+        if not (here / source).is_file():
+            sys.exit(f"{request_path}: {source}: not found beside the request")
+        sources.append(source)
+    request["sources"] = sources
+    if testcase is not None:
+        request["testbench"]["testcase"] = testcase
+    return request
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(
+        description="Print the stamped ACT4 request with its sources re-pointed at this repo.")
+    parser.add_argument("request", help="the stamped fv_request.json")
+    parser.add_argument("--testcase", default=None,
+                        help="run this one test alone (cocotb's testcase filter)")
+    options = parser.parse_args(argv)
+    if options.testcase == "":
+        parser.error("--testcase must name a test")
+    print(json.dumps(re_point(options.request, options.testcase), indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

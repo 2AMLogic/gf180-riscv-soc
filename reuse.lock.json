@@ -147,6 +147,76 @@
       "sha256": "e9e79f2be3f88f88e2155c1d47f9263a5ea5a13fccb55304e74db713e9dd0391"
     },
     {
+      "path": "verification/tests/archtest/dut/archtest_rom.S",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/archtest_rom.S",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "2c3eb82f7c1d3468b403bf47b2b9f3d0089332b769b5e91ec82444e8faf876ff"
+    },
+    {
+      "path": "verification/tests/archtest/dut/link.ld",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/link.ld",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "a62371c7761b6ada1e2ffa34b0ab6d5ce0c7c98699aa5247be1e293d98e087a2"
+    },
+    {
+      "path": "verification/tests/archtest/dut/rvmodel_macros.h",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/rvmodel_macros.h",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "077b4b8374e005952a362a3ccd2d1c9ea6474bf3d30b6a785dda33033c352362"
+    },
+    {
+      "path": "verification/tests/archtest/dut/sail.json",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/sail.json",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "78e1b224aec04160bcf87f131955204deede5f2a669ddd5230b5df0752315336"
+    },
+    {
+      "path": "verification/tests/archtest/dut/sky130-riscv-soc.yaml",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/sky130-riscv-soc.yaml",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "f0f989bf8ba1f5c1f02a3a9412164ce11cbb46f5610375e127381bf104915197"
+    },
+    {
+      "path": "verification/tests/archtest/dut/test_config.yaml",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/dut/test_config.yaml",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "00cb5ac49e2b4d8021948b3b30a5dc784f7583fad1474f3e6202bfc2bba55bd9"
+    },
+    {
+      "path": "verification/tests/archtest/fv_request.json",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/fv_request.json",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "3a50b31d8117eda60d839def1f111a08a97c35478719d3b16fed93a3712feb19"
+    },
+    {
+      "path": "verification/tests/archtest/selection.txt",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/selection.txt",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "7cd3177d75993e08aa622c4a4d6c37fd32dfb390fb6cb81a27fd90120e854647"
+    },
+    {
+      "path": "verification/tests/archtest/soc_top_archtest.sv",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/soc_top_archtest.sv",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "85f3dfd440696bc2163a5487b038ec76c1d93f17f497808a4ea9461947195229"
+    },
+    {
+      "path": "verification/tests/archtest/test_archtest.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tests/archtest/test_archtest.py",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "59aeec053e59ccffe38f35c7bf9516ebba5bf8d2b7bc3de2a4524dbd37320b5a"
+    },
+    {
       "path": "verification/tools/lint_records.py",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "verification/tools/lint_records.py",
@@ -180,6 +250,34 @@
       "origin_path": "verification/tools/tests/bad/bad-name/not-a-timestamp/.keep",
       "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "verification/tools/archtest_manifest.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tools/archtest_manifest.py",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "dfaa5f2365450e9c5d146d92682a9792280bee5deb65a78f7ff77bbeb9d51cb9"
+    },
+    {
+      "path": "verification/tools/archtest_select.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tools/archtest_select.py",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "1a5c8b978bec6183c380a59c59fa3e69fa8e3518e822089c895f45bec6a75418"
+    },
+    {
+      "path": "verification/tools/klt_cocotb_version.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tools/klt_cocotb_version.py",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "ea4c6a8c12b016a467913dd83e1a32dee5b89592569128ad5b437ab627785e19"
+    },
+    {
+      "path": "verification/tools/tests/test_archtest_manifest.py",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "verification/tools/tests/test_archtest_manifest.py",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "01a1db2b0bc1c90d01a2b97ca6ce2b8fd8dda4a2bb2699928a8e902f4390f124"
     },
     {
       "path": "rtl/common/soc_top.sv",
@@ -364,18 +462,39 @@
       "sha256": "e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
     },
     {
-      "path": "scripts/fetch-import.sh",
-      "origin_repo": "2AMLogic/sky130-riscv-soc",
-      "origin_path": "scripts/fetch-import.sh",
-      "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
-      "sha256": "5589cdbaf42d6873a66c10876e9c1fd4c77981df56117143b502fb00b1e55b92"
-    },
-    {
       "path": "scripts/convert-cve2.sh",
       "origin_repo": "2AMLogic/sky130-riscv-soc",
       "origin_path": "scripts/convert-cve2.sh",
       "origin_commit": "e0a4e189e3d26ce9c7d640c071e139653820e2ab",
       "sha256": "c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+    },
+    {
+      "path": "scripts/build-archtest.sh",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "scripts/build-archtest.sh",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "4611f84b7c7620854dd82c10bf942b199cb1f9ead84bbf5e452c2fc7b1986f3f"
+    },
+    {
+      "path": "scripts/fetch-arch-test.sh",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "scripts/fetch-arch-test.sh",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "30aa7347cc4a211e9b3f471b421eee750a9958f1e2ed7c9626a72fbd8f18e804"
+    },
+    {
+      "path": "scripts/patches/act4-9929db1c-mtime.patch",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "scripts/patches/act4-9929db1c-mtime.patch",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "66631ae35ab526aeb4f3d8fd562561c52340852593195b29e4625644ef5273a4"
+    },
+    {
+      "path": "reuse.lock.d/riscv-arch-test-9929db1c.json",
+      "origin_repo": "2AMLogic/sky130-riscv-soc",
+      "origin_path": "reuse.lock.d/riscv-arch-test-9929db1c.json",
+      "origin_commit": "92cc92ea21f1e17e2dec0095e897c367c7329da3",
+      "sha256": "46a0e9f98867d49bb04865e32ca309b209100de12cf476f3d17191db0e30f4de"
     }
   ],
   "imports": [
@@ -524,6 +643,32 @@
           "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732"
         }
       ]
+    },
+    {
+      "from": "riscv-non-isa/riscv-arch-test",
+      "commit": "9929db1c3a84f90f808f39f21678d9cd98776147",
+      "mode": "fetched",
+      "archive": "https://codeload.github.com/riscv-non-isa/riscv-arch-test/tar.gz/9929db1c3a84f90f808f39f21678d9cd98776147",
+      "manifest": "reuse.lock.d/riscv-arch-test-9929db1c.json"
     }
-  ]
+  ],
+  "act4_toolchain": {
+    "sail": {
+      "version": "0.16",
+      "sha256": "f9bb8a32b8f3eddbdf69b3a29d96dff4ba1e77f45877165e0478418367da6bee"
+    },
+    "gcc": {
+      "version": "16.1.0",
+      "sha256": "fe7dadf99dfaee59855b4be5f8d491dc66593bec295090e155a3ec51f0d14f56"
+    },
+    "ruby": {
+      "version": "3.4.11",
+      "gems": {
+        "udb": "0.1.17",
+        "udb-gen": "0.1.16",
+        "udb_helpers": "0.1.4",
+        "idlc": "0.1.8"
+      }
+    }
+  }
 }

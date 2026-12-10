@@ -72,4 +72,62 @@ endif
 .PHONY: seam
 seam:
 	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative
+
+# ACT4 architecture tests (riscv-arch-test at the pin in reuse.lock.json).
+# The origin's archtest targets are not in the stamped Makefile, which is
+# pinned before they landed; its Makefile at the ACT4 commits also drops
+# xbar-1rw and boot-1rw, so it is not re-stamped. The layer defines the three
+# targets after the origin's recipes, with the one difference this repo needs:
+# the stamped request names the origin's flat rtl/, so tools/archtest_request.py
+# re-points it at rtl/common/ and the behavioural SRAM wrapper and feeds it to
+# klt on stdin, read from the request's own directory. The run goes through klt
+# rather than cocotb.mk because its report is the evidence (ARCHTEST_FORMAT,
+# text or json; ARCHTEST_REPORT names a file for the JSON report). On a test
+# failure klt exits 3 and GNU make exits 2.
+# The stamped top names its boot ROM image relative to klt's output directory,
+# so ARCHTEST_SIM has to stay exactly this deep inside the repository.
+KLT ?= klt
+ARCHTEST_SIM ?= $(HERE)/sim_build/archtest
+ARCHTEST_FORMAT ?= text
+ARCHTEST_REPORT ?=
+# `override`, so that a value given on the command line is made absolute as
+# well. The runs change directory to resolve the paths in the request: a
+# relative output or report path would land in the request's directory, and
+# the stamped top reads its boot ROM image relative to klt's output directory,
+# so ARCHTEST_SIM has to stay exactly this deep inside the repository.
+override KLT_BIN := $(if $(findstring /,$(KLT)),$(abspath $(KLT)),$(KLT))
+override ARCHTEST_SIM := $(if $(filter /%,$(ARCHTEST_SIM)),,$(HERE)/)$(ARCHTEST_SIM)
+override ARCHTEST_REPORT := $(abspath $(ARCHTEST_REPORT))
+ARCHTEST_DIR := $(HERE)/tests/archtest
+ARCHTEST_REQUEST := $(ARCHTEST_SIM).request.json
+ARCHTEST_NEGATIVE := $(ARCHTEST_SIM)-negative
+
+ifneq ($(words $(subst /, ,$(patsubst $(REPO)/%,%,$(ARCHTEST_SIM)))),3)
+$(error ARCHTEST_SIM must be three directories below the repository root: the stamped top reads its boot ROM image relative to klt's output directory)
+endif
+
+.PHONY: archtest archtest-build archtest-negative
+archtest-build:
+	@mkdir -p "$(ARCHTEST_SIM)"
+	KLT="$(KLT_BIN)" "$(REPO)/scripts/build-archtest.sh"
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" > "$(ARCHTEST_REQUEST)"
+
+archtest: archtest-build
+ifneq ($(ARCHTEST_REPORT),)
+	@cd $(ARCHTEST_DIR) && "$(KLT_BIN)" functional-verification - -o $(ARCHTEST_SIM) --format json \
+	    < $(ARCHTEST_REQUEST) > $(ARCHTEST_REPORT) && echo "report: $(ARCHTEST_REPORT)"
+else
+	@cd $(ARCHTEST_DIR) && "$(KLT_BIN)" functional-verification - -o $(ARCHTEST_SIM) --format $(ARCHTEST_FORMAT) \
+	    < $(ARCHTEST_REQUEST)
+endif
+
+# The self-check must be able to fail: with one reference result of I-add-00
+# corrupted (ARCHTEST_PERTURB, read by the stamped bench), that test alone is
+# run and has to fail with ACT4's fail code. The check is local
+# (tools/check_archtest_negative.py), so a setup error cannot stand in for it.
+archtest-negative: archtest-build
+	@rm -rf $(ARCHTEST_NEGATIVE)
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --testcase rv32i/I/I-add-00 \
+	    > $(ARCHTEST_NEGATIVE).request.json
+	python3 -I "$(HERE)/tools/check_archtest_negative.py" "$(KLT_BIN)" $(ARCHTEST_DIR) $(ARCHTEST_NEGATIVE)
 endif

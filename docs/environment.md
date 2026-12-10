@@ -5,7 +5,9 @@ the source of truth for those only; this note quotes it. The origin's RISC-V
 GCC pin (`PIN_RISCV_GCC`, cited by stamped `firmware/boot/build.sh`) is
 deliberately not among them — boot-ROM regeneration is origin-only here, so
 that pointer is unresolved by decision (`spec/stamped-harness-decision.md`).
-`scripts/setup-env.sh --check` exits 1 when anything differs.
+`scripts/setup-env.sh --check` exits 1 when anything differs. The architecture
+tests add a second set of pins, checked by `scripts/setup-env.sh --check-act4`
+alone (`spec/archtest-decision.md`); it exits 1 when anything differs too.
 
 | Item | Pin | Source |
 |------|-----|--------|
@@ -14,6 +16,23 @@ that pointer is unresolved by decision (`spec/stamped-harness-decision.md`).
 | Icarus Verilog | `13.0` | origin `sky130-riscv-soc` |
 | cocotb | `2.0.1` | origin `sky130-riscv-soc` |
 | sv2v | `v0.0.13` | origin `sky130-riscv-soc` |
+
+The ACT4 toolchain (`riscv-arch-test`, `make -C verification archtest`) is
+pinned beside the others and checked only by `--check-act4`, which needs no PDK:
+
+| Tool | Pin | Source |
+|------|-----|--------|
+| Sail, `sail_riscv_sim` | `0.16` | origin `sky130-riscv-soc`; the fleet worker spec |
+| `riscv64-unknown-elf-gcc` | `16.1.0` (riscv-collab release `2026.08.27`) | origin `sky130-riscv-soc`; the fleet worker spec |
+| Ruby, with the gems `udb` `0.1.17`, `udb-gen` `0.1.16`, `udb_helpers` `0.1.4`, `idlc` `0.1.8` | `3.4.11` | origin `sky130-riscv-soc`; the fleet worker spec |
+| klayout-tools | `.github/klt-version` | the one place it is written |
+| `uv`, `jq`, `patch` | not pinned | `scripts/build-archtest.sh` needs them |
+
+`uv` builds ACT4's own Python environment from `riscv-arch-test`'s `uv.lock`,
+which names CPython 3.14, and downloads that interpreter if it is missing. The
+RISC-V GCC here is not the firmware compiler: it builds the ACT4 test images
+only. On the fleet workers these tools come from the worker spec
+(`2AMLogic/2am`, `infra/aws/loom-worker/`); this repo installs none of them.
 
 The PDK is read from `$PDK_ROOT/gf180mcuD/SOURCES` (default `PDK_ROOT=~/.ciel`).
 The check refuses a tree whose `open_pdks` line differs, including the older
@@ -30,6 +49,13 @@ are fetched or generated locally and never committed:
     scripts/fetch-sram-model.sh
     make -C verification xbar periph boot soc soc-negative
     make -C verification seam
+
+The architecture tests need the venv to hold the pinned `klt` as well, because
+the suite runs through it (`verification/README.md`):
+
+    python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 "klayout-tools==$(cat .github/klt-version)"
+    . .venv/bin/activate && scripts/setup-env.sh --check-act4
+    make -C verification archtest archtest-negative
 
 `scripts/fetch-sram-model.sh` takes the macro model from `gf180-sram` at the
 commit pinned in `reuse.lock.json` and checks its sha256 against the lock;
@@ -49,3 +75,11 @@ fetches the macro model, runs the full cocotb suites through
 `scripts/check.sh suites` and then re-attests T1 item 9
 (`klt signoff --attest 9 --check`). The tool-version check
 (`scripts/setup-env.sh --check`) runs locally. See `spec/stamped-harness-decision.md`.
+
+CI has none of the ACT4 toolchain, so the architecture tests do not run there:
+their two cold starts are `local_only` in the item 9 inventory, and the
+`--check` re-attestation carries their committed outcome instead of running
+them. What CI does run of that suite is toolchain-free, in
+`scripts/check.sh harness`: the manifest tool, the local request and
+negative-control tools, the archive fetcher against a `file://` fixture, the
+`fetch-import.sh` divergence check, and `--check-act4` against stub tools.

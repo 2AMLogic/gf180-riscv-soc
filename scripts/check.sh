@@ -7,9 +7,10 @@
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
-#                             record lint, fixture tests, the regen failure-path
-#                             tests and the layout fetch test (bash, python3 and
-#                             curl only). The item-10 attestation runs this
+#                             record lint, fixture tests, the architecture-test
+#                             tools' tests, the regen failure-path tests and the
+#                             layout fetch test (bash, python3, curl, jq, patch
+#                             and make only). The item-10 attestation runs this
 #                             group (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
@@ -20,6 +21,11 @@
 #                             Needs iverilog, cocotb, the converted CVE2 core
 #                             and scripts/fetch-sram-model.sh
 #   scripts/check.sh all      lint, then the suites
+#
+# Not in any group: the architecture tests (make -C verification archtest,
+# archtest-negative). They need the ACT4 toolchain, which CI does not have;
+# scripts/setup-env.sh --check-act4 and verification/README.md say what they
+# need.
 #
 # Behind `pnpm check:ci|check:all|test|lint`. A missing tool fails the gate; it
 # never skips. Installs nothing: use a venv with the pinned cocotb (.venv is
@@ -50,6 +56,12 @@ harness() {
     "$PY" -I verification/tools/tests/test_lint_rtl.py
     step check-stamped-tests
     "$PY" -I verification/tools/tests/test_check_stamped.py
+    step archtest-tools-tests
+    "$PY" -I verification/tools/tests/test_archtest_manifest.py
+    "$PY" -I verification/tools/tests/test_archtest_layer.py
+    "$PY" -I verification/tools/tests/test_fetch_arch_test.py
+    "$PY" -I verification/tools/tests/test_fetch_import.py
+    "$PY" -I verification/tools/tests/test_setup_env_check.py
     step runner-layer-tests
     "$PY" -I verification/tools/tests/test_runner_layer.py
     step fetch-sram-model-tests

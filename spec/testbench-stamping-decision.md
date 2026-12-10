@@ -87,6 +87,13 @@ The layer leaves three things unrunnable, by design:
   CI. Its pin (`9929db1c…` in [`soc.md`](soc.md)) and that toolchain are not
   decided here; until they are, the inventory covers the cocotb benches only.
 
+**Superseded** (2026-12-10, #22): the third item no longer holds. The
+`riscv-arch-test` suite is in this repo and runs, stamped from a later origin
+commit (`92cc92e`) than the rest, on the behavioural wrapper and a
+testbench-only instruction SRAM 512 KB deep.
+[`archtest-decision.md`](archtest-decision.md) records the pin, the memory
+boundary, the toolchain and the two local tools the layer adds for it.
+
 ## Evidence
 
 The run record is `verification/records/soc-rtl/`. It is RTL-level

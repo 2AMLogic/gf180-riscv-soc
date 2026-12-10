@@ -105,6 +105,11 @@ origin's `rtl/soc_sram_i.sv` is stamped as
 benches read; `rtl/soc_sram_i.sv` and `rtl/soc_sram_d.sv` stay local, as
 before. See [`testbench-stamping-decision.md`](testbench-stamping-decision.md).
 
+**Superseded** (2026-12-10, #22): `scripts/fetch-import.sh` is no longer
+stamped. It is a local variant, the origin's file at `92cc92e` with two
+download guards restored, as `verification/tools/lint_rtl.sh` above is local;
+[`archtest-decision.md`](archtest-decision.md) gives the reason.
+
 ## Evidence
 
 `scripts/fetch-cve2.sh` verified all 32 files and is idempotent (run twice).
