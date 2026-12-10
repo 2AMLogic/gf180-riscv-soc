@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-08T01:26:15Z (snapshot; compare against live labels)_
+_Generated: 2026-12-10T05:56:37Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -19,21 +19,20 @@ _None._
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-- **#43**: Decide how the core's clock-gate latch reaches the gf180 library *(held)*
+_None._
 
 ## Important
 
 `loom:important`; taken before unlabelled work.
 
-- **#20**: T1 item 1 (design sources): decide rows 8/8a, stamp the origin integration RTL, and synthesize the SoC to a gf180mcu gate-level netlist *(held)*
-- **#34**: T1 item 1 (c/4): gf180 soc_sram wrapper and klt synthesize to a gate-level netlist *(held)*
-- **#35**: T1 item 1 (d/4): design-source inventory and klt signoff --attest 1 *(held)*
+- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9 *(held)*
+- **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-_None._
+- **#171**: synth/regen.sh: remove the unused array-LEF fetch left after #34
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -45,7 +44,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-_None._
+- **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid
 
 ## PRs Awaiting Review
 
@@ -64,11 +63,12 @@ _None._
 Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
-- **#34**: T1 item 1 (c/4): gf180 soc_sram wrapper and klt synthesize to a gate-level netlist *(curated)* *(held)*
+- **#22**: T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9 *(curated)* *(held)*
+- **#23**: T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid *(curated)*
 
 ## Proposed (Architect / Hermit)
 
-_None._
+- **#171**: synth/regen.sh: remove the unused array-LEF fetch left after #34 *(hermit)*
 
 ## Epics
 
@@ -79,14 +79,14 @@ _None._
 | Bucket | Count |
 |------|-------|
 | Operator merge-risk holds | 0 |
-| Very important | 1 |
-| Important | 3 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 0 |
-| Held, no other bucket | 9 |
+| Very important | 0 |
+| Important | 2 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
+| In Progress (`loom:building`) | 1 |
+| Held, no other bucket | 7 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 2 |
-| Architect / Hermit proposals | 0 |
+| Curated | 3 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

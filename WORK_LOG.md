@@ -5,6 +5,24 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-10
+
+- **PR #175**: docs(roadmap): move the status anchor and refresh Now and the dispatchable list
+- **PR #173**: docs(roadmap): record the reproducibility gate passing on klt 0.10.0
+- **PR #172**: feat(signoff): attest T1 item 1 design sources and netlist
+- **PR #169**: fix(synth): make the netlist gate reproduce on the pinned klt release
+- **PR #168**: feat(synth): icgtp_2 stand-in for cve2_clock_gate at synthesis
+- **Issue #174** (closed): docs(roadmap): the status anchor and dispatchable list in ROADMAP.md are stale
+- **Issue #170** (closed): docs(roadmap): ROADMAP.md still says the synth gate is red and klt is pinned at 0.8.0
+- **Issue #20** (closed): T1 item 1 (design sources): decide rows 8/8a, stamp the origin integration RTL, and synthesize the SoC to a gf180mcu gate-level netlist
+- **Issue #35** (closed): T1 item 1 (d/4): design-source inventory and klt signoff --attest 1
+- **Issue #34** (closed): T1 item 1 (c/4): gf180 soc_sram wrapper and klt synthesize to a gate-level netlist
+- **Issue #43** (closed): Decide how the core's clock-gate latch reaches the gf180 library
+
+### 2026-12-08
+
+- **PR #167**: chore(loom): resync installed Loom to v0.20.112
+
 ### 2026-12-07
 
 - **PR #165**: chore(loom): resync installed Loom to v0.20.108
