@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 10,
-  "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb smoke group needs cocotb and iverilog and is not attested.",
+  "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb suites group (scripts/check.sh suites) needs cocotb, iverilog and the converted CVE2 core and is attested as item 9 instead (manifests/item9-inventory.json).",
   "hygiene": [
     "README.md",
     "LICENSE",
