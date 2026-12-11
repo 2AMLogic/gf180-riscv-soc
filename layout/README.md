@@ -86,7 +86,7 @@ OpenROAD logs under `run/`. A shard that does not reach a completed route with
 is full it reports the refusal and the submission is repeated later.
 
 **The deck travels with the job.** The heavy image ships no PDK, so
-`submit_route.sh` packages `git archive HEAD` and the `gf180mcuD` deck
+`submit_route.sh` packages `git archive HEAD` (the pins, cell library and corner are read from that archive, not the working tree) and the `gf180mcuD` deck
 resolved on the submission host. It checks the open_pdks `f6eeac7` pin
 before packaging the deck. The bundled files are `SOURCES`, the request's
 Liberty corner, the cell library's LEF, tech-LEF and GDS views, and the
