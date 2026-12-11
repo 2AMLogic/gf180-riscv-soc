@@ -92,11 +92,14 @@ corner, not a signoff — `klt synthesize` reports no timing for this design, an
 the core's `cve2_clock_gate` is replaced at synthesis by an `icgtp_2` ICG
 ([`spec/clock-gate-decision.md`](spec/clock-gate-decision.md)); the netlist's
 gate-level behaviour is not yet re-verified ([`synth/README.md`](synth/README.md)).
-The origin's cocotb testbenches are stamped under `verification/` and pass on
-that RTL at the gf180 target configuration, in RTL-level simulation
-([`verification/records/`](verification/records/)); the architectural tests
-of the verification plan are not here yet. The routed GDS, the command that
-regenerates it and the evidence for both are in [`layout/`](layout/README.md).
+The origin's cocotb testbenches and its `riscv-arch-test` suite are stamped
+under `verification/` and pass on that RTL in RTL-level simulation
+([`verification/records/`](verification/records/)): the cocotb suites at the
+gf180 target configuration, and the 132 selected architectural tests on a
+testbench-only RAM with the behavioural SRAM wrapper
+([`spec/archtest-decision.md`](spec/archtest-decision.md)). The routed GDS,
+the command that regenerates it and the evidence for both are in
+[`layout/`](layout/README.md).
 
 ## T1 evidence
 
@@ -106,9 +109,10 @@ and the committed verdict of record is
 [`manifests/gf180-riscv-soc.signoff.json`](manifests/gf180-riscv-soc.signoff.json);
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
-grades 11 T1 items: item 1 (design sources), item 2 (layout) and item 10
+grades 11 T1 items. It marks items 1 (design sources), 2 (layout),
+9 (testbenches shipped) and 10
 (repo hygiene) `met`, item 6 (statistical claims carry Monte Carlo evidence)
-`not_applicable`, and the remaining 7 `unmet`; the tier is `null`. To
+`not_applicable`, and the remaining 6 `unmet`. The tier is `null`. To
 regenerate the record (exit 3 is expected while items are unmet):
 
 ```
@@ -136,19 +140,21 @@ route was run and reproduced is in [`layout/README.md`](layout/README.md).
 It says nothing about foundry DRC, LVS or signoff timing, which are items 3,
 4 and 5.
 
-Item 9 (testbenches shipped) has its inventory and envelope committed for
-the stamped cocotb testbenches
+Item 9 (testbenches shipped) is attested by an inventory of every shipped
+bench with its cold-start commands and pinned tools
 ([`manifests/item9-inventory.json`](manifests/item9-inventory.json),
-[`manifests/item9.attest.json`](manifests/item9.attest.json)), and the
-`verification` workflow re-attests it on every run. The block manifest does
-not cite it yet: the row stays `unmet` until the `riscv-arch-test` bench that
-the verification plan names is in the repo.
+[`manifests/item9.attest.json`](manifests/item9.attest.json)): the stamped
+cocotb testbenches and the `riscv-arch-test` bench. The block manifest cites
+the envelope under `evidence."9"`, and the `verification` workflow re-attests
+the cocotb cold starts on every run. The two architecture-test cold starts
+need the ACT4 toolchain, which CI does not have: they are `local_only`, and the
+envelope carries the outcome recorded where that toolchain is.
 
 ## Reproduce
 
 Nothing is measured here; today's results are the harness checks, the cocotb
-suites on the RTL, the interim gate-level netlist, the routed layout and the
-graded T1 record. To reproduce them:
+suites and the architectural tests on the RTL, the interim gate-level netlist,
+the routed layout and the graded T1 record. Use the commands below to reproduce them.
 
 ```
 python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 && . .venv/bin/activate   # pins: docs/environment.md
@@ -157,6 +163,15 @@ scripts/fetch-sram-model.sh   # gf180-sram behavioural macro model; fetched, nev
 scripts/check.sh lint         # stamped-file hashes, record lint, fixture tests, RTL lint (needs Verilator)
 scripts/check.sh suites       # the origin's cocotb suites on this repo's RTL, with both SRAM models
 scripts/check.sh all          # lint, then the suites
+```
+
+The architectural tests need the ACT4 toolchain
+([`docs/environment.md`](docs/environment.md)); with it:
+
+```
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 "klayout-tools==$(cat .github/klt-version)" && . .venv/bin/activate
+scripts/setup-env.sh --check-act4
+make -C verification archtest archtest-negative
 ```
 
 The suites are RTL-level simulation. What each target runs, and what the
@@ -183,11 +198,20 @@ $KLT signoff --attest 10 --check manifests/item10.attest.json \
   --inventory manifests/item10-inventory.json
 ```
 
-Item 9 is attested the same way. Its cold starts are the suite targets
-themselves, so run it with the pinned cocotb venv, `iverilog`, the converted
-CVE2 core and the macro model in place:
+Item 9 is attested the same way, with two differences. Its cold starts are the
+suite targets themselves, so run it with the pinned cocotb venv, `iverilog`,
+the converted CVE2 core and the macro model in place. And under `--attest` a
+bare `klt` inside a cold start resolves to the attesting `klt` itself, so that
+one has to import the pinned cocotb as well, because the architecture tests
+run through it. The cocotb suites still find `cocotb-config` in the venv:
+`klt` takes its own environment off the `PATH` it hands the cold starts. The
+two architecture-test cold starts also need the ACT4 toolchain. On a host
+without it, add `--skip-local-only` to the first command below (the one with
+`-o`) to carry their recorded outcomes when refreshing the envelope. The
+`--check` command carries those outcomes automatically.
 
 ```
+KLT="uvx --python 3.12 --from klayout-tools==$(cat .github/klt-version) --with cocotb==2.0.1 klt"
 $KLT signoff --attest 9 --inventory manifests/item9-inventory.json \
   -o manifests/item9.attest.json
 $KLT signoff --attest 9 --check manifests/item9.attest.json \
@@ -236,7 +260,8 @@ sha256, the first field of `layout/out/soc_top.gds.sha256`.
 spec/          ratified spec + decision records
 rtl/           PDK-specific RTL; stamped copies from the origin under rtl/common/
 firmware/      boot ROM source + the built hex image synth/boot_rom_const.v comes from
-verification/  cocotb testbenches (stamped from the origin) + run records
+verification/  cocotb testbenches and the riscv-arch-test suite (stamped from the origin) + run records
+reuse.lock.d/  the per-file manifest of the riscv-arch-test import
 synth/         klt synthesize request + the generated gate-level netlist
 layout/        place-and-route flow and the committed routed GDS (DRC/LVS and STA reports to come)
 measurements/  silicon characterization (empty until tape-out)

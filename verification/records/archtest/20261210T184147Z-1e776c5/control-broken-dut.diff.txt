@@ -1,0 +1,11 @@
+--- rtl/common/obi_xbar.sv	2026-12-10 17:04:05.181784751 +0000
++++ <mutated copy>obi_xbar.sv	2026-12-10 18:54:23.490449748 +0000
+@@ -188,7 +188,7 @@
+     endcase
+     case (d_sel_q)
+       T_ROM:   d_rdata_o = rom_rdata_i;
+-      T_ISR:   d_rdata_o = isd_rdata_i;
++      T_ISR:   d_rdata_o = isd_rdata_i ^ 32'h1;
+       T_DSR:   d_rdata_o = dsr_rdata_i;
+       T_PER:   d_rdata_o = per_rdata_i;
+       default: d_rdata_o = 32'h0;

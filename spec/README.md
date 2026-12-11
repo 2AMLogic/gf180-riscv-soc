@@ -35,6 +35,10 @@ Ratified spec and decision records for this block.
   origin's cocotb suites, its behavioural SRAM wrapper and the firmware images
   stamped from `e0a4e18`; the local runner layer that re-points them at this
   repo, and the two SRAM models the benches run against.
+- [`archtest-decision.md`](archtest-decision.md) — the `riscv-arch-test`
+  (ACT4) suite at the spec's test pin `9929db1c`, stamped from `92cc92e`; the
+  testbench-only 512 KB RAM it runs on, the ACT4 toolchain pins, and
+  `scripts/fetch-import.sh` as a local variant.
 - [`clock-gate-decision.md`](clock-gate-decision.md) — `cve2_clock_gate` is
   replaced at synthesis by an `icgtp_2` ICG stand-in (operator ruling
   2026-12-09); CTS and STA consequences are open items.

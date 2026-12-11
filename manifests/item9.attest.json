@@ -3,15 +3,22 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 199/199 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 240/240 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 199,
-    "passed_count": 199,
+    "check_count": 240,
+    "passed_count": 240,
     "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/archtest/test_archtest.py",
+        "passed": true,
+        "content_hash": "sha256:59aeec053e59ccffe38f35c7bf9516ebba5bf8d2b7bc3de2a4524dbd37320b5a"
+      },
       {
         "check": "present",
         "role": "testbench",
@@ -92,6 +99,286 @@
       {
         "check": "present",
         "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "firmware/boot/link.ld",
+        "passed": true,
+        "content_hash": "sha256:a3a4ba4615ad24671168230341b63ed0dfcdbf7ee526a2f8d90f1a2fe951b1b7"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "firmware/build-image.sh",
+        "passed": true,
+        "content_hash": "sha256:d897b198fee495c67553e8bded861b55411207823a754590384758352e473623"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "reuse.lock.d/riscv-arch-test-9929db1c.json",
+        "passed": true,
+        "content_hash": "sha256:46a0e9f98867d49bb04865e32ca309b209100de12cf476f3d17191db0e30f4de"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/build-archtest.sh",
+        "passed": true,
+        "content_hash": "sha256:4611f84b7c7620854dd82c10bf942b199cb1f9ead84bbf5e452c2fc7b1986f3f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/fetch-arch-test.sh",
+        "passed": true,
+        "content_hash": "sha256:30aa7347cc4a211e9b3f471b421eee750a9958f1e2ed7c9626a72fbd8f18e804"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/fetch-import.sh",
+        "passed": true,
+        "content_hash": "sha256:5c6c361931a4916e0075ed38e9aa9d16e88786477219eb6cac4f6472c9f8cb05"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/patches/act4-9929db1c-mtime.patch",
+        "passed": true,
+        "content_hash": "sha256:66631ae35ab526aeb4f3d8fd562561c52340852593195b29e4625644ef5273a4"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "scripts/setup-env.sh",
+        "passed": true,
+        "content_hash": "sha256:9568e467510a9549ed2967e40be2a8f51538f50b2aee2d4d53cd3b3f5ea1ea0f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/archtest_rom.S",
+        "passed": true,
+        "content_hash": "sha256:2c3eb82f7c1d3468b403bf47b2b9f3d0089332b769b5e91ec82444e8faf876ff"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/link.ld",
+        "passed": true,
+        "content_hash": "sha256:a62371c7761b6ada1e2ffa34b0ab6d5ce0c7c98699aa5247be1e293d98e087a2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/rvmodel_macros.h",
+        "passed": true,
+        "content_hash": "sha256:077b4b8374e005952a362a3ccd2d1c9ea6474bf3d30b6a785dda33033c352362"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/sail.json",
+        "passed": true,
+        "content_hash": "sha256:78e1b224aec04160bcf87f131955204deede5f2a669ddd5230b5df0752315336"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/sky130-riscv-soc.yaml",
+        "passed": true,
+        "content_hash": "sha256:f0f989bf8ba1f5c1f02a3a9412164ce11cbb46f5610375e127381bf104915197"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/dut/test_config.yaml",
+        "passed": true,
+        "content_hash": "sha256:00cb5ac49e2b4d8021948b3b30a5dc784f7583fad1474f3e6202bfc2bba55bd9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/fv_request.json",
+        "passed": true,
+        "content_hash": "sha256:3a50b31d8117eda60d839def1f111a08a97c35478719d3b16fed93a3712feb19"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tests/archtest/selection.txt",
+        "passed": true,
+        "content_hash": "sha256:7cd3177d75993e08aa622c4a4d6c37fd32dfb390fb6cb81a27fd90120e854647"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/archtest_manifest.py",
+        "passed": true,
+        "content_hash": "sha256:dfaa5f2365450e9c5d146d92682a9792280bee5deb65a78f7ff77bbeb9d51cb9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/archtest_paths.py",
+        "passed": true,
+        "content_hash": "sha256:64e9959e0d313512ccb060117bf805acf248e921e1c239541f83a5955ceca7dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/archtest_request.py",
+        "passed": true,
+        "content_hash": "sha256:67f31e8331f949c43030d5cd507ea0ce98b7b535736c413369b92c481d1210ae"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/archtest_select.py",
+        "passed": true,
+        "content_hash": "sha256:1a5c8b978bec6183c380a59c59fa3e69fa8e3518e822089c895f45bec6a75418"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/check_archtest_negative.py",
+        "passed": true,
+        "content_hash": "sha256:7740e89c5150a927f5d19af5284a9311aff2a3c2bf85c3d1c56f5c025c6229c1"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/klt_cocotb_version.py",
+        "passed": true,
+        "content_hash": "sha256:ea4c6a8c12b016a467913dd83e1a32dee5b89592569128ad5b437ab627785e19"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
         "testbench": "verification/tests/boot/test_boot.py",
         "path": "firmware/boot/boot_rom.hex",
         "passed": true,
@@ -103,7 +390,7 @@
         "testbench": "verification/tests/boot/test_boot.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -191,7 +478,7 @@
         "testbench": "verification/tests/boot/test_boot.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -223,7 +510,7 @@
         "testbench": "verification/tests/periph/test_decode.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -319,7 +606,7 @@
         "testbench": "verification/tests/periph/test_decode.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -351,7 +638,7 @@
         "testbench": "verification/tests/periph/test_gpio.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -383,7 +670,7 @@
         "testbench": "verification/tests/periph/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -407,7 +694,7 @@
         "testbench": "verification/tests/periph/test_timer.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -439,7 +726,7 @@
         "testbench": "verification/tests/periph/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -463,7 +750,7 @@
         "testbench": "verification/tests/periph/test_uart.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -495,7 +782,7 @@
         "testbench": "verification/tests/periph/test_uart.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -535,7 +822,7 @@
         "testbench": "verification/tests/soc/test_banner.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -647,7 +934,7 @@
         "testbench": "verification/tests/soc/test_banner.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -703,7 +990,7 @@
         "testbench": "verification/tests/soc/test_echo.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -815,7 +1102,7 @@
         "testbench": "verification/tests/soc/test_echo.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -855,7 +1142,7 @@
         "testbench": "verification/tests/soc/test_gpio.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -943,7 +1230,7 @@
         "testbench": "verification/tests/soc/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -983,7 +1270,7 @@
         "testbench": "verification/tests/soc/test_timer.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -1071,7 +1358,7 @@
         "testbench": "verification/tests/soc/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -1103,7 +1390,7 @@
         "testbench": "verification/tests/xbar/test_rst_sync.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -1135,7 +1422,7 @@
         "testbench": "verification/tests/xbar/test_rst_sync.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -1159,7 +1446,7 @@
         "testbench": "verification/tests/xbar/test_xbar.py",
         "path": "reuse.lock.json",
         "passed": true,
-        "content_hash": "sha256:987ca6cff10383470fbb17a3a2d963a5e242f64052831cfb43a36826c8d93639"
+        "content_hash": "sha256:1a307c9c1cf541f3568221e8ac3c6b0668610e8e545f2b11cb3814b4ad30d0c0"
       },
       {
         "check": "present",
@@ -1255,7 +1542,7 @@
         "testbench": "verification/tests/xbar/test_xbar.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:24641076aa8d039f398ab3dabd768e7c9290906073113ab68f47aa9341cfdbb5"
+        "content_hash": "sha256:05d2085448d36bca2511059626bb53261ed339030b47bf9bca8f02aaf3441327"
       },
       {
         "check": "present",
@@ -1284,6 +1571,16 @@
       {
         "check": "present",
         "role": "source",
+        "path": "verification/tests/archtest/soc_top_archtest.sv",
+        "passed": true,
+        "content_hash": "sha256:85f3dfd440696bc2163a5487b038ec76c1d93f17f497808a4ea9461947195229",
+        "testbenches": [
+          "verification/tests/archtest/test_archtest.py"
+        ]
+      },
+      {
+        "check": "present",
+        "role": "source",
         "path": "verification/tests/lib/obi_bench.py",
         "passed": true,
         "content_hash": "sha256:43c738a2cb3965b751955dc20d5c9b4eee962e4d1a6a19e4e52afa846a200423",
@@ -1302,6 +1599,7 @@
         "passed": true,
         "content_hash": "sha256:f5dcfeb8c1c5cb5b5b2694326629a99eb7ceda00cc577ee6823702b68ba83d70",
         "testbenches": [
+          "verification/tests/archtest/test_archtest.py",
           "verification/tests/boot/test_boot.py",
           "verification/tests/soc/test_banner.py",
           "verification/tests/soc/test_echo.py",
@@ -1334,6 +1632,38 @@
           "verification/tests/soc/test_gpio.py",
           "verification/tests/soc/test_timer.py"
         ]
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "name": "rejects-corrupted-reference-result",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "archtest-negative"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "name": "suite",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "archtest"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
       },
       {
         "check": "command",
@@ -1626,6 +1956,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "verification/tests/archtest/test_archtest.py",
+        "declared": 35,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "verification/tests/boot/test_boot.py",
         "declared": 16,
         "passed": true
@@ -1715,12 +2052,57 @@
         "passed": true,
         "value": {
           "cocotb": "2.0.1",
+          "idlc": "0.1.8",
           "iverilog": "13.0",
-          "sv2v": "v0.0.13"
+          "klt": "0.10.0",
+          "riscv64-unknown-elf-gcc": "16.1.0",
+          "ruby": "3.4.11",
+          "sail": "0.16",
+          "sv2v": "v0.0.13",
+          "udb": "0.1.17",
+          "udb-gen": "0.1.16",
+          "udb_helpers": "0.1.4"
+        },
+        "resolved_from": {
+          "idlc": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.ruby.gems.idlc"
+          },
+          "riscv64-unknown-elf-gcc": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.gcc.version"
+          },
+          "ruby": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.ruby.version"
+          },
+          "sail": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.sail.version"
+          },
+          "udb": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.ruby.gems.udb"
+          },
+          "udb-gen": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.ruby.gems.udb-gen"
+          },
+          "udb_helpers": {
+            "from": "reuse.lock.json",
+            "key": "act4_toolchain.ruby.gems.udb_helpers"
+          }
         }
+      },
+      {
+        "check": "pin",
+        "role": "tool_version",
+        "tool": "klt",
+        "passed": true,
+        "value": "0.10.0"
       }
     ],
-    "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. Not in this inventory: the riscv-arch-test suite that the verification plan names, which is not in this repo yet (rows a1-core and a7-firmware-verification-plan are backed by the firmware benches only until it lands; tracked in #22); soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded run is verification/records/soc-rtl/20261210T134248Z-8aaa5c3."
+    "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The cocotb benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. The riscv-arch-test (ACT4) bench backs spec rows a1-core and a7-firmware-verification-plan: it runs the 132 self-checking images ACT4 selects for the SoC out of 7167 candidates at riscv-arch-test 9929db1c, the pin spec/soc.md names, one cocotb test per image through klt functional-verification, with ACT4's own self-check halt as the verdict. It runs on a RAM that exists only in the testbench, the instruction SRAM 512 KB deep as the RTL's default two-port memory, with the behavioural wrapper for both SRAMs: it exercises the core through the crossbar, boot ROM, UART and timer, and says nothing about the gf180-sram macro, the SRAM seam, the 4 KB regions or the single-port arbitration of row 8a. Its two cold starts need the ACT4 toolchain (Sail, riscv64-unknown-elf-gcc, Ruby with the udb gems, uv, jq, patch), which CI does not have, so they are local_only and carry the outcome recorded where that toolchain is. Every other ACT4 candidate is listed with the reason it is skipped in verification/tests/archtest/selection.txt. Not in this inventory: soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded runs are verification/records/soc-rtl/20261210T134248Z-8aaa5c3 and verification/records/archtest/20261210T184147Z-1e776c5."
   },
   "provenance": {
     "klt_version": "0.10.0",
@@ -1734,7 +2116,7 @@
         "path": "manifests/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:fcdfe4ca728b2bfb5e66d8306484800f2574cc20f390049cbf4009cabbf9dbb7"
+      "content_hash": "sha256:2152993a6b4db2baa79897f6333399444a898bb52d9a087a315b6ad3b9f052d5"
     }
   }
 }

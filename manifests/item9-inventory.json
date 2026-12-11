@@ -2,8 +2,76 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. Not in this inventory: the riscv-arch-test suite that the verification plan names, which is not in this repo yet (rows a1-core and a7-firmware-verification-plan are backed by the firmware benches only until it lands; tracked in #22); soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded run is verification/records/soc-rtl/20261210T134248Z-8aaa5c3.",
+  "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The cocotb benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. The riscv-arch-test (ACT4) bench backs spec rows a1-core and a7-firmware-verification-plan: it runs the 132 self-checking images ACT4 selects for the SoC out of 7167 candidates at riscv-arch-test 9929db1c, the pin spec/soc.md names, one cocotb test per image through klt functional-verification, with ACT4's own self-check halt as the verdict. It runs on a RAM that exists only in the testbench, the instruction SRAM 512 KB deep as the RTL's default two-port memory, with the behavioural wrapper for both SRAMs: it exercises the core through the crossbar, boot ROM, UART and timer, and says nothing about the gf180-sram macro, the SRAM seam, the 4 KB regions or the single-port arbitration of row 8a. Its two cold starts need the ACT4 toolchain (Sail, riscv64-unknown-elf-gcc, Ruby with the udb gems, uv, jq, patch), which CI does not have, so they are local_only and carry the outcome recorded where that toolchain is. Every other ACT4 candidate is listed with the reason it is skipped in verification/tests/archtest/selection.txt. Not in this inventory: soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded runs are verification/records/soc-rtl/20261210T134248Z-8aaa5c3 and verification/records/archtest/20261210T184147Z-1e776c5.",
   "testbenches": [
+    {
+      "path": "verification/tests/archtest/test_archtest.py",
+      "cold_start": [
+        {
+          "name": "suite",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "archtest"
+          ],
+          "local_only": true,
+          "timeout_s": 3600
+        },
+        {
+          "name": "rejects-corrupted-reference-result",
+          "argv": [
+            "make",
+            "-C",
+            "verification",
+            "archtest-negative"
+          ],
+          "local_only": true,
+          "timeout_s": 3600
+        }
+      ],
+      "sources": [
+        "verification/tests/archtest/soc_top_archtest.sv",
+        "verification/tests/lib/soc_top_bench.py"
+      ],
+      "depends_on": [
+        "verification/GNUmakefile",
+        "verification/tools/archtest_request.py",
+        "verification/tools/archtest_paths.py",
+        "verification/tools/check_archtest_negative.py",
+        "reuse.lock.json",
+        "reuse.lock.d/riscv-arch-test-9929db1c.json",
+        "scripts/setup-env.sh",
+        "scripts/build-archtest.sh",
+        "scripts/fetch-arch-test.sh",
+        "scripts/fetch-import.sh",
+        "scripts/patches/act4-9929db1c-mtime.patch",
+        "scripts/fetch-cve2.sh",
+        "scripts/convert-cve2.sh",
+        "firmware/build-image.sh",
+        "firmware/boot/link.ld",
+        "verification/tools/archtest_manifest.py",
+        "verification/tools/archtest_select.py",
+        "verification/tools/klt_cocotb_version.py",
+        "verification/tests/archtest/fv_request.json",
+        "verification/tests/archtest/selection.txt",
+        "verification/tests/archtest/dut/archtest_rom.S",
+        "verification/tests/archtest/dut/link.ld",
+        "verification/tests/archtest/dut/rvmodel_macros.h",
+        "verification/tests/archtest/dut/sail.json",
+        "verification/tests/archtest/dut/sky130-riscv-soc.yaml",
+        "verification/tests/archtest/dut/test_config.yaml",
+        "rtl/common/obi_xbar.sv",
+        "rtl/common/boot_rom.sv",
+        "rtl/common/uart.sv",
+        "rtl/common/gpio.sv",
+        "rtl/common/timer.sv",
+        "rtl/common/soc_fabric.sv",
+        "rtl/common/rst_sync.sv",
+        "rtl/common/soc_top.sv",
+        "verification/models/soc_sram_i_behavioural.sv"
+      ]
+    },
     {
       "path": "verification/tests/xbar/test_xbar.py",
       "cold_start": [
@@ -436,7 +504,36 @@
     "tools": {
       "iverilog": "13.0",
       "cocotb": "2.0.1",
-      "sv2v": "v0.0.13"
+      "sv2v": "v0.0.13",
+      "klt": "0.10.0",
+      "sail": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.sail.version"
+      },
+      "riscv64-unknown-elf-gcc": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.gcc.version"
+      },
+      "ruby": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.ruby.version"
+      },
+      "udb": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.ruby.gems.udb"
+      },
+      "udb-gen": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.ruby.gems.udb-gen"
+      },
+      "udb_helpers": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.ruby.gems.udb_helpers"
+      },
+      "idlc": {
+        "from": "reuse.lock.json",
+        "key": "act4_toolchain.ruby.gems.idlc"
+      }
     }
   }
 }

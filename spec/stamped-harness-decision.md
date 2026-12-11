@@ -46,6 +46,14 @@ local gf180 variant and gains no pin: the suites add the converted CVE2 core
 (already covered by `PIN_SV2V`) and the `gf180-sram` behavioural macro model,
 a fetched view at the edge commit, not a tool.
 
+**Amended** (2026-12-10, #22): the architecture tests add a second set of
+pins, checked by `scripts/setup-env.sh --check-act4` alone: Sail, a RISC-V GCC
+(`PIN_ACT_GCC`), Ruby with the `udb` gems, and `klt` (`PIN_KLT`, read from
+`.github/klt-version`). That GCC builds the ACT4 test images and nothing else;
+the firmware GCC pointer above stays unresolved, and boot-ROM regeneration
+stays origin-only. `scripts/fetch-import.sh` is no longer stamped; it is a
+local variant ([`archtest-decision.md`](archtest-decision.md)).
+
 ## CI and pinned versions
 
 CI (`.github/workflows/verification.yml`) installs cocotb at the pin but uses

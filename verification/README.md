@@ -1,13 +1,14 @@
 # verification
 
 The origin's cocotb + Icarus testbenches, stamped unmodified from
-`sky130-riscv-soc` @ `e0a4e18` and run on this repo's RTL through a local
-runner layer (`GNUmakefile`); the record linter with its fixtures; the local
-check scripts; and the run records. Stamped files must not be edited in this
-repo: fix them at the origin, or record the divergence
-([`../spec/testbench-stamping-decision.md`](../spec/testbench-stamping-decision.md)).
-The stamped set and its hashes are pinned in
-[`../reuse.lock.json`](../reuse.lock.json), which
+`sky130-riscv-soc` (`e0a4e18` for the cocotb suites, `92cc92e` for the
+architectural tests) and run on this repo's RTL through a local runner layer
+(`GNUmakefile`); the record linter with its fixtures; the local check scripts;
+and the run records. Stamped files must not be edited in this repo: fix them at
+the origin, or record the divergence
+([`../spec/testbench-stamping-decision.md`](../spec/testbench-stamping-decision.md),
+[`../spec/archtest-decision.md`](../spec/archtest-decision.md)). The stamped set
+and its hashes are pinned in [`../reuse.lock.json`](../reuse.lock.json), which
 `verification/tools/check_stamped.py` enforces.
 
 | File | Origin |
@@ -19,12 +20,16 @@ The stamped set and its hashes are pinned in
 | `tests/soc/` | stamped: `soc_bench.py`, `test_banner.py`, `test_echo.py`, `test_gpio.py`, `test_timer.py` |
 | `tests/boot/` | stamped: `test_boot.py` |
 | `tests/lib/` | stamped: `obi_bench.py`, `soc_top_bench.py` |
+| `tests/archtest/` | stamped (`92cc92e`): `test_archtest.py`, `soc_top_archtest.sv`, `fv_request.json`, `selection.txt`, `dut/` |
 | `tools/lint_records.py`, `tools/tests/test_lint_records.py`, the `tools/tests/{good,bad}` fixtures | stamped |
+| `tools/archtest_manifest.py`, `tools/archtest_select.py`, `tools/klt_cocotb_version.py`, `tools/tests/test_archtest_manifest.py` | stamped (`92cc92e`) |
 | `GNUmakefile` | local: the runner layer |
 | `tools/check_soc_negative.py` | local: validates the UART negative control's cocotb result |
 | `tools/check_stamped.py`, `tools/tests/test_check_stamped.py` | local |
 | `tools/lint_rtl.sh`, `tools/tests/test_lint_rtl.py` | local, de-stamped ([`../spec/rtl-stamping-decision.md`](../spec/rtl-stamping-decision.md)) |
+| `tools/archtest_paths.py`, `tools/archtest_request.py`, `tools/check_archtest_negative.py` | local: validate ACT4 output paths, select the requested RTL, and check the negative control |
 | `tools/tests/test_runner_layer.py`, `tools/tests/test_fetch_sram_model.py` | local |
+| `tools/tests/test_archtest_layer.py`, `test_fetch_arch_test.py`, `test_fetch_import.py`, `test_setup_env_check.py` | local |
 | `records/` | local: run records |
 | `README.md` | local |
 
@@ -46,7 +51,9 @@ The layer
 - deletes every compiled simulator under `sim_build/` before each target, so
   each run is compiled from the sources named on its own command line. Both
   models write to the same `sim_build/<suite>` directory, and cocotb would
-  otherwise reuse a simulator compiled from the other model's sources.
+  otherwise reuse a simulator compiled from the other model's sources;
+- defines the `archtest`, `archtest-build` and `archtest-negative` targets,
+  which the stamped `Makefile` predates ([below](#architecture-tests-riscv-arch-test-act4)).
 
 `RTL=<dir>` overrides where the stamped RTL is read from. The tests of the
 runner layer use it to run a deliberately broken copy; nothing else needs it.
@@ -88,6 +95,8 @@ boundary. No stamped bench reads the SRAMs back through the core on the seam.
 | `make -C verification soc-negative` | `test_banner` with one expected byte perturbed; only a fresh failure with that exact mismatch passes the control |
 | `make -C verification seam` | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo` and `soc-negative` with `SRAM_MODEL=seam` |
 | `scripts/check.sh suites` | both groups: the five commands above with the default model, then `seam` |
+| `make -C verification archtest` | `test_archtest`: 132 ACT4 images, one cocotb test each, through `klt functional-verification`; builds the images first |
+| `make -C verification archtest-negative` | `rv32i/I/I-add-00` alone with one reference result corrupted; only ACT4's own failure passes the control |
 
 `xbar` runs `test_xbar` twice because the stamped aggregate lists the
 default-parameter run and the `-1rw` run, and the layer builds both at the
@@ -99,7 +108,8 @@ run on gf180 is #27 and #29.
 
 Needs `iverilog` 13.0, `cocotb` 2.0.1 and `sv2v` v0.0.13, the pins in
 [`../scripts/setup-env.sh`](../scripts/setup-env.sh)
-(`scripts/setup-env.sh --check` compares a host against them).
+(`scripts/setup-env.sh --check` compares a host against them). The
+architecture tests need more; see [below](#architecture-tests-riscv-arch-test-act4).
 
 ```
 python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1
@@ -123,6 +133,71 @@ here is timing. Run records: [`records/`](records/). The bench inventory that
 `klt signoff --attest 9` checks is
 [`../manifests/item9-inventory.json`](../manifests/item9-inventory.json).
 
+## Architecture tests (`riscv-arch-test`, ACT4)
+
+The ISA-conformance suite of the spec's verification plan
+([`../spec/soc.md`](../spec/soc.md), Part A), at the commit the spec names
+(`9929db1c…`). What is decided about it, and why, is in
+[`../spec/archtest-decision.md`](../spec/archtest-decision.md).
+
+```
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 "klayout-tools==$(cat .github/klt-version)"
+. .venv/bin/activate
+scripts/setup-env.sh --check-act4                 # Sail, GCC, Ruby/udb, uv, klt, Icarus, cocotb, sv2v
+make -C verification archtest                     # fetch, generate and build the 132 images, then run them
+make -C verification archtest ARCHTEST_REPORT=report.json   # the same run, klt's JSON report written to a file
+make -C verification archtest-negative            # one corrupted reference result must fail its test
+```
+
+Both runs require `SRAM_MODEL=behavioural` and accept `RTL=<dir>`. The full
+suite requires `COCOTB_TEST_FILTER`, `COCOTB_TESTCASE` and `ARCHTEST_MANIFEST`
+to be unset or empty. The negative control selects its own test.
+`CVE2_BUILD` selects where both runs build and read `cve2_top.v`. The
+fetched sources default to `$CVE2_BUILD/upstream` and can be set with
+`CVE2_OUT`. Preflight checks the converter selected by `SV2V` (default `sv2v`).
+`ARCHTEST_SIM` defaults to `sim_build/archtest`. Its resolved path must be
+three directories below the checkout so the boot ROM image is reachable.
+
+`make archtest` is the cold start: `scripts/build-archtest.sh` (stamped)
+fetches `riscv-arch-test` at the pinned commit into `build/archtest/upstream`
+(every file and symlink verified against `reuse.lock.d/`, nothing unlisted),
+copies it to `build/archtest/source`, applies the one-line generator patch of
+the origin's decision record 0008 to the copy, generates the tests, builds the
+self-checking images ACT4 selects for this SoC (`tests/archtest/dut/` is the
+configuration; Sail produces the reference results), and writes
+`build/archtest/`. Nothing of that is committed except
+`tests/archtest/selection.txt`, which the build regenerates and refuses to
+differ from. The suite then runs through `klt functional-verification`: the
+`klt` on `PATH` must be the pinned one and its Python must import cocotb (the
+venv above holds both). `KLT=<path>` names another one. On a test failure `klt`
+exits 3 and `make` exits 2. `build-archtest.sh` runs the CVE2 fetch and
+conversion itself, so the converted core need not be there beforehand.
+
+What runs, and what it does not:
+
+- 132 images, one cocotb test each. ACT4 selects them for the SoC's
+  configuration out of 7167 candidates; `selection.txt` lists every other
+  candidate with the criterion it fails. Pass or fail is ACT4's own
+  self-check halt, read from the data SRAM.
+- The tests run on a RAM that exists only in the testbench: the instruction
+  SRAM elaborated 512 KB deep, as the RTL's default two-port memory, with the
+  behavioural wrapper for both SRAMs. No image fits the ratified 4 KB. The
+  suite therefore exercises the core as the SoC wires it, through the
+  crossbar, the boot ROM, the UART and the timer; it does not exercise the
+  `gf180-sram` macro, the SRAM seam, the 4 KB regions or the single-port
+  arbitration of row 8a. There is no `SRAM_MODEL=seam` run of it.
+- It needs a toolchain CI does not have: Sail 0.16, `riscv64-unknown-elf-gcc`
+  16.1.0, Ruby 3.4.11 with the `udb` gems, `uv`, `jq` and `patch`
+  ([`../docs/environment.md`](../docs/environment.md)). `scripts/setup-env.sh
+  --check-act4` names what is missing. The suite is `local_only` in the item 9
+  inventory; what CI runs of it is toolchain-free (`scripts/check.sh
+  harness`). To attest item 9 where the toolchain is, note that under `klt
+  signoff --attest` a bare `klt` resolves to the attesting `klt`
+  ([`../README.md`](../README.md), Reproduce).
+
+One full run takes about ten minutes on a dispatch worker: four to build, six
+to simulate.
+
 ## Check scripts
 
 ```
@@ -132,21 +207,14 @@ python3 -I verification/tools/tests/test_lint_rtl.py
 python3 -I verification/tools/tests/test_check_stamped.py
 python3 -I verification/tools/tests/test_runner_layer.py
 python3 -I verification/tools/tests/test_fetch_sram_model.py
+python3 -I verification/tools/tests/test_archtest_manifest.py
+python3 -I verification/tools/tests/test_archtest_layer.py
+python3 -I verification/tools/tests/test_fetch_arch_test.py
+python3 -I verification/tools/tests/test_fetch_import.py
+python3 -I verification/tools/tests/test_setup_env_check.py
 verification/tools/lint_rtl.sh
 ```
 
 `scripts/check.sh harness` runs the toolchain-free ones (plus the stamped-file
 hashes) and is what the item 10 attestation executes.
 
-## Not here yet
-
-The `riscv-arch-test` suite of the spec's verification plan is not in this
-repo. It does not exist at the RTL pin: it landed at the origin later
-(`534a1a7`, 2026-11-26), runs against a testbench-only instruction SRAM
-elaborated 512 KB deep, which the macro seam cannot provide (it allows 2 to
-8 KB per side), and needs a toolchain that CI does not have: Sail, a RISC-V
-GCC 15 or later, and Ruby with the `udb` gems. The origin also reads it at
-`55b568d5`, where `spec/soc.md` names `9929db1c…`. Bringing it here needs
-decision records for that pin, for the toolchain and for the testbench-only
-memory. Until then, rows `a1-core` and `a7-firmware-verification-plan` are
-exercised by the firmware benches only.

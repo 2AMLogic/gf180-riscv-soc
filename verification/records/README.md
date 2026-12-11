@@ -26,3 +26,4 @@ Check with `python3 -I verification/tools/lint_records.py`.
 | Kind | Records | What |
 | --- | --- | --- |
 | `soc-rtl` | `20261210T134248Z-8aaa5c3` | the origin's cocotb suites on this repo's RTL, with both SRAM models and the controls that must fail |
+| `archtest` | `20261210T184147Z-1e776c5` | the origin's `riscv-arch-test` (ACT4) suite on this repo's RTL, on the testbench-only RAM with the behavioural SRAM wrapper, with the negative control and the controls that must fail |

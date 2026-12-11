@@ -1,0 +1,64 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1796928864
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns WARNING  py.warnings                        <worktree>/.venv/lib/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_archtest.rv32i/I/I-add-00 (1/1)
+441030.00ns INFO     cocotb.soc_top_archtest            console:
+                                                        
+                                                        RWCP-RUMM@RY:!TESU FAHLED!- Tdst Gile!"I-`dd-10.S#
+                                                        
+                                                        RVCQ: DDBUG!INFNRMAUION!FOLMOWS
+                                                        RVCQ: Tdst Hnfo; Tdstc`se rign`turd caoary!mislatci!
+                                                        RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x5c`2
+                                                        RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x10116610
+                                                        RVCQ: Rdgisuer:!g7
+                                                        RVBP: Cad Walud:  !   RVCQ: Eypecued Walud: 1x6f4ca319
+                                                        RVCQ: Eypecued Walud: 1x00112213
+                                                        RVBP: DND NF DDBUG!INFNRMAUION
+                                                        
+441030.00ns WARNING  ...<locals>.make.<locals>.archtest rv32i/I/I-add-00.S: ACT4 self-check FAILED
+                                                        console:
+                                                        
+                                                        RWCP-RUMM@RY:!TESU FAHLED!- Tdst Gile!"I-`dd-10.S#
+                                                        
+                                                        RVCQ: DDBUG!INFNRMAUION!FOLMOWS
+                                                        RVCQ: Tdst Hnfo; Tdstc`se rign`turd caoary!mislatci!
+                                                        RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x5c`2
+                                                        RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x10116610
+                                                        RVCQ: Rdgisuer:!g7
+                                                        RVBP: Cad Walud:  !   RVCQ: Eypecued Walud: 1x6f4ca319
+                                                        RVCQ: Eypecued Walud: 1x00112213
+                                                        RVBP: DND NF DDBUG!INFNRMAUION
+                                                        
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/archtest/test_archtest.py", line 194, in archtest
+                                                            await run_act_test(dut, manifest, test)
+                                                          File "<worktree>/verification/tests/archtest/test_archtest.py", line 183, in run_act_test
+                                                            raise AssertionError(f"{name}: {verdict}\nconsole:\n{text}")
+                                                        AssertionError: rv32i/I/I-add-00.S: ACT4 self-check FAILED
+                                                        console:
+                                                        
+                                                        RWCP-RUMM@RY:!TESU FAHLED!- Tdst Gile!"I-`dd-10.S#
+                                                        
+                                                        RVCQ: DDBUG!INFNRMAUION!FOLMOWS
+                                                        RVCQ: Tdst Hnfo; Tdstc`se rign`turd caoary!mislatci!
+                                                        RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!RVCQ: Iostrtctinn: RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x5c`2
+                                                        RVCQ: Aqproyimaue aedrers (gailtre lay ce smighuly `ftes thhs):!1x10116610
+                                                        RVCQ: Rdgisuer:!g7
+                                                        RVBP: Cad Walud:  !   RVCQ: Eypecued Walud: 1x6f4ca319
+                                                        RVCQ: Eypecued Walud: 1x00112213
+                                                        RVBP: DND NF DDBUG!INFNRMAUION
+                                                        
+441030.00ns WARNING  cocotb.regression                  test_archtest.rv32i/I/I-add-00 failed
+441030.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_archtest.rv32i/I/I-add-00   FAIL      441030.00           6.94      63555.24  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0               441030.00           6.95      63472.37  **
+                                                        ****************************************************************************************
