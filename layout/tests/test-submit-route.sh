@@ -32,15 +32,21 @@ PY
 chmod +x "$scratch/bin/uvx"
 
 cat > "$REPO_SCRIPT_SUBMIT" <<'PY'
+import json
 import os
 from pathlib import Path
 import sys
 import tarfile
 
 assert sys.argv[sys.argv.index("--repo") + 1] == "2AMLogic/gf180-riscv-soc"
-assert sys.argv[sys.argv.index("--shard") + 1] == "16"
+repair = os.environ.get("TEST_LVS_REPAIR") == "1"
+assert sys.argv[sys.argv.index("--shard") + 1] == ("16 --lvs-repair" if repair else "16")
 assert "--dry-run" in sys.argv
 with tarfile.open(sys.argv[sys.argv.index("--tarball") + 1]) as archive:
+    request = json.load(archive.extractfile("./layout/place_and_route.json"))
+    assert request.get("library", {}).get("dont_use") == (
+        ["gf180mcu_fd_sc_mcu7t5v0__buf_20"] if repair else None
+    )
     sources = archive.extractfile("./pdk/gf180mcuD/SOURCES").read()
     assert sources == b"open_pdks test-revision\n"
     assert archive.getmember("./layout/submit_route.sh").isfile()
@@ -91,6 +97,9 @@ bash layout/submit_route.sh --dry-run
 [[ "$(sed -n 3p "$TEST_SUBMITTED")" == "$(git rev-parse HEAD)" ]]
 [[ "$(sort -u "$TEST_UVX_LOG")" == "klayout-tools==$committed_klt" ]]
 echo "ok - a dirty working tree did not change the archived corner, pins or klt version"
+
+TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
+echo "ok - LVS repair staged the buffer exclusion and requested the placement check"
 
 # An installed deck at the wrong archived revision still fails with dirty pins.
 export TEST_SUBMITTED="$scratch/submitted-dirty-wrong"

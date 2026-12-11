@@ -33,8 +33,68 @@ uvx --from "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@d10088
 
 It exits 0: it re-hashes the GDS, the Verilog, the pin-order files and the deck, and finds them consistent with the recorded mismatch. The report records the SRAM pin-order source as the repo-relative path `layout/out/lvs/sram_256x32.pinorder.spice`. klt wrote it as the generating worktree's absolute path; that one field was rewritten to the repo-relative path so the check works elsewhere. No hash, count or mismatch entry was touched (the sha256 `a70bcdf1…` is unchanged). The klt gap (pin-order files outside the PDK are recorded absolute) is filed on `2AMLogic/klayout-tools` (#9778).
 
-## What the mismatch is
+## Physical cause of the signal mismatch
 
-Of the 459 error-severity `topology` entries, grouped by `.instance.reference`: **402 are in `REGISTER_FILE_I`**, 47 in `CS_REGISTERS_I` (the performance-counter and `mcycle` flops) and 10 are clone/rebuffer instances. These are instances of `gf180mcu_fd_sc_mcu7t5v0__*` with no counterpart. The 20 `net.merged` entries all report one layout location near (10.5, 12.2) µm (layer 33/0); that is where the merged net is reported, not where the unmatched instances are, so the register file is the first place to look. Not traced: whether this is a real short or instance-naming drift between
-the extracted layout and the Verilog; the 1134 `topology` warnings are
-structurally resolved ambiguous net pairings. Follow-up is a separate issue.
+The baseline records 20 merged-net errors and 459 instance errors. Of the
+instance errors, 402 are in the register file, 47 are in the CSR block and 10
+are clone or rebuffer instances. The comparer resolved 1,134 ambiguous net
+pairings as warnings. OpenROAD recorded 21 unresolved placement violations in
+both the place and CTS metrics. All 21 instances of
+`gf180mcu_fd_sc_mcu7t5v0__buf_20` in the routed Verilog were added during
+place-and-route. Each is 34.72 µm wide (62 sites). Comparing the placed
+standard-cell footprints against the pinned library's LEF sizes in each row
+of the GDS gives 26 buffer–tap overlaps and one buffer–buffer overlap.
+
+One of the 20 nets is `u_core/u_cve2_core/register_file_i/net2793`. The
+routed Verilog connects the Z pin of `register_file_i/place2793` to that net
+and the S0 pin of mux `register_file_i/_3398_` (both under
+`u_core/u_cve2_core/`). In the GDS, the Metal2 wire carrying that DEF net
+name reaches the buffer through Via1 at (2010.40, 1043.84) µm. The buffer's
+Z metal intersects both supply pins of `TAP_TAPCELL_ROW_263_14620` on
+Metal1 (34/0). These are intersections of the placed polygons carrying
+the cell pin labels on 34/10.
+
+| Tap pin | Intersection with Z (µm²) | Intersection bounds (µm) |
+| --- | ---: | --- |
+| VDD | 0.2482 | (2019.750, 1043.640) to (2020.090, 1044.370) |
+| VSS | 0.1088 | (2019.750, 1045.455) to (2020.090, 1045.775) |
+
+A second example is `net3023`, which reaches the I pin of
+`cs_registers_i/rebuffer3049` through Via1 at (721.28, 844.76) µm.
+Its input metal intersects the VDD pin of `TAP_TAPCELL_ROW_212_9476`
+over 0.0748 µm². A KLayout connectivity trace through Metal1–Metal5 and
+Via1–Via4 puts all 20 reported signal nets on the same conductor as VDD
+and VSS. The contact near (10.5, 12.2) µm reported by LVS is in a row
+endcap on that conductor. The baseline's separate power-pin check records
+`match` even though the stream contains these shorts.
+
+Run this from the repository root to read the archived placement and CTS counts.
+
+```sh
+jq '{remaining: .NL__no__converge__final_violations,
+     warnings: ."flow__warnings__count:DPL-0701"}' \
+  layout/out/route/soc_top_{place,cts}_metrics.json
+```
+
+## Reroute for item 4
+
+On a worker with the batch submit profile, use a separate directory for the
+repaired route.
+
+```sh
+layout/submit_route.sh --lvs-repair --out build/lvs-repair
+```
+
+The repair adds only `gf180mcu_fd_sc_mcu7t5v0__buf_20` to
+`library.dont_use` in the archived route request. The synthesis netlist
+contains zero instances of that master. The job retains the exact request in
+`s00/files/build/fleet/place_and_route.request.json`. Its verdict checks the
+buffer exclusion and the OpenROAD legalization results from place and CTS.
+A plain `layout/submit_route.sh` replays the item 2 baseline.
+
+A passing replacement LVS report is still due. Use the repaired shard's
+GDS, `run/soc_top.v` and `run/soc_top.def` together with the same KLayout
+deck, pin-order source and macro abstraction as the baseline. Keep the
+baseline inputs available for its hash check when adopting the new pair.
+Register item 4 evidence only after the new signal and power results both
+read `match`.

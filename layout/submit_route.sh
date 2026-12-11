@@ -5,6 +5,7 @@
 # whatever klt the image carries.
 #
 #   layout/submit_route.sh                  one shard at 16 threads
+#   layout/submit_route.sh --lvs-repair     exclude the oversized repair buffer and check placement
 #   layout/submit_route.sh --repeat 2       identical shards, to compare their GDS hashes
 #   layout/submit_route.sh --threads 2      the thread count layout/run_pnr.sh defaults to
 #
@@ -28,8 +29,10 @@ cd "$(dirname "$0")/.."
 
 threads=16
 repeat=1
+lvs_repair=false
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        --lvs-repair) lvs_repair=true; shift ;;
         --threads|--repeat)
             [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]*$ ]] || { echo "submit_route: $1 needs a positive whole number" >&2; exit 2; }
             if [[ "$1" == --threads ]]; then threads="$2"; else repeat="$2"; fi
@@ -72,12 +75,31 @@ cp -r "$src/libs.ref/$cell/lef" "$src/libs.ref/$cell/techlef" "$src/libs.ref/$ce
 cp "$src/libs.ref/$cell/lib/${cell}__${corner}.lib" "$deck/libs.ref/$cell/lib/"
 cp "$src/libs.tech/klayout/tech/gf180mcu.lyt" "$src/libs.tech/klayout/tech/gf180mcu.lyp" "$src/libs.tech/klayout/tech/gf180mcu.map" \
     "$deck/libs.tech/klayout/tech/"
+shard_args="$threads"
+if [[ "$lvs_repair" == true ]]; then
+    # Derive the trial from the archived request. A normal replay still uses
+    # the exact request that produced the item 2 GDS and the #188 LVS baseline.
+    python3 -I - "$stage/src/layout/place_and_route.json" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+request = json.loads(path.read_text())
+excluded = request.setdefault("library", {}).setdefault("dont_use", [])
+cell = "gf180mcu_fd_sc_mcu7t5v0__buf_20"
+if cell not in excluded:
+    excluded.append(cell)
+path.write_text(json.dumps(request, indent=2) + "\n")
+PYTHON
+    shard_args="$threads --lvs-repair"
+fi
 tar -czf "$stage/source.tar.gz" -C "$stage/src" .
 
 repo="$(git remote get-url origin | sed -n 's#.*github\.com[:/]\([^/]*/[^/]*\)$#\1#p')"
 repo="${repo%.git}"
 shards=()
-for _ in $(seq "$repeat"); do shards+=(--shard "$threads"); done
+for _ in $(seq "$repeat"); do shards+=(--shard "$shard_args"); done
 
 python3 "$submit" --tarball "$stage/source.tar.gz" --commit "$commit" \
     --repo "$repo" --script layout/fleet_route.sh --output build/fleet \

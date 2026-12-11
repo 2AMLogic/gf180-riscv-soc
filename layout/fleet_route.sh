@@ -5,7 +5,7 @@
 # worker may use. layout/submit_route.sh submits it; nothing here runs on a
 # dispatch worker.
 #
-#   layout/fleet_route.sh [THREADS]       THREADS defaults to 16
+#   layout/fleet_route.sh [THREADS] [--lvs-repair]       THREADS defaults to 16
 #
 # The heavy image ships no PDK (2am#6548), so the submission carries the deck
 # this flow reads under pdk/. An image deck at the pinned revision takes
@@ -29,6 +29,9 @@ out=build/fleet
 run=layout/.klt/place-and-route
 pdk="${PDK_VARIANT:-gf180mcuD}"
 mkdir -p "$out"
+if [[ "${2:-}" == --lvs-repair ]]; then
+    cp layout/place_and_route.json "$out/place_and_route.request.json"
+fi
 
 {
     echo "source_commit ${RS_COMMIT:-unknown}"
@@ -67,8 +70,10 @@ cp "$run/soc_top.gds" "$out/soc_top.gds"
 
 # The gate a collected shard has to pass: a completed route with no
 # routing-violation record left and the power grid requested and built.
-python3 -I - "$out/place_and_route.response.json" "$out/verdict.json" <<'PY'
+python3 -I - "$out/place_and_route.response.json" "$out/verdict.json" "${2:-}" <<'PY'
 import json, sys
+from pathlib import Path
+
 report = json.load(open(sys.argv[1]))
 checks = {
     "status_ok": report.get("status") == "ok",
@@ -77,6 +82,20 @@ checks = {
     "route_drc_clean": report.get("route_drc_violation_count") == 0,
     "power_pdn": report.get("power", {}).get("pdn") is True,
 }
+if sys.argv[3] == "--lvs-repair":
+    exclusions = report.get("cell_exclusions", {})
+    checks["buffer_exclusion_validated"] = (
+        exclusions.get("validated") is True
+        and "gf180mcu_fd_sc_mcu7t5v0__buf_20" in exclusions.get("effective", [])
+    )
+    for stage in ("place", "cts"):
+        metrics_path = Path(sys.argv[2]).parent / "run" / f"soc_top_{stage}_metrics.json"
+        metrics = json.loads(metrics_path.read_text())
+        checks[f"{stage}_legalized"] = (
+            "dpl__instance__displacement__max" in metrics
+            and metrics.get("NL__no__converge__final_violations", 0) == 0
+            and metrics.get("flow__warnings__count:DPL-0701", 0) == 0
+        )
 json.dump({"checks": checks, "pass": all(checks.values())}, open(sys.argv[2], "w"), indent=2)
 print("fleet_route:", ", ".join(f"{k}={'ok' if v else 'FAIL'}" for k, v in checks.items()))
 sys.exit(0 if all(checks.values()) else 1)
