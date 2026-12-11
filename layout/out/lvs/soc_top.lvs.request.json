@@ -1,0 +1,18 @@
+{
+  "layout": {
+    "file": "../soc_top.gds",
+    "deck": "gf180mcu",
+    "top": "soc_top",
+    "abstract_cells": ["gf180mcu_fd_sc_mcu7t5v0__*", "sram_256x32"],
+    "def_net_names": true,
+    "def_pins": "../../../build/lvs/soc_top.def"
+  },
+  "reference": {
+    "netlist": "../route/soc_top.v",
+    "top": "soc_top",
+    "form": "gate-level-verilog",
+    "library": "gf180mcu_fd_sc_mcu7t5v0",
+    "pdk": "gf180mcuD",
+    "pin_order_files": ["sram_256x32.pinorder.spice"]
+  }
+}
