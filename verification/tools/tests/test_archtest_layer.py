@@ -72,7 +72,7 @@ class Tree(unittest.TestCase):
         verification = self.root / "verification"
         for name in ("GNUmakefile", "Makefile"):
             self.copy(VERIFICATION / name, verification / name)
-        for name in ("archtest_request.py", "check_archtest_negative.py"):
+        for name in ("archtest_request.py", "check_archtest_negative.py", "archtest_paths.py"):
             self.copy(VERIFICATION / "tools" / name, verification / "tools" / name)
         self.request = verification / "tests" / "archtest" / "fv_request.json"
         self.copy(STAMPED_REQUEST, self.request)
@@ -279,6 +279,40 @@ class MakeTargets(Tree):
         self.assertEqual(self.make("archtest", env=self.answer(3, EXPECTED)).returncode, 2)
         self.assertEqual(self.make("archtest", env=self.answer(1, "")).returncode, 2)
 
+    def test_full_suite_rejects_inherited_selection_before_build_or_report(self):
+        for name in ("COCOTB_TEST_FILTER", "COCOTB_TESTCASE", "ARCHTEST_MANIFEST"):
+            for output in ([], ["ARCHTEST_REPORT=report.json"]):
+                with self.subTest(name=name, output=output):
+                    env = {**self.answer(0, PASSING), name: "I-add-00"}
+                    r = self.make("archtest", *output, env=env)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn(name, r.stderr)
+                    self.assertFalse((self.fake / "build-klt").exists())
+                    self.assertFalse((self.root / "verification/report.json").exists())
+
+    def test_archtest_requires_behavioural_sram_before_building(self):
+        for goal in ("archtest-build", "archtest", "archtest-negative"):
+            with self.subTest(goal=goal):
+                r = self.make(goal, "SRAM_MODEL=seam")
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("SRAM_MODEL=behavioural", r.stderr)
+                self.assertFalse((self.fake / "build-klt").exists())
+
+    def test_both_runs_use_the_selected_rtl(self):
+        alternate = self.root / "alternate"
+        alternate.mkdir()
+        for path in (self.root / "rtl/common").glob("*.sv"):
+            self.touch(alternate / path.name)
+        sources = [path.replace("../../../rtl/common/", "../../../alternate/") for path in RE_POINTED]
+        for goal, code, result in (("archtest", 0, PASSING), ("archtest-negative", 3, EXPECTED)):
+            with self.subTest(goal=goal):
+                r = self.make(goal, "RTL=../alternate", env=self.answer(code, result))
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(json.loads((self.fake / "stdin").read_text())["sources"], sources)
+                r = self.make(goal, "RTL=../empty", env=self.answer(code, result))
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn("empty/obi_xbar.sv", r.stderr)
+
     def test_archtest_report_takes_klt_s_json_report(self):
         # A relative report path is seen from where make was invoked (verification/), not the run directory.
         r = self.make("archtest", "ARCHTEST_REPORT=report.json")
@@ -309,16 +343,48 @@ class MakeTargets(Tree):
                 self.assertIn("archtest-negative:", r.stderr)
 
     def test_the_output_directory_must_keep_its_depth(self):
-        for out in ("a", "a/b/c", "a/b/c/d", "/tmp/a/b/c"):
+        for out in ("a", "a/b/c", "a/b/c/d", "/tmp/a/b/c", "../out"):
             with self.subTest(ARCHTEST_SIM=out):
                 r = self.make(f"ARCHTEST_SIM={out}", "-n", "archtest")
                 self.assertNotEqual(r.returncode, 0)
                 self.assertIn("three directories below the repository root", r.stderr)
-        for out in ("sim_build/x", "a/b"):  # a relative one is seen from verification/
+        for out in ("sim_build/x", "./sim_build/x", "sim_build/../sim_build/x", "a/b"):
             with self.subTest(ARCHTEST_SIM=out):
-                r = self.make(f"ARCHTEST_SIM={out}", "-n", "archtest")
+                r = self.make(f"ARCHTEST_SIM={out}", "archtest")
                 self.assertEqual(r.returncode, 0, r.stderr)
-                self.assertIn(f"-o {self.root}/verification/{out} --format", r.stdout)
+                self.assertEqual(self.fake_args()[3], str((self.root / "verification" / out).resolve()))
+
+    def test_symlink_alias_of_the_sim_directory_uses_its_physical_depth(self):
+        real = self.root / "verification/sim_build"
+        real.mkdir()
+        (self.root / "alias").symlink_to(real, target_is_directory=True)
+        r = self.make("archtest", "ARCHTEST_SIM=../alias/x")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(self.fake_args()[3], str(real / "x"))
+
+    def test_escaping_destinations_are_refused_before_any_output(self):
+        out = self.root / "verification/sim_build/archtest"
+        out.parent.mkdir()
+        with tempfile.TemporaryDirectory() as other:
+            external = Path(other)
+            marker = external / "keep"
+            marker.write_text("original")
+            for goal, path, args in (
+                ("archtest", out, []),
+                ("archtest-negative", Path(f"{out}-negative"), []),
+                ("archtest", Path(f"{out}.request.json"), []),
+                ("archtest-negative", Path(f"{out}-negative.log.txt"), []),
+                ("archtest", out.parent / "report.json", ["ARCHTEST_REPORT=sim_build/report.json"]),
+            ):
+                with self.subTest(path=path):
+                    path.symlink_to(external if path.suffix == "" else marker)
+                    r = self.make(goal, *args)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertFalse((self.fake / "build-klt").exists())
+                    self.assertFalse(out.exists() and path != out)
+                    self.assertTrue(path.is_symlink())
+                    self.assertEqual(marker.read_text(), "original")
+                    path.unlink()
 
 
 if __name__ == "__main__":

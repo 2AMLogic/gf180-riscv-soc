@@ -187,9 +187,10 @@ bare `klt` inside a cold start resolves to the attesting `klt` itself, so that
 one has to import the pinned cocotb as well, because the architecture tests
 run through it. The cocotb suites still find `cocotb-config` in the venv:
 `klt` takes its own environment off the `PATH` it hands the cold starts. The
-two architecture-test cold starts also need the ACT4 toolchain; on a host
-without it, add `--skip-local-only`, and the `local_only` commands are not run
-and keep the outcome recorded in the committed envelope.
+two architecture-test cold starts also need the ACT4 toolchain. On a host
+without it, add `--skip-local-only` to the first command below (the one with
+`-o`) to carry their recorded outcomes when refreshing the envelope. The
+`--check` command carries those outcomes automatically.
 
 ```
 KLT="uvx --python 3.12 --from klayout-tools==$(cat .github/klt-version) --with cocotb==2.0.1 klt"

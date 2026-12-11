@@ -27,7 +27,7 @@ and its hashes are pinned in [`../reuse.lock.json`](../reuse.lock.json), which
 | `tools/check_soc_negative.py` | local: validates the UART negative control's cocotb result |
 | `tools/check_stamped.py`, `tools/tests/test_check_stamped.py` | local |
 | `tools/lint_rtl.sh`, `tools/tests/test_lint_rtl.py` | local, de-stamped ([`../spec/rtl-stamping-decision.md`](../spec/rtl-stamping-decision.md)) |
-| `tools/archtest_request.py`, `tools/check_archtest_negative.py` | local: re-point the ACT4 request at this repo; the ACT4 negative control |
+| `tools/archtest_paths.py`, `tools/archtest_request.py`, `tools/check_archtest_negative.py` | local: validate ACT4 output paths, select the requested RTL, and check the negative control |
 | `tools/tests/test_runner_layer.py`, `tools/tests/test_fetch_sram_model.py` | local |
 | `tools/tests/test_archtest_layer.py`, `test_fetch_arch_test.py`, `test_fetch_import.py`, `test_setup_env_check.py` | local |
 | `records/` | local: run records |
@@ -148,6 +148,12 @@ make -C verification archtest                     # fetch, generate and build th
 make -C verification archtest ARCHTEST_REPORT=report.json   # the same run, klt's JSON report written to a file
 make -C verification archtest-negative            # one corrupted reference result must fail its test
 ```
+
+Both runs require `SRAM_MODEL=behavioural` and accept `RTL=<dir>`. The full
+suite requires `COCOTB_TEST_FILTER`, `COCOTB_TESTCASE` and `ARCHTEST_MANIFEST`
+to be unset or empty. The negative control selects its own test.
+`ARCHTEST_SIM` defaults to `sim_build/archtest`. Its resolved path must be
+three directories below the checkout so the boot ROM image is reachable.
 
 `make archtest` is the cold start: `scripts/build-archtest.sh` (stamped)
 fetches `riscv-arch-test` at the pinned commit into `build/archtest/upstream`

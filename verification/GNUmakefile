@@ -90,35 +90,49 @@ KLT ?= klt
 ARCHTEST_SIM ?= $(HERE)/sim_build/archtest
 ARCHTEST_FORMAT ?= text
 ARCHTEST_REPORT ?=
-# `override`, so that a value given on the command line is made absolute as
-# well. The runs change directory to resolve the paths in the request: a
-# relative output or report path would land in the request's directory, and
-# the stamped top reads its boot ROM image relative to klt's output directory,
-# so ARCHTEST_SIM has to stay exactly this deep inside the repository.
-override KLT_BIN := $(if $(findstring /,$(KLT)),$(abspath $(KLT)),$(KLT))
-override ARCHTEST_SIM := $(if $(filter /%,$(ARCHTEST_SIM)),,$(HERE)/)$(ARCHTEST_SIM)
-override ARCHTEST_REPORT := $(abspath $(ARCHTEST_REPORT))
-ARCHTEST_DIR := $(HERE)/tests/archtest
-ARCHTEST_REQUEST := $(ARCHTEST_SIM).request.json
-ARCHTEST_NEGATIVE := $(ARCHTEST_SIM)-negative
 
-ifneq ($(words $(subst /, ,$(patsubst $(REPO)/%,%,$(ARCHTEST_SIM)))),3)
-$(error ARCHTEST_SIM must be three directories below the repository root: the stamped top reads its boot ROM image relative to klt's output directory)
+ifneq ($(filter archtest archtest-build archtest-negative,$(MAKECMDGOALS)),)
+ifneq ($(SRAM_MODEL),behavioural)
+$(error ACT4 requires SRAM_MODEL=behavioural for its testbench RAM)
 endif
+ifneq ($(filter archtest,$(MAKECMDGOALS)),)
+archtest_selection := $(foreach var,COCOTB_TEST_FILTER COCOTB_TESTCASE ARCHTEST_MANIFEST,$(if $($(var)),$(var)))
+ifneq ($(strip $(archtest_selection)),)
+$(error Unset $(strip $(archtest_selection)) to run the complete ACT4 selection)
+endif
+endif
+
+# Resolve paths before mkdir, the image build or any shell redirection, even
+# for make -n. Relative options are relative to the invoking Make directory.
+shquote = '$(subst ','"'"',$(1))'
+override export KLT_BIN := $(if $(findstring /,$(KLT)),$(abspath $(KLT)),$(KLT))
+ifneq ($(ARCHTEST_REPORT),)
+override export ARCHTEST_REPORT := $(if $(filter /%,$(ARCHTEST_REPORT)),,$(CURDIR)/)$(ARCHTEST_REPORT)
+endif
+override export ARCHTEST_SIM := $(shell python3 -I "$(HERE)/tools/archtest_paths.py" $(call shquote,$(ARCHTEST_SIM)) \
+    $(if $(filter archtest-negative,$(MAKECMDGOALS)),--negative) \
+    $(if $(and $(filter archtest,$(MAKECMDGOALS)),$(ARCHTEST_REPORT)),--report $(call shquote,$(ARCHTEST_REPORT))))
+ifeq ($(ARCHTEST_SIM),)
+$(error Could not validate the ACT4 output paths)
+endif
+override ARCHTEST_DIR := $(HERE)/tests/archtest
+override export ARCHTEST_REQUEST := $(ARCHTEST_SIM).request.json
+override export ARCHTEST_NEGATIVE := $(ARCHTEST_SIM)-negative
+export RTL ARCHTEST_FORMAT
 
 .PHONY: archtest archtest-build archtest-negative
 archtest-build:
-	@mkdir -p "$(ARCHTEST_SIM)"
-	KLT="$(KLT_BIN)" "$(REPO)/scripts/build-archtest.sh"
-	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" > "$(ARCHTEST_REQUEST)"
+	@mkdir -p "$$ARCHTEST_SIM"
+	KLT="$$KLT_BIN" "$(REPO)/scripts/build-archtest.sh"
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --rtl "$$RTL" > "$$ARCHTEST_REQUEST"
 
 archtest: archtest-build
 ifneq ($(ARCHTEST_REPORT),)
-	@cd $(ARCHTEST_DIR) && "$(KLT_BIN)" functional-verification - -o $(ARCHTEST_SIM) --format json \
-	    < $(ARCHTEST_REQUEST) > $(ARCHTEST_REPORT) && echo "report: $(ARCHTEST_REPORT)"
+	@cd "$(ARCHTEST_DIR)" && "$$KLT_BIN" functional-verification - -o "$$ARCHTEST_SIM" --format json \
+	    < "$$ARCHTEST_REQUEST" > "$$ARCHTEST_REPORT" && echo "report: $$ARCHTEST_REPORT"
 else
-	@cd $(ARCHTEST_DIR) && "$(KLT_BIN)" functional-verification - -o $(ARCHTEST_SIM) --format $(ARCHTEST_FORMAT) \
-	    < $(ARCHTEST_REQUEST)
+	@cd "$(ARCHTEST_DIR)" && "$$KLT_BIN" functional-verification - -o "$$ARCHTEST_SIM" --format "$$ARCHTEST_FORMAT" \
+	    < "$$ARCHTEST_REQUEST"
 endif
 
 # The self-check must be able to fail: with one reference result of I-add-00
@@ -126,8 +140,8 @@ endif
 # run and has to fail with ACT4's fail code. The check is local
 # (tools/check_archtest_negative.py), so a setup error cannot stand in for it.
 archtest-negative: archtest-build
-	@rm -rf $(ARCHTEST_NEGATIVE)
-	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --testcase rv32i/I/I-add-00 \
-	    > $(ARCHTEST_NEGATIVE).request.json
-	python3 -I "$(HERE)/tools/check_archtest_negative.py" "$(KLT_BIN)" $(ARCHTEST_DIR) $(ARCHTEST_NEGATIVE)
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --rtl "$$RTL" --testcase rv32i/I/I-add-00 \
+	    > "$$ARCHTEST_NEGATIVE.request.json"
+	python3 -I "$(HERE)/tools/check_archtest_negative.py" "$$KLT_BIN" "$(ARCHTEST_DIR)" "$$ARCHTEST_NEGATIVE"
+endif
 endif

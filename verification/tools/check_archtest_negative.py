@@ -102,7 +102,7 @@ def main(argv):
     if len(argv) != 4:
         print(__doc__.split("\n\n", 1)[1].strip(), file=sys.stderr)
         return 2
-    klt, archtest_dir, prefix = argv[1], Path(argv[2]).resolve(), Path(argv[3]).resolve()
+    klt, archtest_dir, prefix = argv[1], Path(argv[2]).resolve(), Path(argv[3]).absolute()
     request, report, log = (Path(f"{prefix}{suffix}") for suffix in (".request.json", ".json", ".log.txt"))
     try:
         repo = archtest_dir.parents[2]
@@ -110,13 +110,19 @@ def main(argv):
         print(f"archtest-negative: {archtest_dir} is not three directories below the repository root", file=sys.stderr)
         return 2
     try:
-        if len(prefix.relative_to(repo).parts) != 3:  # ValueError when outside the repository
-            raise Rejected(f"{prefix} is not three directories below the repository root {repo}")
+        outdir = prefix.resolve()
+        if not outdir.is_relative_to(repo) or len(outdir.relative_to(repo).parts) != 3:
+            print(f"archtest-negative: {prefix} is not three directories below the repository root {repo}", file=sys.stderr)
+            return 1
+        for path in (request, report, log):
+            if not path.resolve().is_relative_to(repo):
+                print(f"archtest-negative: {path} resolves outside the repository root {repo}", file=sys.stderr)
+                return 1
         selected = selected_test(request)
         if selected != TEST:
             raise Rejected(f"{request} selects {selected!r}, not {TEST!r} alone")
         report.unlink(missing_ok=True)  # an earlier report must not stand in for this run
-        code, stdout = run(klt, archtest_dir, request, prefix, log)
+        code, stdout = run(klt, archtest_dir, request, outdir, log)
         report.write_text(stdout)
         print(f"archtest-negative: corrupted reference result rejected: {verdict(code, stdout)}")
     except Rejected as error:
@@ -124,10 +130,7 @@ def main(argv):
         tail = log.read_text(errors="replace")[-600:] if log.is_file() else ""
         print(tail, end="", file=sys.stderr)
         return 1
-    except ValueError as error:
-        print(f"archtest-negative: {prefix} is outside the repository {repo} ({error})", file=sys.stderr)
-        return 1
-    except OSError as error:
+    except (OSError, RuntimeError) as error:
         print(f"archtest-negative: {error}", file=sys.stderr)
         return 1
     return 0

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Print the stamped ACT4 request with its sources re-pointed at this repo.
 
-    python3 -I verification/tools/archtest_request.py REQUEST.json [--testcase NAME]
+    python3 -I verification/tools/archtest_request.py REQUEST.json [--rtl DIR] [--testcase NAME]
 
 verification/tests/archtest/fv_request.json is stamped, so it names the origin's
 sources: the RTL flat under rtl/, and rtl/soc_sram_i.sv as the behavioural SRAM
@@ -25,6 +25,7 @@ test runs alone (the negative control does that).
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -33,16 +34,17 @@ MACRO_SEAM = ORIGIN_RTL + "soc_sram_i.sv"
 BEHAVIOURAL = "../../../verification/models/soc_sram_i_behavioural.sv"
 
 
-def re_point(request_path, testcase=None):
+def re_point(request_path, testcase=None, rtl=None):
     """The request at request_path as an object, its sources re-pointed."""
     here = Path(request_path).resolve().parent
+    rtl_dir = Path(rtl).resolve() if rtl is not None else (here / ORIGIN_RTL / "common")
     request = json.loads(Path(request_path).read_text())
     sources = []
     for source in request["sources"]:
         if source == MACRO_SEAM:
             source = BEHAVIOURAL
         elif source.startswith(ORIGIN_RTL):
-            source = ORIGIN_RTL + "common/" + source[len(ORIGIN_RTL):]
+            source = os.path.relpath(rtl_dir / source[len(ORIGIN_RTL):], here)
         if not (here / source).is_file():
             sys.exit(f"{request_path}: {source}: not found beside the request")
         sources.append(source)
@@ -56,12 +58,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description="Print the stamped ACT4 request with its sources re-pointed at this repo.")
     parser.add_argument("request", help="the stamped fv_request.json")
+    parser.add_argument("--rtl", help="SoC RTL directory (default: the checkout's rtl/common)")
     parser.add_argument("--testcase", default=None,
                         help="run this one test alone (cocotb's testcase filter)")
     options = parser.parse_args(argv)
     if options.testcase == "":
         parser.error("--testcase must name a test")
-    print(json.dumps(re_point(options.request, options.testcase), indent=2))
+    print(json.dumps(re_point(options.request, options.testcase, options.rtl), indent=2))
     return 0
 
 

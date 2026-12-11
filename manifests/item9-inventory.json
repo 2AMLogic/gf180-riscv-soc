@@ -37,6 +37,7 @@
       "depends_on": [
         "verification/GNUmakefile",
         "verification/tools/archtest_request.py",
+        "verification/tools/archtest_paths.py",
         "verification/tools/check_archtest_negative.py",
         "reuse.lock.json",
         "reuse.lock.d/riscv-arch-test-9929db1c.json",
