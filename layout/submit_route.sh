@@ -40,8 +40,18 @@ done
 
 submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
 [[ -f "$submit" ]] || { echo "submit_route: $submit not found; set REPO_SCRIPT_SUBMIT" >&2; exit 1; }
-klt=(uvx --from "klayout-tools==$(cat .github/klt-version)" klt)
-revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+commit="$(git rev-parse HEAD)"
+mkdir -p build
+stage="$(mktemp -d "$PWD/build/fleet-stage.XXXXXX")"
+trap 'rm -rf "$stage"' EXIT
+mkdir -p "$stage/src"
+git archive --format=tar "$commit" | tar -x -C "$stage/src"
+
+# Every pin below is read from the archived tree, so the working tree cannot
+# disagree with the committed request the fleet replays.
+klt_version="$(cat "$stage/src/.github/klt-version")"
+klt=(uvx --from "klayout-tools==$klt_version" klt)
+revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' "$stage/src/scripts/setup-env.sh")"
 if ! pdk_info="$("${klt[@]}" pdk find --pdk gf180mcuD --expect-version "open_pdks $revision" --format json)"; then
     echo "submit_route: gf180mcuD must be installed at open_pdks $revision" >&2
     printf '%s\n' "$pdk_info" >&2
@@ -49,16 +59,10 @@ if ! pdk_info="$("${klt[@]}" pdk find --pdk gf180mcuD --expect-version "open_pdk
 fi
 root="$(python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])' <<<"$pdk_info")"
 
-mkdir -p build
-stage="$(mktemp -d "$PWD/build/fleet-stage.XXXXXX")"
-trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage/src"
-git archive --format=tar HEAD | tar -x -C "$stage/src"
-
 read -r cell corner < <(python3 -I -c '
 import json, sys
-pdk = json.load(open("layout/place_and_route.json"))["pdk"]
-print(pdk["cell_library"], pdk["corner"])')
+pdk = json.load(open(sys.argv[1]))["pdk"]
+print(pdk["cell_library"], pdk["corner"])' "$stage/src/layout/place_and_route.json")
 deck="$stage/src/pdk/gf180mcuD"
 src="$root/gf180mcuD"
 mkdir -p "$deck/libs.ref/$cell/lib" "$deck/libs.tech/klayout/tech"
@@ -75,7 +79,7 @@ repo="${repo%.git}"
 shards=()
 for _ in $(seq "$repeat"); do shards+=(--shard "$threads"); done
 
-python3 "$submit" --tarball "$stage/source.tar.gz" --commit "$(git rev-parse HEAD)" \
+python3 "$submit" --tarball "$stage/source.tar.gz" --commit "$commit" \
     --repo "$repo" --script layout/fleet_route.sh --output build/fleet \
-    --pip "klayout-tools==$(cat .github/klt-version)" "${shards[@]}" \
+    --pip "klayout-tools==$klt_version" "${shards[@]}" \
     --image-profile heavy --wait-for-capacity 600 --max-launch-attempts 3 --out build/fleet-run "$@"
