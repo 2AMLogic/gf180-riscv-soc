@@ -9,8 +9,10 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: spec ratified (`spec/soc.md`, 2026-10-17); the origin's integration
 RTL and cocotb testbenches are stamped here, the testbenches pass on that
-RTL, and the RTL is synthesized to an interim gate-level netlist that is not
-yet place-and-route ready.** No layout and no timing result.
+RTL, and the RTL is synthesized to an interim gate-level netlist that is
+placed and routed with the 8 `gf180-sram` macros and a power grid.** The
+in-flow timing estimate at the slow corner is 15.9 MHz against the 25 MHz
+target. It is not a signoff Fmax, and nothing is measured.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
@@ -79,7 +81,10 @@ repo's netlist → synthesized with timing met at the target → placed and
 routed with the `gf180-sram` macros, DRC/LVS-clean → post-route
 multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 **Current position: spec ratified; integration RTL stamped and synthesized to
-an interim gate-level netlist; no layout and no timing result.** The origin's
+an interim gate-level netlist; placed and routed with the `gf180-sram` macros
+and a power grid, clean by the router's own DRC check, with the foundry DRC
+and LVS decks not yet run; the in-flow timing estimate at the slow corner is
+15.9 MHz, below the 25 MHz target and not a signoff Fmax.** The origin's
 integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 `soc_sram_d` wrappers over the `gf180-sram` macro, and `soc_top` is synthesized
 to [`synth/soc_top_synth.v`](synth/soc_top_synth.v). That netlist is a mapping
@@ -90,7 +95,8 @@ gate-level behaviour is not yet re-verified ([`synth/README.md`](synth/README.md
 The origin's cocotb testbenches are stamped under `verification/` and pass on
 that RTL at the gf180 target configuration, in RTL-level simulation
 ([`verification/records/`](verification/records/)); the architectural tests
-of the verification plan are not here yet.
+of the verification plan are not here yet. The routed GDS, the command that
+regenerates it and the evidence for both are in [`layout/`](layout/README.md).
 
 ## T1 evidence
 
@@ -100,10 +106,10 @@ and the committed verdict of record is
 [`manifests/gf180-riscv-soc.signoff.json`](manifests/gf180-riscv-soc.signoff.json);
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
-grades 11 T1 items: item 10 (repo hygiene) `met`, item 6 (statistical claims
-carry Monte Carlo evidence) `not_applicable`, and the remaining 9 `unmet`; the
-tier is `null`. To regenerate the record (exit 3 is expected while items are
-unmet):
+grades 11 T1 items: item 1 (design sources), item 2 (layout) and item 10
+(repo hygiene) `met`, item 6 (statistical claims carry Monte Carlo evidence)
+`not_applicable`, and the remaining 7 `unmet`; the tier is `null`. To
+regenerate the record (exit 3 is expected while items are unmet):
 
 ```
 uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff \
@@ -120,6 +126,16 @@ manifest cites it under `evidence."10"`. The envelope pins the hash of every
 inventoried file, so any edit to `README.md`, `LICENSE` or a workflow needs
 the envelope regenerated in the same PR (see Reproduce).
 
+Item 2 (Layout) is attested from the committed routed stream,
+[`layout/out/soc_top.gds`](layout/out/soc_top.gds)
+([`manifests/item2.attest.json`](manifests/item2.attest.json), cited under
+`evidence."2"`). The envelope binds the stream's own sha256 and records that
+regenerating it with `layout/submit_route.sh` produced the same bytes; how the
+route was run and reproduced is in [`layout/README.md`](layout/README.md).
+`met` says a routed GDS is committed and is what the committed flow produces.
+It says nothing about foundry DRC, LVS or signoff timing, which are items 3,
+4 and 5.
+
 Item 9 (testbenches shipped) has its inventory and envelope committed for
 the stamped cocotb testbenches
 ([`manifests/item9-inventory.json`](manifests/item9-inventory.json),
@@ -131,8 +147,8 @@ the verification plan names is in the repo.
 ## Reproduce
 
 Nothing is measured here; today's results are the harness checks, the cocotb
-suites on the RTL, the interim gate-level netlist and the graded T1 record.
-To reproduce them:
+suites on the RTL, the interim gate-level netlist, the routed layout and the
+graded T1 record. To reproduce them:
 
 ```
 python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 && . .venv/bin/activate   # pins: docs/environment.md
@@ -183,6 +199,37 @@ If the envelope's `provenance.input.content_hash` changes, update
 regenerate the verdict of record. Later T1 issues extend this section as
 results land.
 
+Item 2's envelope carries a regeneration claim. After collecting a fresh
+route, hash the collected GDS and compare it with the committed stream before
+passing the collected hash to klt. See the fleet instructions in
+[`layout/README.md`](layout/README.md).
+
+```sh
+(
+  set -e
+  committed_gds=layout/out/soc_top.gds
+  regenerated_gds=build/fleet-run/s00/files/build/fleet/soc_top.gds
+  regenerated_hash=$(sha256sum "$regenerated_gds")
+  if ! cmp -s "$regenerated_gds" "$committed_gds"; then
+    printf 'Regenerated GDS differs from %s\n' "$committed_gds" >&2
+    exit 1
+  fi
+  $KLT signoff --attest 2 --input "$committed_gds" \
+    --generator "layout/submit_route.sh" \
+    --regenerated-hash "sha256:${regenerated_hash%% *}" \
+    -o manifests/item2.attest.json
+)
+```
+
+To re-check the existing claim as recorded, run the attestation check.
+
+```sh
+$KLT signoff --attest 2 --input layout/out/soc_top.gds --check manifests/item2.attest.json
+```
+
+For item 2 the hash to pin in `evidence."2".content_hash` is the GDS's own
+sha256, the first field of `layout/out/soc_top.gds.sha256`.
+
 ## Repo layout
 
 ```
@@ -191,9 +238,9 @@ rtl/           PDK-specific RTL; stamped copies from the origin under rtl/common
 firmware/      boot ROM source + the built hex image synth/boot_rom_const.v comes from
 verification/  cocotb testbenches (stamped from the origin) + run records
 synth/         klt synthesize request + the generated gate-level netlist
-layout/        GDS + DRC/LVS reports + STA reports (klayout-tools driven)
+layout/        place-and-route flow and the committed routed GDS (DRC/LVS and STA reports to come)
 measurements/  silicon characterization (empty until tape-out)
-manifests/     block manifest, graded T1 record, item 9 and item 10 inventories + envelopes
+manifests/     block manifest, graded T1 record, item 1, 9 and 10 inventories + envelopes, item 2 envelope
 scripts/       environment setup and the check entry point (scripts/check.sh)
 docs/          operational notes (docs/environment.md)
 ```

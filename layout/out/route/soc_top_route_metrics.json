@@ -1,0 +1,177 @@
+{
+  "global_route__fastroute__run_s": 0,
+  "global_route__fastroute__initial_rsmt_s": 0.000552092,
+  "global_route__fastroute__route_l_s": 0.00672078,
+  "global_route__fastroute__congestion_rsmt_s": 0.00352189,
+  "global_route__fastroute__new_route_l_s": 0.00684481,
+  "global_route__fastroute__spiral_s": 0.00702117,
+  "global_route__fastroute__route_z_s": 0.00101682,
+  "global_route__fastroute__monotonic_s": 0.0113998,
+  "global_route__fastroute__overflow_iterations_s": 4.03e-07,
+  "global_route__fastroute__finalization_s": 0.0778074,
+  "global_route__fastroute__snapshot_batch_route_s": 0,
+  "global_route__fastroute__snapshot_batch_apply_s": 0,
+  "global_route__fastroute__snapshot_batch_sync_s": 0,
+  "global_route__fastroute__snapshot_batch_count": 0,
+  "global_route__fastroute__snapshot_batch_nets": 0,
+  "global_route__fastroute__snapshot_batch_wave_count": 0,
+  "global_route__vias": 2744,
+  "global_route__wirelength": 2591719,
+  "global_route__detour__ratio": 0.999485,
+  "global_route__detour__ratio__max": 1.66667,
+  "global_route__detour__ratio__worst_1pct_mean": 1.18214,
+  "route_pass:0__route__net": 28608,
+  "route_pass:0__route__net__special": 2,
+  "route_pass:0__route__drc_errors__iter:0": 19142,
+  "route_pass:0__route__wirelength__iter:0": 2054320,
+  "route_pass:0__route__drc_errors__iter:1": 6892,
+  "route_pass:0__route__wirelength__iter:1": 2046789,
+  "route_pass:0__route__drc_errors__iter:2": 6330,
+  "route_pass:0__route__wirelength__iter:2": 2044392,
+  "route_pass:0__route__drc_errors__iter:3": 343,
+  "route_pass:0__route__wirelength__iter:3": 2044301,
+  "route_pass:0__route__drc_errors__iter:4": 14,
+  "route_pass:0__route__wirelength__iter:4": 2044325,
+  "route_pass:0__route__drc_errors__iter:5": 4,
+  "route_pass:0__route__wirelength__iter:5": 2044317,
+  "route_pass:0__route__drc_errors__iter:6": 4,
+  "route_pass:0__route__wirelength__iter:6": 2044317,
+  "route_pass:0__route__drc_errors__iter:7": 0,
+  "route_pass:0__route__wirelength__iter:7": 2044344,
+  "route_pass:0__route__drc_errors": 0,
+  "route_pass:0__route__wirelength": 2044344,
+  "route_pass:0__route__vias": 180762,
+  "route_pass:0__route__vias__singlecut": 180762,
+  "route_pass:0__route__vias__multicut": 0,
+  "dpl__total__moves": 0,
+  "dpl__instance__displacement__total": 1.12,
+  "dpl__instance__displacement__max": 1.12,
+  "dpl__hpwl__delta": 0,
+  "dpl__legalize__runtime": 0.303677,
+  "antenna_diodes_count": 308,
+  "route__drc_errors__iter:0": 5598,
+  "route__wirelength__iter:0": 2051969,
+  "route__drc_errors__iter:1": 690,
+  "route__wirelength__iter:1": 2050436,
+  "route__drc_errors__iter:2": 516,
+  "route__wirelength__iter:2": 2050180,
+  "route__drc_errors__iter:3": 35,
+  "route__wirelength__iter:3": 2050161,
+  "route__drc_errors__iter:4": 0,
+  "route__wirelength__iter:4": 2049850,
+  "route__drc_errors": 0,
+  "route__wirelength": 2049850,
+  "route__vias": 182158,
+  "route__vias__singlecut": 182158,
+  "route__vias__multicut": 0,
+  "antenna__violating__nets": 20,
+  "antenna__violating__pins": 28,
+  "timing__setup__ws": -22.8814,
+  "timing__setup__tns": -43365.7,
+  "timing__hold__ws": 1.71102,
+  "design__io": 31,
+  "design__nets": 28610,
+  "design__die__area": 5762400.0,
+  "design__core__area": 5654210.0,
+  "design__instance__count": 126276,
+  "design__instance__area": 4116580.0,
+  "design__instance__count__stdcell": 52633,
+  "design__instance__area__stdcell": 841547,
+  "design__instance__count__macros": 8,
+  "design__instance__area__macros": 3275030.0,
+  "design__instance__count__padcells": 0,
+  "design__instance__area__padcells": 0,
+  "design__instance__count__cover": 0,
+  "design__instance__area__cover": 0,
+  "design__instance__utilization": 0.728055,
+  "design__instance__utilization__stdcell": 0.353713,
+  "design__rows": 1758,
+  "design__rows:GF018hv5v_mcu_sc7": 1758,
+  "design__sites": 1055124,
+  "design__sites:GF018hv5v_mcu_sc7": 1055124,
+  "timing__fmax__clock:clk_i": 15902900.0,
+  "timing__fmax": 15902900.0,
+  "power__internal__total": 0.0164251,
+  "power__switching__total": 0.0048357,
+  "power__leakage__total": 4.60789e-05,
+  "power__total": 0.0213069,
+  "clock__skew__setup": 8.28277,
+  "clock__period_ns__636c6b5f69": 40,
+  "clock__registers__636c6b5f69": 2815,
+  "flow__warnings__count": 3953,
+  "flow__errors__count": 0,
+  "flow__warnings__count:DRT-0349": 8,
+  "flow__warnings__count:EST-0026": 1001,
+  "flow__warnings__count:STA-2402": 1,
+  "flow__warnings__type_count": 3,
+  "klt__repeated_metrics": {
+    "global_route__fastroute__run_s": [
+      0,
+      0
+    ],
+    "global_route__fastroute__initial_rsmt_s": [
+      0.0375112,
+      0.000552092
+    ],
+    "global_route__fastroute__route_l_s": [
+      0.0414704,
+      0.00672078
+    ],
+    "global_route__fastroute__congestion_rsmt_s": [
+      0.0797681,
+      0.00352189
+    ],
+    "global_route__fastroute__new_route_l_s": [
+      0.0549175,
+      0.00684481
+    ],
+    "global_route__fastroute__spiral_s": [
+      0.0621677,
+      0.00702117
+    ],
+    "global_route__fastroute__route_z_s": [
+      0.0118431,
+      0.00101682
+    ],
+    "global_route__fastroute__monotonic_s": [
+      0.0597542,
+      0.0113998
+    ],
+    "global_route__fastroute__overflow_iterations_s": [
+      1.36462,
+      4.03e-07
+    ],
+    "global_route__fastroute__finalization_s": [
+      1.22777,
+      0.0778074
+    ],
+    "global_route__fastroute__snapshot_batch_route_s": [
+      0,
+      0
+    ],
+    "global_route__fastroute__snapshot_batch_apply_s": [
+      0,
+      0
+    ],
+    "global_route__fastroute__snapshot_batch_sync_s": [
+      0,
+      0
+    ],
+    "global_route__fastroute__snapshot_batch_count": [
+      0,
+      0
+    ],
+    "global_route__fastroute__snapshot_batch_nets": [
+      0,
+      0
+    ],
+    "global_route__fastroute__snapshot_batch_wave_count": [
+      0,
+      0
+    ],
+    "global_route__vias": [
+      184940,
+      2744
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Submit the detailed route to the Spot batch fleet and collect it:
+# layout/fleet_route.sh from the committed tree, one shard per --repeat on a
+# heavy-image Spot instance, with the pinned klt installed into the job
+# whatever klt the image carries.
+#
+#   layout/submit_route.sh                  one shard at 16 threads
+#   layout/submit_route.sh --repeat 2       identical shards, to compare their GDS hashes
+#   layout/submit_route.sh --threads 2      the thread count layout/run_pnr.sh defaults to
+#
+# Arguments after those go to repo-script-submit.py unchanged (--no-wait,
+# --out DIR, --issue N, ...). Outputs land under build/fleet-run/sNN/, the
+# route under files/build/fleet/ there; --no-wait prints the --collect command.
+#
+# The heavy image ships no PDK (2am#6548), so the source tarball is cut here
+# instead of by the submitter: `git archive HEAD` plus, under pdk/, the deck
+# `klt pdk find` verifies on this host, pruned to what the flow reads (SOURCES,
+# the request's cell library and corner, its LEF, tech-LEF and GDS views, and
+# the KLayout tech files). The flow under test has to be committed first.
+#
+# Needs a 2am checkout for infra/aws/repo-script-submit.py: REPO_SCRIPT_SUBMIT
+# names it (default $HOME/GitHub/2am/infra/aws/repo-script-submit.py), the
+# worker's batch submit role and uvx for the pinned klt. A launch that finds no
+# capacity is waited out (--wait-for-capacity 600, the worker host rule), never
+# replaced by a local run.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+threads=16
+repeat=1
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --threads|--repeat)
+            [[ $# -ge 2 && "$2" =~ ^[1-9][0-9]*$ ]] || { echo "submit_route: $1 needs a positive whole number" >&2; exit 2; }
+            if [[ "$1" == --threads ]]; then threads="$2"; else repeat="$2"; fi
+            shift 2 ;;
+        *) break ;;
+    esac
+done
+
+submit="${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}"
+[[ -f "$submit" ]] || { echo "submit_route: $submit not found; set REPO_SCRIPT_SUBMIT" >&2; exit 1; }
+klt=(uvx --from "klayout-tools==$(cat .github/klt-version)" klt)
+revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+if ! pdk_info="$("${klt[@]}" pdk find --pdk gf180mcuD --expect-version "open_pdks $revision" --format json)"; then
+    echo "submit_route: gf180mcuD must be installed at open_pdks $revision" >&2
+    printf '%s\n' "$pdk_info" >&2
+    exit 1
+fi
+root="$(python3 -I -c 'import json, sys; print(json.load(sys.stdin)["root"])' <<<"$pdk_info")"
+
+mkdir -p build
+stage="$(mktemp -d "$PWD/build/fleet-stage.XXXXXX")"
+trap 'rm -rf "$stage"' EXIT
+mkdir -p "$stage/src"
+git archive --format=tar HEAD | tar -x -C "$stage/src"
+
+read -r cell corner < <(python3 -I -c '
+import json, sys
+pdk = json.load(open("layout/place_and_route.json"))["pdk"]
+print(pdk["cell_library"], pdk["corner"])')
+deck="$stage/src/pdk/gf180mcuD"
+src="$root/gf180mcuD"
+mkdir -p "$deck/libs.ref/$cell/lib" "$deck/libs.tech/klayout/tech"
+cp "$src/SOURCES" "$deck/"
+[[ ! -e "$src/.config" ]] || cp -r "$src/.config" "$deck/.config"
+cp -r "$src/libs.ref/$cell/lef" "$src/libs.ref/$cell/techlef" "$src/libs.ref/$cell/gds" "$deck/libs.ref/$cell/"
+cp "$src/libs.ref/$cell/lib/${cell}__${corner}.lib" "$deck/libs.ref/$cell/lib/"
+cp "$src/libs.tech/klayout/tech/gf180mcu.lyt" "$src/libs.tech/klayout/tech/gf180mcu.lyp" "$src/libs.tech/klayout/tech/gf180mcu.map" \
+    "$deck/libs.tech/klayout/tech/"
+tar -czf "$stage/source.tar.gz" -C "$stage/src" .
+
+repo="$(git remote get-url origin | sed -n 's#.*github\.com[:/]\([^/]*/[^/]*\)$#\1#p')"
+repo="${repo%.git}"
+shards=()
+for _ in $(seq "$repeat"); do shards+=(--shard "$threads"); done
+
+python3 "$submit" --tarball "$stage/source.tar.gz" --commit "$(git rev-parse HEAD)" \
+    --repo "$repo" --script layout/fleet_route.sh --output build/fleet \
+    --pip "klayout-tools==$(cat .github/klt-version)" "${shards[@]}" \
+    --image-profile heavy --wait-for-capacity 600 --max-launch-attempts 3 --out build/fleet-run "$@"

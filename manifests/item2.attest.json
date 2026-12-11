@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 2,
+  "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
+  "source": "layout/out/soc_top.gds",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 3,
+    "passed_count": 3,
+    "checks": [
+      {
+        "check": "stream_readable",
+        "role": "layout",
+        "passed": true,
+        "content_hash": "sha256:fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603"
+      },
+      {
+        "check": "top_cell_non_empty",
+        "role": "layout",
+        "passed": true,
+        "top_cells": [
+          "soc_top"
+        ]
+      },
+      {
+        "check": "dbu_on_grid",
+        "role": "layout",
+        "passed": true,
+        "dbu": 0.0005
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "layout/out/soc_top.gds",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603"
+    },
+    "regeneration": {
+      "generator": "layout/submit_route.sh",
+      "regenerated_hash": "sha256:fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603"
+    }
+  }
+}

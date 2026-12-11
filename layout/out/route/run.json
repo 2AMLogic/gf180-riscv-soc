@@ -1,0 +1,24 @@
+{
+ "kind": "repo-script",
+ "repo": "2AMLogic/gf180-riscv-soc",
+ "commit": "4db0656ad777e2e9973b4a7878a15c32facc82ed",
+ "script": "layout/fleet_route.sh",
+ "shard": "s00",
+ "exit_code": 0,
+ "requirements_exit_code": 0,
+ "started_at": "2026-12-10T21:31:27Z",
+ "wall_seconds": 1153,
+ "instance_type": "m7i.4xlarge",
+ "image_id": "ami-08688417b66e0c74d",
+ "retry_count": 0,
+ "input_sha256": {
+  "source_tarball": "75830c3ffb54d2cc9ec5a5d4b3213cb78a656a7d60928c998d85021a7cf7a56f",
+  "runner": "6649ba4d3bec681d36e9a98304171ef99f1f097772dbac54bb91949b50ca5565"
+ },
+ "outputs": {
+  "found": [
+   "build/fleet"
+  ],
+  "missing": []
+ }
+}

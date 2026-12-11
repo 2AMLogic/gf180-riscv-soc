@@ -12,14 +12,14 @@
     "die_area_um": [
       0,
       0,
-      2800,
-      1740
+      2940,
+      1960
     ],
     "core_area_um": [
       10,
       10,
-      2790,
-      1730
+      2930,
+      1950
     ],
     "site": "GF018hv5v_mcu_sc7"
   },
@@ -32,8 +32,8 @@
       "instance": "u_fabric/u_dsram/u_array/g_macro\\[0\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
       "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 20.0,
-      "y_um": 20.0,
+      "x_um": 60.0,
+      "y_um": 64.0,
       "orientation": "MX",
       "halo": 2,
       "keepout": 10
@@ -41,9 +41,8 @@
     {
       "instance": "u_fabric/u_dsram/u_array/g_macro\\[1\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 709.33,
-      "y_um": 20.0,
+      "x_um": 776.8,
+      "y_um": 64.0,
       "orientation": "MX",
       "halo": 2,
       "keepout": 10
@@ -51,9 +50,8 @@
     {
       "instance": "u_fabric/u_dsram/u_array/g_macro\\[2\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 1398.66,
-      "y_um": 20.0,
+      "x_um": 1493.6,
+      "y_um": 64.0,
       "orientation": "MX",
       "halo": 2,
       "keepout": 10
@@ -61,9 +59,8 @@
     {
       "instance": "u_fabric/u_dsram/u_array/g_macro\\[3\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 2087.99,
-      "y_um": 20.0,
+      "x_um": 2210.4,
+      "y_um": 64.0,
       "orientation": "MX",
       "halo": 2,
       "keepout": 10
@@ -71,9 +68,8 @@
     {
       "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[0\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 20.0,
-      "y_um": 1100.0,
+      "x_um": 60.0,
+      "y_um": 1280.0,
       "orientation": "R0",
       "halo": 2,
       "keepout": 10
@@ -81,9 +77,8 @@
     {
       "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[1\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 709.33,
-      "y_um": 1100.0,
+      "x_um": 776.8,
+      "y_um": 1280.0,
       "orientation": "R0",
       "halo": 2,
       "keepout": 10
@@ -91,9 +86,8 @@
     {
       "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[2\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 1398.66,
-      "y_um": 1100.0,
+      "x_um": 1493.6,
+      "y_um": 1280.0,
       "orientation": "R0",
       "halo": 2,
       "keepout": 10
@@ -101,9 +95,8 @@
     {
       "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[3\\].u_macro",
       "lef": "../build/sram/sram_256x32.lef",
-      "gds": "../build/sram/sram_256x32.gds",
-      "x_um": 2087.99,
-      "y_um": 1100.0,
+      "x_um": 2210.4,
+      "y_um": 1280.0,
       "orientation": "R0",
       "halo": 2,
       "keepout": 10
@@ -122,5 +115,6 @@
     "clock_period_ns": 40
   },
   "seed": 1,
+  "portable_paths": true,
   "target_stage": "route"
 }
