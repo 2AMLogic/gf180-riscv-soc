@@ -89,7 +89,10 @@ The repair adds only `gf180mcu_fd_sc_mcu7t5v0__buf_20` to
 `library.dont_use` in the archived route request. The synthesis netlist
 contains zero instances of that master. The job retains the exact request in
 `s00/files/build/fleet/place_and_route.request.json`. Its verdict checks the
-buffer exclusion and the OpenROAD legalization results from place and CTS.
+buffer exclusion and rejects unresolved placement violations or `DPL-0701`
+warnings during placement, CTS, or final routing. When antenna repair
+inserts diodes, the route metrics must also record detailed-placement
+displacement. A route reporting zero inserted diodes can pass without it.
 A plain `layout/submit_route.sh` replays the item 2 baseline.
 
 A passing replacement LVS report is still due. Use the repaired shard's

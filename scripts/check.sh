@@ -75,6 +75,8 @@ harness() {
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route
     bash layout/tests/test-submit-route.sh
+    step layout-fleet-route
+    bash layout/tests/test-fleet-route.sh
 }
 
 lint() {

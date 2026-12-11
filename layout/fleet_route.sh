@@ -88,11 +88,12 @@ if sys.argv[3] == "--lvs-repair":
         exclusions.get("validated") is True
         and "gf180mcu_fd_sc_mcu7t5v0__buf_20" in exclusions.get("effective", [])
     )
-    for stage in ("place", "cts"):
+    for stage in ("place", "cts", "route"):
         metrics_path = Path(sys.argv[2]).parent / "run" / f"soc_top_{stage}_metrics.json"
         metrics = json.loads(metrics_path.read_text())
+        no_diodes_to_place = stage == "route" and metrics.get("antenna_diodes_count") == 0
         checks[f"{stage}_legalized"] = (
-            "dpl__instance__displacement__max" in metrics
+            (no_diodes_to_place or "dpl__instance__displacement__max" in metrics)
             and metrics.get("NL__no__converge__final_violations", 0) == 0
             and metrics.get("flow__warnings__count:DPL-0701", 0) == 0
         )
