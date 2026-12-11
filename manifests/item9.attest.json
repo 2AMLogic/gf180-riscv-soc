@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 239/239 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 240/240 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 239,
-    "passed_count": 239,
+    "check_count": 240,
+    "passed_count": 240,
     "checks": [
       {
         "check": "present",
@@ -254,7 +254,7 @@
         "testbench": "verification/tests/archtest/test_archtest.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -340,9 +340,17 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/archtest/test_archtest.py",
+        "path": "verification/tools/archtest_paths.py",
+        "passed": true,
+        "content_hash": "sha256:64e9959e0d313512ccb060117bf805acf248e921e1c239541f83a5955ceca7dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/archtest/test_archtest.py",
         "path": "verification/tools/archtest_request.py",
         "passed": true,
-        "content_hash": "sha256:51826b28d598867cf6ed93dc1cd79be31506e96947fa2b7d30abeb373214cd63"
+        "content_hash": "sha256:7a17bd8c98aca3338f21fcb3e0877f6155e5d140a6d4375094dae8dcd5f8fcb5"
       },
       {
         "check": "present",
@@ -358,7 +366,7 @@
         "testbench": "verification/tests/archtest/test_archtest.py",
         "path": "verification/tools/check_archtest_negative.py",
         "passed": true,
-        "content_hash": "sha256:3ad533e1eaa1083145edabad31f8735e9f54be4d1a0d933dd06d3660c617bdbf"
+        "content_hash": "sha256:7740e89c5150a927f5d19af5284a9311aff2a3c2bf85c3d1c56f5c025c6229c1"
       },
       {
         "check": "present",
@@ -470,7 +478,7 @@
         "testbench": "verification/tests/boot/test_boot.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -598,7 +606,7 @@
         "testbench": "verification/tests/periph/test_decode.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -662,7 +670,7 @@
         "testbench": "verification/tests/periph/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -718,7 +726,7 @@
         "testbench": "verification/tests/periph/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -774,7 +782,7 @@
         "testbench": "verification/tests/periph/test_uart.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -926,7 +934,7 @@
         "testbench": "verification/tests/soc/test_banner.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1094,7 +1102,7 @@
         "testbench": "verification/tests/soc/test_echo.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1222,7 +1230,7 @@
         "testbench": "verification/tests/soc/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1350,7 +1358,7 @@
         "testbench": "verification/tests/soc/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1414,7 +1422,7 @@
         "testbench": "verification/tests/xbar/test_rst_sync.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1534,7 +1542,7 @@
         "testbench": "verification/tests/xbar/test_xbar.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:e6282ce49f81f0f8f638110d8047fc4cfee26a60b530c2140ec38c7fea1d8870"
+        "content_hash": "sha256:743f55fff8fbb1a8ae70b7ebe3409fca4cd9179bf9cd45e342f5f72cd3d04510"
       },
       {
         "check": "present",
@@ -1949,7 +1957,7 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/tests/archtest/test_archtest.py",
-        "declared": 34,
+        "declared": 35,
         "passed": true
       },
       {
@@ -2108,7 +2116,7 @@
         "path": "manifests/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:265f404939562f1f7288c7a980c9dc0e8f8dfa805885532adab98fb792c98e4f"
+      "content_hash": "sha256:2152993a6b4db2baa79897f6333399444a898bb52d9a087a315b6ad3b9f052d5"
     }
   }
 }

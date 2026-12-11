@@ -343,11 +343,12 @@ class MakeTargets(Tree):
                 self.assertIn("archtest-negative:", r.stderr)
 
     def test_the_output_directory_must_keep_its_depth(self):
-        for out in ("a", "a/b/c", "a/b/c/d", "/tmp/a/b/c", "../out"):
-            with self.subTest(ARCHTEST_SIM=out):
-                r = self.make(f"ARCHTEST_SIM={out}", "-n", "archtest")
-                self.assertNotEqual(r.returncode, 0)
-                self.assertIn("three directories below the repository root", r.stderr)
+        for out in ("a", "a/b/c", "a/b/c/d", "/tmp/out/archtest", "../out"):
+            for goal in ("archtest", "archtest-negative"):
+                with self.subTest(ARCHTEST_SIM=out, goal=goal):
+                    r = self.make(f"ARCHTEST_SIM={out}", "-n", goal)
+                    self.assertNotEqual(r.returncode, 0)
+                    self.assertIn("three directories below the repository root", r.stderr)
         for out in ("sim_build/x", "./sim_build/x", "sim_build/../sim_build/x", "a/b"):
             with self.subTest(ARCHTEST_SIM=out):
                 r = self.make(f"ARCHTEST_SIM={out}", "archtest")
