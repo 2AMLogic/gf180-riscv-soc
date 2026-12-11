@@ -879,7 +879,7 @@
     "pdk": "gf180mcuD",
     "pdk_root": null,
     "pin_order_files": [
-      "/home/ubuntu/GitHub/gf180-riscv-soc/.loom/worktrees/issue-25/layout/out/lvs/sram_256x32.pinorder.spice"
+      "layout/out/lvs/sram_256x32.pinorder.spice"
     ]
   },
   "parameter_tolerance": null,
@@ -1350,7 +1350,7 @@
       },
       {
         "library": null,
-        "path": "/home/ubuntu/GitHub/gf180-riscv-soc/.loom/worktrees/issue-25/layout/out/lvs/sram_256x32.pinorder.spice",
+        "path": "layout/out/lvs/sram_256x32.pinorder.spice",
         "cells": 25,
         "sha256": "a70bcdf1093e87e83f8209cc6cfc18b9e7881a0688b0623ea66f5a680a798f69"
       }
