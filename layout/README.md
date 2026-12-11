@@ -5,8 +5,8 @@
 pinned macro-level LEF and a power grid. The netlist is routed. The routed GDS
 is committed under [`out/`](out/) with its sha256 and the `klt place-and-route`
 response, and T1 item 2 is attested from it. The route is clean by the
-router's own check; the foundry DRC and LVS decks have not been run on it
-(items 3 and 4), and the in-flow timing estimate is short of the 25 MHz target.
+router's own check; the foundry DRC deck has not been run on it (item 3), and its LVS
+(item 4) is a recorded `mismatch`, see [`out/lvs/`](out/lvs/README.md), and the in-flow timing estimate is short of the 25 MHz target.
 
 | File | What |
 |---|---|
