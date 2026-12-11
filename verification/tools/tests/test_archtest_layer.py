@@ -46,7 +46,15 @@ echo "$ARCHTEST_PERTURB" > "$FAKE_DIR/perturb"
 cat "$FAKE_REPORT"
 exit "$FAKE_RC"
 """
-STUB_BUILD = '#!/bin/sh\necho "$KLT" > "$FAKE_DIR/build-klt"\n'
+STUB_BUILD = """#!/bin/sh
+set -eu
+echo "$KLT" > "$FAKE_DIR/build-klt"
+echo "${SV2V:-}" > "$FAKE_DIR/build-sv2v"
+if [ -n "${CVE2_BUILD:-}" ]; then
+    mkdir -p "$CVE2_BUILD"
+    echo converted > "$CVE2_BUILD/cve2_top.v"
+fi
+"""
 
 
 def report(*failed):
@@ -313,6 +321,27 @@ class MakeTargets(Tree):
                 self.assertNotEqual(r.returncode, 0)
                 self.assertIn("empty/obi_xbar.sv", r.stderr)
 
+    def test_both_runs_use_the_converted_core_at_the_selected_destination(self):
+        default = self.root / "build/cve2/cve2_top.v"
+        alternate = self.root / "build/alternate core/cve2_top.v"
+        for goal, code, result in (("archtest", 0, PASSING), ("archtest-negative", 3, EXPECTED)):
+            for stale_default in (True, False):
+                with self.subTest(goal=goal, stale_default=stale_default):
+                    default.unlink(missing_ok=True)
+                    alternate.unlink(missing_ok=True)
+                    if stale_default:
+                        default.write_text("stale\n")
+                    r = self.make(goal, "CVE2_BUILD=../build/alternate core", env=self.answer(code, result))
+                    self.assertEqual(r.returncode, 0, r.stderr)
+                    sources = json.loads((self.fake / "stdin").read_text())["sources"]
+                    core, = [self.request.parent / path for path in sources if path.endswith("/cve2_top.v")]
+                    self.assertEqual(core.resolve(), alternate)
+                    self.assertEqual(core.read_text(), "converted\n")
+                    if stale_default:
+                        self.assertEqual(default.read_text(), "stale\n")
+                    else:
+                        self.assertFalse(default.exists())
+
     def test_archtest_report_takes_klt_s_json_report(self):
         # A relative report path is seen from where make was invoked (verification/), not the run directory.
         r = self.make("archtest", "ARCHTEST_REPORT=report.json")
@@ -331,6 +360,12 @@ class MakeTargets(Tree):
                 r = self.make("archtest", klt=value)
                 self.assertEqual(r.returncode, 0, r.stderr)
                 self.assertEqual((self.fake / "build-klt").read_text().strip(), str(klt))
+
+    def test_the_build_script_gets_a_relative_converter_as_an_absolute_path(self):
+        converter = self.root / "verification/tools/alternate converter"
+        r = self.make("archtest", "SV2V=tools/alternate converter")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.fake / "build-sv2v").read_text().strip(), str(converter))
 
     def test_archtest_negative_passes_only_on_the_act4_failure(self):
         r = self.make("archtest-negative", env=self.answer(3, EXPECTED))

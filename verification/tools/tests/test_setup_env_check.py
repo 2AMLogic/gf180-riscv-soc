@@ -18,7 +18,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 SCRIPT = REPO / "scripts" / "setup-env.sh"
 
-PINS = dict(re.findall(r'^(PIN_[A-Z_]+)="([^"]*)"', SCRIPT.read_text(), re.MULTILINE))
+PINS = dict(re.findall(r'^(PIN_[A-Z0-9_]+)="([^"]*)"', SCRIPT.read_text(), re.MULTILINE))
 KLT_PIN = (REPO / ".github" / "klt-version").read_text().strip()
 GEMS = dict(zip(("udb", "udb-gen", "udb_helpers", "idlc"), PINS["PIN_ACT_UDB"].split()))
 
@@ -31,6 +31,7 @@ STUBS = {
              'esac\n'),
     "uv": '#!/bin/sh\necho "uv 0.13.9 (x86_64-unknown-linux-gnu)"\n',
     "iverilog": '#!/bin/sh\necho "Icarus Verilog version $FAKE_IVERILOG (stable) (v13_0)"\n',
+    "sv2v": '#!/bin/sh\necho "sv2v $FAKE_SV2V"\n',
     "klt": ('#!/usr/bin/env python3\n'
             'import json, os, sys\n'
             'if sys.argv[1:] == ["--version"]:\n'
@@ -57,12 +58,13 @@ class CheckAct4(unittest.TestCase):
         self.versions = {
             "FAKE_SAIL": PINS["PIN_SAIL"], "FAKE_GCC": PINS["PIN_ACT_GCC"],
             "FAKE_RUBY": PINS["PIN_ACT_RUBY"], "FAKE_IVERILOG": PINS["PIN_IVERILOG"],
+            "FAKE_SV2V": PINS["PIN_SV2V"],
             "FAKE_KLT": KLT_PIN, "FAKE_COCOTB": PINS["PIN_COCOTB"],
             "FAKE_UDB": GEMS["udb"], "FAKE_UDB_GEN": GEMS["udb-gen"],
             "FAKE_UDB_HELPERS": GEMS["udb_helpers"], "FAKE_IDLC": GEMS["idlc"],
         }
 
-    def run_check(self, without=(), lock=None):
+    def run_check(self, without=(), lock=None, sv2v=None):
         """Run --check-act4 with the stubs first on PATH; `without` names tools left out."""
         tools = self.root / "tools"
         tools.mkdir(exist_ok=True)
@@ -77,6 +79,8 @@ class CheckAct4(unittest.TestCase):
         env = {"PATH": f"{self.bin}:{tools}", **self.versions}
         if lock:
             env["ARCHTEST_LOCK"] = str(lock)
+        if sv2v is not None:
+            env["SV2V"] = str(sv2v)
         return subprocess.run([str(SCRIPT), "--check-act4"], capture_output=True, text=True, env=env, check=False)
 
     def lines(self, r, status):
@@ -86,7 +90,7 @@ class CheckAct4(unittest.TestCase):
         r = self.run_check()
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.lines(r, "ok"), ["act4-lock", "sail", "act-gcc", "ruby", "udb", "uv",
-                                               "klt", "cocotb", "jq", "patch", "iverilog"])
+                                               "klt", "cocotb", "jq", "patch", "iverilog", "sv2v"])
         self.assertEqual(self.lines(r, "FAIL"), [])
         self.assertIn("environment matches the ACT4 pins", r.stdout)
 
@@ -98,7 +102,7 @@ class CheckAct4(unittest.TestCase):
         pinned = dict(self.versions)
         for variable, line in (("FAKE_SAIL", "sail"), ("FAKE_GCC", "act-gcc"), ("FAKE_RUBY", "ruby"),
                                ("FAKE_UDB_GEN", "udb"), ("FAKE_IVERILOG", "iverilog"),
-                               ("FAKE_COCOTB", "cocotb")):
+                               ("FAKE_COCOTB", "cocotb"), ("FAKE_SV2V", "sv2v")):
             with self.subTest(variable=variable):
                 self.versions = {**pinned, variable: "0.0.0"}
                 r = self.run_check()
@@ -116,11 +120,22 @@ class CheckAct4(unittest.TestCase):
                 self.assertNotIn("cocotb", "".join(self.lines(r, "ok")))
 
     def test_a_missing_tool_fails_naming_it(self):
-        r = self.run_check(without=("sail_riscv_sim", "jq", "klt"))
+        r = self.run_check(without=("sail_riscv_sim", "jq", "klt", "sv2v"))
         self.assertEqual(r.returncode, 1)
-        self.assertEqual(self.lines(r, "FAIL"), ["sail", "klt", "jq"])
+        self.assertEqual(self.lines(r, "FAIL"), ["sail", "klt", "jq", "sv2v"])
         self.assertIn("'sail_riscv_sim' not on PATH", r.stderr)
         self.assertIn("FAIL  jq         not on PATH", r.stderr)
+
+    def test_preflight_checks_sv2v_override_instead_of_the_default(self):
+        override = self.bin / "alternate converter"
+        override.touch(mode=0o755)
+        for version, code, expected in ((PINS["PIN_SV2V"], 0, "ok"), ("v0.0.12", 1, "FAIL")):
+            with self.subTest(version=version):
+                override.write_text(f'#!/bin/sh\necho "sv2v {version}"\n')
+                self.versions["FAKE_SV2V"] = "v0.0.12" if code == 0 else PINS["PIN_SV2V"]
+                r = self.run_check(sv2v=override)
+                self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+                self.assertIn("sv2v", self.lines(r, expected))
 
     def test_a_klt_that_cannot_run_cocotb_fails_the_cocotb_line(self):
         # --version still answers; the functional-verification probe cannot run.
@@ -148,7 +163,7 @@ class CheckAct4(unittest.TestCase):
         r = self.run_check(without=tuple(STUBS) + ("jq", "patch"))
         self.assertEqual(r.returncode, 1)
         self.assertEqual(self.lines(r, "ok"), ["act4-lock"])
-        self.assertEqual(len(self.lines(r, "FAIL")), 9)
+        self.assertEqual(len(self.lines(r, "FAIL")), 10)
 
     def test_without_a_mode_it_prints_the_usage(self):
         r = subprocess.run([str(SCRIPT)], capture_output=True, text=True, check=False)

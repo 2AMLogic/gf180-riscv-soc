@@ -53,7 +53,7 @@ The layer
   models write to the same `sim_build/<suite>` directory, and cocotb would
   otherwise reuse a simulator compiled from the other model's sources;
 - defines the `archtest`, `archtest-build` and `archtest-negative` targets,
-  which the stamped `Makefile` predates ([below](#architecture-tests)).
+  which the stamped `Makefile` predates ([below](#architecture-tests-riscv-arch-test-act4)).
 
 `RTL=<dir>` overrides where the stamped RTL is read from. The tests of the
 runner layer use it to run a deliberately broken copy; nothing else needs it.
@@ -143,7 +143,7 @@ The ISA-conformance suite of the spec's verification plan
 ```
 python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 "klayout-tools==$(cat .github/klt-version)"
 . .venv/bin/activate
-scripts/setup-env.sh --check-act4                 # Sail, GCC, Ruby/udb, uv, klt, Icarus, cocotb; no PDK
+scripts/setup-env.sh --check-act4                 # Sail, GCC, Ruby/udb, uv, klt, Icarus, cocotb, sv2v
 make -C verification archtest                     # fetch, generate and build the 132 images, then run them
 make -C verification archtest ARCHTEST_REPORT=report.json   # the same run, klt's JSON report written to a file
 make -C verification archtest-negative            # one corrupted reference result must fail its test
@@ -152,6 +152,9 @@ make -C verification archtest-negative            # one corrupted reference resu
 Both runs require `SRAM_MODEL=behavioural` and accept `RTL=<dir>`. The full
 suite requires `COCOTB_TEST_FILTER`, `COCOTB_TESTCASE` and `ARCHTEST_MANIFEST`
 to be unset or empty. The negative control selects its own test.
+`CVE2_BUILD` selects where both runs build and read `cve2_top.v`. The
+fetched sources default to `$CVE2_BUILD/upstream` and can be set with
+`CVE2_OUT`. Preflight checks the converter selected by `SV2V` (default `sv2v`).
 `ARCHTEST_SIM` defaults to `sim_build/archtest`. Its resolved path must be
 three directories below the checkout so the boot ROM image is reachable.
 

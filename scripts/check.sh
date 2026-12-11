@@ -7,11 +7,10 @@
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
-#                             record lint, fixture tests, the architecture-test
-#                             tools' tests, the regen failure-path tests and the
-#                             layout fetch test (bash, python3, curl, jq, patch
-#                             and make only; it runs on the Python 3.10 that
-#                             .github/workflows/signoff.yml pins). The item-10
+#                             record lint, fixture tests (including the ACT4
+#                             tools), regen failure-path tests and layout flow
+#                             tests. It runs on the Python 3.10 pinned by
+#                             .github/workflows/signoff.yml. The item-10
 #                             attestation runs this group
 #                             (manifests/item10-inventory.json).
 #   scripts/check.sh lint     harness, then the RTL lint
@@ -74,6 +73,8 @@ harness() {
     "$PY" -I layout/check_layout.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
+    step layout-submit-route
+    bash layout/tests/test-submit-route.sh
 }
 
 lint() {

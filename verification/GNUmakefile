@@ -118,13 +118,21 @@ endif
 override ARCHTEST_DIR := $(HERE)/tests/archtest
 override export ARCHTEST_REQUEST := $(ARCHTEST_SIM).request.json
 override export ARCHTEST_NEGATIVE := $(ARCHTEST_SIM)-negative
+# The stamped converter changes directories before invoking sv2v.
+cve2_build := $(or $(CVE2_BUILD),$(REPO)/build/cve2)
+override export CVE2_BUILD := $(if $(filter /%,$(cve2_build)),,$(CURDIR)/)$(cve2_build)
+override export CVE2_OUT := $(or $(CVE2_OUT),$(CVE2_BUILD)/upstream)
+ifneq ($(findstring /,$(SV2V)),)
+override export SV2V := $(if $(filter /%,$(SV2V)),,$(CURDIR)/)$(SV2V)
+endif
 export RTL ARCHTEST_FORMAT
 
 .PHONY: archtest archtest-build archtest-negative
 archtest-build:
 	@mkdir -p "$$ARCHTEST_SIM"
 	KLT="$$KLT_BIN" "$(REPO)/scripts/build-archtest.sh"
-	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --rtl "$$RTL" > "$$ARCHTEST_REQUEST"
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" \
+	    --rtl "$$RTL" --cve2 "$$CVE2_BUILD/cve2_top.v" > "$$ARCHTEST_REQUEST"
 
 archtest: archtest-build
 ifneq ($(ARCHTEST_REPORT),)
@@ -140,7 +148,8 @@ endif
 # run and has to fail with ACT4's fail code. The check is local
 # (tools/check_archtest_negative.py), so a setup error cannot stand in for it.
 archtest-negative: archtest-build
-	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" --rtl "$$RTL" --testcase rv32i/I/I-add-00 \
+	python3 -I "$(HERE)/tools/archtest_request.py" "$(ARCHTEST_DIR)/fv_request.json" \
+	    --rtl "$$RTL" --cve2 "$$CVE2_BUILD/cve2_top.v" --testcase rv32i/I/I-add-00 \
 	    > "$$ARCHTEST_NEGATIVE.request.json"
 	python3 -I "$(HERE)/tools/check_archtest_negative.py" "$$KLT_BIN" "$(ARCHTEST_DIR)" "$$ARCHTEST_NEGATIVE"
 endif

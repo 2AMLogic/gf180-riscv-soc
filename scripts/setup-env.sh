@@ -78,11 +78,14 @@ check_cocotb() {
 }
 
 check_sv2v() {
-    local out
-    if ! command -v sv2v >/dev/null 2>&1; then fail sv2v "not on PATH (pinned ${PIN_SV2V})"; return; fi
-    out="$(sv2v --version 2>&1 | head -n 1)" || true
-    if [[ "$out" == "sv2v ${PIN_SV2V}" ]]; then ok sv2v "$out"
-    else fail sv2v "got '${out}', pinned '${PIN_SV2V}'"; fi
+    local converter="${SV2V:-sv2v}" out
+    if ! command -v "$converter" >/dev/null 2>&1; then
+        fail sv2v "'$converter' not on PATH (pinned ${PIN_SV2V})"
+    elif out="$("$converter" --version 2>&1)" && [[ "${out%%$'\n'*}" == "sv2v ${PIN_SV2V}" ]]; then
+        ok sv2v "${out%%$'\n'*}"
+    else
+        fail sv2v "'$converter' reported '${out%%$'\n'*}', pinned '${PIN_SV2V}'"
+    fi
 }
 
 # check_tool NAME EXPECT CMD... : run the version probe, expect EXPECT in line 1.
@@ -189,6 +192,7 @@ run_check_act4() {
     need jq
     need patch
     check_iverilog
+    check_sv2v
     if [[ "$FAILED" -ne 0 ]]; then echo "environment does not match the ACT4 pins" >&2; exit 1; fi
     echo "environment matches the ACT4 pins"
 }

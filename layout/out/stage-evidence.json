@@ -1,6 +1,6 @@
 {
   "schema": "gf180-riscv-soc.layout-stage-evidence/1",
-  "status": "INCOMPLETE: floorplan, place and cts completed; detailed routing did not finish. No routed GDS exists and nothing here is signoff.",
+  "status": "ROUTED: route_runs are the complete routes of the current netlist (sha256 f43025be...); layout/out/soc_top.gds is one of them, with routing DRC clean and the power grid built. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
   "klt": "0.10.0",
   "request": "layout/place_and_route.json",
   "netlist": "synth/soc_top_synth.v",
@@ -95,5 +95,742 @@
   "route": {
     "outcome": "not finished",
     "detail": "detailed routing started on the cts result; DRT violations 22181 (iteration 0), 8797 (1), 7937 (2), then the 50 minute wall-clock cap of the run ended it in iteration 3 with 2 threads. Whether it converges is not established."
-  }
+  },
+  "route_runs": [
+    {
+      "job": "rs-20261210T210530Z-6482baf5-s00",
+      "note": "first complete route; deck carried inside the job tree",
+      "instance_id": "i-040d0053433cfd084",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1d",
+      "lifecycle": "spot",
+      "image_id": "ami-08688417b66e0c74d",
+      "commit": "6482baf500fcd5d916efb55912e20ab66a6f8763",
+      "source_tarball_sha256": "4906dc9f50f4abb966c2efc3c8b110d96b194a219714f80af77315868f1f3ec8",
+      "started_at": "2026-12-10T21:06:52Z",
+      "wall_seconds": 1259,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
+      "gds_bytes": 51100494,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.8055,
+        "worst_slack_ns": -22.8814,
+        "total_negative_slack_ns": -43365.7,
+        "wirelength_um": 2049850,
+        "fmax_mhz": 15.9029,
+        "estimated_power_mw": 21.3069,
+        "clock_skew_ns": 8.28277,
+        "setup_violation_count": 2578,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.71102,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -24.1846,
+        "worst_hold_slack_ns": 1.72739,
+        "corners": [
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -24.1846,
+            "hold_slack_ns": 1.72739,
+            "total_negative_setup_slack_ns": -46161.5,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          }
+        ],
+        "library_limit_report_path": null,
+        "max_transition_violation_count": 0,
+        "max_capacitance_violation_count": 0,
+        "max_transition_violation_count_vs_library": 0,
+        "max_capacitance_violation_count_vs_library": 0,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.53,
+            "max_layer_usage_pct": 12.48,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 81675,
+                "usage_pct": 9.89,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 146151,
+                "usage_pct": 12.48,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1791,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9192,
+                "usage_pct": 1.35,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21772,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19142,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19142,
+              6892,
+              6330,
+              343,
+              14,
+              4,
+              4,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21493,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21772,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21493
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7992
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        5598,
+        690,
+        516,
+        35,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 28,
+      "antenna_diodes": 308,
+      "flow_errors": 0
+    },
+    {
+      "job": "rs-20261210T212823Z-6482baf5-s00",
+      "note": "repeat of the first route on another instance",
+      "instance_id": "i-0364f59090da2e484",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1b",
+      "lifecycle": "spot",
+      "image_id": "ami-08688417b66e0c74d",
+      "commit": "6482baf500fcd5d916efb55912e20ab66a6f8763",
+      "source_tarball_sha256": "8e12bf04bc3f6f4f3c9d4dbed9120d2fb3234713912ac217921a7a125a031259",
+      "started_at": "2026-12-10T21:29:29Z",
+      "wall_seconds": 1171,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
+      "gds_bytes": 51100494,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.8055,
+        "worst_slack_ns": -22.8814,
+        "total_negative_slack_ns": -43365.7,
+        "wirelength_um": 2049850,
+        "fmax_mhz": 15.9029,
+        "estimated_power_mw": 21.3069,
+        "clock_skew_ns": 8.28277,
+        "setup_violation_count": 2578,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.71102,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -24.1846,
+        "worst_hold_slack_ns": 1.72739,
+        "corners": [
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -24.1846,
+            "hold_slack_ns": 1.72739,
+            "total_negative_setup_slack_ns": -46161.5,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          }
+        ],
+        "library_limit_report_path": null,
+        "max_transition_violation_count": 0,
+        "max_capacitance_violation_count": 0,
+        "max_transition_violation_count_vs_library": 0,
+        "max_capacitance_violation_count_vs_library": 0,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.53,
+            "max_layer_usage_pct": 12.48,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 81675,
+                "usage_pct": 9.89,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 146151,
+                "usage_pct": 12.48,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1791,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9192,
+                "usage_pct": 1.35,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21772,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19142,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19142,
+              6892,
+              6330,
+              343,
+              14,
+              4,
+              4,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21493,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21772,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21493
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7992
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        5598,
+        690,
+        516,
+        35,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 28,
+      "antenna_diodes": 308,
+      "flow_errors": 0
+    },
+    {
+      "job": "rs-20261210T213021Z-4db0656a-s00",
+      "note": "committed route: this run's soc_top.gds is layout/out/soc_top.gds",
+      "instance_id": "i-0e7ddcf1d960f04f0",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1b",
+      "lifecycle": "spot",
+      "image_id": "ami-08688417b66e0c74d",
+      "commit": "4db0656ad777e2e9973b4a7878a15c32facc82ed",
+      "source_tarball_sha256": "75830c3ffb54d2cc9ec5a5d4b3213cb78a656a7d60928c998d85021a7cf7a56f",
+      "started_at": "2026-12-10T21:31:27Z",
+      "wall_seconds": 1153,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
+      "gds_bytes": 51100494,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.8055,
+        "worst_slack_ns": -22.8814,
+        "total_negative_slack_ns": -43365.7,
+        "wirelength_um": 2049850,
+        "fmax_mhz": 15.9029,
+        "estimated_power_mw": 21.3069,
+        "clock_skew_ns": 8.28277,
+        "setup_violation_count": 2578,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.71102,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -24.1846,
+        "worst_hold_slack_ns": 1.72739,
+        "corners": [
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -24.1846,
+            "hold_slack_ns": 1.72739,
+            "total_negative_setup_slack_ns": -46161.5,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          }
+        ],
+        "library_limit_report_path": null,
+        "max_transition_violation_count": 0,
+        "max_capacitance_violation_count": 0,
+        "max_transition_violation_count_vs_library": 0,
+        "max_capacitance_violation_count_vs_library": 0,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.53,
+            "max_layer_usage_pct": 12.48,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 81675,
+                "usage_pct": 9.89,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 146151,
+                "usage_pct": 12.48,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1791,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9192,
+                "usage_pct": 1.35,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21772,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19142,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19142,
+              6892,
+              6330,
+              343,
+              14,
+              4,
+              4,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21493,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21772,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21493
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7992
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        5598,
+        690,
+        516,
+        35,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 28,
+      "antenna_diodes": 308,
+      "flow_errors": 0
+    },
+    {
+      "job": "rs-20261210T214928Z-4db0656a-s00",
+      "note": "independent regeneration of the committed route",
+      "instance_id": "i-02ed5c08ae14c482d",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1a",
+      "lifecycle": "spot",
+      "image_id": "ami-08688417b66e0c74d",
+      "commit": "4db0656ad777e2e9973b4a7878a15c32facc82ed",
+      "source_tarball_sha256": "a1a23ab81e809ad4febf3a143dffcd6e695bd791e6d4ed87bfcf1cc7b9116e46",
+      "started_at": "2026-12-10T21:50:33Z",
+      "wall_seconds": 1125,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
+      "gds_bytes": 51100494,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.8055,
+        "worst_slack_ns": -22.8814,
+        "total_negative_slack_ns": -43365.7,
+        "wirelength_um": 2049850,
+        "fmax_mhz": 15.9029,
+        "estimated_power_mw": 21.3069,
+        "clock_skew_ns": 8.28277,
+        "setup_violation_count": 2578,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.71102,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -24.1846,
+        "worst_hold_slack_ns": 1.72739,
+        "corners": [
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -24.1846,
+            "hold_slack_ns": 1.72739,
+            "total_negative_setup_slack_ns": -46161.5,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          }
+        ],
+        "library_limit_report_path": null,
+        "max_transition_violation_count": 0,
+        "max_capacitance_violation_count": 0,
+        "max_transition_violation_count_vs_library": 0,
+        "max_capacitance_violation_count_vs_library": 0,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.53,
+            "max_layer_usage_pct": 12.48,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 81675,
+                "usage_pct": 9.89,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 146151,
+                "usage_pct": 12.48,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1791,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9192,
+                "usage_pct": 1.35,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21772,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19142,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19142,
+              6892,
+              6330,
+              343,
+              14,
+              4,
+              4,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21493,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21772,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21493
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7992
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        5598,
+        690,
+        516,
+        35,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 28,
+      "antenna_diodes": 308,
+      "flow_errors": 0
+    }
+  ],
+  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured.",
+  "unfinished_route_attempts": [
+    {
+      "job": "rs-20261210T210600Z-6482baf5-s00",
+      "instance_id": "i-09048bb691166b480",
+      "commit": "6482baf500fcd5d916efb55912e20ab66a6f8763",
+      "threads": 2,
+      "submitted_at": "2026-12-10T21:06:00Z",
+      "outcome": "no GDS within the 7200 s job cap; the shard had reached no terminal state and nothing was collected when this was written (2026-12-10T23:23Z)"
+    }
+  ]
 }
