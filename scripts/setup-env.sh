@@ -2,7 +2,9 @@
 # Pin and prove the gf180mcu PDK + open simulation toolchain for this repo.
 #
 #   scripts/setup-env.sh --check        verify the PDK revision and tool versions
-#                                       against the pins below; exit 1 on mismatch
+#                                       against the pins below and the open_pdks
+#                                       revision in .github/open-pdks-revision;
+#                                       exit 1 on mismatch
 #   scripts/setup-env.sh --check-act4   verify the ACT4 toolchain of the
 #                                       architecture tests, including a zero-time
 #                                       cocotb run through ${KLT:-klt}; no PDK needed
@@ -23,7 +25,10 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # ---- pins -----------------------------------------------------------------
 PIN_PDK_VARIANT="gf180mcuD"                                    # spec/pdk-pin-decision.md
-PIN_OPEN_PDKS_REV="f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"   # spec/pdk-pin-decision.md
+# The open_pdks revision is written in .github/open-pdks-revision, the one
+# place it is written, as the klt pin is in .github/klt-version: read from
+# there by check_pdk below and, out of the committed tree, by
+# layout/submit_route.sh and layout/fleet_route.sh.
 PIN_IVERILOG="13.0"
 PIN_COCOTB="2.0.1"
 PIN_SV2V="v0.0.13"        # SystemVerilog -> Verilog for CVE2; scripts/convert-cve2.sh
@@ -51,14 +56,20 @@ ok()   { printf 'ok    %-10s %s\n' "$1" "$2"; }
 fail() { printf 'FAIL  %-10s %s\n' "$1" "$2" >&2; FAILED=1; }
 
 check_pdk() {
+    local pin="$ROOT/.github/open-pdks-revision" revision=""
+    [[ -f "$pin" && -r "$pin" ]] && revision="$(tr -d '[:space:]' < "$pin")"
+    if [[ -z "$revision" ]]; then
+        fail pdk ".github/open-pdks-revision is missing or empty; it holds the open_pdks revision of ${PIN_PDK_VARIANT} (spec/pdk-pin-decision.md)"
+        return
+    fi
     local src="${PDK_ROOT:-$HOME/.ciel}/${PIN_PDK_VARIANT}/SOURCES" got
     if [[ ! -r "$src" ]]; then
-        fail pdk "no ${src} (PDK_ROOT=${PDK_ROOT:-$HOME/.ciel}); fetch ${PIN_PDK_VARIANT} at ${PIN_OPEN_PDKS_REV} with ciel"
+        fail pdk "no ${src} (PDK_ROOT=${PDK_ROOT:-$HOME/.ciel}); fetch ${PIN_PDK_VARIANT} at ${revision} with ciel"
         return
     fi
     got="$(awk '/^open_pdks/ {print $2; exit}' "$src")"
-    if [[ "$got" == "$PIN_OPEN_PDKS_REV" ]]; then ok pdk "${PIN_PDK_VARIANT} open_pdks ${got}"
-    else fail pdk "open_pdks ${got:-unknown}, pinned ${PIN_OPEN_PDKS_REV}"; fi
+    if [[ "$got" == "$revision" ]]; then ok pdk "${PIN_PDK_VARIANT} open_pdks ${got}"
+    else fail pdk "open_pdks ${got:-unknown}, pinned ${revision}"; fi
 }
 
 check_iverilog() {

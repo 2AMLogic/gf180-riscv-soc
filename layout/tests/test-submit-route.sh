@@ -23,7 +23,8 @@ import sys
 
 root = Path(os.environ["TEST_PDK_ROOT"])
 with open(os.environ["TEST_UVX_LOG"], "a") as log:
-    log.write(sys.argv[sys.argv.index("--from") + 1] + "\n")
+    log.write(sys.argv[sys.argv.index("--from") + 1] + " "
+              + sys.argv[sys.argv.index("--expect-version") + 1] + "\n")
 variant = sys.argv[sys.argv.index("--pdk") + 1]
 version = (root / variant / "SOURCES").read_text().strip()
 print(json.dumps({"root": str(root), "version": version}))
@@ -59,7 +60,9 @@ PY
 cd "$scratch/repo"
 cp "$repo/layout/submit_route.sh" layout/
 cp "$repo/.github/klt-version" .github/
-printf '%s\n' 'PIN_OPEN_PDKS_REV="test-revision"' > scripts/setup-env.sh
+printf '%s\n' 'test-revision' > .github/open-pdks-revision
+# The submitter must not take the revision from scripts/setup-env.sh: that pin is a decoy.
+printf '%s\n' '#!/usr/bin/env bash' 'PIN_OPEN_PDKS_REV="decoy-revision"' > scripts/setup-env.sh
 printf '%s\n' '{"pdk":{"cell_library":"cells","corner":"slow"}}' > layout/place_and_route.json
 git init -q
 git remote add origin https://github.com/2AMLogic/gf180-riscv-soc
@@ -88,14 +91,14 @@ export TEST_SUBMITTED="$scratch/submitted-dirty"
 printf '%s\n' 'open_pdks test-revision' > "$deck/SOURCES"
 committed_klt="$(cat .github/klt-version)"
 printf '%s\n' '0.0.0-dirty' > .github/klt-version
-printf '%s\n' 'PIN_OPEN_PDKS_REV="dirty-revision"' > scripts/setup-env.sh
+printf '%s\n' 'dirty-revision' > .github/open-pdks-revision
 printf '%s\n' '{"pdk":{"cell_library":"cells","corner":"dirty"}}' > layout/place_and_route.json
 bash layout/submit_route.sh --dry-run
 [[ "$(sed -n 1p "$TEST_SUBMITTED")" == ./pdk/gf180mcuD/libs.ref/cells/lib/cells__slow.lib ]]
 [[ "$(wc -l < "$TEST_SUBMITTED")" -eq 3 ]]
 [[ "$(sed -n 2p "$TEST_SUBMITTED")" == "klayout-tools==$committed_klt" ]]
 [[ "$(sed -n 3p "$TEST_SUBMITTED")" == "$(git rev-parse HEAD)" ]]
-[[ "$(sort -u "$TEST_UVX_LOG")" == "klayout-tools==$committed_klt" ]]
+[[ "$(sort -u "$TEST_UVX_LOG")" == "klayout-tools==$committed_klt open_pdks test-revision" ]]
 echo "ok - a dirty working tree did not change the archived corner, pins or klt version"
 
 TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
@@ -111,3 +114,21 @@ fi
 grep -q 'must be installed at open_pdks test-revision' "$scratch/dirty-mismatch.log"
 [[ ! -e "$TEST_SUBMITTED" ]]
 echo "ok - the archived revision still rejects a wrong deck beside dirty pins"
+
+# A committed pin that is missing or empty stops submission before the klt lookup.
+for pin in missing empty blank; do
+    case "$pin" in
+        missing) git rm -qf .github/open-pdks-revision ;;
+        empty) : > .github/open-pdks-revision; git add .github/open-pdks-revision ;;
+        blank) printf ' \n' > .github/open-pdks-revision; git add .github/open-pdks-revision ;;
+    esac
+    git -c user.name=Fixture -c user.email=fixture@example.invalid -c commit.gpgsign=false commit -qm "$pin pin"
+    : > "$TEST_UVX_LOG"
+    if bash layout/submit_route.sh --dry-run > "$scratch/$pin.log" 2>&1; then
+        echo "FAIL - submission went on with a $pin open_pdks pin" >&2
+        exit 1
+    fi
+    grep -q 'submit_route: .github/open-pdks-revision is missing or empty' "$scratch/$pin.log"
+    [[ ! -s "$TEST_UVX_LOG" ]]
+    echo "ok - a $pin open_pdks pin stopped submission before the PDK lookup"
+done
