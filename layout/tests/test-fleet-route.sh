@@ -15,7 +15,11 @@ export PATH="$PWD/bin:$PATH"
 revision="$(cat "$repo/.github/open-pdks-revision")"
 cat > bin/klt <<SH
 #!/usr/bin/env bash
-[[ "\$1" != pdk ]] || [[ "\$*" == "pdk find --pdk gf180mcuD --expect-version open_pdks $revision --format json" ]] || exit 6
+if [[ "\$1" == pdk ]]; then
+    [[ \$# -eq 8 && "\$2" == find && "\$3" == --pdk && "\$4" == gf180mcuD &&
+        "\$5" == --expect-version && "\$6" == "open_pdks $revision" &&
+        "\$7" == --format && "\$8" == json ]] || exit 6
+fi
 echo '{"root":"/fixture/pdk"}'
 SH
 chmod +x bin/klt
