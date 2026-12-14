@@ -53,8 +53,14 @@ git archive --format=tar "$commit" | tar -x -C "$stage/src"
 # Every pin below is read from the archived tree, so the working tree cannot
 # disagree with the committed request the fleet replays.
 klt_version="$(cat "$stage/src/.github/klt-version")"
+pin="$stage/src/.github/open-pdks-revision"
+revision=""
+[[ -f "$pin" && -r "$pin" ]] && revision="$(tr -d '[:space:]' < "$pin")"
+if [[ -z "$revision" ]]; then
+    echo "submit_route: .github/open-pdks-revision is missing or empty in $commit" >&2
+    exit 1
+fi
 klt=(uvx --from "klayout-tools==$klt_version" klt)
-revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' "$stage/src/scripts/setup-env.sh")"
 if ! pdk_info="$("${klt[@]}" pdk find --pdk gf180mcuD --expect-version "open_pdks $revision" --format json)"; then
     echo "submit_route: gf180mcuD must be installed at open_pdks $revision" >&2
     printf '%s\n' "$pdk_info" >&2

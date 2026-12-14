@@ -43,7 +43,12 @@ fi
 klt version --format json > "$out/klt-version.json" 2>&1 || true
 if [[ -r /etc/eda-batch-image.json ]]; then cp /etc/eda-batch-image.json "$out/image.json"; fi
 
-revision="$(sed -n 's/^PIN_OPEN_PDKS_REV="\([^"]*\)".*/\1/p' scripts/setup-env.sh)"
+revision=""
+[[ -f .github/open-pdks-revision && -r .github/open-pdks-revision ]] && revision="$(tr -d '[:space:]' < .github/open-pdks-revision)"
+if [[ -z "$revision" ]]; then
+    echo "fleet_route: .github/open-pdks-revision is missing or empty" >&2
+    exit 1
+fi
 find_pdk=(klt pdk find --pdk "$pdk" --expect-version "open_pdks $revision" --format json)
 if ! "${find_pdk[@]}" > "$out/pdk.json"; then
     [[ -d "$PWD/pdk/$pdk" ]] || { echo "fleet_route: no $pdk at open_pdks $revision on the image or bundled under pdk/" >&2; exit 1; }

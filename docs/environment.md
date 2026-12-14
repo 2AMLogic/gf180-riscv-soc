@@ -1,18 +1,21 @@
 # Environment pins
 
 `scripts/setup-env.sh` pins the tools this repo's own verification uses and is
-the source of truth for those only; this note quotes it. The origin's RISC-V
-GCC pin (`PIN_RISCV_GCC`, cited by stamped `firmware/boot/build.sh`) is
-deliberately not among them — boot-ROM regeneration is origin-only here, so
-that pointer is unresolved by decision (`spec/stamped-harness-decision.md`).
-`scripts/setup-env.sh --check` exits 1 when anything differs. The architecture
-tests add a second set of pins, checked by `scripts/setup-env.sh --check-act4`
-alone (`spec/archtest-decision.md`); it exits 1 when anything differs too.
+the source of truth for those only; this note quotes it. Two pins are files
+instead, each the one place its value is written: the open_pdks revision in
+`.github/open-pdks-revision` and the klt version in `.github/klt-version`.
+The origin's RISC-V GCC pin (`PIN_RISCV_GCC`, cited by stamped
+`firmware/boot/build.sh`) is deliberately not among them — boot-ROM
+regeneration is origin-only here, so that pointer is unresolved by decision
+(`spec/stamped-harness-decision.md`). `scripts/setup-env.sh --check` exits 1
+when anything differs. The architecture tests add a second set of pins, checked
+by `scripts/setup-env.sh --check-act4` alone (`spec/archtest-decision.md`); it
+exits 1 when anything differs too.
 
 | Item | Pin | Source |
 |------|-----|--------|
 | PDK variant | `gf180mcuD` | `spec/pdk-pin-decision.md` |
-| open_pdks revision | `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` | `spec/pdk-pin-decision.md` |
+| open_pdks revision | `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` | `spec/pdk-pin-decision.md`; written in `.github/open-pdks-revision` |
 | Icarus Verilog | `13.0` | origin `sky130-riscv-soc` |
 | cocotb | `2.0.1` | origin `sky130-riscv-soc` |
 | sv2v | `v0.0.13` | origin `sky130-riscv-soc` |
@@ -35,9 +38,12 @@ only. On the fleet workers these tools come from the worker spec
 (`2AMLogic/2am`, `infra/aws/loom-worker/`); this repo installs none of them.
 
 The PDK is read from `$PDK_ROOT/gf180mcuD/SOURCES` (default `PDK_ROOT=~/.ciel`).
-The check refuses a tree whose `open_pdks` line differs, including the older
-`c6d73a3` tree under `~/.volare`. The script only checks; it installs and
-fetches nothing.
+The pinned revision comes from `.github/open-pdks-revision`, which
+`layout/submit_route.sh` and `layout/fleet_route.sh` read from the committed
+tree as well. A missing or empty file fails the `pdk` line before the deck is
+looked at, and `--check-act4` does not read it. The check refuses a tree whose
+`open_pdks` line differs, including the older `c6d73a3` tree under `~/.volare`.
+The script only checks; it installs and fetches nothing.
 
 cocotb goes in a venv, not on the host. The cocotb suites also need the
 converted CVE2 core (sv2v) and the `gf180-sram` behavioural macro model; both

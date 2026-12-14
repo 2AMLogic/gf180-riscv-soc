@@ -6,14 +6,20 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cd "$scratch"
 run=layout/.klt/place-and-route
-mkdir -p bin scripts "$run/openroad-logs"
+mkdir -p bin .github "$run/openroad-logs"
 cp "$repo/layout/fleet_route.sh" "$repo/layout/place_and_route.json" layout/
-cp "$repo/scripts/setup-env.sh" scripts/
+cp "$repo/.github/open-pdks-revision" .github/
 export PATH="$PWD/bin:$PATH"
 
 # Stub the tools and replay a completed P&R response with a validated exclusion.
-cat > bin/klt <<'SH'
+revision="$(cat "$repo/.github/open-pdks-revision")"
+cat > bin/klt <<SH
 #!/usr/bin/env bash
+if [[ "\$1" == pdk ]]; then
+    [[ \$# -eq 8 && "\$2" == find && "\$3" == --pdk && "\$4" == gf180mcuD &&
+        "\$5" == --expect-version && "\$6" == "open_pdks $revision" &&
+        "\$7" == --format && "\$8" == json ]] || exit 6
+fi
 echo '{"root":"/fixture/pdk"}'
 SH
 chmod +x bin/klt
@@ -32,7 +38,12 @@ done
 check_route() {
     local expected=$1 metrics=$2 result=0
     echo "$metrics" > "$run/soc_top_route_metrics.json"
+    rm -f build/fleet/pdk.json
     bash layout/fleet_route.sh 16 --lvs-repair || result=$?
+    if [[ "$(cat build/fleet/pdk.json 2>/dev/null)" != '{"root":"/fixture/pdk"}' ]]; then
+        echo "fleet_route did not resolve the deck at the pinned open_pdks revision" >&2
+        exit 1
+    fi
     if [[ $result != "$expected" ]]; then
         echo "Expected exit $expected, got $result for route metrics $metrics" >&2
         exit 1
@@ -51,3 +62,20 @@ check_route 1 '{"antenna_diodes_count":1}'
 check_route 0 '{"antenna_diodes_count":0}'
 check_route 1 '{"antenna_diodes_count":0,"flow__warnings__count:DPL-0701":1}'
 echo "ok - repair shard checks final legalization and accepts a clean zero-diode route"
+
+# A pin that is missing or empty stops the shard before it asks klt for a deck.
+for pin in missing empty blank; do
+    case "$pin" in
+        missing) rm .github/open-pdks-revision ;;
+        empty) : > .github/open-pdks-revision ;;
+        blank) printf ' \n' > .github/open-pdks-revision ;;
+    esac
+    rm -f build/fleet/pdk.json
+    if bash layout/fleet_route.sh 16 --lvs-repair > "$pin.log" 2>&1; then
+        echo "FAIL - the shard went on with a $pin open_pdks pin" >&2
+        exit 1
+    fi
+    grep -q 'fleet_route: .github/open-pdks-revision is missing or empty' "$pin.log"
+    [[ ! -e build/fleet/pdk.json ]]
+    echo "ok - a $pin open_pdks pin stopped the shard before the deck lookup"
+done

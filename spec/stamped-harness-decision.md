@@ -54,6 +54,14 @@ the firmware GCC pointer above stays unresolved, and boot-ROM regeneration
 stays origin-only. `scripts/fetch-import.sh` is no longer stamped; it is a
 local variant ([`archtest-decision.md`](archtest-decision.md)).
 
+**Amended** (2026-12-14, #195): the open_pdks revision is written in
+`.github/open-pdks-revision`, as the klt version is in `.github/klt-version`,
+and `scripts/setup-env.sh --check` reads it from there instead of carrying
+`PIN_OPEN_PDKS_REV`; `--check-act4` does not read it. `layout/submit_route.sh`
+and `layout/fleet_route.sh` read the same file from the committed tree, where
+they used to parse the assignment out of this script. The revision and the
+variant are unchanged.
+
 ## CI and pinned versions
 
 CI (`.github/workflows/verification.yml`) installs cocotb at the pin but uses
