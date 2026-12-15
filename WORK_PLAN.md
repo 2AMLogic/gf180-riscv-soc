@@ -8,12 +8,12 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-11T03:56:18Z (snapshot; compare against live labels)_
+_Generated: 2026-12-15T03:50:21Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-_None._
+- **#194**: chore(loom): resync installed Loom to v0.20.136 *(held: champion merge-risk hold)*
 
 ## Very Important
 
@@ -25,6 +25,7 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
+- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
 
 ## Ready
@@ -43,7 +44,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist
+_None._
 
 ## PRs Awaiting Review
 
@@ -55,7 +56,7 @@ _None._
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-_None._
+- **#194**: chore(loom): resync installed Loom to v0.20.136 *(held: champion merge-risk hold)*
 
 ## Proposed
 
@@ -63,7 +64,7 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
-- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(curated)*
+- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
@@ -77,14 +78,14 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 0 |
+| Operator merge-risk holds | 1 |
 | Very important | 0 |
-| Important | 1 |
+| Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 4 |
 | PRs awaiting review | 0 |
-| Approved PRs awaiting merge | 0 |
+| Approved PRs awaiting merge | 1 |
 | Curated | 3 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |

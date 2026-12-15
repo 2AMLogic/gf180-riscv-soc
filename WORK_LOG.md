@@ -5,8 +5,37 @@ triage role. Newest first.
 
 ## Entries
 
+### 2026-12-14
+
+- **PR #196**: refactor: read the open_pdks revision from a shared pin file
+- **Issue #195** (closed): Move the open_pdks revision into a shared pin file
+
+### 2026-12-13
+
+- **PR #193**: chore(loom): resync installed Loom to v0.20.125
+
+### 2026-12-11
+
+- **PR #192**: fix(layout): exclude overlapping repair buffers in the LVS reroute
+- **PR #191**: fix: package route submissions from one committed snapshot
+- **PR #188**: feat(layout): record LVS of the routed SoC against its as-built Verilog (mismatch)
+- **PR #187**: feat(layout): routed SoC GDS from the klt flow on the batch fleet; T1 item 2 met
+- **PR #184**: feat(verification): add the riscv-arch-test (ACT4) suite and attest T1 item 9
+- **Issue #190** (closed): Package route submissions from one committed snapshot
+- **Issue #23** (closed): T1 item 2 (layout): klt place-and-route of the SoC with 8 gf180-sram macros and a power grid
+- **Issue #22** (closed): T1 item 9 (testbenches shipped): architectural and firmware suites from the origin, inventory and --attest 9
+
 ### 2026-12-10
 
+- **PR #186**: refactor(ci): share simulator and CVE2 setup via YAML anchors
+- **PR #183**: refactor(layout): fetch SRAM views through scripts/fetch-import.sh
+- **PR #181**: feat(verification): run the origin's cocotb suites on the gf180 RTL
+- **PR #179**: feat(rtl): re-pin origin RTL to e0a4e18 with UART, GPIO and timer
+- **PR #177**: feat(layout): klt place-and-route flow with 8 macros and a PDN; routing unfinished
+- **Issue #185** (closed): Share the verification jobs’ simulator and CVE2 setup
+- **Issue #182** (closed): Reuse the shared verified fetcher for layout SRAM views
+- **Issue #178** (closed): Re-pin origin RTL to e0a4e18, regenerate netlist, and re-attest T1 items 1 and 10
+- **Issue #171** (closed): synth/regen.sh: remove the unused array-LEF fetch left after #34
 - **PR #175**: docs(roadmap): move the status anchor and refresh Now and the dispatchable list
 - **PR #173**: docs(roadmap): record the reproducibility gate passing on klt 0.10.0
 - **PR #172**: feat(signoff): attest T1 item 1 design sources and netlist
