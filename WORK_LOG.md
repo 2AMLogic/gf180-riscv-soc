@@ -5,6 +5,10 @@ triage role. Newest first.
 
 ## Entries
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
 ### 2026-12-14
 
 - **PR #196**: refactor: read the open_pdks revision from a shared pin file
@@ -210,10 +214,3 @@ triage role. Newest first.
 
 - **PR #7**: ci: add klt signoff gate and block manifest verdict of record
 - **Issue #5** (closed): T1 item 10: add CI and a klt signoff block manifest as the verdict of record
-
-### 2026-10-17
-
-- **PR #6**: docs(spec): ratify SoC target spec and cell-library, supply and SRAM decisions
-- **PR #2**: chore(loom): commit the Loom merge-driver .gitattributes
-- **PR #1**: chore(loom): Install Loom 0.19.1180
-- **Issue #3** (closed): Draft and ratify the target spec
