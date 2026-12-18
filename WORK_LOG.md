@@ -9,6 +9,15 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-17
+
+- **PR #199**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #198**: chore(loom): resync installed Loom to v0.20.144
+- **PR #194**: chore(loom): resync installed Loom to v0.20.136
+
 ### 2026-12-14
 
 - **PR #196**: refactor: read the open_pdks revision from a shared pin file
