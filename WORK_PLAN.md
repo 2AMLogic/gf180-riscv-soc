@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-17T20:43:22Z (snapshot; compare against live labels)_
+_Generated: 2026-12-22T08:52:23Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -28,6 +28,7 @@ _None._
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
 - **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
+- **#203**: Run the boot firmware on the synthesized gf180 netlist (zero-delay gate-level simulation)
 
 ## Ready
 
@@ -81,7 +82,7 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 3 |
+| Important | 4 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 4 |
