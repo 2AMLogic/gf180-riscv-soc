@@ -80,7 +80,7 @@ seam:
 # tests/soc_gate_gf180. tools/check_gate_inputs.py refuses a netlist, PDK or
 # macro model that is not the pinned one, naming the reason, and writes the
 # hashes it checked beside the results. The checks and the compile read the
-# same paths. PDK_ROOT is read as scripts/setup-env.sh reads it.
+# same paths: GATE_CELL_MODELS is the one list of cell model files for both. PDK_ROOT is read as scripts/setup-env.sh reads it.
 PDK_ROOT ?= $(HOME)/.ciel
 GF180_VERILOG := $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog
 GATE_PRIMITIVES := $(GF180_VERILOG)/primitives.v
@@ -96,7 +96,7 @@ GATE_SIM_BUILD ?= $(HERE)/sim_build/soc_gate_gf180
 soc-gate-gf180:
 	$(CHECK_COCOTB)
 	@"$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_inputs.py" \
-	    --netlist "$(GATE_NETLIST)" --cell-model "$(GATE_PRIMITIVES)" --cell-model "$(GATE_LIBRARY)" \
+	    --netlist "$(GATE_NETLIST)" $(foreach model,$(GATE_CELL_MODELS),--cell-model "$(model)") \
 	    --macro-model "$(MACRO_MODEL)" \
 	    $(if $(GATE_NETLIST_SHA256),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
 	    --json "$(GATE_SIM_BUILD)/inputs.json"

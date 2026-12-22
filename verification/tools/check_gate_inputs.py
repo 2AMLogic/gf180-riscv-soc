@@ -15,8 +15,10 @@ one:
                (derived[0].recorded.derived_sha256), unless --netlist-sha256
                names the expected digest of a copy (the negative control)
   cell models  $PDK_ROOT/gf180mcuD/SOURCES, open_pdks line against
-               .github/open-pdks-revision, and both files present:
-               primitives.v and gf180mcu_fd_sc_mcu7t5v0.v
+               .github/open-pdks-revision, and the sha256 of both files,
+               primitives.v and gf180mcu_fd_sc_mcu7t5v0.v, against
+               verification/tools/gate_cell_model_pins.json (the digests of
+               that revision's files; SOURCES alone does not vouch for them)
   macro model  sha256 against reuse.lock.json (the 2AMLogic/gf180-sram import)
 
 Every check is applied to the exact file passed to the simulation -- the
@@ -96,7 +98,24 @@ def open_pdks_revision(pdk_root: Path) -> str:
     raise Refused(f"{sources}: no open_pdks line")
 
 
-def check_cell_models(pdk_root: Path, pinned_revision: str, paths: list[Path]) -> dict:
+def pinned_cell_sha256(repo: Path, revision: str) -> dict:
+    """The trusted digest of each cell model file at open_pdks `revision`."""
+    pins_path = repo / "verification" / "tools" / "gate_cell_model_pins.json"
+    try:
+        pins = json.loads(pins_path.read_text())
+        pins_revision = pins["open_pdks_revision"]
+        digests = {name: pins["sha256"][name] for name in CELL_FILES}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Refused(f"{pins_path}: could not read the cell model digests ({e})") from e
+    if pins_revision != revision:
+        raise Refused(
+            f"{pins_path}: digests are for open_pdks {pins_revision}, "
+            f"pinned {revision} (.github/open-pdks-revision)"
+        )
+    return digests
+
+
+def check_cell_models(pdk_root: Path, pinned_revision: str, paths: list[Path], repo: Path) -> dict:
     revision = open_pdks_revision(pdk_root)
     if revision != pinned_revision:
         raise Refused(
@@ -110,13 +129,23 @@ def check_cell_models(pdk_root: Path, pinned_revision: str, paths: list[Path]) -
             f"cell models are {names}, not both of {list(CELL_FILES)} "
             f"({LIBRARY} Verilog of {PDK_VARIANT})"
         )
+    digests = pinned_cell_sha256(repo, revision)
     files = {}
+    refusals = []
     for path in paths:
         if not path.is_file():
             raise Refused(
                 f"cell model missing: {path} ({LIBRARY} Verilog of {PDK_VARIANT} at {revision})"
             )
-        files[path.name] = {"path": str(path), "sha256": sha256_file(path)}
+        got = sha256_file(path)
+        if got != digests[path.name]:
+            refusals.append(
+                f"cell model {path}: sha256 {got}, pinned {digests[path.name]} "
+                f"(open_pdks {revision}, verification/tools/gate_cell_model_pins.json)"
+            )
+        files[path.name] = {"path": str(path), "sha256": got, "pinned_sha256": digests[path.name]}
+    if refusals:
+        raise Refused("\n".join(refusals))
     return {
         "pdk_root": str(pdk_root),
         "variant": PDK_VARIANT,
@@ -169,7 +198,7 @@ def check_all(repo: Path, netlist: Path, netlist_sha256: str | None, pdk_root: P
     results = {}
     for name, check, args in (
         ("netlist", check_netlist, (netlist, netlist_sha256, repo)),
-        ("cell_models", check_cell_models, (pdk_root, revision_pin.read_text().strip(), cell_models)),
+        ("cell_models", check_cell_models, (pdk_root, revision_pin.read_text().strip(), cell_models, repo)),
         ("macro_model", check_macro_model, (macro_model, repo)),
     ):
         try:

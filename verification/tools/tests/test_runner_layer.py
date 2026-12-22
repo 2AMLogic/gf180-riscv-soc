@@ -320,6 +320,13 @@ class GateBoot(LayerTree):
         self.assertNotIn("--pdk-root", check)
         self.assertLess(out.index("check_gate_inputs.py"), out.index("STUB-ARGS"))
 
+    def test_overridden_cell_models_are_the_ones_checked(self):
+        files = ["/scratch/primitives.v", "/scratch/gf180mcu_fd_sc_mcu7t5v0.v"]
+        out = self.make("PDK_ROOT=/pdk", "GATE_CELL_MODELS=" + " ".join(files), "soc-gate-gf180").stdout
+        self.assertEqual(self.sources(out)[1:3], files)
+        check = self.check_args(out)
+        self.assertEqual(re.findall(r'--cell-model "([^"]*)"', check), files)
+
     def test_the_pdk_root_defaults_as_setup_env_reads_it(self):
         out = self.make("soc-gate-gf180").stdout
         cells = [f"{Path.home()}/.ciel{self.CELLS}/primitives.v",

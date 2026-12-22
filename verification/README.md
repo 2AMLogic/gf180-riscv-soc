@@ -128,9 +128,11 @@ function of the mapped netlist, not its timing; nothing here is measured.
 naming the reason, when an input is not the pinned one: the netlist against
 its digest in `manifests/item1-inventory.json`, the cell models against the
 open_pdks revision in `.github/open-pdks-revision` (read from
-`$PDK_ROOT/gf180mcuD/SOURCES`, as `scripts/setup-env.sh --check` reads it,
-both files present), the macro model against `reuse.lock.json`. It checks the
-exact paths the compile reads, and writes their digests to
+`$PDK_ROOT/gf180mcuD/SOURCES`, as `scripts/setup-env.sh --check` reads it)
+and the sha256 of both files against `tools/gate_cell_model_pins.json` (a
+revision bump needs new digests there), the macro model against
+`reuse.lock.json`. It checks the exact paths the compile reads
+(`GATE_CELL_MODELS` names the cell models for both), and writes their digests to
 `sim_build/soc_gate_gf180/inputs.json`. A missing PDK, model or tool fails
 the target; it is never a pass.
 

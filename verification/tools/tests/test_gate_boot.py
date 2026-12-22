@@ -54,6 +54,9 @@ def build_repo(root):
         "edges": [{"name": "gf180-sram", "commit": SRAM_COMMIT}],
         "imports": [{"from": "2AMLogic/gf180-sram", "commit": SRAM_COMMIT,
                      "files": [{"upstream": "views/sram_256x32.v", "sha256": sha(MODEL)}]}]}).encode())
+    write(root / "verification" / "tools" / "gate_cell_model_pins.json", json.dumps({
+        "open_pdks_revision": REVISION,
+        "sha256": {"primitives.v": sha(PRIMITIVES), f"{LIB}.v": sha(CELLS)}}).encode())
 
 
 def build_pdk(root):
@@ -155,6 +158,34 @@ class GateInputs(unittest.TestCase):
                          [str(c) for c in copies])
         for c in copies:
             self.assertIn("ok    cell model  " + sha(c.read_bytes()) + "  " + str(c), r.stdout)
+
+    def test_changed_cell_model_is_refused_with_sources_intact(self):
+        sources = (self.pdk / "gf180mcuD" / "SOURCES").read_bytes()
+        for name in ("primitives.v", f"{LIB}.v"):
+            with self.subTest(name=name):
+                path = self.verilog / name
+                data = path.read_bytes()
+                path.write_bytes(data + b"// changed\n")
+                r = self.check()
+                self.assertEqual(r.returncode, 1)
+                self.assertIn(f"cell model {path}: sha256 {sha(path.read_bytes())}, pinned {sha(data)}", r.stderr)
+                self.assertNotIn("ok    cell model", r.stdout)
+                self.assertFalse(self.json.exists())
+                path.write_bytes(data)
+        self.assertEqual((self.pdk / "gf180mcuD" / "SOURCES").read_bytes(), sources)
+
+    def test_digests_of_another_revision_are_refused(self):
+        pins = self.repo / "verification" / "tools" / "gate_cell_model_pins.json"
+        pins.write_text(pins.read_text().replace(REVISION, "b" * 40))
+        r = self.check()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("digests are for open_pdks " + "b" * 40, r.stderr)
+
+    def test_the_committed_digests_are_for_the_pinned_revision(self):
+        pins = json.loads((TOOLS / "gate_cell_model_pins.json").read_text())
+        self.assertEqual(pins["open_pdks_revision"],
+                         (REPO / ".github" / "open-pdks-revision").read_text().strip())
+        self.assertEqual(sorted(pins["sha256"]), sorted(("primitives.v", f"{LIB}.v")))
 
     def test_one_cell_model_of_the_pair_is_refused(self):
         for paths in ([self.verilog / "primitives.v"], [self.verilog / "primitives.v"] * 2):
