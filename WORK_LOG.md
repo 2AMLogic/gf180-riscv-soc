@@ -11,6 +11,9 @@ triage role. Newest first.
 
 ### 2026-12-22
 
+- **PR #205**: test(verification): run the boot firmware on the gf180 netlist
+- **PR #207**: chore(loom): resync installed Loom to v0.20.165
+- **Issue #203** (closed): Run the boot firmware on the synthesized gf180 netlist (zero-delay gate-level simulation)
 - **PR #202**: chore(loom): resync installed Loom to v0.20.164
 
 ### 2026-12-17

@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-22T12:07:37Z (snapshot; compare against live labels)_
+_Generated: 2026-12-22T21:07:01Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -28,7 +28,6 @@ _None._
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
 - **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
-- **#203**: Run the boot firmware on the synthesized gf180 netlist (zero-delay gate-level simulation)
 
 ## Ready
 
@@ -46,7 +45,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#203**: Run the boot firmware on the synthesized gf180 netlist (zero-delay gate-level simulation)
+_None._
 
 ## PRs Awaiting Review
 
@@ -67,7 +66,6 @@ Issues carrying `loom:curated`.
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
 - **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(curated)* *(held)*
-- **#203**: Run the boot firmware on the synthesized gf180 netlist (zero-delay gate-level simulation) *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -83,13 +81,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 4 |
+| Important | 3 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 4 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 4 |
+| Curated | 3 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
