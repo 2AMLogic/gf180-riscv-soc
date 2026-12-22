@@ -1,0 +1,52 @@
+{
+  "commit": "14bda56b32ce742f5633fa2592ab2aeeaa22bc19",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "iverilog": "13.0",
+    "cocotb": "2.0.1",
+    "python_launcher": "3.12.3",
+    "python_reported_by_gpi": "3.12.4"
+  },
+  "command": [
+    "make -C verification soc-gate-gf180 GATE_SIM_BUILD=<scratch>/shared-build",
+    "make -C verification _soc-gate-gf180-faulted GATE_NETLIST=<scratch>/faulted.v GATE_NETLIST_SHA256=9667bee1cf00ce5748f0ae3b30da0d968f35562a8f2c695b15b2fde2f86ca177 GATE_SIM_BUILD=<scratch>/shared-build",
+    "make -C verification soc-gate-gf180 GATE_NETLIST=<scratch>/comment.v GATE_NETLIST_SHA256=ed4550fc41acbd6a6e3e3f85ac09a01f2125ef9564386c1a336f079eef1974ef GATE_SIM_BUILD=<scratch>/refused",
+    "COCOTB_TEST_FILTER=rv32i make -C verification soc-gate-gf180 GATE_SIM_BUILD=<scratch>/refused"
+  ],
+  "inputs": {
+    "netlist": {
+      "path": "<worktree>/synth/soc_top_synth.v",
+      "sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "pinned_sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
+    },
+    "cell_models": {
+      "pdk_root": "<home>/.ciel",
+      "variant": "gf180mcuD",
+      "library": "gf180mcu_fd_sc_mcu7t5v0",
+      "open_pdks_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "files": {
+        "primitives.v": {
+          "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v",
+          "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92",
+          "pinned_sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+        },
+        "gf180mcu_fd_sc_mcu7t5v0.v": {
+          "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v",
+          "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
+          "pinned_sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+        }
+      }
+    },
+    "macro_model": {
+      "path": "<worktree>/build/sram-model/sram_256x32.v",
+      "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732",
+      "gf180_sram_commit": "4f336bf83c19ea3e927da18601be46c8791a8837",
+      "pin": "reuse.lock.json"
+    }
+  },
+  "faulted_netlist": {
+    "path": "<scratch>/faulted.v",
+    "sha256": "9667bee1cf00ce5748f0ae3b30da0d968f35562a8f2c695b15b2fde2f86ca177",
+    "pinned_sha256": "9667bee1cf00ce5748f0ae3b30da0d968f35562a8f2c695b15b2fde2f86ca177"
+  }
+}
