@@ -9,6 +9,10 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-22
+
+- **PR #202**: chore(loom): resync installed Loom to v0.20.164
+
 ### 2026-12-17
 
 - **PR #199**: Bump Repo Skills 0.26.1 -> 0.29.20
@@ -215,11 +219,3 @@ triage role. Newest first.
 - **Issue #11** (closed): Fill spec Part A from the now-ratified sky130-riscv-soc spec and re-pin the origin
 - **Issue #12** (closed): Adopt sky130-riscv-soc's cocotb harness and record linter by stamped reference (T1 item 9)
 
-### 2026-10-21
-
-- **PR #9**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #7**: ci: add klt signoff gate and block manifest verdict of record
-- **Issue #5** (closed): T1 item 10: add CI and a klt signoff block manifest as the verdict of record
