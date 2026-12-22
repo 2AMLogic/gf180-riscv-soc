@@ -1,0 +1,14 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="<seed>" />
+    <testcase name="boot_result_block_matches_rtl_boot_test" classname="test_boot_gate" file="<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py" lineno="181" time="0.6238534450531006" sim_time_ns="60070.0" ratio_time="96288.64034707224">
+      <failure error_type="AssertionError" error_msg="gate-boot: wait: D-SRAM word resume (index 6) never became 0xd00dfeed in 3000 cycles; last 0x0" />
+    </testcase>
+    <testcase name="core_clock_stops_and_restarts_through_the_icgtp_2" classname="test_boot_gate" file="<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py" lineno="192" time="0.5050547122955322" sim_time_ns="60070.00000000001" ratio_time="118937.60920866353">
+      <failure error_type="AssertionError" error_msg="gate-boot: gate: the core clock did not restart within 3000 clk_i cycles" />
+    </testcase>
+    <testcase name="reset_mid_run_preserves_boot_count" classname="test_boot_gate" file="<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py" lineno="242" time="0.5508320331573486" sim_time_ns="60070.000000000015" ratio_time="109053.20748265315">
+      <failure error_type="AssertionError" error_msg="gate-boot: wait: boot count never became 1 in 3000 cycles; last 0" />
+    </testcase>
+  </testsuite>
+</testsuites>

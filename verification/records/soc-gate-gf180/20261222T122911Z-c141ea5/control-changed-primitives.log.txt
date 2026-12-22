@@ -1,0 +1,7 @@
+$ make -C verification soc-gate-gf180 PDK_ROOT=<scratch>/pdk-prim
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+cell model <scratch>/pdk-prim/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v: sha256 dc9bc6953dc88689d3d90ed00e35a63bc237969adbaa01a860f1904a12822bd1, pinned ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92 (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7, verification/tools/gate_cell_model_pins.json)
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'
+exit status: 2

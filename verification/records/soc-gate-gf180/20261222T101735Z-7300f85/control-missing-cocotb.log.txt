@@ -1,0 +1,7 @@
+make: Entering directory '<worktree>/verification'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'cocotb'
+cocotb not importable: see verification/README.md
+make: *** [GNUmakefile:97: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'

@@ -55,11 +55,19 @@ Substitute `cve2_clock_gate` with
 - **STA**: the ICG's clock-gating setup and hold checks on `E`/`TE` and the
   `icgtp_2` choice are checked in #23. No timing or power figure comes from
   this record.
-- **Behaviour**: the origin's architectural and firmware tests were **not**
-  rerun on the new netlist. No equivalence claim is made. Expected difference
-  from the behavioural latch, from the cell model only: none in function; the
-  cell adds real delay and a clock-gating timing check the behavioural model
-  lacks.
+- **Behaviour** (2026-12-22, #203): the boot firmware test runs on the
+  committed netlist at zero delay, with the cell model of the pinned PDK
+  ([`../verification/records/soc-gate-gf180/`](../verification/records/soc-gate-gf180/),
+  `make -C verification soc-gate-gf180`). It shows the core clock held off
+  after each reset through the `icgtp_2`, while `E` is low, and released when
+  `E` returns; a planted fault that holds the gate closed fails the run at
+  its named assertions. The boot image never sleeps the core, so the
+  controller's sleep and wake through the gate is not exercised. This is one
+  firmware test, not an equivalence proof: the origin's architectural tests
+  have **not** been rerun on the netlist, and no equivalence claim is made.
+  Expected difference from the behavioural latch, from the cell model only:
+  none in function at zero delay; the cell adds real delay and a
+  clock-gating timing check the behavioural model lacks.
 
 ## Rejected
 

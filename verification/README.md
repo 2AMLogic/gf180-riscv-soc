@@ -25,10 +25,13 @@ and its hashes are pinned in [`../reuse.lock.json`](../reuse.lock.json), which
 | `tools/archtest_manifest.py`, `tools/archtest_select.py`, `tools/klt_cocotb_version.py`, `tools/tests/test_archtest_manifest.py` | stamped (`92cc92e`) |
 | `GNUmakefile` | local: the runner layer |
 | `tools/check_soc_negative.py` | local: validates the UART negative control's cocotb result |
+| `tools/check_gate_inputs.py`, `tools/check_gate_negative.py` | local: the pin check and the planted-fault negative control of the gate-level boot run |
+| `tests/soc_gate_gf180/` | local: `test_boot_gate.py`, the boot bench for the synthesized netlist |
 | `tools/check_stamped.py`, `tools/tests/test_check_stamped.py` | local |
 | `tools/lint_rtl.sh`, `tools/tests/test_lint_rtl.py` | local, de-stamped ([`../spec/rtl-stamping-decision.md`](../spec/rtl-stamping-decision.md)) |
 | `tools/archtest_paths.py`, `tools/archtest_request.py`, `tools/check_archtest_negative.py` | local: validate ACT4 output paths, select the requested RTL, and check the negative control |
 | `tools/tests/test_runner_layer.py`, `tools/tests/test_fetch_sram_model.py` | local |
+| `tools/tests/test_gate_boot.py` | local |
 | `tools/tests/test_archtest_layer.py`, `test_fetch_arch_test.py`, `test_fetch_import.py`, `test_setup_env_check.py` | local |
 | `records/` | local: run records |
 | `README.md` | local |
@@ -48,6 +51,9 @@ The layer
 - selects the SRAM model with `SRAM_MODEL` (below);
 - handles `soc-negative` locally, so a prerequisite or simulator failure
   cannot substitute for the banner test's expected assertion;
+- defines `soc-gate-gf180` and `soc-gate-gf180-negative`, the zero-delay
+  gate-level boot run on this repo's netlist and its planted-fault control
+  ([below](#gate-level-boot-run-soc-gate-gf180));
 - deletes every compiled simulator under `sim_build/` before each target, so
   each run is compiled from the sources named on its own command line. Both
   models write to the same `sim_build/<suite>` directory, and cocotb would
@@ -83,6 +89,9 @@ show only that `soc_top` elaborates and boots with the seam in it. `xbar-1rw`
 is the bench that drives the seam's memory path: the fabric's OBI ports into
 `soc_sram_i`, four macros per side, byte masks through `WEN`, and the 4 KB
 boundary. No stamped bench reads the SRAMs back through the core on the seam.
+The repo-owned gate-level bench does, on the synthesized netlist: it reads the
+firmware's result block out of the bank-0 macro instance's `mem` array, the
+same array the macro model writes ([below](#gate-level-boot-run-soc-gate-gf180)).
 
 ### Targets
 
@@ -95,6 +104,8 @@ boundary. No stamped bench reads the SRAMs back through the core on the seam.
 | `make -C verification soc-negative` | `test_banner` with one expected byte perturbed; only a fresh failure with that exact mismatch passes the control |
 | `make -C verification seam` | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo` and `soc-negative` with `SRAM_MODEL=seam` |
 | `scripts/check.sh suites` | both groups: the five commands above with the default model, then `seam` |
+| `make -C verification soc-gate-gf180` | `test_boot_gate`: the boot firmware on `synth/soc_top_synth.v` with the pinned gf180mcu cell models and macro model, zero delay |
+| `make -C verification soc-gate-gf180-negative` | the clean run, then the same bench on a scratch copy of the netlist with one cell changed; only the named assertion failures pass the control |
 | `make -C verification archtest` | `test_archtest`: 132 ACT4 images, one cocotb test each, through `klt functional-verification`; builds the images first |
 | `make -C verification archtest-negative` | `rv32i/I/I-add-00` alone with one reference result corrupted; only ACT4's own failure passes the control |
 
@@ -102,7 +113,52 @@ boundary. No stamped bench reads the SRAMs back through the core on the seam.
 default-parameter run and the `-1rw` run, and the layer builds both at the
 gf180 configuration. `soc-gate` is the origin's gate-level target (sky130
 cell models, the origin's netlist path) and does not run here; the gate-level
-run on gf180 is #27 and #29.
+run on this repo's netlist is `soc-gate-gf180`, and the post-route runs are
+#27 and #29.
+
+### Gate-level boot run (`soc-gate-gf180`)
+
+Zero-delay gate-level simulation of the committed netlist: `synth/soc_top_synth.v`
+compiled with the `gf180mcu_fd_sc_mcu7t5v0` Verilog cell models of the pinned
+PDK (`primitives.v` and the library file, `FUNCTIONAL`: no specify blocks, no
+delay, no SDF) and the pinned `sram_256x32` functional model. This is the
+function of the mapped netlist, not its timing; nothing here is measured.
+
+`tools/check_gate_inputs.py` runs before the simulator and refuses the run,
+naming the reason, when an input is not the pinned one: the netlist against
+its digest in `manifests/item1-inventory.json`, the cell models against the
+open_pdks revision in `.github/open-pdks-revision` (read from
+`$PDK_ROOT/gf180mcuD/SOURCES`, as `scripts/setup-env.sh --check` reads it)
+and the sha256 of both files against `tools/gate_cell_model_pins.json` (a
+revision bump needs new digests there), the macro model against
+`reuse.lock.json`. It checks the exact paths the compile reads
+(`GATE_CELL_MODELS` names the cell models for both), and writes their digests to
+`inputs.json` in the selected build directory (default
+`sim_build/soc_gate_gf180/`). Each invocation recompiles the checked sources.
+Unset `COCOTB_TEST_FILTER`, `COCOTB_TESTCASE` and `TESTCASE` so all three
+boot tests run. A missing PDK, model or tool fails the target.
+
+The bench, `tests/soc_gate_gf180/test_boot_gate.py`, is this repo's own. The
+netlist's boot ROM holds `firmware/boot/boot_rom.hex`, whose results go to
+D-SRAM, so the bench reads and preloads the result block through the four
+D-side macro instances of `u_fabric.u_dsram.u_array`, in bank 0
+(`g_macro[0].u_macro.mem`): the upper two bits of the word address select the
+macro, and the block at `0x2000_0000` is in the first 256 words. It checks
+what `test_boot.py` checks on RTL -- the signature, two load-access faults
+with `mcause` 5, the `mtvec` readback, the resume word and the boot count,
+including a reset in the middle of a run, after the count is incremented and
+before the resume word is written -- and fails on an X or Z in any word it
+reads. The clock gate is watched at its pins: the core clock is the
+`icgtp_2`'s `Q`, held off after every reset while `E` is 0 and released when
+`E` is 1, and the bench asserts both. The firmware has no `wfi`, so the run
+never sleeps the core: `core_sleep_o` stays 0 and the controller's sleep and
+wake path through the gate is not exercised. `soc-gate-gf180-negative` plants
+one change in a scratch copy of the netlist, the `icgtp_2`'s `E` wired to the
+tied-low test enable, and requires every test to fail at its named assertion;
+a refused input or a compile error does not pass it. The recorded run, with
+the fault and its expected failures, is
+[`records/soc-gate-gf180/`](records/soc-gate-gf180/). It needs the PDK and
+the venv, not the converted core.
 
 ## Cold start
 
@@ -118,6 +174,7 @@ scripts/fetch-cve2.sh && scripts/convert-cve2.sh
 scripts/fetch-sram-model.sh
 make -C verification xbar periph boot soc soc-negative
 make -C verification seam
+make -C verification soc-gate-gf180 soc-gate-gf180-negative   # also needs the PDK
 ```
 
 The two fetchers download the pinned CVE2 sources and the macro model and
@@ -126,12 +183,16 @@ verify every file against `reuse.lock.json`; `convert-cve2.sh` writes
 core or model fails the target with the command that provides it. One test
 skips: `test_xbar.isram_write_and_fetch_in_same_cycle`, which the stamped
 bench skips at `ISRAM_1RW=1` because a single-port SRAM cannot take a
-same-cycle store and fetch.
+same-cycle store and fetch. `soc-gate-gf180` reads the PDK from `$PDK_ROOT`
+(default `~/.ciel`) and refuses a tree at another revision; it needs no
+converted core.
 
-Every result is RTL-level simulation. Nothing here is measured, and nothing
-here is timing. Run records: [`records/`](records/). The bench inventory that
-`klt signoff --attest 9` checks is
-[`../manifests/item9-inventory.json`](../manifests/item9-inventory.json).
+Every result here is simulation: the cocotb suites at the RTL level, and the
+boot bench on the synthesized netlist at zero delay. Nothing here is measured,
+and nothing here is timing. Run records: [`records/`](records/). The bench
+inventory that `klt signoff --attest 9` checks is
+[`../manifests/item9-inventory.json`](../manifests/item9-inventory.json); the
+gate-level bench is not in it.
 
 ## Architecture tests (`riscv-arch-test`, ACT4)
 

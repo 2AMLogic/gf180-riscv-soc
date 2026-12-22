@@ -26,7 +26,10 @@
 # Not in any group: the architecture tests (make -C verification archtest,
 # archtest-negative). They need the ACT4 toolchain, which CI does not have;
 # scripts/setup-env.sh --check-act4 and verification/README.md say what they
-# need.
+# need. Nor the zero-delay gate-level boot run (make -C verification
+# soc-gate-gf180 soc-gate-gf180-negative): it needs the gf180mcuD PDK's cell
+# models, which CI does not install. Its pin check, fault check and runner
+# targets are in the harness group without the simulator.
 #
 # Behind `pnpm check:ci|check:all|test|lint`. A missing tool fails the gate; it
 # never skips. Installs nothing: use a venv with the pinned cocotb (.venv is
@@ -65,6 +68,8 @@ harness() {
     "$PY" -I verification/tools/tests/test_setup_env_check.py
     step runner-layer-tests
     "$PY" -I verification/tools/tests/test_runner_layer.py
+    step gate-boot-tests
+    "$PY" -I verification/tools/tests/test_gate_boot.py
     step fetch-sram-model-tests
     "$PY" -I verification/tools/tests/test_fetch_sram_model.py
     step regen-failure-paths

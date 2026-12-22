@@ -1,0 +1,72 @@
+make: Entering directory '<worktree>/verification'
+ok    netlist     f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1  <worktree>/synth/soc_top_synth.v
+ok    cell model  ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92  <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v
+ok    cell model  9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b  <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v
+ok    PDK         gf180mcuD open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7  <home>/.ciel
+ok    macro model 6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732  <worktree>/build/sram-model/sram_256x32.v
+SOC_GATE=1 make -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
+    VERILOG_SOURCES="<worktree>/synth/soc_top_synth.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v <worktree>/build/sram-model/sram_256x32.v" \
+    COMPILE_ARGS="-DFUNCTIONAL" \
+    SIM_BUILD=<worktree>/verification/sim_build/soc_gate_gf180 \
+    COCOTB_RESULTS_FILE=<worktree>/verification/sim_build/soc_gate_gf180/results.xml
+make[1]: Entering directory '<worktree>/verification'
+rm -f <worktree>/verification/sim_build/soc_gate_gf180/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/soc_gate_gf180/results.xml
+make[2]: Entering directory '<worktree>/verification'
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/soc_gate_gf180/sim.vvp -s soc_top -g2012 -DFUNCTIONAL  <worktree>/synth/soc_top_synth.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v <worktree>/build/sram-model/sram_256x32.v
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/soc_gate_gf180/results.xml
+COCOTB_TEST_MODULES=test_boot_gate COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/soc_gate_gf180/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with <seed>
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_boot_gate.boot_result_block_matches_rtl_boot_test (1/3)
+                                                            The boot firmware runs on the netlist and writes the block test_boot.py checks on RTL.
+  1910.00ns INFO     cocotb.soc_top                     boot: sig 0x600dc0de mtvec 0x1 traps 2 mcause 5 mepc 0xc0 mtval 0x30000000 resume 0xd00dfeed boots 1
+  1910.00ns INFO     cocotb.regression                  test_boot_gate.boot_result_block_matches_rtl_boot_test passed
+  1910.00ns INFO     cocotb.regression                  running test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2 (2/3)
+                                                            The core clock is the icgtp_2's Q: held off after every reset while E
+  2060.00ns INFO     cocotb.soc_top                     gate: 3 clk_i cycles held out of reset before the first core clock cycle
+  3820.00ns INFO     cocotb.soc_top                     gate: sig 0x600dc0de mtvec 0x1 traps 2 mcause 5 mepc 0xc0 mtval 0x30000000 resume 0xd00dfeed boots 1
+  5740.00ns INFO     cocotb.soc_top                     after restart: sig 0x600dc0de mtvec 0x1 traps 2 mcause 5 mepc 0xc0 mtval 0x30000000 resume 0xd00dfeed boots 2
+  5740.00ns INFO     cocotb.soc_top                     gate: 7 core clock cycles stopped around the reset, 3 of them after its release
+  5740.00ns INFO     cocotb.soc_top                     gate: 192 clk_i cycles, 179 core clock cycles, 13 stopped; E/TE/core_sleep_o seen [(0, 0, 0), (1, 0, 0)]
+  5740.00ns INFO     cocotb.regression                  test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2 passed
+  5740.00ns INFO     cocotb.regression                  running test_boot_gate.reset_mid_run_preserves_boot_count (3/3)
+                                                            A reset in the middle of a run, after the boot count is incremented and
+  8130.00ns INFO     cocotb.soc_top                     after mid-run reset: sig 0x600dc0de mtvec 0x1 traps 2 mcause 5 mepc 0xc0 mtval 0x30000000 resume 0xd00dfeed boots 2
+ 10050.00ns INFO     cocotb.soc_top                     after reset from completion: sig 0x600dc0de mtvec 0x1 traps 2 mcause 5 mepc 0xc0 mtval 0x30000000 resume 0xd00dfeed boots 3
+ 10050.00ns INFO     cocotb.regression                  test_boot_gate.reset_mid_run_preserves_boot_count passed
+ 10050.00ns INFO     cocotb.regression                  **************************************************************************************************************************
+                                                        ** TEST                                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************
+                                                        ** test_boot_gate.boot_result_block_matches_rtl_boot_test             PASS        1910.00           0.85       2241.02  **
+                                                        ** test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2   PASS        3830.00           1.79       2145.48  **
+                                                        ** test_boot_gate.reset_mid_run_preserves_boot_count                  PASS        4310.00           1.57       2736.77  **
+                                                        **************************************************************************************************************************
+                                                        ** TESTS=3 PASS=3 FAIL=0 SKIP=0                                                  10050.00           4.22       2384.03  **
+                                                        **************************************************************************************************************************
+make[2]: Leaving directory '<worktree>/verification'
+make[1]: Leaving directory '<worktree>/verification'
+--- a/synth/soc_top_synth.v
++++ b/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v
+@@ -119431,7 +119431,7 @@
+   wire clk_o;
+   gf180mcu_fd_sc_mcu7t5v0__icgtp_2 u_icg (
+     .CLK(clk_i),
+-    .E(en_i),
++    .E(scan_cg_en_i),
+     .Q(clk_o),
+     .TE(scan_cg_en_i)
+   );
+soc-gate-gf180-negative: boot_result_block_matches_rtl_boot_test: gate-boot: wait: D-SRAM word resume (index 6) never became 0xd00dfeed in 3000 cycles; last 0x0
+soc-gate-gf180-negative: core_clock_stops_and_restarts_through_the_icgtp_2: gate-boot: gate: the core clock did not restart within 3000 clk_i cycles
+soc-gate-gf180-negative: reset_mid_run_preserves_boot_count: gate-boot: wait: boot count never became 1 in 3000 cycles; last 0
+soc-gate-gf180-negative: the faulted netlist (9667bee1cf00ce5748f0ae3b30da0d968f35562a8f2c695b15b2fde2f86ca177) failed at the named assertions, as required
+make: Leaving directory '<worktree>/verification'

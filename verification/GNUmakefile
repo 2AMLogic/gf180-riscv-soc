@@ -73,6 +73,53 @@ endif
 seam:
 	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative
 
+# Zero-delay gate-level boot run: synth/soc_top_synth.v with the pinned
+# gf180mcu_fd_sc_mcu7t5v0 Verilog cell models (FUNCTIONAL: no specify blocks,
+# no delay, no SDF) and the pinned macro model, through the repo-owned bench
+# tests/soc_gate_gf180. tools/check_gate_inputs.py refuses a netlist, PDK or
+# macro model that is not the pinned one, naming the reason, and writes the
+# hashes it checked beside the results. The checks and the compile read the
+# same paths: GATE_CELL_MODELS is the one list of cell model files for both. PDK_ROOT is read as scripts/setup-env.sh reads it.
+PDK_ROOT ?= $(HOME)/.ciel
+GF180_VERILOG := $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog
+GATE_PRIMITIVES := $(GF180_VERILOG)/primitives.v
+GATE_LIBRARY := $(GF180_VERILOG)/gf180mcu_fd_sc_mcu7t5v0.v
+GATE_CELL_MODELS := $(GATE_PRIMITIVES) $(GATE_LIBRARY)
+GATE_NETLIST ?= $(REPO)/synth/soc_top_synth.v
+GATE_SIM_BUILD ?= $(HERE)/sim_build/soc_gate_gf180
+
+.PHONY: soc-gate-gf180 _soc-gate-gf180-faulted soc-gate-gf180-negative
+# Force Icarus to rebuild even when older sources are selected in the same directory.
+# Only the negative control's child run substitutes the planted copy's digest.
+# The clean target always lets check_gate_inputs.py read the inventory pin.
+soc-gate-gf180 _soc-gate-gf180-faulted:
+ifneq ($(strip $(COCOTB_TEST_FILTER) $(COCOTB_TESTCASE) $(TESTCASE)),)
+	$(error Unset COCOTB_TEST_FILTER, COCOTB_TESTCASE and TESTCASE to run all gate boot tests)
+endif
+	$(CHECK_COCOTB)
+	@"$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_inputs.py" \
+	    --netlist "$(GATE_NETLIST)" $(foreach model,$(GATE_CELL_MODELS),--cell-model "$(model)") \
+	    --macro-model "$(MACRO_MODEL)" \
+	    $(if $(filter _soc-gate-gf180-faulted,$@),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
+	    --json "$(GATE_SIM_BUILD)/inputs.json"
+	@tool="$${ICARUS_BIN_DIR:+$$ICARUS_BIN_DIR/}iverilog"; \
+	    compiler=$$(command -v "$$tool") && test -f "$$compiler" && test -x "$$compiler" || { \
+	        echo "gate boot requires an executable $$tool" >&2; exit 1; \
+	    }
+	SOC_GATE=1 $(MAKE) -B -f $(HERE)/cocotb.mk \
+	    TESTDIR=$(HERE)/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
+	    VERILOG_SOURCES="$(GATE_NETLIST) $(GATE_CELL_MODELS) $(MACRO_MODEL)" \
+	    COMPILE_ARGS="-DFUNCTIONAL" \
+	    SIM=icarus TOPLEVEL_LANG=verilog VHDL_SOURCES= SIM_BUILD="$(GATE_SIM_BUILD)" \
+	    COCOTB_RESULTS_FILE="$(GATE_SIM_BUILD)/results.xml"
+
+# The fault check must be able to fail: with one cell of the netlist changed
+# in a scratch copy (tools/check_gate_negative.py), the same bench has to fail
+# at a named assertion. The check is local, so a hash rejection, a missing
+# tool or a compile error cannot stand in for that failure.
+soc-gate-gf180-negative: soc-gate-gf180
+	@SOC_GATE_NEGATIVE_MAKE="$(MAKE)" "$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_negative.py"
+
 # ACT4 architecture tests (riscv-arch-test at the pin in reuse.lock.json).
 # The origin's archtest targets are not in the stamped Makefile, which is
 # pinned before they landed; its Makefile at the ACT4 commits also drops

@@ -1,0 +1,5 @@
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+netlist <scratch>/tampered.v: sha256 38041471181ffcb7328a92c219acdc28c119e5aa6890225a63727b702e0fc66e, pinned f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1; the run needs the committed synth/soc_top_synth.v (regenerating it is synth/regen.sh, out of band for this run)
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'

@@ -1,0 +1,8 @@
+$ make -C verification soc-gate-gf180 GATE_CELL_MODELS=<scratch>/pdk-prim/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v <scratch>/pdk-lib/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+cell model <scratch>/pdk-prim/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v: sha256 dc9bc6953dc88689d3d90ed00e35a63bc237969adbaa01a860f1904a12822bd1, pinned ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92 (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7, verification/tools/gate_cell_model_pins.json)
+cell model <scratch>/pdk-lib/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v: sha256 863ab175d11383f7f863be256111544b2b6991a33cd26f3c8d0d28e8b112c786, pinned 9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b (open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7, verification/tools/gate_cell_model_pins.json)
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'
+exit status: 2

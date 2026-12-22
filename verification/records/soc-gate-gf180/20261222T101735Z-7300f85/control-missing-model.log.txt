@@ -1,0 +1,5 @@
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+macro model missing: /nonexistent/sram_256x32.v; run scripts/fetch-sram-model.sh to fetch it at the gf180-sram commit pinned in reuse.lock.json
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'
