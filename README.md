@@ -90,8 +90,9 @@ integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 to [`synth/soc_top_synth.v`](synth/soc_top_synth.v). That netlist is a mapping
 corner, not a signoff — `klt synthesize` reports no timing for this design, and
 the core's `cve2_clock_gate` is replaced at synthesis by an `icgtp_2` ICG
-([`spec/clock-gate-decision.md`](spec/clock-gate-decision.md)); the netlist's
-gate-level behaviour is not yet re-verified ([`synth/README.md`](synth/README.md)).
+([`spec/clock-gate-decision.md`](spec/clock-gate-decision.md)); the boot
+firmware runs on it at zero delay, which is one functional check of the
+mapped netlist and not an equivalence proof ([`synth/README.md`](synth/README.md)).
 The origin's cocotb testbenches and its `riscv-arch-test` suite are stamped
 under `verification/` and pass on that RTL in RTL-level simulation
 ([`verification/records/`](verification/records/)): the cocotb suites at the
@@ -173,6 +174,16 @@ python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 "klayout-tools==$(c
 scripts/setup-env.sh --check-act4
 make -C verification archtest archtest-negative
 ```
+
+The zero-delay gate-level boot run on `synth/soc_top_synth.v` needs the PDK
+(`scripts/setup-env.sh --check`) and the venv, not the converted core:
+
+```
+make -C verification soc-gate-gf180 soc-gate-gf180-negative
+```
+
+It is not in `scripts/check.sh suites`, because CI does not install the PDK;
+its recorded run is `verification/records/soc-gate-gf180/`.
 
 The suites are RTL-level simulation. What each target runs, and what the
 second SRAM model does and does not show, is in

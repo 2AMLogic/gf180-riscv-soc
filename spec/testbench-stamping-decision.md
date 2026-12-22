@@ -94,6 +94,14 @@ testbench-only instruction SRAM 512 KB deep.
 [`archtest-decision.md`](archtest-decision.md) records the pin, the memory
 boundary, the toolchain and the two local tools the layer adds for it.
 
+**Superseded in part** (2026-12-22, #203): "Gate-level and post-route runs on
+gf180 are #27 and #29". The zero-delay gate-level boot run on this repo's
+netlist is the layer's own `soc-gate-gf180`, with its planted-fault control,
+over a repo-owned bench (`verification/tests/soc_gate_gf180/`); its record is
+`verification/records/soc-gate-gf180/`. The post-route runs stay with #27 and
+#29. Besides `seam`, the layer now adds those two targets and the three
+`archtest` ones.
+
 ## Evidence
 
 The run record is `verification/records/soc-rtl/`. It is RTL-level

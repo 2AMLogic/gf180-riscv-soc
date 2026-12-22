@@ -19,7 +19,7 @@ records/<kind>/<timestamp>-<sha>/
 
 A record identifies the environment, never the author or the machine: logs
 carry `<worktree>` and `<home>` in place of absolute paths. Every record here
-is RTL-level simulation; none of it is measured.
+is simulation, RTL-level or gate-level at zero delay; none of it is measured.
 
 Check with `python3 -I verification/tools/lint_records.py`.
 
@@ -27,3 +27,4 @@ Check with `python3 -I verification/tools/lint_records.py`.
 | --- | --- | --- |
 | `soc-rtl` | `20261210T134248Z-8aaa5c3` | the origin's cocotb suites on this repo's RTL, with both SRAM models and the controls that must fail |
 | `archtest` | `20261210T184147Z-1e776c5` | the origin's `riscv-arch-test` (ACT4) suite on this repo's RTL, on the testbench-only RAM with the behavioural SRAM wrapper, with the negative control and the controls that must fail |
+| `soc-gate-gf180` | `20261222T101735Z-7300f85` | the boot firmware on `synth/soc_top_synth.v` at zero delay, through the `icgtp_2` clock gate and the generated boot ROM, with a planted single-cell fault and the controls that must fail |

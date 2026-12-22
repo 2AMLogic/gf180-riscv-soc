@@ -1,0 +1,5 @@
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+PDK not found: no /nonexistent/pdk/gf180mcuD/SOURCES (PDK_ROOT=/nonexistent/pdk); the run needs gf180mcuD at the revision in .github/open-pdks-revision
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'

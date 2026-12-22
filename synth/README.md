@@ -75,8 +75,16 @@ It is history, not a description of the committed request.
   The request sets `structural.expected_latches` to 0; the netlist holds only
   library cells and `sram_256x32`. The stamped RTL is untouched; `regen.sh`
   strips the module from the converted core into `build/synth/`. CTS and STA
-  of the gate are open (#23), and the origin's tests have not been rerun on
-  this netlist.
+  of the gate are open (#23).
+- **What has run on this netlist.** The boot firmware, at zero delay, through
+  this netlist's `icgtp_2` and its generated boot ROM:
+  [`../verification/records/soc-gate-gf180/`](../verification/records/soc-gate-gf180/)
+  (`make -C verification soc-gate-gf180`, with its planted-fault control).
+  It is one firmware test, with the function of the mapped cells and none of
+  their timing; it shows the core clock held off after reset through the gate
+  and released, and not a sleep and wake, because the image never sleeps the
+  core. The origin's other tests have not been rerun on this netlist, and no
+  equivalence between the netlist and the RTL is claimed.
 - **Boot ROM.** `boot_rom.sv` is stamped and cannot be read by the Yosys front
   end ( `$readmemh`, plusargs), so the generated `build/synth/boot_rom_const.v`
   replaces it for synthesis:

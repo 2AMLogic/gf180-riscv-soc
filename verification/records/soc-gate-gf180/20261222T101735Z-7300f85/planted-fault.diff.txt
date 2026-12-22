@@ -1,0 +1,11 @@
+--- a/synth/soc_top_synth.v
++++ b/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v
+@@ -119431,7 +119431,7 @@
+   wire clk_o;
+   gf180mcu_fd_sc_mcu7t5v0__icgtp_2 u_icg (
+     .CLK(clk_i),
+-    .E(en_i),
++    .E(scan_cg_en_i),
+     .Q(clk_o),
+     .TE(scan_cg_en_i)
+   );
