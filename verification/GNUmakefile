@@ -42,8 +42,7 @@ SOC_ARGS := -Psoc_top.ISRAM_1RW=1 -Psoc_top.ISRAM_AW=10 -Psoc_top.DSRAM_AW=10
 
 SOC_LEAVES := $(addprefix soc-,$(SOC_TESTS))
 FABRIC_LEAVES := xbar-fabric xbar-1rw periph-decode boot boot-1rw $(SOC_LEAVES)
-SIM_LEAVES := $(FABRIC_LEAVES) xbar-rst $(addprefix periph-,$(PERIPH_TESTS)) soc-gate \
-               soc-gate-gf180
+SIM_LEAVES := $(FABRIC_LEAVES) xbar-rst $(addprefix periph-,$(PERIPH_TESTS)) soc-gate
 PEEK_LEAVES := boot boot-1rw soc-gpio soc-timer
 SEAM_LEAVES := $(filter-out $(PEEK_LEAVES),$(FABRIC_LEAVES))
 
@@ -87,25 +86,28 @@ GATE_PRIMITIVES := $(GF180_VERILOG)/primitives.v
 GATE_LIBRARY := $(GF180_VERILOG)/gf180mcu_fd_sc_mcu7t5v0.v
 GATE_CELL_MODELS := $(GATE_PRIMITIVES) $(GATE_LIBRARY)
 GATE_NETLIST ?= $(REPO)/synth/soc_top_synth.v
-# The negative control names the digest of its scratch copy here; every other
-# run takes the pin from manifests/item1-inventory.json.
-GATE_NETLIST_SHA256 ?=
 GATE_SIM_BUILD ?= $(HERE)/sim_build/soc_gate_gf180
 
-.PHONY: soc-gate-gf180 soc-gate-gf180-negative
-soc-gate-gf180:
+.PHONY: soc-gate-gf180 _soc-gate-gf180-faulted soc-gate-gf180-negative
+# Force Icarus to rebuild even when older sources are selected in the same directory.
+# Only the negative control's child run substitutes the planted copy's digest.
+# The clean target always lets check_gate_inputs.py read the inventory pin.
+soc-gate-gf180 _soc-gate-gf180-faulted:
+ifneq ($(strip $(COCOTB_TEST_FILTER) $(COCOTB_TESTCASE) $(TESTCASE)),)
+	$(error Unset COCOTB_TEST_FILTER, COCOTB_TESTCASE and TESTCASE to run all gate boot tests)
+endif
 	$(CHECK_COCOTB)
 	@"$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_inputs.py" \
 	    --netlist "$(GATE_NETLIST)" $(foreach model,$(GATE_CELL_MODELS),--cell-model "$(model)") \
 	    --macro-model "$(MACRO_MODEL)" \
-	    $(if $(GATE_NETLIST_SHA256),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
+	    $(if $(filter _soc-gate-gf180-faulted,$@),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
 	    --json "$(GATE_SIM_BUILD)/inputs.json"
-	SOC_GATE=1 $(MAKE) -f $(HERE)/cocotb.mk \
+	SOC_GATE=1 $(MAKE) -B -f $(HERE)/cocotb.mk \
 	    TESTDIR=$(HERE)/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
 	    VERILOG_SOURCES="$(GATE_NETLIST) $(GATE_CELL_MODELS) $(MACRO_MODEL)" \
 	    COMPILE_ARGS="-DFUNCTIONAL" \
-	    SIM_BUILD=$(GATE_SIM_BUILD) \
-	    COCOTB_RESULTS_FILE=$(GATE_SIM_BUILD)/results.xml
+	    SIM=icarus TOPLEVEL_LANG=verilog VHDL_SOURCES= SIM_BUILD="$(GATE_SIM_BUILD)" \
+	    COCOTB_RESULTS_FILE="$(GATE_SIM_BUILD)/results.xml"
 
 # The fault check must be able to fail: with one cell of the netlist changed
 # in a scratch copy (tools/check_gate_negative.py), the same bench has to fail

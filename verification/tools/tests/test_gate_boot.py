@@ -13,6 +13,7 @@ pass for the named assertion. None of this needs iverilog, cocotb or the PDK.
 """
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -227,6 +228,26 @@ class GateInputs(unittest.TestCase):
                        "cell model missing: " + str(self.verilog / "primitives.v"),
                        "macro model missing"):
             self.assertIn(reason, r.stderr)
+
+    def test_clean_target_refuses_changed_copy_even_with_its_digest(self):
+        verification = self.repo / "verification"
+        for name in ("GNUmakefile", "Makefile"):
+            shutil.copy(REPO / "verification" / name, verification)
+        shutil.copy(CHECK, verification / "tools")
+        # The make target probes cocotb; the input check needs only Python.
+        (verification / "cocotb.py").touch()
+        copy = write(self.root / "copy.v", NETLIST + b"// changed\n")
+        digest = sha(copy.read_bytes())
+        run = subprocess.run(
+            ["make", "-C", str(verification), "soc-gate-gf180",
+             f"GATE_NETLIST={copy}", f"GATE_NETLIST_SHA256={digest}",
+             f"PYTHON_BIN={sys.executable}", f"PDK_ROOT={self.pdk}"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(run.returncode, 2, run.stderr)
+        self.assertIn(f"sha256 {digest}, pinned {sha(NETLIST)}", run.stderr)
+        inputs = verification / "sim_build/soc_gate_gf180/inputs.json"
+        self.assertFalse(inputs.exists())
 
     def test_a_copy_passes_with_its_own_digest_and_keeps_the_other_pins(self):
         copy = write(self.root / "copy.v", NETLIST + b"// one cell changed\n")

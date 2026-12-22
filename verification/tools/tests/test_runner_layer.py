@@ -153,15 +153,23 @@ class FreshCompile(LayerTree):
                 recipes.setdefault(header, [])
             elif line[:1] == "\t" and header is not None:
                 recipes[header].append(line)
-        return {h: h.split(":", 1)[1].split() for h, lines in recipes.items()
-                if "cocotb.mk" in " ".join(lines)}
+        leaves = {}
+        for header, lines in recipes.items():
+            if "cocotb.mk" in " ".join(lines):
+                target, prereqs = header.split(":", 1)
+                leaves[target] = prereqs.split()
+        return leaves
 
     def test_every_cocotb_leaf_recompiles(self):
         leaves = self.cocotb_leaves()
         self.assertGreaterEqual(len(leaves), 13, sorted(leaves))
         for target, prereqs in leaves.items():
             with self.subTest(target=target):
-                self.assertIn("fresh", prereqs)
+                if target in ("soc-gate-gf180", "_soc-gate-gf180-faulted"):
+                    args = self.sub_make(self.make(target).stdout)
+                    self.assertIn("-B", shlex.split(args))
+                else:
+                    self.assertIn("fresh", prereqs)
 
     def test_stale_simulators_are_removed_before_the_sub_make(self):
         stale = self.root / "verification" / "sim_build" / "soc_banner" / "sim.vvp"
@@ -348,15 +356,34 @@ class GateBoot(LayerTree):
         for absent in ("cve2/cve2_top.v", "rtl/common", "-P", "PLUSARGS", "sram_256x32_blackbox"):
             self.assertNotIn(absent, args)
 
-    def test_a_copy_stands_in_only_with_its_digest(self):
-        out = self.make("GATE_NETLIST=/elsewhere/copy.v", "GATE_NETLIST_SHA256=" + "a" * 64,
-                        "GATE_SIM_BUILD=/elsewhere/build", "soc-gate-gf180").stdout
-        self.assertEqual(self.sources(out)[0], "/elsewhere/copy.v")
-        check = self.check_args(out)
-        self.assertIn('--netlist "/elsewhere/copy.v"', check)
-        self.assertIn('--netlist-sha256 "' + "a" * 64 + '"', check)
-        self.assertIn("--json \"/elsewhere/build/inputs.json\"", check)
-        self.assertIn("SIM_BUILD=/elsewhere/build", self.sub_make(out))
+    def test_switching_older_sources_in_the_same_build_directory_recompiles(self):
+        build = self.root / "external-build"
+        build.mkdir()
+        sources = [self.root / name for name in ("clean.v", "faulted.v")]
+        for source in sources:
+            source.write_text(source.name)
+        # Model the Icarus dependency rule without needing the simulator.
+        (self.root / "verification/cocotb.mk").write_text(
+            "$(SIM_BUILD)/sim.vvp: $(firstword $(VERILOG_SOURCES))\n"
+            "\tcp $< $@\n"
+        )
+        for target, source in zip(
+            ("soc-gate-gf180", "_soc-gate-gf180-faulted"), sources, strict=True
+        ):
+            run = self.make(
+                "MAKE=make", target, f"GATE_NETLIST={source}",
+                f"GATE_SIM_BUILD={build}", dry=False,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual((build / "sim.vvp").read_text(), source.name)
+
+    def test_gate_boot_rejects_test_selectors_before_simulation(self):
+        for selector in ("COCOTB_TEST_FILTER", "COCOTB_TESTCASE", "TESTCASE"):
+            with self.subTest(selector=selector):
+                run = self.make("soc-gate-gf180", f"{selector}=rv32i", dry=False)
+                self.assertEqual(run.returncode, 2, run.stderr)
+                self.assertIn(selector, run.stderr)
+                self.assertNotIn("STUB-ARGS", run.stdout)
 
     def test_the_negative_control_runs_the_clean_target_then_the_fault_check(self):
         out = self.make("soc-gate-gf180-negative").stdout

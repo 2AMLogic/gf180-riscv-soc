@@ -6,7 +6,7 @@
 `make -C verification soc-gate-gf180-negative` runs `soc-gate-gf180` on the
 committed netlist first (the clean run has to pass), then this check. It
 copies synth/soc_top_synth.v into sim_build/, changes one cell in the copy,
-and runs the same target on the copy: the same bench and assertions, the PDK
+and runs the faulted target on the copy with the same bench and assertions, the PDK
 and macro-model checks unchanged, with the copy's digest standing in for the
 inventory pin (GATE_NETLIST and GATE_NETLIST_SHA256). The copy has to fail
 every test at the named assertion below.
@@ -85,7 +85,8 @@ def run_faulted(digest: str) -> int:
     SCRATCH.mkdir(parents=True, exist_ok=True)
     RESULTS.unlink(missing_ok=True)
     with LOG.open("w") as log, subprocess.Popen(
-        [os.environ["SOC_GATE_NEGATIVE_MAKE"], "--no-print-directory", "soc-gate-gf180",
+        [os.environ["SOC_GATE_NEGATIVE_MAKE"], "--no-print-directory",
+         "_soc-gate-gf180-faulted",
          f"GATE_NETLIST={COPY}", f"GATE_NETLIST_SHA256={digest}", f"GATE_SIM_BUILD={SCRATCH}"],
         cwd=VERIFICATION,
         stdout=log,

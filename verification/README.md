@@ -133,8 +133,10 @@ and the sha256 of both files against `tools/gate_cell_model_pins.json` (a
 revision bump needs new digests there), the macro model against
 `reuse.lock.json`. It checks the exact paths the compile reads
 (`GATE_CELL_MODELS` names the cell models for both), and writes their digests to
-`sim_build/soc_gate_gf180/inputs.json`. A missing PDK, model or tool fails
-the target; it is never a pass.
+`inputs.json` in the selected build directory (default
+`sim_build/soc_gate_gf180/`). Each invocation recompiles the checked sources.
+Unset `COCOTB_TEST_FILTER`, `COCOTB_TESTCASE` and `TESTCASE` so all three
+boot tests run. A missing PDK, model or tool fails the target.
 
 The bench, `tests/soc_gate_gf180/test_boot_gate.py`, is this repo's own. The
 netlist's boot ROM holds `firmware/boot/boot_rom.hex`, whose results go to
