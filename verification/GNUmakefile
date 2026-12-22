@@ -102,6 +102,10 @@ endif
 	    --macro-model "$(MACRO_MODEL)" \
 	    $(if $(filter _soc-gate-gf180-faulted,$@),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
 	    --json "$(GATE_SIM_BUILD)/inputs.json"
+	@tool="$${ICARUS_BIN_DIR:+$$ICARUS_BIN_DIR/}iverilog"; \
+	    compiler=$$(command -v "$$tool") && test -f "$$compiler" && test -x "$$compiler" || { \
+	        echo "gate boot requires an executable $$tool" >&2; exit 1; \
+	    }
 	SOC_GATE=1 $(MAKE) -B -f $(HERE)/cocotb.mk \
 	    TESTDIR=$(HERE)/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
 	    VERILOG_SOURCES="$(GATE_NETLIST) $(GATE_CELL_MODELS) $(MACRO_MODEL)" \

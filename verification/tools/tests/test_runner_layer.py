@@ -367,15 +367,32 @@ class GateBoot(LayerTree):
             "$(SIM_BUILD)/sim.vvp: $(firstword $(VERILOG_SOURCES))\n"
             "\tcp $< $@\n"
         )
+        compiler = self.executable("icarus/iverilog", "#!/bin/sh\nexit 0\n")
         for target, source in zip(
             ("soc-gate-gf180", "_soc-gate-gf180-faulted"), sources, strict=True
         ):
             run = self.make(
                 "MAKE=make", target, f"GATE_NETLIST={source}",
-                f"GATE_SIM_BUILD={build}", dry=False,
+                f"GATE_SIM_BUILD={build}", f"ICARUS_BIN_DIR={compiler.parent}",
+                dry=False,
             )
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertEqual((build / "sim.vvp").read_text(), source.name)
+
+    def test_missing_selected_iverilog_refuses_a_cached_image_before_simulation(self):
+        runtime = self.executable("runtime-only/vvp", "#!/bin/sh\nexit 0\n")
+        build = self.root / "cached-build"
+        build.mkdir()
+        (build / "sim.vvp").write_text("previously compiled image")
+        for target in ("soc-gate-gf180", "_soc-gate-gf180-faulted"):
+            with self.subTest(target=target):
+                run = self.make(
+                    target, f"ICARUS_BIN_DIR={runtime.parent}",
+                    f"GATE_SIM_BUILD={build}", dry=False,
+                )
+                self.assertNotEqual(run.returncode, 0)
+                self.assertIn(str(runtime.parent / "iverilog"), run.stderr)
+                self.assertNotIn("STUB-ARGS", run.stdout)
 
     def test_gate_boot_rejects_test_selectors_before_simulation(self):
         for selector in ("COCOTB_TEST_FILTER", "COCOTB_TESTCASE", "TESTCASE"):
