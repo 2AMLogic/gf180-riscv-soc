@@ -1,0 +1,7 @@
+$ make -C verification soc-gate-gf180 GATE_NETLIST=<scratch>/copy.v
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+netlist <scratch>/copy.v: sha256 9f14725fcf29cf6321efa46d8a05de9a3fd0adb42ad1322f50f6bc999e580ffa, pinned f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1; the run needs the committed synth/soc_top_synth.v (regenerating it is synth/regen.sh, out of band for this run)
+make: *** [GNUmakefile:98: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'
+exit status: 2
