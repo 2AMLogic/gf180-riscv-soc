@@ -42,7 +42,8 @@ SOC_ARGS := -Psoc_top.ISRAM_1RW=1 -Psoc_top.ISRAM_AW=10 -Psoc_top.DSRAM_AW=10
 
 SOC_LEAVES := $(addprefix soc-,$(SOC_TESTS))
 FABRIC_LEAVES := xbar-fabric xbar-1rw periph-decode boot boot-1rw $(SOC_LEAVES)
-SIM_LEAVES := $(FABRIC_LEAVES) xbar-rst $(addprefix periph-,$(PERIPH_TESTS)) soc-gate
+SIM_LEAVES := $(FABRIC_LEAVES) xbar-rst $(addprefix periph-,$(PERIPH_TESTS)) soc-gate \
+               soc-gate-gf180
 PEEK_LEAVES := boot boot-1rw soc-gpio soc-timer
 SEAM_LEAVES := $(filter-out $(PEEK_LEAVES),$(FABRIC_LEAVES))
 
@@ -72,6 +73,46 @@ endif
 .PHONY: seam
 seam:
 	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative
+
+# Zero-delay gate-level boot run: synth/soc_top_synth.v with the pinned
+# gf180mcu_fd_sc_mcu7t5v0 Verilog cell models (FUNCTIONAL: no specify blocks,
+# no delay, no SDF) and the pinned macro model, through the repo-owned bench
+# tests/soc_gate_gf180. tools/check_gate_inputs.py refuses a netlist, PDK or
+# macro model that is not the pinned one, naming the reason, and writes the
+# hashes it checked beside the results. The checks and the compile read the
+# same paths. PDK_ROOT is read as scripts/setup-env.sh reads it.
+PDK_ROOT ?= $(HOME)/.ciel
+GF180_VERILOG := $(PDK_ROOT)/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog
+GATE_PRIMITIVES := $(GF180_VERILOG)/primitives.v
+GATE_LIBRARY := $(GF180_VERILOG)/gf180mcu_fd_sc_mcu7t5v0.v
+GATE_CELL_MODELS := $(GATE_PRIMITIVES) $(GATE_LIBRARY)
+GATE_NETLIST ?= $(REPO)/synth/soc_top_synth.v
+# The negative control names the digest of its scratch copy here; every other
+# run takes the pin from manifests/item1-inventory.json.
+GATE_NETLIST_SHA256 ?=
+GATE_SIM_BUILD ?= $(HERE)/sim_build/soc_gate_gf180
+
+.PHONY: soc-gate-gf180 soc-gate-gf180-negative
+soc-gate-gf180:
+	$(CHECK_COCOTB)
+	@"$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_inputs.py" \
+	    --netlist "$(GATE_NETLIST)" --cell-model "$(GATE_PRIMITIVES)" --cell-model "$(GATE_LIBRARY)" \
+	    --macro-model "$(MACRO_MODEL)" \
+	    $(if $(GATE_NETLIST_SHA256),--netlist-sha256 "$(GATE_NETLIST_SHA256)") \
+	    --json "$(GATE_SIM_BUILD)/inputs.json"
+	SOC_GATE=1 $(MAKE) -f $(HERE)/cocotb.mk \
+	    TESTDIR=$(HERE)/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
+	    VERILOG_SOURCES="$(GATE_NETLIST) $(GATE_CELL_MODELS) $(MACRO_MODEL)" \
+	    COMPILE_ARGS="-DFUNCTIONAL" \
+	    SIM_BUILD=$(GATE_SIM_BUILD) \
+	    COCOTB_RESULTS_FILE=$(GATE_SIM_BUILD)/results.xml
+
+# The fault check must be able to fail: with one cell of the netlist changed
+# in a scratch copy (tools/check_gate_negative.py), the same bench has to fail
+# at a named assertion. The check is local, so a hash rejection, a missing
+# tool or a compile error cannot stand in for that failure.
+soc-gate-gf180-negative: soc-gate-gf180
+	@SOC_GATE_NEGATIVE_MAKE="$(MAKE)" "$(PYTHON_BIN)" -I "$(HERE)/tools/check_gate_negative.py"
 
 # ACT4 architecture tests (riscv-arch-test at the pin in reuse.lock.json).
 # The origin's archtest targets are not in the stamped Makefile, which is

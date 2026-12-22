@@ -47,10 +47,10 @@ class LayerTree(unittest.TestCase):
         path.chmod(0o755)
         return path
 
-    def make(self, *args, dry=True):
+    def make(self, *args, dry=True, python_bin="true"):
         cmd = ["make", "--no-print-directory", "-n"] if dry else ["make", "--no-print-directory"]
         cmd += ["-C", str(self.root / "verification"), f"MAKE={self.stub_make}",
-                "PYTHON_BIN=true", "CVE2_BUILD_REL=cve2"]
+                f"PYTHON_BIN={python_bin}", "CVE2_BUILD_REL=cve2"]
         return subprocess.run(cmd + list(args), capture_output=True, text=True, check=False)
 
     def sub_make(self, out):
@@ -282,6 +282,90 @@ exit {status}
                 r = self.make("soc-negative", dry=False)
                 self.assertNotEqual(r.returncode, 0)
                 self.assertNotIn("perturbed transcript rejected, as required", r.stdout)
+
+
+
+STUB_PYTHON_REFUSE = '#!/bin/sh\ncase "$*" in *check_gate_inputs.py*) echo "stub: inputs refused" >&2; exit 1;; esac\nexit 0\n'
+
+
+class GateBoot(LayerTree):
+    """soc-gate-gf180 and its negative control: the input check runs first, on
+    the exact paths the compile reads, and a refusal stops before the bench."""
+
+    CELLS = "/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog"
+
+    def sources(self, out):
+        args = self.sub_make(out)
+        return re.search(r"VERILOG_SOURCES=(.*?) COMPILE_ARGS=", args, re.DOTALL).group(1).split()
+
+    def check_args(self, out):
+        """The arguments of the input check, up to the sub-make."""
+        head = out[:out.index("SOC_GATE=1 ")]
+        match = re.search(r'check_gate_inputs\.py" \\\n((?:    .*\n)+)', head)
+        self.assertIsNotNone(match, out)
+        return " ".join(match.group(1).replace("\\\n", " ").split())
+
+    def test_the_check_and_the_compile_read_the_same_pinned_files(self):
+        out = self.make("PDK_ROOT=/pdk", "soc-gate-gf180").stdout
+        netlist, macro = self.root / "synth" / "soc_top_synth.v", self.root / "build" / "sram-model" / "sram_256x32.v"
+        self.assertEqual(self.sources(out), [f"{netlist}", f"/pdk{self.CELLS}/primitives.v",
+                                             f"/pdk{self.CELLS}/gf180mcu_fd_sc_mcu7t5v0.v", f"{macro}"])
+        check = self.check_args(out)
+        self.assertIn(f'--netlist "{netlist}"', check)
+        for cell in self.sources(out)[1:3]:  # the cell models, by the paths the compile reads
+            self.assertIn(f'--cell-model "{cell}"', check)
+        self.assertIn(f'--macro-model "{macro}"', check)
+        self.assertIn(f'--json "{self.root}/verification/sim_build/soc_gate_gf180/inputs.json"', check)
+        self.assertNotIn("--netlist-sha256", check)
+        self.assertNotIn("--pdk-root", check)
+        self.assertLess(out.index("check_gate_inputs.py"), out.index("STUB-ARGS"))
+
+    def test_the_pdk_root_defaults_as_setup_env_reads_it(self):
+        out = self.make("soc-gate-gf180").stdout
+        cells = [f"{Path.home()}/.ciel{self.CELLS}/primitives.v",
+                 f"{Path.home()}/.ciel{self.CELLS}/gf180mcu_fd_sc_mcu7t5v0.v"]
+        self.assertEqual(self.sources(out)[1:3], cells)
+        check = self.check_args(out)
+        for cell in cells:
+            self.assertIn(f'--cell-model "{cell}"', check)
+
+    def test_the_bench_runs_the_netlist_functional_without_the_rtl_or_the_core(self):
+        out = self.make("soc-gate-gf180").stdout
+        self.assertEqual(self.env(out, "SOC_GATE"), "1")
+        args = self.sub_make(out)
+        for flag in ("TOPLEVEL=soc_top", "MODULE=test_boot_gate", "COMPILE_ARGS=-DFUNCTIONAL",
+                     f"TESTDIR={self.root}/verification/tests/soc_gate_gf180",
+                     f"SIM_BUILD={self.root}/verification/sim_build/soc_gate_gf180",
+                     f"COCOTB_RESULTS_FILE={self.root}/verification/sim_build/soc_gate_gf180/results.xml"):
+            self.assertIn(flag, args)
+        for absent in ("cve2/cve2_top.v", "rtl/common", "-P", "PLUSARGS", "sram_256x32_blackbox"):
+            self.assertNotIn(absent, args)
+
+    def test_a_copy_stands_in_only_with_its_digest(self):
+        out = self.make("GATE_NETLIST=/elsewhere/copy.v", "GATE_NETLIST_SHA256=" + "a" * 64,
+                        "GATE_SIM_BUILD=/elsewhere/build", "soc-gate-gf180").stdout
+        self.assertEqual(self.sources(out)[0], "/elsewhere/copy.v")
+        check = self.check_args(out)
+        self.assertIn('--netlist "/elsewhere/copy.v"', check)
+        self.assertIn('--netlist-sha256 "' + "a" * 64 + '"', check)
+        self.assertIn("--json \"/elsewhere/build/inputs.json\"", check)
+        self.assertIn("SIM_BUILD=/elsewhere/build", self.sub_make(out))
+
+    def test_the_negative_control_runs_the_clean_target_then_the_fault_check(self):
+        out = self.make("soc-gate-gf180-negative").stdout
+        self.assertEqual(out.count("STUB-ARGS"), 1)  # the clean run, once
+        self.assertEqual(out.count("check_gate_inputs.py"), 1)
+        check = re.search(r'^SOC_GATE_NEGATIVE_MAKE="\S+" "\S+" -I "(\S+)/check_gate_negative.py"$', out, re.M)
+        self.assertIsNotNone(check, out)
+        self.assertEqual(check.group(1), f"{self.root}/verification/tools")
+        self.assertLess(out.index("STUB-ARGS"), check.start())
+
+    def test_a_refused_input_stops_before_the_bench(self):
+        self.executable("refuse.sh", STUB_PYTHON_REFUSE)
+        r = self.make("soc-gate-gf180", dry=False, python_bin=self.root / "refuse.sh")
+        self.assertEqual(r.returncode, 2, r.stderr)
+        self.assertIn("stub: inputs refused", r.stderr)
+        self.assertNotIn("STUB-ARGS", r.stdout)
 
 
 if __name__ == "__main__":
