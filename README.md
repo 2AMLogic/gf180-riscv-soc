@@ -82,9 +82,9 @@ routed with the `gf180-sram` macros, DRC/LVS-clean → post-route
 multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 **Current position: spec ratified; integration RTL stamped and synthesized to
 an interim gate-level netlist; placed and routed with the `gf180-sram` macros
-and a power grid, clean by the router's own DRC check, with the foundry DRC
-and LVS decks not yet run; the in-flow timing estimate at the slow corner is
-15.9 MHz, below the 25 MHz target and not a signoff Fmax.** The origin's
+and a power grid, clean by the router's own DRC check and matching its as-built
+netlist in LVS, with the foundry DRC deck not yet run; the in-flow timing
+estimate is 16.1 MHz, below the 25 MHz target and not a signoff Fmax.** The origin's
 integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 `soc_sram_d` wrappers over the `gf180-sram` macro, and `soc_top` is synthesized
 to [`synth/soc_top_synth.v`](synth/soc_top_synth.v). That netlist is a mapping
@@ -111,9 +111,9 @@ and the committed verdict of record is
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
 grades 11 T1 items. It marks items 1 (design sources), 2 (layout),
-9 (testbenches shipped) and 10
+4 (LVS clean), 9 (testbenches shipped) and 10
 (repo hygiene) `met`, item 6 (statistical claims carry Monte Carlo evidence)
-`not_applicable`, and the remaining 6 `unmet`. The tier is `null`. To
+`not_applicable`, and the remaining 5 `unmet`. The tier is `null`. To
 regenerate the record (exit 3 is expected while items are unmet):
 
 ```
@@ -135,11 +135,22 @@ Item 2 (Layout) is attested from the committed routed stream,
 [`layout/out/soc_top.gds`](layout/out/soc_top.gds)
 ([`manifests/item2.attest.json`](manifests/item2.attest.json), cited under
 `evidence."2"`). The envelope binds the stream's own sha256 and records that
-regenerating it with `layout/submit_route.sh` produced the same bytes; how the
+regenerating it with `layout/submit_route.sh --lvs-repair` produced the same bytes; how the
 route was run and reproduced is in [`layout/README.md`](layout/README.md).
 `met` says a routed GDS is committed and is what the committed flow produces.
 It says nothing about foundry DRC, LVS or signoff timing, which are items 3,
 4 and 5.
+
+Item 4 (LVS clean) is graded from the committed LVS report,
+[`layout/out/lvs/soc_top.lvs.pass.report.json`](layout/out/lvs/soc_top.lvs.pass.report.json)
+(cited under `evidence."4"` with the stream's sha256 as its content hash): a
+`klt lvs` compare of `layout/out/soc_top.gds` against the as-built post-route
+Verilog `layout/out/route/soc_top.v`, with the standard cells and the SRAM
+abstracted on both sides. It reads `status: match` and
+`power_connectivity.status: match`, with no waivers. That is KLayout's
+compare against the netlist the router wrote, not a commercial-tool LVS, and
+`klt lvs --check` on the report verifies its inputs
+([`layout/out/lvs/README.md`](layout/out/lvs/README.md)).
 
 Item 9 (testbenches shipped) is attested by an inventory of every shipped
 bench with its cold-start commands and pinned tools
@@ -243,14 +254,14 @@ passing the collected hash to klt. See the fleet instructions in
 (
   set -e
   committed_gds=layout/out/soc_top.gds
-  regenerated_gds=build/fleet-run/s00/files/build/fleet/soc_top.gds
+  regenerated_gds=build/lvs-repair/s01/files/build/fleet/soc_top.gds
   regenerated_hash=$(sha256sum "$regenerated_gds")
   if ! cmp -s "$regenerated_gds" "$committed_gds"; then
     printf 'Regenerated GDS differs from %s\n' "$committed_gds" >&2
     exit 1
   fi
   $KLT signoff --attest 2 --input "$committed_gds" \
-    --generator "layout/submit_route.sh" \
+    --generator "layout/submit_route.sh --lvs-repair" \
     --regenerated-hash "sha256:${regenerated_hash%% *}" \
     -o manifests/item2.attest.json
 )
@@ -274,7 +285,7 @@ firmware/      boot ROM source + the built hex image synth/boot_rom_const.v come
 verification/  cocotb testbenches and the riscv-arch-test suite (stamped from the origin) + run records
 reuse.lock.d/  the per-file manifest of the riscv-arch-test import
 synth/         klt synthesize request + the generated gate-level netlist
-layout/        place-and-route flow and the committed routed GDS (DRC/LVS and STA reports to come)
+layout/        place-and-route flow, the committed routed GDS and its LVS report (DRC and STA reports to come)
 measurements/  silicon characterization (empty until tape-out)
 manifests/     block manifest, graded T1 record, item 1, 9 and 10 inventories + envelopes, item 2 envelope
 scripts/       environment setup and the check entry point (scripts/check.sh)

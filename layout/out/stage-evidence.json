@@ -1,6 +1,6 @@
 {
   "schema": "gf180-riscv-soc.layout-stage-evidence/1",
-  "status": "ROUTED: route_runs are the complete routes of the current netlist (sha256 f43025be...); layout/out/soc_top.gds is one of them, with routing DRC clean and the power grid built. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
+  "status": "ROUTED: route_runs are the complete routes of the current netlist (sha256 f43025be...); layout/out/soc_top.gds is the LVS repair route (sha256 03cfff9c...), with routing DRC clean, legal placement and the power grid built. The first four route_runs wrote the earlier stream (sha256 fa9eccd7...) without the cell exclusion; it is the #188 LVS baseline and is no longer committed. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
   "klt": "0.10.0",
   "request": "layout/place_and_route.json",
   "netlist": "synth/soc_top_synth.v",
@@ -99,7 +99,7 @@
   "route_runs": [
     {
       "job": "rs-20261210T210530Z-6482baf5-s00",
-      "note": "first complete route; deck carried inside the job tree",
+      "note": "first complete route; deck carried inside the job tree; this stream is the #188 LVS baseline and is no longer committed",
       "instance_id": "i-040d0053433cfd084",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1d",
@@ -116,7 +116,7 @@
       "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
       "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
       "gds_bytes": 51100494,
-      "committed_gds": true,
+      "committed_gds": false,
       "checks": {
         "status_ok": true,
         "route_reached": true,
@@ -280,7 +280,7 @@
     },
     {
       "job": "rs-20261210T212823Z-6482baf5-s00",
-      "note": "repeat of the first route on another instance",
+      "note": "repeat of the first route on another instance; this stream is the #188 LVS baseline and is no longer committed",
       "instance_id": "i-0364f59090da2e484",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1b",
@@ -297,7 +297,7 @@
       "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
       "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
       "gds_bytes": 51100494,
-      "committed_gds": true,
+      "committed_gds": false,
       "checks": {
         "status_ok": true,
         "route_reached": true,
@@ -461,7 +461,7 @@
     },
     {
       "job": "rs-20261210T213021Z-4db0656a-s00",
-      "note": "committed route: this run's soc_top.gds is layout/out/soc_top.gds",
+      "note": "was the committed route: this run's soc_top.gds was layout/out/soc_top.gds until the LVS repair route replaced it",
       "instance_id": "i-0e7ddcf1d960f04f0",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1b",
@@ -478,7 +478,7 @@
       "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
       "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
       "gds_bytes": 51100494,
-      "committed_gds": true,
+      "committed_gds": false,
       "checks": {
         "status_ok": true,
         "route_reached": true,
@@ -642,7 +642,7 @@
     },
     {
       "job": "rs-20261210T214928Z-4db0656a-s00",
-      "note": "independent regeneration of the committed route",
+      "note": "was the cited regeneration of that route until the LVS repair route replaced it",
       "instance_id": "i-02ed5c08ae14c482d",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1a",
@@ -659,7 +659,7 @@
       "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
       "gds_sha256": "fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603",
       "gds_bytes": 51100494,
-      "committed_gds": true,
+      "committed_gds": false,
       "checks": {
         "status_ok": true,
         "route_reached": true,
@@ -820,9 +820,827 @@
       "antenna_violating_pins": 28,
       "antenna_diodes": 308,
       "flow_errors": 0
+    },
+    {
+      "job": "rs-20261223T082016Z-811974d5-s00",
+      "note": "committed route: this run's soc_top.gds is layout/out/soc_top.gds, and its soc_top.v and soc_top.def are the item 4 LVS inputs",
+      "instance_id": "i-0d052c49ec8cbff2e",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1b",
+      "lifecycle": "spot",
+      "image_id": "ami-0acb2e711dd62cf72",
+      "commit": "811974d559a51797042900a6ac1607b2c8b98eb5",
+      "source_tarball_sha256": "72dae22e7ab62748fa9f9088654f708b1af3020c8212ed6d20e4164bc9bc7202",
+      "started_at": "2026-12-23T08:29:22Z",
+      "wall_seconds": 1192,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b",
+      "gds_bytes": 51179798,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true,
+        "cell_exclusions_validated": true,
+        "place_legalized": true,
+        "cts_legalized": true,
+        "route_legalized": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.7337,
+        "worst_slack_ns": -22.1719,
+        "total_negative_slack_ns": -42788,
+        "wirelength_um": 2056965,
+        "fmax_mhz": 16.0844,
+        "estimated_power_mw": 21.3075,
+        "clock_skew_ns": 8.01299,
+        "setup_violation_count": 2595,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.72737,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -169.202,
+        "worst_hold_slack_ns": 0.33153,
+        "corners": [
+          {
+            "name": "ff_125C_1v98",
+            "setup_slack_ns": -11.1545,
+            "hold_slack_ns": 1.35274,
+            "total_negative_setup_slack_ns": -17554.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 76,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 76,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_125C_3v60",
+            "setup_slack_ns": 13.6613,
+            "hold_slack_ns": 0.66125,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_125C_5v50",
+            "setup_slack_ns": 20.6625,
+            "hold_slack_ns": 0.44723,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 148,
+            "max_capacitance_violation_count": 9,
+            "max_transition_violation_count_vs_library": 148,
+            "max_capacitance_violation_count_vs_library": 9,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_1v98",
+            "setup_slack_ns": 2.72473,
+            "hold_slack_ns": 1.02889,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 1,
+            "max_capacitance_violation_count": 2,
+            "max_transition_violation_count_vs_library": 1,
+            "max_capacitance_violation_count_vs_library": 2,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_3v60",
+            "setup_slack_ns": 22.1085,
+            "hold_slack_ns": 0.4648,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_n40C_5v50",
+            "setup_slack_ns": 26.5604,
+            "hold_slack_ns": 0.33153,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 68,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 68,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_1v62",
+            "setup_slack_ns": -169.202,
+            "hold_slack_ns": 5.4343,
+            "total_negative_setup_slack_ns": -391129,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 295,
+            "max_capacitance_violation_count": 16,
+            "max_transition_violation_count_vs_library": 295,
+            "max_capacitance_violation_count_vs_library": 16,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -23.0088,
+            "hold_slack_ns": 1.72737,
+            "total_negative_setup_slack_ns": -45337.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_125C_4v50",
+            "setup_slack_ns": 0.21604,
+            "hold_slack_ns": 1.03391,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 57,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 57,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_1v62",
+            "setup_slack_ns": -155.313,
+            "hold_slack_ns": 5.03625,
+            "total_negative_setup_slack_ns": -360298,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 396,
+            "max_capacitance_violation_count": 23,
+            "max_transition_violation_count_vs_library": 396,
+            "max_capacitance_violation_count_vs_library": 23,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_3v00",
+            "setup_slack_ns": -3.20448,
+            "hold_slack_ns": 1.21726,
+            "total_negative_setup_slack_ns": -3066.49,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_n40C_4v50",
+            "setup_slack_ns": 12.9762,
+            "hold_slack_ns": 0.71689,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 34,
+            "max_capacitance_violation_count": 2,
+            "max_transition_violation_count_vs_library": 34,
+            "max_capacitance_violation_count_vs_library": 2,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_1v80",
+            "setup_slack_ns": -43.171,
+            "hold_slack_ns": 2.23482,
+            "total_negative_setup_slack_ns": -91214.9,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 190,
+            "max_capacitance_violation_count": 12,
+            "max_transition_violation_count_vs_library": 190,
+            "max_capacitance_violation_count_vs_library": 12,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_3v30",
+            "setup_slack_ns": 8.78031,
+            "hold_slack_ns": 0.83679,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "tt_025C_5v00",
+            "setup_slack_ns": 18.5859,
+            "hold_slack_ns": 0.54218,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 92,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 92,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_5v00.rpt",
+              "scope": "repo"
+            }
+          }
+        ],
+        "library_limit_report_path": {
+          "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
+          "scope": "repo"
+        },
+        "max_transition_violation_count": 396,
+        "max_capacitance_violation_count": 23,
+        "max_transition_violation_count_vs_library": 396,
+        "max_capacitance_violation_count_vs_library": 23,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.55,
+            "max_layer_usage_pct": 12.46,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 82530,
+                "usage_pct": 10.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 145877,
+                "usage_pct": 12.46,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1676,
+                "usage_pct": 0.17,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9322,
+                "usage_pct": 1.37,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21769,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 18685,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              18685,
+              6906,
+              6191,
+              394,
+              20,
+              3,
+              3,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21490,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21769,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21490
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7877
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        4933,
+        658,
+        542,
+        21,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [
+        18685,
+        6906,
+        6191,
+        394,
+        20,
+        3,
+        3,
+        0
+      ],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 27,
+      "antenna_diodes": 275,
+      "flow_errors": 0
+    },
+    {
+      "job": "rs-20261223T083914Z-811974d5-s00",
+      "note": "independent regeneration of the committed route, on another instance",
+      "instance_id": "i-0b8b2e8b69bcf557e",
+      "instance_type": "m7i.4xlarge",
+      "availability_zone": "us-east-1a",
+      "lifecycle": "spot",
+      "image_id": "ami-0acb2e711dd62cf72",
+      "commit": "811974d559a51797042900a6ac1607b2c8b98eb5",
+      "source_tarball_sha256": "a707b066a59f70641b133f9210002be0e60e41c66885673008ae658c6f3b1f52",
+      "started_at": "2026-12-23T08:42:56Z",
+      "wall_seconds": 1235,
+      "threads": 16,
+      "klt": "0.10.0",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "gds_sha256": "03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b",
+      "gds_bytes": 51179798,
+      "committed_gds": false,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true,
+        "cell_exclusions_validated": true,
+        "place_legalized": true,
+        "cts_legalized": true,
+        "route_legalized": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.7337,
+        "worst_slack_ns": -22.1719,
+        "total_negative_slack_ns": -42788,
+        "wirelength_um": 2056965,
+        "fmax_mhz": 16.0844,
+        "estimated_power_mw": 21.3075,
+        "clock_skew_ns": 8.01299,
+        "setup_violation_count": 2595,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.72737,
+        "antenna_violation_count": 20,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -169.202,
+        "worst_hold_slack_ns": 0.33153,
+        "corners": [
+          {
+            "name": "ff_125C_1v98",
+            "setup_slack_ns": -11.1545,
+            "hold_slack_ns": 1.35274,
+            "total_negative_setup_slack_ns": -17554.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 76,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 76,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_125C_3v60",
+            "setup_slack_ns": 13.6613,
+            "hold_slack_ns": 0.66125,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_125C_5v50",
+            "setup_slack_ns": 20.6625,
+            "hold_slack_ns": 0.44723,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 148,
+            "max_capacitance_violation_count": 9,
+            "max_transition_violation_count_vs_library": 148,
+            "max_capacitance_violation_count_vs_library": 9,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_1v98",
+            "setup_slack_ns": 2.72473,
+            "hold_slack_ns": 1.02889,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 1,
+            "max_capacitance_violation_count": 2,
+            "max_transition_violation_count_vs_library": 1,
+            "max_capacitance_violation_count_vs_library": 2,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_3v60",
+            "setup_slack_ns": 22.1085,
+            "hold_slack_ns": 0.4648,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_n40C_5v50",
+            "setup_slack_ns": 26.5604,
+            "hold_slack_ns": 0.33153,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 68,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 68,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_1v62",
+            "setup_slack_ns": -169.202,
+            "hold_slack_ns": 5.4343,
+            "total_negative_setup_slack_ns": -391129,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 295,
+            "max_capacitance_violation_count": 16,
+            "max_transition_violation_count_vs_library": 295,
+            "max_capacitance_violation_count_vs_library": 16,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -23.0088,
+            "hold_slack_ns": 1.72737,
+            "total_negative_setup_slack_ns": -45337.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_125C_4v50",
+            "setup_slack_ns": 0.21604,
+            "hold_slack_ns": 1.03391,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 57,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 57,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_1v62",
+            "setup_slack_ns": -155.313,
+            "hold_slack_ns": 5.03625,
+            "total_negative_setup_slack_ns": -360298,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 396,
+            "max_capacitance_violation_count": 23,
+            "max_transition_violation_count_vs_library": 396,
+            "max_capacitance_violation_count_vs_library": 23,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_3v00",
+            "setup_slack_ns": -3.20448,
+            "hold_slack_ns": 1.21726,
+            "total_negative_setup_slack_ns": -3066.49,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_n40C_4v50",
+            "setup_slack_ns": 12.9762,
+            "hold_slack_ns": 0.71689,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 34,
+            "max_capacitance_violation_count": 2,
+            "max_transition_violation_count_vs_library": 34,
+            "max_capacitance_violation_count_vs_library": 2,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_1v80",
+            "setup_slack_ns": -43.171,
+            "hold_slack_ns": 2.23482,
+            "total_negative_setup_slack_ns": -91214.9,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 190,
+            "max_capacitance_violation_count": 12,
+            "max_transition_violation_count_vs_library": 190,
+            "max_capacitance_violation_count_vs_library": 12,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_3v30",
+            "setup_slack_ns": 8.78031,
+            "hold_slack_ns": 0.83679,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "tt_025C_5v00",
+            "setup_slack_ns": 18.5859,
+            "hold_slack_ns": 0.54218,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 92,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 92,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_5v00.rpt",
+              "scope": "repo"
+            }
+          }
+        ],
+        "library_limit_report_path": {
+          "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
+          "scope": "repo"
+        },
+        "max_transition_violation_count": 396,
+        "max_capacitance_violation_count": 23,
+        "max_transition_violation_count_vs_library": 396,
+        "max_capacitance_violation_count_vs_library": 23,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.55,
+            "max_layer_usage_pct": 12.46,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825613,
+                "demand": 82530,
+                "usage_pct": 10.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170860,
+                "demand": 145877,
+                "usage_pct": 12.46,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1676,
+                "usage_pct": 0.17,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 9322,
+                "usage_pct": 1.37,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21769,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 18685,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              18685,
+              6906,
+              6191,
+              394,
+              20,
+              3,
+              3,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21490,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21769,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21490
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.7877
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ]
+      },
+      "route_drc_errors_by_iteration": [
+        4933,
+        658,
+        542,
+        21,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [
+        18685,
+        6906,
+        6191,
+        394,
+        20,
+        3,
+        3,
+        0
+      ],
+      "antenna_violating_nets": 20,
+      "antenna_violating_pins": 27,
+      "antenna_diodes": 275,
+      "flow_errors": 0
     }
   ],
-  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured.",
+  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured. The last route_runs are layout/submit_route.sh --lvs-repair: the same request with the nine masters of layout/lvs-repair-dont-use.txt in library.dont_use, run on an image that ships gf180mcuD, so their responses list every Liberty corner of the image deck.",
   "unfinished_route_attempts": [
     {
       "job": "rs-20261210T210600Z-6482baf5-s00",

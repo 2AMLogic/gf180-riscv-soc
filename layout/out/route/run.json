@@ -1,24 +1,33 @@
 {
  "kind": "repo-script",
  "repo": "2AMLogic/gf180-riscv-soc",
- "commit": "4db0656ad777e2e9973b4a7878a15c32facc82ed",
+ "commit": "811974d559a51797042900a6ac1607b2c8b98eb5",
  "script": "layout/fleet_route.sh",
  "shard": "s00",
  "exit_code": 0,
  "requirements_exit_code": 0,
- "started_at": "2026-12-10T21:31:27Z",
- "wall_seconds": 1153,
+ "started_at": "2026-12-23T08:29:22Z",
+ "wall_seconds": 1192,
  "instance_type": "m7i.4xlarge",
- "image_id": "ami-08688417b66e0c74d",
+ "image_id": "ami-0acb2e711dd62cf72",
  "retry_count": 0,
  "input_sha256": {
-  "source_tarball": "75830c3ffb54d2cc9ec5a5d4b3213cb78a656a7d60928c998d85021a7cf7a56f",
-  "runner": "6649ba4d3bec681d36e9a98304171ef99f1f097772dbac54bb91949b50ca5565"
+  "source_tarball": "72dae22e7ab62748fa9f9088654f708b1af3020c8212ed6d20e4164bc9bc7202",
+  "runner": "5ee4780af7ce886b1faf87b5e15d9bb95a073d186185d0f80f633e6ca84bd356"
+ },
+ "yosys": {
+  "requested": null,
+  "version": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "path": "/usr/local/bin/yosys",
+  "abc_path": "/usr/local/bin/yosys-abc",
+  "match": null
  },
  "outputs": {
   "found": [
    "build/fleet"
   ],
   "missing": []
- }
+ },
+ "expected_pin_digest": "ea0a0408bfdf2caeb40a1dfce45a1029de93710f9a3ba2f3fe8752020108dd48",
+ "image_pin_digest": "47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18"
 }

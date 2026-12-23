@@ -110,7 +110,7 @@ bash layout/submit_route.sh --dry-run
 echo "ok - a dirty working tree did not change the archived corner, pins or klt version"
 
 TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
-echo "ok - LVS repair staged the buffer exclusion and requested the placement check"
+echo "ok - LVS repair staged the cell exclusions and requested the placement check"
 
 # An uncommitted edit to the exclusion list must not reach the payload.
 printf '%s\n' 'gf180mcu_fd_sc_mcu7t5v0__dirty' > layout/lvs-repair-dont-use.txt
