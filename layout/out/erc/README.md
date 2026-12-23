@@ -38,6 +38,29 @@ verdict here is `erc_status`.
   eight SRAMs. `LVPWELL` (204/0) would have skipped them, because the SRAM
   macro draws none.
 
+### Layers the spec does not declare
+
+`erc_coverage.layers_in_stream_without_declaration` is not empty. The report
+lists `["21/10", "36/10", "63/63", "204/10"]`:
+
+| Layer | What the GDS holds there |
+|---|---|
+| 21/10 | n-well label `VNW`, one in each of 118 standard-cell masters |
+| 204/10 | p-well label `VPW`, one in each of the same 118 masters |
+| 36/10 | Metal2 label layer: 107 signal labels in the SRAM and 28 at the top level, and the 28 top-level pin rectangles, all inside drawn Metal2 (36/0) |
+| 63/63 | library vendor, product, version and metric text in 120 standard-cell masters |
+
+None of the four carries a `VDD` or `VSS` label, and none holds metal the ERC
+did not see. Metal2 has no `label_layer` in the spec, and 36/10 shows that this
+leaves out only signal names.
+
+The list is filtered. With `--deck gf180mcu` (`provenance.deck`), klt keeps only
+the deck's conducting layers and layers that carry text. The spec declares all
+12 of the deck's conducting layers, so these four are listed for their text.
+The filter drops five more layers that are drawn but not declared, none of them
+a routing layer: 0/0 (cell and die outlines), 55/0 (Dualgate), 112/1 (V5_XTOR),
+115/5 (diode marker) and 204/0 (LVPWELL).
+
 ## Reproduce
 
 From the repository root. The full run is single-threaded and prints nothing
@@ -92,8 +115,10 @@ touch the cut lines, so only the difference is evidence.
   tap that reaches `VSS` satisfies the check for the whole die, SRAMs included.
   A separate count of the drawn shapes finds 91,276 P+ taps outside the
   n-wells, all with a contact, 8,433 of them in each SRAM. Whether each one
-  reaches `VSS` was not checked. The n-well tie is stronger: every well needs
-  its own tap that reaches `VDD`.
+  reaches `VSS` was not checked. The region is also the spec's own statement,
+  not a drawn layer, so klt lists this tie under
+  `erc_coverage.checked_by_well_assertion`. The n-well tie is stronger: every
+  well needs its own tap that reaches `VDD`.
 - **Islands are counted by label.** A piece of rail cut off together with every
   `VDD` or `VSS` label on it would not be counted. The spec declares no `roles`
   for the supplies, so this is not measured
