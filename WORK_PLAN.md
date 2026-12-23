@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-22T21:07:01Z (snapshot; compare against live labels)_
+_Generated: 2026-12-23T09:52:31Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -26,7 +26,7 @@ _None._
 `loom:important`; taken before unlabelled work.
 
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
-- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(held)*
+- **#26**: T1 item 11 (power delivery): klt erc supply spec for the shared 3.3 V rail and PDN evidence
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
 
 ## Ready
@@ -65,11 +65,10 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
-- **#25**: T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-_None._
+- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale *(hermit)* *(held)*
 
 ## Epics
 
@@ -84,10 +83,10 @@ _None._
 | Important | 3 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
-| Held, no other bucket | 4 |
+| Held, no other bucket | 3 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
-| Architect / Hermit proposals | 0 |
+| Curated | 2 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
