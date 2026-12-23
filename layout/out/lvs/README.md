@@ -85,11 +85,12 @@ repaired route.
 layout/submit_route.sh --lvs-repair --out build/lvs-repair
 ```
 
-The repair adds only `gf180mcu_fd_sc_mcu7t5v0__buf_20` to
-`library.dont_use` in the archived route request. The synthesis netlist
-contains zero instances of that master. The job retains the exact request in
+The repair adds to `library.dont_use` in the archived route request the nine
+masters wider than the 28.00 µm tap gap (`layout/lvs-repair-dont-use.txt`;
+`buf_20` is one of them). The synthesis netlist contains none of them, which
+`layout/check_layout.py` checks. The job retains the exact request in
 `s00/files/build/fleet/place_and_route.request.json`. Its verdict checks the
-buffer exclusion and rejects unresolved placement violations or `DPL-0701`
+cell exclusions and rejects unresolved placement violations or `DPL-0701`
 warnings during placement, CTS, or final routing. When antenna repair
 inserts diodes, the route metrics must also record detailed-placement
 displacement. A route reporting zero inserted diodes can pass without it.

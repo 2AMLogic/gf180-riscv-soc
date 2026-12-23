@@ -45,9 +45,17 @@ assert sys.argv[sys.argv.index("--shard") + 1] == ("16 --lvs-repair" if repair e
 assert "--dry-run" in sys.argv
 with tarfile.open(sys.argv[sys.argv.index("--tarball") + 1]) as archive:
     request = json.load(archive.extractfile("./layout/place_and_route.json"))
-    assert request.get("library", {}).get("dont_use") == (
-        ["gf180mcu_fd_sc_mcu7t5v0__buf_20"] if repair else None
-    )
+    assert request.get("library", {}).get("dont_use") == ([
+        "gf180mcu_fd_sc_mcu7t5v0__buf_20",
+        "gf180mcu_fd_sc_mcu7t5v0__bufz_16",
+        "gf180mcu_fd_sc_mcu7t5v0__clkbuf_20",
+        "gf180mcu_fd_sc_mcu7t5v0__invz_12",
+        "gf180mcu_fd_sc_mcu7t5v0__invz_16",
+        "gf180mcu_fd_sc_mcu7t5v0__oai222_4",
+        "gf180mcu_fd_sc_mcu7t5v0__oai33_4",
+        "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4",
+        "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4",
+    ] if repair else None)
     sources = archive.extractfile("./pdk/gf180mcuD/SOURCES").read()
     assert sources == b"open_pdks test-revision\n"
     assert archive.getmember("./layout/submit_route.sh").isfile()
@@ -58,7 +66,7 @@ Path(os.environ["TEST_SUBMITTED"]).write_text(
 PY
 
 cd "$scratch/repo"
-cp "$repo/layout/submit_route.sh" layout/
+cp "$repo/layout/submit_route.sh" "$repo/layout/lvs-repair-dont-use.txt" layout/
 cp "$repo/.github/klt-version" .github/
 printf '%s\n' 'test-revision' > .github/open-pdks-revision
 # The submitter must not take the revision from scripts/setup-env.sh: that pin is a decoy.
@@ -103,6 +111,11 @@ echo "ok - a dirty working tree did not change the archived corner, pins or klt 
 
 TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
 echo "ok - LVS repair staged the buffer exclusion and requested the placement check"
+
+# An uncommitted edit to the exclusion list must not reach the payload.
+printf '%s\n' 'gf180mcu_fd_sc_mcu7t5v0__dirty' > layout/lvs-repair-dont-use.txt
+TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
+echo "ok - LVS repair read the exclusion list from the archived tree"
 
 # An installed deck at the wrong archived revision still fails with dirty pins.
 export TEST_SUBMITTED="$scratch/submitted-dirty-wrong"

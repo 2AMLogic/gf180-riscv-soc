@@ -75,7 +75,7 @@ cp "$run/soc_top.gds" "$out/soc_top.gds"
 
 # The gate a collected shard has to pass: a completed route with no
 # routing-violation record left and the power grid requested and built.
-python3 -I - "$out/place_and_route.response.json" "$out/verdict.json" "${2:-}" <<'PY'
+python3 -I - "$out/place_and_route.response.json" "$out/verdict.json" "${2:-}" layout/lvs-repair-dont-use.txt <<'PY'
 import json, sys
 from pathlib import Path
 
@@ -89,9 +89,10 @@ checks = {
 }
 if sys.argv[3] == "--lvs-repair":
     exclusions = report.get("cell_exclusions", {})
-    checks["buffer_exclusion_validated"] = (
+    excluded = Path(sys.argv[4]).read_text().split()
+    checks["cell_exclusions_validated"] = (
         exclusions.get("validated") is True
-        and "gf180mcu_fd_sc_mcu7t5v0__buf_20" in exclusions.get("effective", [])
+        and all(cell in exclusions.get("effective", []) for cell in excluded)
     )
     for stage in ("place", "cts", "route"):
         metrics_path = Path(sys.argv[2]).parent / "run" / f"soc_top_{stage}_metrics.json"
