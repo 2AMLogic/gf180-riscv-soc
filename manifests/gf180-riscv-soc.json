@@ -33,6 +33,20 @@
     "10": {
       "file": "manifests/item10.attest.json",
       "content_hash": "sha256:9626ce1096214f1dad3ffe385b1a70e81d26594f1fd02ee45da146dbbf73a873"
-    }
+    },
+    "11": [
+      {
+        "file": "layout/out/erc/soc_top.erc-supply.report.json",
+        "content_hash": "sha256:03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b"
+      },
+      {
+        "file": "layout/out/lvs/soc_top.lvs.pass.report.json",
+        "content_hash": "sha256:03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b"
+      },
+      {
+        "file": "layout/out/place_and_route.response.json",
+        "content_hash": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
+      }
+    ]
   }
 }
