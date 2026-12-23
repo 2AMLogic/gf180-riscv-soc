@@ -5,7 +5,7 @@
 # whatever klt the image carries.
 #
 #   layout/submit_route.sh                  one shard at 16 threads
-#   layout/submit_route.sh --lvs-repair     exclude the oversized repair buffer and check placement
+#   layout/submit_route.sh --lvs-repair     exclude the cells too wide for the tap gap and check placement
 #   layout/submit_route.sh --repeat 2       identical shards, to compare their GDS hashes
 #   layout/submit_route.sh --threads 2      the thread count layout/run_pnr.sh defaults to
 #
@@ -85,7 +85,7 @@ shard_args="$threads"
 if [[ "$lvs_repair" == true ]]; then
     # Derive the trial from the archived request. A normal replay still uses
     # the exact request that produced the item 2 GDS and the #188 LVS baseline.
-    python3 -I - "$stage/src/layout/place_and_route.json" <<'PYTHON'
+    python3 -I - "$stage/src/layout/place_and_route.json" "$stage/src/layout/lvs-repair-dont-use.txt" <<'PYTHON'
 import json
 from pathlib import Path
 import sys
@@ -93,9 +93,9 @@ import sys
 path = Path(sys.argv[1])
 request = json.loads(path.read_text())
 excluded = request.setdefault("library", {}).setdefault("dont_use", [])
-cell = "gf180mcu_fd_sc_mcu7t5v0__buf_20"
-if cell not in excluded:
-    excluded.append(cell)
+for cell in Path(sys.argv[2]).read_text().split():
+    if cell not in excluded:
+        excluded.append(cell)
 path.write_text(json.dumps(request, indent=2) + "\n")
 PYTHON
     shard_args="$threads --lvs-repair"

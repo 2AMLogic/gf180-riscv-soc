@@ -55,6 +55,10 @@ check(req["pdk"]["cell_library"] == "gf180mcu_fd_sc_mcu7t5v0", "cell library is 
 check(req["pdk"].get("corner") == "ss_125C_3v00", "corner is not the slow corner of spec/soc.md")
 check("preset" in req.get("power", {}), "power preset missing: no PDN would be built")
 check(req["floorplan"]["method"] == "explicit", "macro placement needs the explicit floorplan")
+excluded = set((ROOT / "layout/lvs-repair-dont-use.txt").read_text().split())
+used = set(re.findall(r"gf180mcu_fd_sc_mcu7t5v0__[a-z0-9_]+", (ROOT / "layout" / req["netlist"]).read_text()))
+check(not used & excluded,
+      "the LVS repair excludes cells the input netlist uses: " + ", ".join(sorted(used & excluded)))
 
 
 def file_sha256(path):

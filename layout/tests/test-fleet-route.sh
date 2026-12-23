@@ -7,7 +7,7 @@ trap 'rm -rf "$scratch"' EXIT
 cd "$scratch"
 run=layout/.klt/place-and-route
 mkdir -p bin .github "$run/openroad-logs"
-cp "$repo/layout/fleet_route.sh" "$repo/layout/place_and_route.json" layout/
+cp "$repo/layout/fleet_route.sh" "$repo/layout/place_and_route.json" "$repo/layout/lvs-repair-dont-use.txt" layout/
 cp "$repo/.github/open-pdks-revision" .github/
 export PATH="$PWD/bin:$PATH"
 
@@ -25,7 +25,9 @@ SH
 chmod +x bin/klt
 ln -s "$(type -P true)" bin/openroad
 ln -s "$(type -P true)" bin/yosys
-jq '.cell_exclusions = {validated: true, effective: ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]}' \
+jq --rawfile exclusions "$repo/layout/lvs-repair-dont-use.txt" \
+    '.cell_exclusions = {validated: true,
+                         effective: ($exclusions | split("\n") | map(select(length > 0)))}' \
     "$repo/layout/out/place_and_route.response.json" > response.json
 printf '%s\n' '#!/usr/bin/env bash' 'cat response.json' > layout/run_pnr.sh
 chmod +x layout/run_pnr.sh
@@ -62,6 +64,19 @@ check_route 1 '{"antenna_diodes_count":1}'
 check_route 0 '{"antenna_diodes_count":0}'
 check_route 1 '{"antenna_diodes_count":0,"flow__warnings__count:DPL-0701":1}'
 echo "ok - repair shard checks final legalization and accepts a clean zero-diode route"
+
+# The gate requires every excluded master and a validation klt confirmed.
+for variant in '.effective = ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]' '.validated = null'; do
+    jq ".cell_exclusions$variant" response.json > partial.json
+    mv partial.json response.json
+    rm -f build/fleet/pdk.json
+    if bash layout/fleet_route.sh 16 --lvs-repair > exclusion.log 2>&1; then
+        echo "FAIL - the shard accepted cell exclusions with $variant" >&2
+        exit 1
+    fi
+    jq -e '.checks.cell_exclusions_validated == false and .pass == false' build/fleet/verdict.json > /dev/null
+    echo "ok - the shard rejected cell exclusions with $variant"
+done
 
 # A pin that is missing or empty stops the shard before it asks klt for a deck.
 for pin in missing empty blank; do
