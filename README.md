@@ -111,9 +111,9 @@ and the committed verdict of record is
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
 grades 11 T1 items. It marks items 1 (design sources), 2 (layout),
-4 (LVS clean), 9 (testbenches shipped) and 10
-(repo hygiene) `met`, item 6 (statistical claims carry Monte Carlo evidence)
-`not_applicable`, and the remaining 5 `unmet`. The tier is `null`. To
+4 (LVS clean), 9 (testbenches shipped), 10
+(repo hygiene) and 11 (power delivery) `met`, item 6 (statistical claims carry
+Monte Carlo evidence) `not_applicable`, and the remaining 4 `unmet`. The tier is `null`. To
 regenerate the record (exit 3 is expected while items are unmet):
 
 ```
@@ -161,6 +161,17 @@ the envelope under `evidence."9"`, and the `verification` workflow re-attests
 the cocotb cold starts on every run. The two architecture-test cold starts
 need the ACT4 toolchain, which CI does not have: they are `local_only`, and the
 envelope carries the outcome recorded where that toolchain is.
+
+Item 11 (power delivery, structural) is graded from three reports on the same
+route, cited together under `evidence."11"`: the supply ERC
+[`layout/out/erc/soc_top.erc-supply.report.json`](layout/out/erc/soc_top.erc-supply.report.json),
+item 4's LVS report and the `klt place-and-route` response. The ERC reads
+`erc_status: clean`: `VDD` and `VSS` are one island each and not shorted, every
+n-well has a tap that reaches `VDD`, and the substrate has one that reaches
+`VSS`. This is a check of structure. It says nothing about IR drop or
+electromigration, and the substrate check is weak because one tap satisfies
+it; the command, the negative controls and the limits are in
+[`layout/out/erc/README.md`](layout/out/erc/README.md).
 
 ## Reproduce
 
@@ -285,7 +296,7 @@ firmware/      boot ROM source + the built hex image synth/boot_rom_const.v come
 verification/  cocotb testbenches and the riscv-arch-test suite (stamped from the origin) + run records
 reuse.lock.d/  the per-file manifest of the riscv-arch-test import
 synth/         klt synthesize request + the generated gate-level netlist
-layout/        place-and-route flow, the committed routed GDS and its LVS report (DRC and STA reports to come)
+layout/        place-and-route flow, the committed routed GDS and its LVS and supply ERC reports (DRC and STA reports to come)
 measurements/  silicon characterization (empty until tape-out)
 manifests/     block manifest, graded T1 record, item 1, 9 and 10 inventories + envelopes, item 2 envelope
 scripts/       environment setup and the check entry point (scripts/check.sh)

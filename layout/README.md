@@ -7,7 +7,8 @@ is committed under [`out/`](out/) with its sha256 and the `klt place-and-route`
 response, and T1 item 2 is attested from it. The route is clean by the
 router's own check; the foundry DRC deck has not been run on it (item 3), its LVS
 (item 4) against its as-built Verilog is a recorded `match`, see
-[`out/lvs/`](out/lvs/README.md), and the in-flow timing estimate is short of the 25 MHz target.
+[`out/lvs/`](out/lvs/README.md), its supply ERC (item 11) is a recorded `clean`, see
+[`out/erc/`](out/erc/README.md), and the in-flow timing estimate is short of the 25 MHz target.
 
 | File | What |
 |---|---|
@@ -22,6 +23,7 @@ router's own check; the foundry DRC deck has not been run on it (item 3), its LV
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
 | `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`) and the batch job's `run.json` |
+| `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
 | `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route |
 
 ## The committed route
