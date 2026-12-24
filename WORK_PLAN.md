@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-23T09:52:31Z (snapshot; compare against live labels)_
+_Generated: 2026-12-24T13:30:48Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -26,7 +26,6 @@ _None._
 `loom:important`; taken before unlabelled work.
 
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
-- **#26**: T1 item 11 (power delivery): klt erc supply spec for the shared 3.3 V rail and PDN evidence
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
 
 ## Ready
@@ -80,7 +79,7 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 3 |
+| Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 3 |
