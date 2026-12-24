@@ -9,8 +9,17 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-24
+
+- **PR #216**: Move the klt pin to 0.10.10, regenerate the netlist and mark the route stale
+- **PR #213**: Bump Repo Skills 0.29.20 -> 0.29.29
+- **PR #214**: chore(loom): resync installed Loom to v0.20.176
+- **Issue #215** (closed): Move the klt pin to a current release and retry full-chip DRC on the committed layout
+
 ### 2026-12-23
 
+- **PR #212**: feat: grade power delivery from a supply ERC of the route
+- **Issue #26** (closed): T1 item 11 (power delivery): klt erc supply spec for the shared 3.3 V rail and PDN evidence
 - **PR #210**: feat(layout): commit the repaired route and its passing LVS report
 - **Issue #25** (closed): T1 item 4 (LVS clean): klt lvs of the routed SoC vs the gate-level netlist
 
