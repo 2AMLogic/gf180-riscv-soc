@@ -1,6 +1,25 @@
 {
   "schema": "gf180-riscv-soc.layout-stage-evidence/1",
-  "status": "ROUTED: route_runs are the complete routes of the current netlist (sha256 f43025be...); layout/out/soc_top.gds is the LVS repair route (sha256 03cfff9c...), with routing DRC clean, legal placement and the power grid built. The first four route_runs wrote the earlier stream (sha256 fa9eccd7...) without the cell exclusion; it is the #188 LVS baseline and is no longer committed. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
+  "status": "ROUTED, STALE AGAINST THE CURRENT NETLIST (netlist_staleness): layout/out/soc_top.gds is the LVS repair route (sha256 03cfff9c...) of the netlist that synth/soc_top_synth.v held before #215 regenerated it on klt 0.10.10 (sha256 f43025be...), with routing DRC clean, legal placement and the power grid built; no route of the current netlist (sha256 362202fb...) exists. The first four route_runs wrote the earlier stream (sha256 fa9eccd7...) without the cell exclusion; it is the #188 LVS baseline and is no longer committed. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
+  "netlist_staleness": {
+    "status": "stale",
+    "recorded": "2026-12-24",
+    "issue": 215,
+    "routed_netlist_sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+    "routed_on_klt": "0.10.0",
+    "current_netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+    "current_netlist_klt": "0.10.10",
+    "records": [
+      "layout/out/soc_top.gds",
+      "layout/out/soc_top.gds.sha256",
+      "layout/out/place_and_route.response.json",
+      "layout/out/route/",
+      "layout/out/lvs/",
+      "layout/out/erc/",
+      "layout/out/stage-evidence.json"
+    ],
+    "statement": "Every record under layout/out/ was made from routed_netlist_sha256: the committed route, its place-and-route response, the archived run, the LVS report and the supply ERC report. synth/soc_top_synth.v is now current_netlist_sha256, regenerated on klt 0.10.10 (synth/records/20261224T102600Z-bac8104: the two differ only in tie cells that drive no load). No place-and-route run has been made from the current netlist, so the committed GDS is not the layout of the netlist in the tree and the LVS and ERC reports do not describe its layout. layout/check_layout.py accepts the response's netlist hash only through this record, and fails when the response or the netlist changes without it."
+  },
   "klt": "0.10.0",
   "request": "layout/place_and_route.json",
   "netlist": "synth/soc_top_synth.v",

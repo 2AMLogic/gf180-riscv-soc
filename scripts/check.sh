@@ -76,6 +76,8 @@ harness() {
     synth/tests/test-regen-failure-paths.sh
     step layout-request
     "$PY" -I layout/check_layout.py
+    step layout-route-netlist-check
+    layout/tests/test-check-layout.sh
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route

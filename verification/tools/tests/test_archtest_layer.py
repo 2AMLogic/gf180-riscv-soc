@@ -41,7 +41,7 @@ FAKE_KLT = """#!/bin/sh
 echo "$*" > "$FAKE_DIR/args"
 pwd > "$FAKE_DIR/cwd"
 cat > "$FAKE_DIR/stdin"
-if [ "$1" = --version ]; then echo "klt 0.10.0"; exit 0; fi
+if [ "$1" = --version ]; then echo "klt 0.10.10"; exit 0; fi
 echo "$ARCHTEST_PERTURB" > "$FAKE_DIR/perturb"
 cat "$FAKE_REPORT"
 exit "$FAKE_RC"

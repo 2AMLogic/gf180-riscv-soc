@@ -8,7 +8,12 @@ groups of four (spec/sram-instance-plan-decision.md), all placed from the
 macro-level LEF (never the array-core LEF), the power preset set, and the
 macro views named in layout/macro-views.lock.json. Also checks that every
 view hash is a sha256. With no argument, also check any committed routed
-evidence: the successful route response, power grid and GDS checksum.
+evidence: the successful route response, power grid and GDS checksum, and
+that the response was made from the committed netlist. A route made from an
+earlier netlist passes only through the record that says so
+(netlist_staleness in layout/out/stage-evidence.json), which has to name
+both the netlist it was routed from and the one in the tree; the run then
+reports the route as stale.
 """
 import hashlib
 import json
@@ -18,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 fails = []
+stale = []
 
 
 def check(cond, msg):
@@ -90,12 +96,33 @@ def check_routed_evidence():
           and report.get("hdl_toplevel") == req["hdl_toplevel"] and report.get("gds_path"),
           "committed response must report a completed soc_top route with a GDS")
     check(report.get("power", {}).get("pdn") is True, "committed response: power.pdn is not true")
-    netlist = ROOT / "layout" / req["netlist"]
+    netlist_sha = file_sha256(ROOT / "layout" / req["netlist"])
     source = report.get("provenance", {}).get("input", {})
-    check(source.get("content_hash") == "sha256:" + file_sha256(netlist),
-          "committed response does not match the input netlist")
+    if source.get("content_hash") != "sha256:" + netlist_sha:
+        check_stale_route(out, source.get("content_hash"), netlist_sha)
     check(digest.read_text().split() == [file_sha256(gds), gds.name],
           f"{digest.name} does not match {gds.name}")
+
+
+def check_stale_route(out, routed, netlist_sha):
+    """The response was not made from the committed netlist. That passes only
+    when layout/out/stage-evidence.json records it: a netlist_staleness entry
+    of status `stale` whose routed_netlist_sha256 is the response's input and
+    whose current_netlist_sha256 is the netlist in the tree. A missing record,
+    a response it does not describe, or a netlist changed since it was
+    written fails."""
+    try:
+        lag = json.loads((out / "stage-evidence.json").read_text())["netlist_staleness"]
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        fails.append("committed response does not match the input netlist, and "
+                     f"layout/out/stage-evidence.json carries no netlist_staleness record ({e})")
+        return
+    recorded = lag.get("routed_netlist_sha256")
+    check(lag.get("status") == "stale" and isinstance(recorded, str)
+          and "sha256:" + recorded == routed and lag.get("current_netlist_sha256") == netlist_sha,
+          "committed response does not match the input netlist, and the netlist_staleness "
+          "record does not name this response's netlist and the netlist in the tree")
+    stale.append((recorded, netlist_sha))
 
 
 if len(sys.argv) == 1:
@@ -109,3 +136,6 @@ if fails:
         print("  -", f)
     sys.exit(1)
 print("check_layout: ok (8 macros, macro-level LEF, pinned views)")
+for routed, netlist_sha in stale:
+    print(f"check_layout: the committed route is STALE against the netlist: routed from {routed}, "
+          f"the netlist is {netlist_sha} (layout/out/stage-evidence.json, netlist_staleness)")

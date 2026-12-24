@@ -1,0 +1,75 @@
+ok    netlist     0b2afb0d514f0d3cf78080dae39f8eb1cb880c0edbab09b058d0c508e742af65  <worktree>/verification/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v
+ok    cell model  ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92  <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v
+ok    cell model  9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b  <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v
+ok    PDK         gf180mcuD open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7  <home>/.ciel
+ok    macro model 6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732  <worktree>/build/sram-model/sram_256x32.v
+SOC_GATE=1 make -B -f <worktree>/verification/cocotb.mk \
+    TESTDIR=<worktree>/verification/tests/soc_gate_gf180 TOPLEVEL=soc_top MODULE=test_boot_gate \
+    VERILOG_SOURCES="<worktree>/verification/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v <worktree>/build/sram-model/sram_256x32.v" \
+    COMPILE_ARGS="-DFUNCTIONAL" \
+    SIM=icarus TOPLEVEL_LANG=verilog VHDL_SOURCES= SIM_BUILD="<worktree>/verification/sim_build/soc_gate_gf180_negative" \
+    COCOTB_RESULTS_FILE="<worktree>/verification/sim_build/soc_gate_gf180_negative/results.xml"
+rm -f <worktree>/verification/sim_build/soc_gate_gf180_negative/results.xml
+"make" -f <worktree>/verification/cocotb.mk <worktree>/verification/sim_build/soc_gate_gf180_negative/results.xml
+mkdir -p <worktree>/verification/sim_build/soc_gate_gf180_negative
+<home>/.local/bin/iverilog -o <worktree>/verification/sim_build/soc_gate_gf180_negative/sim.vvp -s soc_top -g2012 -DFUNCTIONAL  <worktree>/verification/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v <home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v <worktree>/build/sram-model/sram_256x32.v
+<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:66: Using MODULE is deprecated, please use COCOTB_TEST_MODULES instead.
+rm -f <worktree>/verification/sim_build/soc_gate_gf180_negative/results.xml
+COCOTB_TEST_MODULES=test_boot_gate COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=soc_top TOPLEVEL_LANG=verilog \
+         <home>/.local/bin/vvp -M <worktree>/.venv/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   <worktree>/verification/sim_build/soc_gate_gf180_negative/sim.vvp   
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.12.4 interpreter at <worktree>/.venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1798107696
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from <worktree>/.venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.regression                  pytest not found, install it to enable better AssertionError messages
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_boot_gate.boot_result_block_matches_rtl_boot_test (1/3)
+                                                            The boot firmware runs on the netlist and writes the block test_boot.py checks on RTL.
+ 60070.00ns WARNING  ..sult_block_matches_rtl_boot_test gate-boot: wait: D-SRAM word resume (index 6) never became 0xd00dfeed in 3000 cycles; last 0x0
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 187, in boot_result_block_matches_rtl_boot_test
+                                                            await soc.wait_word("resume", RESUME, TIMEOUT)
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 111, in wait_word
+                                                            fail("wait", f"D-SRAM word {i} (index {index}) never became {value:#x} in {timeout} cycles; "
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 50, in fail
+                                                            raise AssertionError(f"gate-boot: {name}: {detail}")
+                                                        AssertionError: gate-boot: wait: D-SRAM word resume (index 6) never became 0xd00dfeed in 3000 cycles; last 0x0
+ 60070.00ns WARNING  cocotb.regression                  test_boot_gate.boot_result_block_matches_rtl_boot_test failed
+ 60070.00ns INFO     cocotb.regression                  running test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2 (2/3)
+                                                            The core clock is the icgtp_2's Q: held off after every reset while E
+120140.00ns WARNING  ..and_restarts_through_the_icgtp_2 gate-boot: gate: the core clock did not restart within 3000 clk_i cycles
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 200, in core_clock_stops_and_restarts_through_the_icgtp_2
+                                                            held = await soc.core_clock_edge(TIMEOUT)
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 161, in core_clock_edge
+                                                            fail("gate", f"the core clock did not restart within {timeout} clk_i cycles")
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 50, in fail
+                                                            raise AssertionError(f"gate-boot: {name}: {detail}")
+                                                        AssertionError: gate-boot: gate: the core clock did not restart within 3000 clk_i cycles
+120140.00ns WARNING  cocotb.regression                  test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2 failed
+120140.00ns INFO     cocotb.regression                  running test_boot_gate.reset_mid_run_preserves_boot_count (3/3)
+                                                            A reset in the middle of a run, after the boot count is incremented and
+180210.00ns WARNING  ..set_mid_run_preserves_boot_count gate-boot: wait: boot count never became 1 in 3000 cycles; last 0
+                                                        Traceback (most recent call last):
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 249, in reset_mid_run_preserves_boot_count
+                                                            await soc.wait_boots(1, TIMEOUT)
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 120, in wait_boots
+                                                            fail("wait", f"boot count never became {count} in {timeout} cycles; last {self.word('boots')}")
+                                                          File "<worktree>/verification/tests/soc_gate_gf180/test_boot_gate.py", line 50, in fail
+                                                            raise AssertionError(f"gate-boot: {name}: {detail}")
+                                                        AssertionError: gate-boot: wait: boot count never became 1 in 3000 cycles; last 0
+180210.00ns WARNING  cocotb.regression                  test_boot_gate.reset_mid_run_preserves_boot_count failed
+180210.00ns INFO     cocotb.regression                  **************************************************************************************************************************
+                                                        ** TEST                                                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************************************
+                                                        ** test_boot_gate.boot_result_block_matches_rtl_boot_test             FAIL       60070.00           0.64      94586.07  **
+                                                        ** test_boot_gate.core_clock_stops_and_restarts_through_the_icgtp_2   FAIL       60070.00           0.45     134251.95  **
+                                                        ** test_boot_gate.reset_mid_run_preserves_boot_count                  FAIL       60070.00           0.52     116520.95  **
+                                                        **************************************************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                                                 180210.00           1.60     112351.94  **
+                                                        **************************************************************************************************************************
+make[3]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:67: <worktree>/verification/sim_build/soc_gate_gf180_negative/results.xml] Error 3
+make[2]: *** [<worktree>/.venv/lib/python3.12/site-packages/cocotb_tools/makefiles/Makefile.inc:17: sim] Error 2
+make[1]: *** [GNUmakefile:102: _soc-gate-gf180-faulted] Error 2

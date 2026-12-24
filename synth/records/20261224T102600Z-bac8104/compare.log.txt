@@ -1,0 +1,5 @@
+compare_netlists: IDENTICAL
+  old: build/regen-215/record/old-93de23e.v sha256 f43025bef62a07a3...; instances in file 23920, flattened 27854, after opt_clean -purge 20962
+  new: build/regen-215/record/new-bac8104.v sha256 362202fb9731aabf...; instances in file 18842, flattened 22384, after opt_clean -purge 20962
+  ports equal: True; cells 20962/20962; bits 21221/21221; largest color class [1, 1, 1, 1]
+  isomorphism verified: True

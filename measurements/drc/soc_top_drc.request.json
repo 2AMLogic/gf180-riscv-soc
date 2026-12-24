@@ -1,0 +1,14 @@
+{
+  "schema": "klt.drc.request/1",
+  "file": "../../layout/out/soc_top.gds",
+  "deck": "gf180mcu",
+  "engine": "curated",
+  "top": "soc_top",
+  "pdk": "gf180mcuD",
+  "portable_paths": true,
+  "output": "../../build/drc/soc_top.drc.json",
+  "batch": {
+    "capacity_wait_s": 600
+  },
+  "_comment": "Full curated gf180mcu deck on the committed routed stream, top soc_top. Re-run: klt drc measurements/drc/soc_top_drc.request.json --backend batch --batch-timeout-s 3480 --wait-for-capacity 600 --batch-include layout/out/soc_top.gds --format json (the report and, on a stopped run, its partial artifact land beside `output`). The GDS is 51 MB and the tree's tracked files exceed the batch 64 MiB cap, so the upload is narrowed to the stream alone; the deck travels inside klt."
+}

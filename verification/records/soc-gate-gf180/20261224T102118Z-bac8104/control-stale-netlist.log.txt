@@ -1,0 +1,5 @@
+make: Entering directory '<worktree>/verification'
+soc-gate-gf180: input refused:
+netlist <worktree>/build/regen-215/soc_top_synth.v.old: sha256 f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1, pinned 362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0; the run needs the committed synth/soc_top_synth.v (regenerating it is synth/regen.sh, out of band for this run)
+make: *** [GNUmakefile:100: soc-gate-gf180] Error 1
+make: Leaving directory '<worktree>/verification'

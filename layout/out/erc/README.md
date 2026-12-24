@@ -7,9 +7,17 @@ are one electrical island each, they are not shorted, and both well and
 substrate ties were checked with no finding. The report is committed as klt
 wrote it.
 
+**Stale against the current netlist (#215).** The GDS this report checked was
+routed from `synth/soc_top_synth.v` at sha256 `f43025bef62a…`, before #215
+regenerated the netlist on klt 0.10.10; the netlist in the tree is
+`362202fb9731…`. The report stands as the record of that layout, but it is
+not cited for item 11: `manifests/gf180-riscv-soc.json` carries no
+`evidence."11"`, and item 11 is `unmet` until the current netlist is routed
+(`netlist_staleness` in [`../stage-evidence.json`](../stage-evidence.json)).
+
 | | |
 |---|---|
-| Engine | klt 0.10.0 (`.github/klt-version`), KLayout 0.30.14, deck `gf180mcu` |
+| Engine | klt 0.10.0 (the pin when the run was made), KLayout 0.30.14, deck `gf180mcu` |
 | Layout | `layout/out/soc_top.gds`, sha256 `03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b` (= `soc_top.gds.sha256`) |
 | Spec | `layout/erc-supply-spec.json`, sha256 `bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe` |
 | Verdict | `erc_status: clean`, `erc_finding_count: 0`, nothing in `erc_coverage.skipped` or `inapplicable` |

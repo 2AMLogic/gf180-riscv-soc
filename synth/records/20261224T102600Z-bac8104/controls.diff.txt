@@ -1,0 +1,23 @@
+@@ -68113,8 +68113,8 @@
+     .A2(_0082_),
+     .ZN(result_o[31])
+   );
+-  gf180mcu_fd_sc_mcu7t5v0__tiel _1700_ (
+-    .ZN(imd_val_we_o[0])
++  gf180mcu_fd_sc_mcu7t5v0__tieh _1700_ (
++    .Z(imd_val_we_o[0])
+   );
+   gf180mcu_fd_sc_mcu7t5v0__tiel _1701_ (
+     .ZN(imd_val_we_o[1])
+---
+@@ -120189,8 +120189,8 @@
+     .ZN(_101_)
+   );
+   gf180mcu_fd_sc_mcu7t5v0__mux2_1 _374_ (
+-    .I0(tx_hold_q[6]),
+-    .I1(wdata_i[6]),
++    .I0(wdata_i[6]),
++    .I1(tx_hold_q[6]),
+     .S(_101_),
+     .Z(_006_[6])
+   );

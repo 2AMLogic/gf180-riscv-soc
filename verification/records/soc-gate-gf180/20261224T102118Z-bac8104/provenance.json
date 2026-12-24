@@ -1,0 +1,108 @@
+{
+  "commit": "bac81041492e4ca6ae95bf70e68e4c7ecbe26a7a",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "iverilog": "13.0",
+    "cocotb": "2.0.1",
+    "python_launcher": "3.12.3",
+    "python_reported_by_gpi": "3.12.4"
+  },
+  "command": [
+    "make -C verification soc-gate-gf180",
+    "make -C verification soc-gate-gf180-negative",
+    "make -C verification soc-gate-gf180 GATE_NETLIST=<old synth/soc_top_synth.v, sha256 f43025be...> GATE_SIM_BUILD=<scratch>/refused"
+  ],
+  "kind": "zero-delay gate-level simulation of synth/soc_top_synth.v: FUNCTIONAL cell models, no SDF, no timing; nothing measured",
+  "subject": "the netlist regenerated on klt 0.10.10 (.github/klt-version), after the pin move from 0.10.0",
+  "inputs": {
+    "netlist": {
+      "path": "<worktree>/synth/soc_top_synth.v",
+      "sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+      "pinned_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0"
+    },
+    "cell_models": {
+      "pdk_root": "<home>/.ciel",
+      "variant": "gf180mcuD",
+      "library": "gf180mcu_fd_sc_mcu7t5v0",
+      "open_pdks_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "files": {
+        "primitives.v": {
+          "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v",
+          "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92",
+          "pinned_sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+        },
+        "gf180mcu_fd_sc_mcu7t5v0.v": {
+          "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v",
+          "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
+          "pinned_sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+        }
+      }
+    },
+    "macro_model": {
+      "path": "<worktree>/build/sram-model/sram_256x32.v",
+      "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732",
+      "gf180_sram_commit": "4f336bf83c19ea3e927da18601be46c8791a8837",
+      "pin": "reuse.lock.json"
+    }
+  },
+  "netlist_pin": "manifests/item1-inventory.json derived[0].recorded.derived_sha256",
+  "cell_model_pin": ".github/open-pdks-revision, read from gf180mcuD/SOURCES, and both file digests against verification/tools/gate_cell_model_pins.json",
+  "boot_image": {
+    "file": "firmware/boot/boot_rom.hex",
+    "sha256": "e775e123d30f51545700f445ac3b56b2f9540ccdaf5616410c029a87714961b2",
+    "held_by": "the netlist's boot_rom constant module"
+  },
+  "clock_gate_stand_in": {
+    "file": "synth/cve2_clock_gate_icg.v",
+    "sha256": "0ef192ea965ec020e809204bbc95ca9c0f961e73741dfaddd6577e2d2d5bd716"
+  },
+  "planted_fault": {
+    "diff": "planted-fault.diff.txt",
+    "faulted_netlist_sha256": "0b2afb0d514f0d3cf78080dae39f8eb1cb880c0edbab09b058d0c508e742af65",
+    "faulted_inputs": {
+      "netlist": {
+        "path": "<worktree>/verification/sim_build/soc_gate_gf180_negative/soc_top_synth_faulted.v",
+        "sha256": "0b2afb0d514f0d3cf78080dae39f8eb1cb880c0edbab09b058d0c508e742af65",
+        "pinned_sha256": "0b2afb0d514f0d3cf78080dae39f8eb1cb880c0edbab09b058d0c508e742af65"
+      },
+      "cell_models": {
+        "pdk_root": "<home>/.ciel",
+        "variant": "gf180mcuD",
+        "library": "gf180mcu_fd_sc_mcu7t5v0",
+        "open_pdks_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "files": {
+          "primitives.v": {
+            "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v",
+            "sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92",
+            "pinned_sha256": "ccc0f447f71ce35c635e08d49eb0ed77aa2ec91cf31d8e3e45a246114d3cae92"
+          },
+          "gf180mcu_fd_sc_mcu7t5v0.v": {
+            "path": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v",
+            "sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b",
+            "pinned_sha256": "9a21c5f98200acfe77d8ba52067164e0802284dc1c1e117f0e64fb6ac42eb64b"
+          }
+        }
+      },
+      "macro_model": {
+        "path": "<worktree>/build/sram-model/sram_256x32.v",
+        "sha256": "6c848fb3b2c96bcdce1a2dea318612ecf115edb48925cf9cbc718c3d08daa732",
+        "gf180_sram_commit": "4f336bf83c19ea3e927da18601be46c8791a8837",
+        "pin": "reuse.lock.json"
+      }
+    }
+  },
+  "synthesis": {
+    "request": "synth/soc_top.request.json",
+    "request_sha256": "c71a0ab4c16d45d8cf4965e87d0284addadf3d9378e2329fa03700542b4a74cf",
+    "klt": "0.10.10",
+    "regen_check": "synth/regen.sh --check on klt 0.10.10: netlist reproduces byte-for-byte"
+  },
+  "configuration": {
+    "ISRAM_1RW": 1,
+    "ISRAM_AW": 10,
+    "DSRAM_AW": 10,
+    "compile_args": "-DFUNCTIONAL -g2012",
+    "clock_period_ns": 20,
+    "sdf": null
+  }
+}
