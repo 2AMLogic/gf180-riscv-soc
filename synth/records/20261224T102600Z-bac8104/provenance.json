@@ -1,0 +1,40 @@
+{
+  "commit": "bac81041492e4ca6ae95bf70e68e4c7ecbe26a7a",
+  "pdk_revision": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "tool_versions": {
+    "klt_old_netlist": "0.10.0",
+    "klt_new_netlist": "0.10.10",
+    "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)",
+    "sv2v": "v0.0.13",
+    "python": "3.12.3"
+  },
+  "command": [
+    "git show 93de23e:synth/soc_top_synth.v > old.v",
+    "python3 -I synth/compare_netlists.py old.v synth/soc_top_synth.v --json compare.json",
+    "python3 -I synth/compare_netlists.py synth/soc_top_synth.v control-tiel-to-tieh.v",
+    "python3 -I synth/compare_netlists.py synth/soc_top_synth.v control-mux-swap.v",
+    "python3 -I synth/compare_netlists.py old.v old.v"
+  ],
+  "kind": "structural comparison of two gate-level netlists, library cells opaque; not an equivalence proof against the RTL, nothing measured",
+  "old_netlist": {
+    "path": "synth/soc_top_synth.v at 93de23e5b780a6c6a722a2d6cca978f5dcac2551",
+    "sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+    "klt": "0.10.0",
+    "regen_check": "synth/regen.sh --check on klt 0.10.0 with the pin at 0.10.0: netlist reproduces byte-for-byte (2026-12-24)"
+  },
+  "new_netlist": {
+    "path": "synth/soc_top_synth.v at bac81041492e4ca6ae95bf70e68e4c7ecbe26a7a",
+    "sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+    "klt": "0.10.10",
+    "regen_check": "synth/regen.sh --check on klt 0.10.10 with the pin at 0.10.10: netlist reproduces byte-for-byte (2026-12-24); with the old netlist put back under that pin it fails: synth/.klt/synthesize/soc-top/soc_top_synth.v synth/soc_top_synth.v differ: byte 2893, line 92"
+  },
+  "liberty": {
+    "file": "<home>/.ciel/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/lib/gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib",
+    "role": "black-box declarations of the library cells for Yosys; the comparison takes cells by type, not by this file's functions"
+  },
+  "controls": {
+    "control-tiel-to-tieh.v": "the new netlist with the tiel _1700_ of the ALU replaced by a tieh; sha256 of the copy is in control-tiel-to-tieh.log.txt",
+    "control-mux-swap.v": "the new netlist with I0 and I1 of the mux2_1 _374_ of uart exchanged",
+    "diff": "controls.diff.txt"
+  }
+}
