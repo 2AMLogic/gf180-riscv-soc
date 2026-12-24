@@ -4,27 +4,39 @@
 `synth/soc_top_synth.v`, with the 8 `gf180-sram` macros placed from the
 pinned macro-level LEF and a power grid. The netlist is routed. The routed GDS
 is committed under [`out/`](out/) with its sha256 and the `klt place-and-route`
-response, and T1 item 2 is attested from it. The route is clean by the
+response. The route is clean by the
 router's own check; the foundry DRC deck has not been run on it (item 3), its LVS
 (item 4) against its as-built Verilog is a recorded `match`, see
 [`out/lvs/`](out/lvs/README.md), its supply ERC (item 11) is a recorded `clean`, see
 [`out/erc/`](out/erc/README.md), and the in-flow timing estimate is short of the 25 MHz target.
 
+**The committed layout is of the previous netlist.** Everything under
+[`out/`](out/) was made from `synth/soc_top_synth.v` as it was before #215
+regenerated it on klt 0.10.10: sha256 `f43025bef62a…`, against
+`362202fb9731…` in the tree now. The two netlists differ only in tie cells
+that drive no load ([`synth/records/`](../synth/records/20261224T102600Z-bac8104/README.md)),
+but no place-and-route run has been made from the current netlist, so the
+committed GDS is not its layout and the LVS and ERC reports below do not
+describe its layout. The record is `netlist_staleness` in
+[`out/stage-evidence.json`](out/stage-evidence.json); T1 items 2, 4 and 11
+are `unmet` until the current netlist is routed (#23's flow, unmodified).
+
 | File | What |
 |---|---|
-| `place_and_route.json` | the `klt place-and-route` request (klt 0.10.0, `gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`) |
+| `place_and_route.json` | the `klt place-and-route` request (run on klt 0.10.0, the pin until #215; `gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`) |
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `lvs-repair-dont-use.txt` | the nine masters wider than the 28.00 µm tap gap, which `submit_route.sh --lvs-repair` adds to `library.dont_use`; the committed route is that run |
 | `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging, the exclusion list, fleet repository provenance and PDK revision rejection; and the repair shard's gate; all with local fixtures |
-| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the input netlist's hash, and a GDS that matches `soc_top.gds.sha256` |
+| `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
+| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
 | `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`) and the batch job's `run.json` |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
-| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route |
+| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route; and `netlist_staleness`, the record that the committed route is of the previous netlist (#215) |
 
 ## The committed route
 
@@ -38,10 +50,10 @@ wrote, and `out/route/place_and_route.request.json` is the request it ran.
 
 | | |
 |---|---|
-| Toolchain | klt 0.10.0 (pinned in `.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
+| Toolchain | klt 0.10.0 (the pin until #215; `.github/klt-version` is now `0.10.10`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
 | Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
 | Excluded cells | the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)) |
-| Netlist | `synth/soc_top_synth.v`, sha256 `f43025bef62a…`, the response's `provenance.input.content_hash` |
+| Netlist | `synth/soc_top_synth.v` before #215, sha256 `f43025bef62a…`, the response's `provenance.input.content_hash`; not the netlist in the tree (`362202fb9731…`) |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.73 % at route |
 | Routing | 2 056 965 µm of wire and 182 988 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
 | Antenna | 20 violating nets and 27 pins after repair (275 diodes added); not antenna-clean |
@@ -156,7 +168,8 @@ written no GDS when its 7200 s job cap was reached, so whether
 known: reproduce the committed GDS with `layout/submit_route.sh --lvs-repair`.
 
 For the short physical check, which runs in under a minute on a dispatch
-worker, use klt 0.10.0, an `openroad` (klt's docker wrapper carries OpenROAD
+worker, use the pinned `klt` (`0.10.10`; `run_pnr.sh` refuses any other), an
+`openroad` (klt's docker wrapper carries OpenROAD
 `26Q3-1510-g6cb3f2b704` from `openroad/orfs@sha256:bb7f31697fb8466ab61852fc796376cc16d9df38f762ccb733218b8a5e55824b`)
 and `PDK_ROOT` at an installation of `gf180mcuD`, open_pdks `f6eeac7`:
 

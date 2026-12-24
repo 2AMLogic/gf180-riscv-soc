@@ -3,8 +3,17 @@
 `soc_top.lvs.pass.report.json` is the `klt lvs --format json` report of
 `layout/out/soc_top.gds` against the as-built post-route Verilog
 `layout/out/route/soc_top.v`. **The verdict is `match` for the signal compare
-and `match` for `power_connectivity`; item 4 is `met`.** The report is recorded
-as-is: no waivers, no `--omit-mismatches`, no edit to either side.
+and `match` for `power_connectivity`; item 4 read `met` until #215.** The
+report is recorded as-is: no waivers, no `--omit-mismatches`, no edit to
+either side.
+
+**Stale against the current netlist (#215).** The GDS this report checked was
+routed from `synth/soc_top_synth.v` at sha256 `f43025bef62a…`, before #215
+regenerated the netlist on klt 0.10.10; the netlist in the tree is
+`362202fb9731…`. The report stands as the record of that layout, but it is
+not cited for item 4: `manifests/gf180-riscv-soc.json` carries no
+`evidence."4"`, and item 4 is `unmet` until the current netlist is routed
+(`netlist_staleness` in [`../stage-evidence.json`](../stage-evidence.json)).
 
 | | |
 |---|---|
@@ -79,9 +88,10 @@ uvx --from "klayout-tools @ git+https://github.com/2AMLogic/klayout-tools@d10088
 ```
 
 It exits 0: it re-hashes the GDS, the Verilog, the pin-order files and the deck
-and finds them consistent with the recorded `match`. `klt signoff` grades item 4
-from this report with the GDS sha256 as its `content_hash`
-(`manifests/gf180-riscv-soc.json`, `evidence."4"`).
+and finds them consistent with the recorded `match`. Until #215, `klt signoff`
+graded item 4 from this report with the GDS sha256 as its `content_hash`
+(`manifests/gf180-riscv-soc.json`, `evidence."4"`); that entry is withdrawn
+because the GDS is not the layout of the current netlist.
 
 ## The #188 mismatch baseline
 
