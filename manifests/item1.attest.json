@@ -122,7 +122,7 @@
         "role": "derived",
         "path": "synth/soc_top_synth.v",
         "passed": true,
-        "content_hash": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
+        "content_hash": "sha256:362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0"
       },
       {
         "check": "recorded_hash",
@@ -135,9 +135,9 @@
     "description": "Design sources for T1 item 1 only: the committed integration RTL (stamped from sky130-riscv-soc and local, including the interim SRAM blackbox), the synthesis request, clock-gate replacement, boot-ROM generator and boot image, and the gate-level netlist synth/soc_top_synth.v. The CVE2 core is fetched at a pinned revision by scripts/fetch-cve2.sh and is not committed, so it is not an inventory member; its pin is in reuse.lock.json. The netlist's freshness is a recorded digest set (re-synthesis needs yosys and sv2v and is not attested here; synth/regen.sh --check is the byte-for-byte check on the pinned klt). Not item 9 or item 10."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
@@ -155,7 +155,7 @@
             "path": "manifests/item1-inventory.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:64cd6cc9a9d3489442baf3ffbb5e3203dcf03dd967a856f2486acd4fbafed446"
+          "content_hash": "sha256:81d2bf1d04186bc4b2c11bcab4b9c93c61681219ce8954bab3e7a4e8feb9f8c1"
         },
         {
           "path": {
@@ -260,10 +260,10 @@
             "path": "synth/soc_top_synth.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1"
+          "content_hash": "sha256:362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0"
         }
       ],
-      "content_hash": "sha256:cae7b4c067e915574b6a118b2c979ed6427a69c517da78d169b7beb81701c0c6"
+      "content_hash": "sha256:7c003f61bcb4adeea3cf4fa4cd9395ad914ac4c89ff50115ee42acfb51f9b2b5"
     }
   }
 }

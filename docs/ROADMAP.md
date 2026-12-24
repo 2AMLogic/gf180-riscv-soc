@@ -46,13 +46,14 @@ Done and in the tree:
 - Local SRAM wrappers and a hand-written macro black box, marked INTERIM (#44).
 - `synth/soc_top_synth.v`, an interim gate-level netlist (#44, #46). It is in
   the tree and its gate, `synth/regen.sh --check`, passes on the pinned `klt`
-  `0.10.0` (#34): it reproduces the committed netlist byte-for-byte there. The
-  netlist also depends on the Yosys build, which this repo does not pin. It
-  carries 5,331 more tie cells (7,147 in all) that drive no load than a build
-  with `klayout-tools#9251` would, until the pin moves to a release carrying
-  that change (see "Blocked and waiting"). `synth/README.md` states the limits:
-  the macro is declared by its blackbox only and the request passes no LEF, so
-  no pin-level claim comes from the netlist, and those tie cells.
+  `0.10.10` (#34, #215): it reproduces the committed netlist byte-for-byte
+  there. The netlist also depends on the Yosys build, which this repo does
+  not pin. The pin moved from `0.10.0` to `0.10.10` on 2026-12-24 (#215) and
+  the netlist was regenerated: the tie cells that drove no load are gone, and
+  the netlists before and after differ in nothing else
+  (`synth/records/20261224T102600Z-bac8104`). `synth/README.md` states the
+  limits: the macro is declared by its blackbox only and the request passes no
+  LEF, so no pin-level claim comes from the netlist.
 - The pre-part-c SRAM lint skip is gone: `LINT_REQUIRE_SRAM` is absent from
   both `verification/tools/lint_rtl.sh` and `verification.yml`, and
   `soc_fabric.sv` is now linted unconditionally (#51, merged as #52). Coverage
@@ -62,13 +63,15 @@ Done and in the tree:
   in `lint_rtl.sh` rather than a skip.
 - `setup-env.sh --check` checks the pinned tool versions it declares, including
   the pinned sv2v version (#62).
-- CI: `verification.yml` and `signoff.yml`; `klt` pinned at `0.10.0` (`.github/klt-version`).
+- CI: `verification.yml` and `signoff.yml`; `klt` pinned at `0.10.10`
+  (`.github/klt-version`; `0.10.0` until #215).
 - The `0.9.1` probe record is in the tree: `synth/probes/klt-0.9.1.md` (#60)
   runs the committed interim synthesis request through `klt` 0.9.1 isolated via
   `uvx` and gets the known rejection — macro validation fails before synthesis
   starts, exit 1, byte-identical to the message #54 records — with the pin and
   the committed netlist unchanged. The record decides nothing; #54 is closed and
-  the gate has since been restored on `klt` `0.10.0` (see above).
+  the gate has since been restored, on `klt` `0.10.0` and then on `0.10.10`
+  after #215 (see above).
 - README status brought in line with the record: the status line, T1 paragraph
   and repo layout match the tree, with `manifests/item10.attest.json` and the
   verdict of record regenerated in the same PR (#58, merged as #69).
@@ -92,7 +95,7 @@ Each is unblocked by the named item.
 - **Map the clock-gate latch with `klt`, core unmodified** (#43; ruling recorded
   there: no ICG stand-in, no tie-open). Done when `synth/soc_top_synth.v` holds
   only `gf180mcu_fd_sc_mcu7t5v0` cells plus the macro, `.github/klt-version` is
-  at a release that accepts the request (`0.10.0`, #34), and `spec/clock-gate-decision.md` exists. Needs
+  at a release that accepts the request (`0.10.10`; `0.10.0` at #34), and `spec/clock-gate-decision.md` exists. Needs
   [`gf180-sram#199`](https://github.com/2AMLogic/gf180-sram/issues/199) (LEF of
   the 1RW macro interface), or a decision on an interim macro view.
 - **Close part c and attest item 1** (#34, #35): design-source inventory
@@ -128,21 +131,21 @@ Each is unblocked by the named item.
 - **A decision on an interim macro view.** `CLAUDE.md` allows a labelled
   stand-in for a missing view only through a decision record; whether to take
   one for synthesis and floorplanning rather than wait is undecided (#43).
-- **Tie cells in the netlist until a pin bump.** The reproducibility gate
-  passes on the pinned `klt` `0.10.0` (#34). `0.10.0` predates
+- **Tie cells in the netlist: resolved by the pin bump** (#215, 2026-12-24).
+  `0.10.0` predates
   [`klayout-tools#9251`](https://github.com/2AMLogic/klayout-tools/pull/9251),
-  which runs `clean` after `hilomap`, so the committed netlist carries 5,331
-  more tie cells that drive no load than a build with that change
-  (`synth/README.md`). They persist until `.github/klt-version` moves to a
-  release that carries it. No workflow runs the check — `regen.sh` appears
-  nowhere under `.github/` — so the green `verification` and `klt signoff`
-  runs are not evidence for it.
+  which runs `clean` after `hilomap`, so the netlist it produced carried tie
+  cells that drive no load. `.github/klt-version` is now `0.10.10`, which
+  carries it, and the committed netlist was regenerated there
+  (`synth/README.md`). The reproducibility gate still has no workflow:
+  `regen.sh` appears nowhere under `.github/`, so the green `verification` and
+  `klt signoff` runs are not evidence for it.
 - **Tool gaps: all closed upstream.** `klayout-tools#4458`, `#4459` and
   `#5612` are closed, and so is #54 here. `#4459` was closed by *rejecting* the
   blackbox-name-vs-LEF-`MACRO`-name shape this repo ratified, which turned the
   gate red and opened `#5612` (no way to declare a macro by blackbox alone);
-  that is now closed too, and the gate passes on the pinned `klt` `0.10.0`
-  (the tie-cell caveat above remains). `synth/README.md` records the
+  that is now closed too, and the gate passes on the pinned `klt` `0.10.10`
+  (the tie-cell caveat above is resolved). `synth/README.md` records the
   blackbox-only declaration as `#5612`.
 - **Housekeeping.** PR #38 (generated `WORK_PLAN.md`/`WORK_LOG.md` update) was
   closed unmerged as superseded — its net content delta against `main` was

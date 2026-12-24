@@ -38,7 +38,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:6ccb6aa97860cd272da788320eee9e35e7c8604091adbc6a15a8c76a3d7d969b"
+        "content_hash": "sha256:4e3c00bb6ed0481c2df9777e6d2aad21ecea3fbecb31869187e7955093a32392"
       },
       {
         "check": "command",
@@ -68,9 +68,9 @@
     "description": "README, LICENSE and CI exist, and the PDK-free CI gates still pass. The attested command is scripts/check.sh harness, the verification gate's toolchain-free group, so the gate's steps are written once, in scripts/check.sh: a step added to that group is attested without an inventory edit. lint_rtl.sh needs Verilator and is local-only, and the cocotb suites group (scripts/check.sh suites) needs cocotb, iverilog and the converted CVE2 core and is attested as item 9 instead (manifests/item9-inventory.json)."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,

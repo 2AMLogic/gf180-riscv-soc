@@ -9,10 +9,13 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 
 **Status: spec ratified (`spec/soc.md`, 2026-10-17); the origin's integration
 RTL and cocotb testbenches are stamped here, the testbenches pass on that
-RTL, and the RTL is synthesized to an interim gate-level netlist that is
-placed and routed with the 8 `gf180-sram` macros and a power grid.** The
-in-flow timing estimate at the slow corner is 15.9 MHz against the 25 MHz
-target. It is not a signoff Fmax, and nothing is measured.
+RTL, and the RTL is synthesized to an interim gate-level netlist.** The
+committed layout is the route of the previous netlist, which differs from the
+committed one only in tie cells that drive no load; it is placed and routed
+with the 8 `gf180-sram` macros and a power grid, and it has not been remade
+on the current netlist. The in-flow timing estimate at the slow corner is
+16.1 MHz against the 25 MHz target. It is not a signoff Fmax, and nothing is
+measured.
 
 **Built agent-native.** Every specification, decision record, testbench, and
 line of documentation here is produced by AI agents working from a ratified
@@ -81,10 +84,12 @@ repo's netlist → synthesized with timing met at the target → placed and
 routed with the `gf180-sram` macros, DRC/LVS-clean → post-route
 multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 **Current position: spec ratified; integration RTL stamped and synthesized to
-an interim gate-level netlist; placed and routed with the `gf180-sram` macros
-and a power grid, clean by the router's own DRC check and matching its as-built
-netlist in LVS, with the foundry DRC deck not yet run; the in-flow timing
-estimate is 16.1 MHz, below the 25 MHz target and not a signoff Fmax.** The origin's
+an interim gate-level netlist; the previous netlist, which differs from the
+committed one only in tie cells that drive no load, is placed and routed with
+the `gf180-sram` macros and a power grid, clean by the router's own DRC check
+and matching its as-built netlist in LVS, with the foundry DRC deck not yet
+run and no route of the current netlist yet; the in-flow timing estimate is
+16.1 MHz, below the 25 MHz target and not a signoff Fmax.** The origin's
 integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 `soc_sram_d` wrappers over the `gf180-sram` macro, and `soc_top` is synthesized
 to [`synth/soc_top_synth.v`](synth/soc_top_synth.v). That netlist is a mapping
@@ -110,11 +115,10 @@ and the committed verdict of record is
 [`manifests/gf180-riscv-soc.signoff.json`](manifests/gf180-riscv-soc.signoff.json);
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
-grades 11 T1 items. It marks items 1 (design sources), 2 (layout),
-4 (LVS clean), 9 (testbenches shipped), 10
-(repo hygiene) and 11 (power delivery) `met`, item 6 (statistical claims carry
-Monte Carlo evidence) `not_applicable`, and the remaining 4 `unmet`. The tier is `null`. To
-regenerate the record (exit 3 is expected while items are unmet):
+grades 11 T1 items. It marks items 1 (design sources), 9 (testbenches
+shipped) and 10 (repo hygiene) `met`, item 6 (statistical claims carry Monte
+Carlo evidence) `not_applicable`, and the remaining 7 `unmet`. The tier is
+`null`. To regenerate the record (exit 3 is expected while items are unmet):
 
 ```
 uvx --from "klayout-tools==$(cat .github/klt-version)" klt signoff \
@@ -131,26 +135,31 @@ manifest cites it under `evidence."10"`. The envelope pins the hash of every
 inventoried file, so any edit to `README.md`, `LICENSE` or a workflow needs
 the envelope regenerated in the same PR (see Reproduce).
 
-Item 2 (Layout) is attested from the committed routed stream,
+Item 2 (Layout) was attested from the committed routed stream,
 [`layout/out/soc_top.gds`](layout/out/soc_top.gds)
-([`manifests/item2.attest.json`](manifests/item2.attest.json), cited under
-`evidence."2"`). The envelope binds the stream's own sha256 and records that
-regenerating it with `layout/submit_route.sh --lvs-repair` produced the same bytes; how the
-route was run and reproduced is in [`layout/README.md`](layout/README.md).
-`met` says a routed GDS is committed and is what the committed flow produces.
-It says nothing about foundry DRC, LVS or signoff timing, which are items 3,
-4 and 5.
+([`manifests/item2.attest.json`](manifests/item2.attest.json)), which binds
+the stream's own sha256 and records that regenerating it with
+`layout/submit_route.sh --lvs-repair` produced the same bytes. That
+evidence, with the LVS report of item 4 and the supply ERC report of item 11,
+is withdrawn from the block manifest since #215: the stream was routed from
+`synth/soc_top_synth.v` before its regeneration on klt 0.10.10, and the two
+netlists differ only in tie cells that drive no load
+([`synth/records/`](synth/records/20261224T102600Z-bac8104/README.md)), but
+no route has been made from the current netlist. Items 2, 4 and 11 read
+`unmet` until it is; the reports stay committed as the record of that layout
+([`layout/README.md`](layout/README.md)).
 
-Item 4 (LVS clean) is graded from the committed LVS report,
-[`layout/out/lvs/soc_top.lvs.pass.report.json`](layout/out/lvs/soc_top.lvs.pass.report.json)
-(cited under `evidence."4"` with the stream's sha256 as its content hash): a
-`klt lvs` compare of `layout/out/soc_top.gds` against the as-built post-route
-Verilog `layout/out/route/soc_top.v`, with the standard cells and the SRAM
-abstracted on both sides. It reads `status: match` and
+Item 4 (LVS clean) was graded from the committed LVS report,
+[`layout/out/lvs/soc_top.lvs.pass.report.json`](layout/out/lvs/soc_top.lvs.pass.report.json),
+until #215 (it was cited under `evidence."4"` with the stream's sha256 as its
+content hash): a `klt lvs` compare of `layout/out/soc_top.gds` against the
+as-built post-route Verilog `layout/out/route/soc_top.v`, with the standard
+cells and the SRAM abstracted on both sides. It reads `status: match` and
 `power_connectivity.status: match`, with no waivers. That is KLayout's
 compare against the netlist the router wrote, not a commercial-tool LVS, and
-`klt lvs --check` on the report verifies its inputs
-([`layout/out/lvs/README.md`](layout/out/lvs/README.md)).
+`klt lvs --check` on the report still verifies its inputs
+([`layout/out/lvs/README.md`](layout/out/lvs/README.md)). It is not cited
+now, because the GDS is not the layout of the current netlist.
 
 Item 9 (testbenches shipped) is attested by an inventory of every shipped
 bench with its cold-start commands and pinned tools
@@ -162,8 +171,8 @@ the cocotb cold starts on every run. The two architecture-test cold starts
 need the ACT4 toolchain, which CI does not have: they are `local_only`, and the
 envelope carries the outcome recorded where that toolchain is.
 
-Item 11 (power delivery, structural) is graded from three reports on the same
-route, cited together under `evidence."11"`: the supply ERC
+Item 11 (power delivery, structural) was graded from three reports on the same
+route, cited together under `evidence."11"` until #215: the supply ERC
 [`layout/out/erc/soc_top.erc-supply.report.json`](layout/out/erc/soc_top.erc-supply.report.json),
 item 4's LVS report and the `klt place-and-route` response. The ERC reads
 `erc_status: clean`: `VDD` and `VSS` are one island each and not shorted, every
@@ -171,7 +180,8 @@ n-well has a tap that reaches `VDD`, and the substrate has one that reaches
 `VSS`. This is a check of structure. It says nothing about IR drop or
 electromigration, and the substrate check is weak because one tap satisfies
 it; the command, the negative controls and the limits are in
-[`layout/out/erc/README.md`](layout/out/erc/README.md).
+[`layout/out/erc/README.md`](layout/out/erc/README.md). Not cited now, for
+the same reason as item 4.
 
 ## Reproduce
 
@@ -218,7 +228,9 @@ at the version pinned in `.github/klt-version` (any other `klt` is refused),
 ([`synth/README.md`](synth/README.md)). The committed netlist was produced on
 the pinned release and reproduces byte-for-byte there. No workflow runs the
 gate, so the green `verification` and `klt signoff` runs are not evidence for
-it.
+it. After moving the pin, compare the netlists before and after with
+`python3 -I synth/compare_netlists.py OLD.v synth/soc_top_synth.v`: it drops
+the cells nothing reads and reports whether anything else changed.
 
 Regenerate the verdict of record and the item 10 attestation with the pinned
 `klt` (see T1 evidence above for the record command):
@@ -256,10 +268,12 @@ If the envelope's `provenance.input.content_hash` changes, update
 regenerate the verdict of record. Later T1 issues extend this section as
 results land.
 
-Item 2's envelope carries a regeneration claim. After collecting a fresh
-route, hash the collected GDS and compare it with the committed stream before
-passing the collected hash to klt. See the fleet instructions in
-[`layout/README.md`](layout/README.md).
+Item 2's envelope carries a regeneration claim, and the recipe below is how
+it was made. Item 2 is not cited at present (its evidence was withdrawn in
+#215, see T1 evidence); a route of the current netlist is attested the same
+way. After collecting a fresh route, hash the collected GDS and compare it
+with the committed stream before passing the collected hash to klt. See the
+fleet instructions in [`layout/README.md`](layout/README.md).
 
 ```sh
 (
@@ -295,9 +309,9 @@ rtl/           PDK-specific RTL; stamped copies from the origin under rtl/common
 firmware/      boot ROM source + the built hex image synth/boot_rom_const.v comes from
 verification/  cocotb testbenches and the riscv-arch-test suite (stamped from the origin) + run records
 reuse.lock.d/  the per-file manifest of the riscv-arch-test import
-synth/         klt synthesize request + the generated gate-level netlist
-layout/        place-and-route flow, the committed routed GDS and its LVS and supply ERC reports (DRC and STA reports to come)
-measurements/  silicon characterization (empty until tape-out)
+synth/         klt synthesize request + the generated gate-level netlist, the netlist comparison tool and its records
+layout/        place-and-route flow, the committed routed GDS and its LVS and supply ERC reports, of the previous netlist (DRC and STA reports to come)
+measurements/  silicon characterization (empty until tape-out); the full-chip DRC request of #24
 manifests/     block manifest, graded T1 record, item 1, 9 and 10 inventories + envelopes, item 2 envelope
 scripts/       environment setup and the check entry point (scripts/check.sh)
 docs/          operational notes (docs/environment.md)
