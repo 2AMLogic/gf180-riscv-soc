@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-25T04:15:49Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T13:15:34Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -33,7 +33,6 @@ _None._
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale
 - **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
 - **#219**: Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models
 - **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
@@ -48,13 +47,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-_None._
+- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-_None._
+- **#224**: docs: trim ROADMAP.md to direction, drop hand-kept status sections
 
 ## Approved (Awaiting Merge)
 
@@ -74,7 +73,7 @@ Issues carrying `loom:curated`.
 
 ## Proposed (Architect / Hermit)
 
-- **#222**: Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode *(hermit)*
+- **#222**: Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode *(hermit)* *(held)*
 
 ## Epics
 
@@ -87,10 +86,10 @@ _None._
 | Operator merge-risk holds | 0 |
 | Very important | 1 |
 | Important | 3 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 4 |
-| In Progress (`loom:building`) | 0 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 3 |
+| In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 4 |
-| PRs awaiting review | 0 |
+| PRs awaiting review | 1 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 5 |
 | Architect / Hermit proposals | 1 |
