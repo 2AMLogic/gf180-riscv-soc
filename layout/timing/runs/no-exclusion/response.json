@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "error": {
+    "command": "place-and-route",
+    "message": "openroad 'place' stage failed: [WARNING DPL-0701] NegotiationLegalizer did not fully converge. Violations remain: 4",
+    "stage": "place",
+    "placement": {
+      "remaining_violation_count": 4
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "setup": "klt 0.10.10, OpenROAD 26Q3-1510-g6cb3f2b704, 2 threads, seed 1, gf180mcu_fd_sc_mcu7t5v0 at ss_125C_3v00, 40 ns, target_stage cts",
+ "change": "synthesis `constraints.dont_use` the AND and OR compound families (netlist `aa1d9ae1\u2026`); the `place` stage failed, so there is no timing result",
+ "netlist_sha256": "aa1d9ae18312210975db6a459706bb35e425d22486028efbd22831b2d2a3522e"
+}

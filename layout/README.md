@@ -9,6 +9,8 @@ router's own check; the foundry DRC deck has not been run on it (item 3), its LV
 (item 4) against its as-built Verilog is a recorded `match`, see
 [`out/lvs/`](out/lvs/README.md), its supply ERC (item 11) is a recorded `clean`, see
 [`out/erc/`](out/erc/README.md), and the in-flow timing estimate is short of the 25 MHz target.
+Why is in [`timing/`](timing/README.md) (#220): the deficit at `ss_125C_3v00`
+is cell delay on the core's one-cycle execute path, not clock skew.
 
 **The committed layout is of the previous netlist.** Everything under
 [`out/`](out/) was made from `synth/soc_top_synth.v` as it was before #215

@@ -1,0 +1,16 @@
+{
+ "library": {
+  "dont_use": [
+   "gf180mcu_fd_sc_mcu7t5v0__buf_20",
+   "gf180mcu_fd_sc_mcu7t5v0__bufz_16",
+   "gf180mcu_fd_sc_mcu7t5v0__clkbuf_20",
+   "gf180mcu_fd_sc_mcu7t5v0__invz_12",
+   "gf180mcu_fd_sc_mcu7t5v0__invz_16",
+   "gf180mcu_fd_sc_mcu7t5v0__oai222_4",
+   "gf180mcu_fd_sc_mcu7t5v0__oai33_4",
+   "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4",
+   "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4"
+  ]
+ },
+ "netlist": "build/timing/synth-10/.klt/synthesize/soc-top/soc_top_synth.v"
+}
