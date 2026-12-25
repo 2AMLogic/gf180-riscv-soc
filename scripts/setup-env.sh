@@ -17,8 +17,9 @@
 # pointer is unresolved by decision (spec/stamped-harness-decision.md). The
 # architecture tests bring their own toolchain, pinned and checked apart from
 # the rest (spec/archtest-decision.md).
-# docs/environment.md quotes these pins, and CI parses PIN_COCOTB and PIN_SV2V
-# from this file. It never installs or fetches anything: it only checks.
+# docs/environment.md quotes these pins, and CI parses PIN_IVERILOG, PIN_COCOTB
+# and PIN_SV2V from this file. It never installs or fetches anything: it only
+# checks.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
