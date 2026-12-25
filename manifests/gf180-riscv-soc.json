@@ -6,6 +6,14 @@
       "file": "manifests/item1.attest.json",
       "content_hash": "sha256:7c003f61bcb4adeea3cf4fa4cd9395ad914ac4c89ff50115ee42acfb51f9b2b5"
     },
+    "2": {
+      "file": "manifests/item2.attest.json",
+      "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+    },
+    "4": {
+      "file": "layout/out/lvs/soc_top.lvs.pass.report.json",
+      "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+    },
     "6": {
       "not_applicable": {
         "spec": {
@@ -25,6 +33,20 @@
     "10": {
       "file": "manifests/item10.attest.json",
       "content_hash": "sha256:9626ce1096214f1dad3ffe385b1a70e81d26594f1fd02ee45da146dbbf73a873"
-    }
+    },
+    "11": [
+      {
+        "file": "layout/out/erc/soc_top.erc-supply.report.json",
+        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+      },
+      {
+        "file": "layout/out/lvs/soc_top.lvs.pass.report.json",
+        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+      },
+      {
+        "file": "layout/out/place_and_route.response.json",
+        "content_hash": "sha256:362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0"
+      }
+    ]
   }
 }
