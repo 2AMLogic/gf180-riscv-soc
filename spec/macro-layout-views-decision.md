@@ -1,6 +1,9 @@
 # Decision record: macro-level views for layout, retiring the interim LEF handling
 
-**Status**: Decided, 2026-12-10
+**Status**: Decided, 2026-12-10. The pin and the macro size below are
+superseded by [`sram-macro-pin-decision.md`](sram-macro-pin-decision.md)
+(2026-12-25, #218): the `gf180-sram` edge is at `eafc1c9` and the macro is
+676.53 × 611.625 µm. The three decisions and "What stays in force" are not.
 **Supersedes**: the LEF half of [`macro-views-interim-decision.md`](macro-views-interim-decision.md)
 **Resolves**: the pin and views prerequisite of #23
 
