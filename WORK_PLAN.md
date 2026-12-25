@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-24T13:30:48Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T04:15:49Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -19,7 +19,7 @@ _None._
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-_None._
+- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
 
 ## Important
 
@@ -27,12 +27,16 @@ _None._
 
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
+- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-_None._
+- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale
+- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
+- **#219**: Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models
+- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -64,10 +68,13 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
+- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist *(curated)*
+- **#219**: Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models *(curated)*
+- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change *(curated)*
 
 ## Proposed (Architect / Hermit)
 
-- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale *(hermit)* *(held)*
+- **#222**: Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode *(hermit)*
 
 ## Epics
 
@@ -78,14 +85,14 @@ _None._
 | Bucket | Count |
 |------|-------|
 | Operator merge-risk holds | 0 |
-| Very important | 0 |
-| Important | 2 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| Very important | 1 |
+| Important | 3 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 4 |
 | In Progress (`loom:building`) | 0 |
-| Held, no other bucket | 3 |
+| Held, no other bucket | 4 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 2 |
+| Curated | 5 |
 | Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
