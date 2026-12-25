@@ -82,6 +82,14 @@ fetches the macro model, runs the full cocotb suites through
 (`klt signoff --attest 9 --check`). The tool-version check
 (`scripts/setup-env.sh --check`) runs locally. See `spec/stamped-harness-decision.md`.
 
+The zero-delay gate-level boot run (`scripts/check.sh gate`) has its own
+workflow, `.github/workflows/gate-boot.yml`, because it needs the PDK: nightly,
+on manual dispatch, and on a pull request that changes the netlist, one of its
+pins or the bench. It is the one place CI installs the PDK, `gf180mcuD` at the
+pinned revision fetched with `ciel` and cached by that revision, and the one
+place CI pins Icarus: the distro's `iverilog` is not `13.0`, so the release
+source is built and cached. It is not a required check.
+
 The `signoff` job pins Python 3.10 (`.github/workflows/signoff.yml`), and
 `scripts/check.sh harness`, which its item 10 re-attestation runs, passes on
 3.10: the local `scripts/fetch-import.sh` hashes with a loop rather than the

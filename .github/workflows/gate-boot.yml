@@ -1,0 +1,207 @@
+name: gate boot
+
+# The zero-delay gate-level boot run (scripts/check.sh gate): the one check
+# that the mapped netlist, synth/soc_top_synth.v, still boots. verification.yml
+# installs no PDK, so before this workflow a pull request could regenerate the
+# netlist and merge without anything executing it.
+#
+# WHEN IT RUNS: nightly, on manual dispatch, and on a pull request that changes
+# an input of the run (the netlist, its pins, the bench) or the group itself.
+# schedule and workflow_dispatch take effect once this file is on the default
+# branch; a pull request is the only trigger that can prove a change to this
+# workflow before it merges.
+#
+# WHAT IT INSTALLS: verification.yml has neither the PDK nor the pinned Icarus
+# Verilog (the distro's iverilog is not 13.0). This workflow fetches gf180mcuD
+# at the revision in .github/open-pdks-revision with ciel: a prebuilt
+# open_pdks release, so a download, not a build, with the standard-cell library
+# only. It builds iverilog at PIN_IVERILOG from the release source. Each cache
+# key names its pin, so a pin bump never reuses an old install, and
+# verification/tools/check_gate_inputs.py still refuses a PDK that is not the
+# pinned one, by revision and by the sha256 of both cell model files.
+#
+# FAILURE IS THE JOB'S: soc-gate-gf180-negative exits non-zero when any test
+# passes on the faulted netlist, and scripts/check.sh passes that status on.
+# Nothing here writes into the tree: what the job produces lives under
+# verification/sim_build/, build/ and .venv/, all gitignored.
+
+on:
+  schedule:
+    # 03:17 UTC daily. Off the hour to avoid the top-of-hour scheduling queue.
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/gate-boot.yml
+      - scripts/check.sh
+      # The netlist and the pins the input check holds it to.
+      - synth/soc_top_synth.v
+      - manifests/item1-inventory.json
+      - .github/open-pdks-revision
+      - verification/tools/gate_cell_model_pins.json
+      - reuse.lock.json
+      # The bench: tests/soc_gate_gf180/ and the shared bench core it imports.
+      - verification/tests/soc_gate_gf180/**
+      - verification/tests/lib/soc_top_bench.py
+
+permissions:
+  contents: read
+
+jobs:
+  gate-boot:
+    # A nightly run makes sense only on the canonical repo: a fork did not ask for it.
+    if: github.event_name != 'schedule' || github.repository == '2AMLogic/gf180-riscv-soc'
+    runs-on: ubuntu-24.04
+    # Cold: the iverilog build and the PDK download, then two simulations that
+    # take seconds. The faulted run has its own limit of 30 minutes.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve the pins
+        id: pins
+        # One source of truth per pin: the tool pins are parsed from
+        # scripts/setup-env.sh, as the smoke job reads PIN_COCOTB, and the
+        # open_pdks revision from its own file. An empty pin is fatal: the job
+        # would otherwise install whatever is current.
+        run: |
+          set -euo pipefail
+          read_pin() { sed -n "s/^$1=\"\([^\"]*\)\".*/\1/p" scripts/setup-env.sh; }
+          iverilog="$(read_pin PIN_IVERILOG)"
+          cocotb="$(read_pin PIN_COCOTB)"
+          open_pdks="$(tr -d '[:space:]' < .github/open-pdks-revision)"
+          for pin in "$iverilog" "$cocotb" "$open_pdks"; do
+            test -n "$pin"
+          done
+          {
+            echo "iverilog=${iverilog}"
+            # Release tags are v<major>_<minor>: v13_0 is 13.0.
+            echo "iverilog_tag=v${iverilog//./_}"
+            echo "cocotb=${cocotb}"
+            echo "open_pdks=${open_pdks}"
+          } >> "$GITHUB_OUTPUT"
+          echo "pinned iverilog  : ${iverilog}"
+          echo "pinned cocotb    : ${cocotb}"
+          echo "pinned open_pdks : ${open_pdks}"
+
+      - name: Restore the pinned Icarus Verilog
+        id: iverilog-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.local/iverilog
+          # -v1 is this job's build recipe: prefix and configure options.
+          key: iverilog-${{ steps.pins.outputs.iverilog }}-${{ runner.os }}-${{ runner.arch }}-v1
+
+      - name: Build the pinned Icarus Verilog
+        if: steps.iverilog-cache.outputs.cache-hit != 'true'
+        env:
+          PIN_TAG: ${{ steps.pins.outputs.iverilog_tag }}
+        # The release source archive of the tag, checksum-verified. The digest
+        # is the one klt's scripts/install-icarus-verilog.sh pins for the same
+        # tag: bump PIN_IVERILOG in scripts/setup-env.sh and it together.
+        run: |
+          set -euo pipefail
+          sha256='c897bbfa9848688982c6d5c30529fc29d68df0b9ff22ffa73bad89db73a7ce49'
+          prefix="$HOME/.local/iverilog"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential bison flex gperf
+          workdir="$(mktemp -d)"
+          curl -fsSL --retry 3 --retry-delay 5 \
+            "https://github.com/steveicarus/iverilog/archive/refs/tags/${PIN_TAG}.tar.gz" \
+            -o "${workdir}/iverilog.tar.gz"
+          echo "${sha256}  ${workdir}/iverilog.tar.gz" | sha256sum --check --strict
+          tar -xzf "${workdir}/iverilog.tar.gz" -C "${workdir}" --strip-components=1
+          cd "${workdir}"
+          ./configure --prefix="${prefix}"
+          make -j"$(nproc)"
+          make install
+
+      - name: Put Icarus Verilog on PATH
+        run: echo "$HOME/.local/iverilog/bin" >> "$GITHUB_PATH"
+
+      - name: Install cocotb at the pinned version
+        env:
+          PIN: ${{ steps.pins.outputs.cocotb }}
+        # scripts/check.sh picks this venv up by itself: .venv/bin/python3 is
+        # its PYTHON_BIN and .venv/bin comes first on its PATH.
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          .venv/bin/pip install "cocotb==${PIN}"
+
+      - name: Check the tools against the pins
+        env:
+          PIN_IVERILOG: ${{ steps.pins.outputs.iverilog }}
+          PIN_COCOTB: ${{ steps.pins.outputs.cocotb }}
+        # The gate targets require an executable iverilog, not the pinned one.
+        # This job is where 13.0 itself is required, so the versions are
+        # asserted before anything is cached or run.
+        run: |
+          set -euo pipefail
+          # The banner is captured whole before its first line is taken: piped
+          # into `head -n 1` under pipefail, the banner's remaining lines can
+          # fail the step with SIGPIPE.
+          out="$(iverilog -V 2>&1)"
+          out="${out%%$'\n'*}"
+          echo "$out"
+          [[ "$out" == *"version ${PIN_IVERILOG} "* ]]
+          .venv/bin/python -c 'import cocotb, sys; sys.exit(cocotb.__version__ != sys.argv[1])' "$PIN_COCOTB"
+
+      - name: Save the pinned Icarus Verilog
+        if: steps.iverilog-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.local/iverilog
+          key: ${{ steps.iverilog-cache.outputs.cache-primary-key }}
+
+      - name: Restore the gf180mcuD PDK
+        id: pdk-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.ciel
+          # -v1 is this job's fetch recipe: the standard-cell library only,
+          # pruned to gf180mcuD (see the fetch step).
+          key: gf180mcu-ciel-${{ steps.pins.outputs.open_pdks }}-gf180mcuD-v1
+
+      - name: Fetch the gf180mcuD PDK (ciel)
+        if: steps.pdk-cache.outputs.cache-hit != 'true'
+        env:
+          PIN: ${{ steps.pins.outputs.open_pdks }}
+        # ciel's default root is ~/.ciel, the PDK_ROOT the gate targets default
+        # to. ciel goes into a throwaway venv: the job never needs it after this.
+        run: |
+          set -euo pipefail
+          variant=gf180mcuD
+          library=gf180mcu_fd_sc_mcu7t5v0
+          python3 -m venv "$RUNNER_TEMP/ciel"
+          "$RUNNER_TEMP/ciel/bin/pip" install --quiet 'ciel==2.6.1'
+          "$RUNNER_TEMP/ciel/bin/ciel" enable --pdk-family gf180mcu -l "$library" "$PIN"
+          store="$HOME/.ciel/ciel/gf180mcu/versions/$PIN"
+          # -l selects the library for every variant of the family. The run
+          # reads three files of one variant: confirm they came down, and that
+          # the variant ciel enabled is at the pinned revision.
+          verilog="$variant/libs.ref/$library/verilog"
+          for file in "$variant/SOURCES" "$verilog/primitives.v" "$verilog/$library.v"; do
+            test -f "$store/$file" || { echo "::error::ciel did not install $file under $store"; exit 1; }
+          done
+          grep -qx "open_pdks $PIN" "$HOME/.ciel/$variant/SOURCES"
+          for dir in "$store"/*/; do
+            name="$(basename "$dir")"
+            if [ "$name" != "$variant" ]; then
+              rm -rf "$dir" "$HOME/.ciel/$name"
+            fi
+          done
+          echo "PDK size (other variants pruned): $(du -sh "$HOME/.ciel" | cut -f1)"
+
+      - name: Save the gf180mcuD PDK
+        if: steps.pdk-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ciel
+          key: ${{ steps.pdk-cache.outputs.cache-primary-key }}
+
+      - name: Fetch the SRAM macro model
+        run: scripts/fetch-sram-model.sh
+
+      - name: Gate-level boot run
+        run: scripts/check.sh gate

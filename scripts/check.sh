@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# The verification gate: the commands .github/workflows/verification.yml runs,
-# written once here — each workflow job installs its tools and then calls this
-# script. CI-only setup stays in the workflow (apt installs, the pinned sv2v
-# download, the pinned cocotb venv, and the CVE2 fetch/convert that the RTL
-# lint and the suites need); this script installs nothing.
+# The verification gate: the commands the workflows under .github/workflows/
+# run, written once here — each workflow job installs its tools and then calls
+# this script. CI-only setup stays in the workflows (apt installs, the pinned
+# sv2v download, the pinned cocotb venv, the CVE2 fetch/convert that the RTL
+# lint and the suites need, and the PDK and the pinned iverilog that the
+# gate-level run needs); this script installs nothing.
 #
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
@@ -21,15 +22,25 @@
 #                             the gf180 SRAM seam with the fetched macro model.
 #                             Needs iverilog, cocotb, the converted CVE2 core
 #                             and scripts/fetch-sram-model.sh
+#   scripts/check.sh gate     the zero-delay gate-level boot run: the boot
+#                             bench on synth/soc_top_synth.v with the pinned
+#                             gf180mcu cell models and the pinned macro model
+#                             (soc-gate-gf180), then its planted-fault control
+#                             (soc-gate-gf180-negative), which passes only
+#                             when every test fails at its named assertion.
+#                             Needs iverilog 13.0, cocotb, the gf180mcuD PDK
+#                             and the macro model of scripts/fetch-sram-model.sh;
+#                             .github/workflows/gate-boot.yml provides them.
+#                             Its pin check, fault check and runner targets
+#                             are in the harness group without the simulator.
+#                             Not in all: verification.yml, which runs that,
+#                             installs no PDK
 #   scripts/check.sh all      lint, then the suites
 #
 # Not in any group: the architecture tests (make -C verification archtest,
 # archtest-negative). They need the ACT4 toolchain, which CI does not have;
 # scripts/setup-env.sh --check-act4 and verification/README.md say what they
-# need. Nor the zero-delay gate-level boot run (make -C verification
-# soc-gate-gf180 soc-gate-gf180-negative): it needs the gf180mcuD PDK's cell
-# models, which CI does not install. Its pin check, fault check and runner
-# targets are in the harness group without the simulator.
+# need.
 #
 # Behind `pnpm check:ci|check:all|test|lint`. A missing tool fails the gate; it
 # never skips. Installs nothing: use a venv with the pinned cocotb (.venv is
@@ -99,11 +110,17 @@ suites() {
     make -C verification seam
 }
 
+gate() {
+    step gate-level-boot-run
+    make -C verification soc-gate-gf180 soc-gate-gf180-negative
+}
+
 case "${1:-}" in
     stamped) stamped ;;
     harness) harness ;;
     lint) lint ;;
     suites) suites ;;
+    gate) gate ;;
     all) lint; suites ;;
-    *) echo "usage: $0 stamped|harness|lint|suites|all" >&2; exit 2 ;;
+    *) echo "usage: $0 stamped|harness|lint|suites|gate|all" >&2; exit 2 ;;
 esac
