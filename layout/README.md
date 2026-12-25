@@ -12,39 +12,42 @@ router's own check; the foundry DRC deck has not been run on it (item 3), its LV
 Why is in [`timing/`](timing/README.md) (#220): the deficit at `ss_125C_3v00`
 is cell delay on the core's one-cycle execute path, not clock skew.
 
-**The committed layout is of the previous netlist.** Everything under
-[`out/`](out/) was made from `synth/soc_top_synth.v` as it was before #215
-regenerated it on klt 0.10.10: sha256 `f43025bef62a…`, against
-`362202fb9731…` in the tree now. The two netlists differ only in tie cells
-that drive no load ([`synth/records/`](../synth/records/20261224T102600Z-bac8104/README.md)),
-but no place-and-route run has been made from the current netlist, so the
-committed GDS is not its layout and the LVS and ERC reports below do not
-describe its layout. The record is `netlist_staleness` in
-[`out/stage-evidence.json`](out/stage-evidence.json); T1 items 2, 4 and 11
-are `unmet` until the current netlist is routed (#23's flow, unmodified).
+**The committed layout is the route of the committed netlist, at the
+`gf180-sram` pin past the sense-latch fix (#218).** Everything under
+[`out/`](out/) was made from `synth/soc_top_synth.v` as committed (sha256
+`362202fb9731…`) on klt 0.10.10, with the 8 macros of the pin `eafc1c9`
+([`macro-views.lock.json`](macro-views.lock.json),
+[`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)). The
+response's `provenance.input.content_hash` is that netlist's sha256, and
+`python3 -I layout/check_layout.py` prints no `STALE` line. Before #218 the
+committed GDS was the route of the previous netlist (`f43025bef62a…`) with
+the macro at `4f336bf`, whose sense latch misread a stored 0
+(gf180-sram#869); that layout is replaced, and its records stay in
+[`out/stage-evidence.json`](out/stage-evidence.json) (`netlist_staleness`
+is `resolved`; the earlier `route_runs` are kept as recorded).
 
 | File | What |
 |---|---|
-| `place_and_route.json` | the `klt place-and-route` request (run on klt 0.10.0, the pin until #215; `gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`) |
+| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`); the committed route ran it on klt 0.10.10, the pin |
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `lvs-repair-dont-use.txt` | the nine masters wider than the 28.00 µm tap gap, which `submit_route.sh --lvs-repair` adds to `library.dont_use`; the committed route is that run |
-| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json`, hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
+| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json` (`eafc1c9`, 676.53 × 611.625 µm), hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging, the exclusion list, fleet repository provenance and PDK revision rejection; and the repair shard's gate; all with local fixtures |
 | `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
-| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
+| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
-| `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`) and the batch job's `run.json` |
+| `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
-| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route; and `netlist_staleness`, the record that the committed route is of the previous netlist (#215) |
+| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the #218 route of the current netlist last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
 
 ## The committed route
 
-`layout/submit_route.sh --lvs-repair` produced it at commit `811974d5`: one
-`repo-script` shard, job `rs-20261223T082016Z-811974d5-s00`, on an `m7i.4xlarge` Spot
-instance in `us-east-1b`, 1192 s. The job runs `layout/fleet_route.sh 16 --lvs-repair`:
+`layout/submit_route.sh --lvs-repair` produced it at commit `0cf5c630`: one
+`repo-script` shard, job `rs-20261225T220450Z-0cf5c630-s00`, on an `m6i.4xlarge` Spot
+instance in `us-east-1d`, 1618 s. The job runs `layout/fleet_route.sh 16 --lvs-repair`:
 `layout/place_and_route.json` with the nine masters of `lvs-repair-dont-use.txt`
 in `library.dont_use`, through `LAYOUT_THREADS=16 layout/run_pnr.sh`, then the
 shard's gate and an unchanged copy of the GDS. `layout/out/` holds what that job
@@ -52,37 +55,40 @@ wrote, and `out/route/place_and_route.request.json` is the request it ran.
 
 | | |
 |---|---|
-| Toolchain | klt 0.10.0 (the pin until #215; `.github/klt-version` is now `0.10.10`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
+| Toolchain | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
+| Macro | `gf180-sram` `eafc1c9`, 676.53 × 611.625 µm ([`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)); klt 0.10.10 records the macro LEF at `scope: external`, the fetched `build/sram/` being outside the job's git root |
 | Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
 | Excluded cells | the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)) |
-| Netlist | `synth/soc_top_synth.v` before #215, sha256 `f43025bef62a…`, the response's `provenance.input.content_hash`; not the netlist in the tree (`362202fb9731…`) |
-| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.73 % at route |
-| Routing | 2 056 965 µm of wire and 182 988 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | 20 violating nets and 27 pins after repair (275 diodes added); not antenna-clean |
+| Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
+| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.89 % at route |
+| Routing | 2 079 838 µm of wire and 184 667 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
+| Antenna | 16 violating nets and 25 pins after repair (310 diodes added); not antenna-clean |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
-| GDS | `out/soc_top.gds`, 51 179 798 bytes, sha256 `03cfff9c895f715d…` |
+| GDS | `out/soc_top.gds`, 49 538 198 bytes, sha256 `7da170b88394c3de…` |
 
-Detailed routing converged in two passes. The first went 18 685, 6 906, 6 191,
-394, 20, 3, 3, 0 violations over eight iterations. `repair_antennas` then
-added 275 diodes and rerouted, and the final pass went 4 933, 658, 542, 21, 0.
+Detailed routing converged in two passes. The first went 19 873, 7 414, 6 479,
+221, 9, 6, 6, 0 violations over eight iterations. `repair_antennas` then
+added 310 diodes and rerouted, and the final pass went 7 243, 779, 542, 13, 0.
 
-The placed power grid, measured from the routed DEF by klt: 126 760
-components, of which 20 296 are tapcells, 3 516 endcaps and 74 152 fillers.
-VDD carries 875 follow-pin rail segments, 21 332 strap segments and 21 246 PDN
-vias; VSS carries 876, 21 641 and 21 554. `run_pnr.sh` also runs OpenROAD's
+The placed power grid, measured from the routed DEF by klt: 115 291
+components, of which 20 138 are tapcells, 3 516 endcaps and 68 152 fillers.
+VDD carries 875 follow-pin rail segments, 21 344 strap segments and 21 258 PDN
+vias; VSS carries 876, 21 581 and 21 494. `run_pnr.sh` also runs OpenROAD's
 `check_power_grid -floorplanning` on both nets at the floorplan checkpoint,
-after checking that all eight SRAM supply pins sit on their nets: both report
-every shape connected.
+after checking that all eight SRAM supply pins sit on their nets
+(`check_macro_grid.tcl`): with the 676.53 µm macro, both report every shape
+connected ([`out/route/run_pnr.stderr.txt`](out/route/run_pnr.stderr.txt)).
+That is the check of the new size on every macro instance; the strap
+arithmetic is in the decision record.
 
 This run used the image's own deck, which carries all 15 Liberty corners of
-the library; the earlier runs used the carried deck's single corner. At
-`ss_125C_3v00`, klt's in-flow estimate on the routed layout, macro paths
-unconstrained (no macro Liberty is read; see
+the library. At `ss_125C_3v00`, klt's in-flow estimate on the routed layout,
+macro paths unconstrained (no macro Liberty is read; see
 [`spec/macro-layout-views-decision.md`](../spec/macro-layout-views-decision.md)):
-worst setup slack -23.0 ns at a 40 ns period, worst hold slack +1.73 ns. Over
-all 15 corners the response reports 2 595 setup-violating endpoints, a worst
-hold slack of +0.33 ns and a clock skew of 8.0 ns. The in-flow figure is
-16.1 MHz. That is **below the 25 MHz target** of `spec/soc.md` and above its
+worst setup slack -23.9 ns at a 40 ns period, worst hold slack +1.72 ns. Over
+all 15 corners the response reports 2 544 setup-violating endpoints, a worst
+hold slack of +0.33 ns and a clock skew of 8.1 ns. The in-flow figure is
+15.9 MHz. That is **below the 25 MHz target** of `spec/soc.md` and above its
 12.5 MHz fallback, and it is **not a signoff Fmax and not measured**: it is an
 estimate on logic paths only. Post-route STA with the macro Liberty is item 5.
 
@@ -92,7 +98,7 @@ own check, not the foundry deck's.
 
 ## Reproduce the layout
 
-The detailed route runs for about 20 minutes on 16 cores, so it goes to the
+The detailed route runs for about 27 minutes on 16 cores, so it goes to the
 Spot batch fleet's heavy image, from a dispatch worker with the 2am checkout:
 
 ```sh
@@ -125,20 +131,30 @@ in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
-**The GDS reproduces byte for byte.** Two `--lvs-repair` shards at commit
-`811974d5` on independent Spot instances wrote the same `soc_top.gds`, sha256
-`03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b`:
+**The GDS reproduces byte for byte.** Two `--lvs-repair` shards on
+independent Spot instances wrote the same `soc_top.gds`, sha256
+`7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`:
 
-| Job | Zone | Wall (s) | Same GDS |
-|---|---|---|---|
-| `rs-20261223T082016Z-811974d5-s00` | `us-east-1b` | 1192 | yes, committed |
-| `rs-20261223T083914Z-811974d5-s00` | `us-east-1a` | 1235 | yes, the cited regeneration |
+| Job | Commit | Zone | Wall (s) | Same GDS |
+|---|---|---|---|---|
+| `rs-20261225T220450Z-0cf5c630-s00` | `0cf5c630` | `us-east-1d` | 1618 | yes, committed |
+| `rs-20261225T221947Z-e9664179-s00` | `e966417` | `us-east-1a` | 1584 | yes, the cited regeneration |
 
-The committed GDS is the first run's. The second is the regeneration that
-`manifests/item2.attest.json` cites. For a new attestation, hash the collected
-file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
-`layout/out/soc_top.gds`, and use the collected file's digest as
+The two commits differ only in `layout/check_layout.py`, its test and the
+`macro_size_um` line of `layout/macro-views.lock.json`: the request, the
+netlist, the flow scripts and the `gf180-sram` pin are byte-identical. The
+routed DEF and the post-route Verilog are byte-identical between the two runs
+as well. The committed GDS is the first run's. The second is the regeneration
+that `manifests/item2.attest.json` cites. For a new attestation, hash the
+collected file `build/fleet-run-b/s00/files/build/fleet/soc_top.gds`, compare
+it with `layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
+
+The previous stream, `03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b`,
+reproduced the same way in two shards at commit `811974d5`
+(`rs-20261223T082016Z-811974d5-s00`, 1192 s, and
+`rs-20261223T083914Z-811974d5-s00`, 1235 s). It was the route of the netlist
+before #215 with the macro at `4f336bf`, and #218 replaced it.
 
 The earlier request, without the exclusion, wrote `fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603`
 in four runs. That stream is the #188 LVS baseline
@@ -160,10 +176,11 @@ those ids.
 The runs and their stage entries are recorded in
 [`out/stage-evidence.json`](out/stage-evidence.json).
 
-**What is not established.** Both committed-route runs used OpenROAD
-`26Q4-1310-g98c6045c72`, the heavy image's engine, at 16 threads, on the image
-`ami-0acb2e711dd62cf72`. A different engine, image or thread count may route
-differently. A two-thread shard of the unexcluded flow
+**What is not established.** Both committed-route runs used klt 0.10.10,
+OpenROAD `26Q4-1310-g98c6045c72`, the heavy image's engine, at 16 threads, on
+`m6i.4xlarge` instances of the image `ami-0acb2e711dd62cf72`. The previous
+stream was routed on klt 0.10.0 and `m7i.4xlarge` instances. A different klt,
+engine, image or thread count may route differently. A two-thread shard of the unexcluded flow
 (`layout/fleet_route.sh 2`, job `rs-20261210T210600Z-6482baf5-s00`) had
 written no GDS when its 7200 s job cap was reached, so whether
 `layout/run_pnr.sh` at its default thread count gives the same bytes is not
@@ -185,16 +202,34 @@ The derived request and its artifacts go under `build/layout/`. Without
 with 2 threads by default and writes the GDS, DEF and post-route Verilog to
 `layout/.klt/place-and-route/`; `--resume` reuses completed stage checkpoints
 after an interruption. `python3 -I layout/check_layout.py` checks the
-committed request and route without EDA tools.
+committed request and route without EDA tools. Its negative controls, run on
+a scratch copy of this tree after #218: with one comment line appended to
+`synth/soc_top_synth.v` it fails (`does not match the input netlist ...`);
+with a digit of `soc_top.gds.sha256` changed, or one byte appended to the GDS,
+it fails (`soc_top.gds.sha256 does not match soc_top.gds`); unaltered it
+passes and prints no `STALE` line. `layout/tests/test-check-layout.sh` covers
+the same on a fixture.
 
 ## Floorplan and macro views
 
 The die is 2940 × 1960 µm with a 10 µm core inset. Four data SRAMs face up
 (`MX`), and four instruction SRAMs face down (`R0`) across the logic channel.
-Each SRAM is 669.33 × 611.625 µm with a 2 µm PDN halo and a 10 µm placement
+Each SRAM is 676.53 × 611.625 µm with a 2 µm PDN halo and a 10 µm placement
 keep-out. Adjacent columns are 716.8 µm apart, or 16 Metal4 strap pitches.
-The 47.47 µm gap between macros leaves room for a VDD/VSS strap pair. The
+The 40.27 µm gap between macros leaves room for a VDD/VSS strap pair. The
 `gf180mcu_7t_6M` preset builds Metal1 rails and Metal4/Metal5 straps.
+
+The macro was 669.33 µm wide until #218 moved the `gf180-sram` pin past the
+side-edge well margin
+([`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)).
+The x origins did not move: the last macro ends at 2886.93 µm, 43.07 µm
+inside the core edge, and the gap fell from 47.47 µm to 40.27 µm and still
+holds its strap pair. Every signal pin moved +3.60 µm in x, so the pin
+access moved with it. `check_layout.py` now holds the floorplan to the size
+in `macro-views.lock.json`: every macro inside the core area and no two
+overlapping. The floorplan check of the committed route, on the new size,
+reports both nets connected on every macro instance
+([`out/route/run_pnr.stderr.txt`](out/route/run_pnr.stderr.txt)).
 
 | OpenROAD floorplan check | Original 2800 × 1740 µm die | Revised die |
 | --- | --- | --- |
@@ -204,18 +239,17 @@ The 47.47 µm gap between macros leaves room for a VDD/VSS strap pair. The
 The first two columns of numbers below are from the netlist before #178
 (sha256 `8875b741…`), routed on a dispatch worker with 2 threads:
 
-| | Original die | Revised die | Committed route (netlist `f43025be…`) |
-| --- | --- | --- | --- |
-| Utilization after CTS | 84.00 % | 71.46 % | 72.78 % |
-| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet |
+| | Original die | Revised die | Previous stream (netlist `f43025be…`) | Committed route (netlist `362202fb…`) |
+| --- | --- | --- | --- | --- |
+| Utilization after CTS | 84.00 % | 71.46 % | 72.78 % | 72.86 % |
+| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet | 0, in 1618 s on the fleet |
 
-At the revised floorplan, the DEF contains 15 Metal3-to-Metal4 via placements
-on each SRAM VDD pin and 15 on each VSS pin. The original-die checks used
-OpenROAD `26Q3-1510-g6cb3f2b704`; the committed route used
-`26Q4-1310-g98c6045c72`.
+The original-die checks used OpenROAD `26Q3-1510-g6cb3f2b704`; the previous
+stream and the committed route used `26Q4-1310-g98c6045c72`.
 
 `fetch-sram-views.sh` checks the macro LEF and GDS against
 `macro-views.lock.json` at the revision in `reuse.lock.json`. All eight
 instances name the macro-level LEF. One entry supplies the GDS for the shared
-master. Declaring that stream eight times in klt 0.10.0 duplicates geometry
-inside the master. [Upstream issue](https://github.com/2AMLogic/klayout-tools/issues/9682)
+master. Declaring that stream eight times in klt 0.10.0 duplicated geometry
+inside the master; whether klt 0.10.10 still does was not tried, the request
+declaring it once. [Upstream issue](https://github.com/2AMLogic/klayout-tools/issues/9682)

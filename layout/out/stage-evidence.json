@@ -1,12 +1,13 @@
 {
   "schema": "gf180-riscv-soc.layout-stage-evidence/1",
-  "status": "ROUTED, STALE AGAINST THE CURRENT NETLIST (netlist_staleness): layout/out/soc_top.gds is the LVS repair route (sha256 03cfff9c...) of the netlist that synth/soc_top_synth.v held before #215 regenerated it on klt 0.10.10 (sha256 f43025be...), with routing DRC clean, legal placement and the power grid built; no route of the current netlist (sha256 362202fb...) exists. The first four route_runs wrote the earlier stream (sha256 fa9eccd7...) without the cell exclusion; it is the #188 LVS baseline and is no longer committed. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
+  "status": "ROUTED: layout/out/soc_top.gds is the LVS repair route (sha256 7da170b8...) of synth/soc_top_synth.v as committed (sha256 362202fb...), made on klt 0.10.10 with the eight gf180-sram macros at eafc1c9 (676.53 x 611.625 um, spec/sram-macro-pin-decision.md): routing DRC clean, legal placement, the power grid built, and the SRAM supply grid connected on every macro instance at the floorplan checkpoint (layout/out/route/run_pnr.stderr.txt). A second shard of the same flow is recorded beside it for item 2. The first four route_runs wrote the earlier stream (sha256 fa9eccd7...) without the cell exclusion; it is the #188 LVS baseline and is no longer committed. The next two wrote the previous committed stream (sha256 03cfff9c...) of the netlist before #215 with the pre-fix macro; #218 replaced it. stages and route are the earlier run on the netlist before #178 (sha256 8875b741...), kept as recorded. Nothing here is signoff.",
   "netlist_staleness": {
-    "status": "stale",
-    "recorded": "2026-12-24",
-    "issue": 215,
-    "routed_netlist_sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
-    "routed_on_klt": "0.10.0",
+    "status": "resolved",
+    "recorded": "2026-12-25",
+    "issue": 218,
+    "resolves": 215,
+    "routed_netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+    "routed_on_klt": "0.10.10",
     "current_netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
     "current_netlist_klt": "0.10.10",
     "records": [
@@ -18,15 +19,34 @@
       "layout/out/erc/",
       "layout/out/stage-evidence.json"
     ],
-    "statement": "Every record under layout/out/ was made from routed_netlist_sha256: the committed route, its place-and-route response, the archived run, the LVS report and the supply ERC report. synth/soc_top_synth.v is now current_netlist_sha256, regenerated on klt 0.10.10 (synth/records/20261224T102600Z-bac8104: the two differ only in tie cells that drive no load). No place-and-route run has been made from the current netlist, so the committed GDS is not the layout of the netlist in the tree and the LVS and ERC reports do not describe its layout. layout/check_layout.py accepts the response's netlist hash only through this record, and fails when the response or the netlist changes without it."
+    "statement": "layout/out/soc_top.gds is the route of synth/soc_top_synth.v as committed (sha256 362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0), made by layout/submit_route.sh --lvs-repair on klt 0.10.10 with the gf180-sram macros at eafc1c96a6de508fcfc20ead761a3a61a7c0ea8c (#218). The earlier route, of the netlist before #215 (sha256 f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1) with the macro at 4f336bf, is replaced; its records are the two route_runs of commit 811974d5 below and the tree at commit 75fbc19.",
+    "previous": {
+      "status": "stale",
+      "recorded": "2026-12-24",
+      "issue": 215,
+      "routed_netlist_sha256": "f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
+      "routed_on_klt": "0.10.0",
+      "current_netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+      "current_netlist_klt": "0.10.10",
+      "records": [
+        "layout/out/soc_top.gds",
+        "layout/out/soc_top.gds.sha256",
+        "layout/out/place_and_route.response.json",
+        "layout/out/route/",
+        "layout/out/lvs/",
+        "layout/out/erc/",
+        "layout/out/stage-evidence.json"
+      ],
+      "statement": "Every record under layout/out/ was made from routed_netlist_sha256: the committed route, its place-and-route response, the archived run, the LVS report and the supply ERC report. synth/soc_top_synth.v is now current_netlist_sha256, regenerated on klt 0.10.10 (synth/records/20261224T102600Z-bac8104: the two differ only in tie cells that drive no load). No place-and-route run has been made from the current netlist, so the committed GDS is not the layout of the netlist in the tree and the LVS and ERC reports do not describe its layout. layout/check_layout.py accepts the response's netlist hash only through this record, and fails when the response or the netlist changes without it."
+    }
   },
-  "klt": "0.10.0",
+  "klt": "0.10.10",
   "request": "layout/place_and_route.json",
   "netlist": "synth/soc_top_synth.v",
   "pdk": "gf180mcuD open_pdks f6eeac7",
   "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
   "liberty_corner": "ss_125C_3v00",
-  "macro_views": "gf180-sram 4f336bf (layout/macro-views.lock.json)",
+  "macro_views": "gf180-sram eafc1c9 (layout/macro-views.lock.json)",
   "stages": {
     "floorplan": {
       "stage_entry": {
@@ -842,7 +862,7 @@
     },
     {
       "job": "rs-20261223T082016Z-811974d5-s00",
-      "note": "committed route: this run's soc_top.gds is layout/out/soc_top.gds, and its soc_top.v and soc_top.def are the item 4 LVS inputs",
+      "note": "was the committed route until #218 replaced it: the LVS repair route of the netlist before #215 (sha256 f43025be...) with the gf180-sram macro at 4f336bf (669.33 um wide), whose sense latch misread a stored 0 (gf180-sram#869). Its soc_top.v and soc_top.def were the item 4 LVS inputs of that stream.",
       "instance_id": "i-0d052c49ec8cbff2e",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1b",
@@ -859,7 +879,7 @@
       "netlist_sha256": "sha256:f43025bef62a07a317f3b024f56fc72c74ca0600ff7f1bdfb222a815dedfd7d1",
       "gds_sha256": "03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b",
       "gds_bytes": 51179798,
-      "committed_gds": true,
+      "committed_gds": false,
       "checks": {
         "status_ok": true,
         "route_reached": true,
@@ -1251,7 +1271,7 @@
     },
     {
       "job": "rs-20261223T083914Z-811974d5-s00",
-      "note": "independent regeneration of the committed route, on another instance",
+      "note": "independent regeneration of that route, on another instance; the regeneration that the item 2 attestation cited until #215 withdrew it. Replaced by #218 with the route above it.",
       "instance_id": "i-0b8b2e8b69bcf557e",
       "instance_type": "m7i.4xlarge",
       "availability_zone": "us-east-1a",
@@ -1657,9 +1677,835 @@
       "antenna_violating_pins": 27,
       "antenna_diodes": 275,
       "flow_errors": 0
+    },
+    {
+      "job": "rs-20261225T220450Z-0cf5c630-s00",
+      "note": "committed route (#218): the current netlist on klt 0.10.10 with the gf180-sram macros at eafc1c9 (676.53 x 611.625 um); this run's soc_top.gds is layout/out/soc_top.gds and its run/soc_top.v and run/soc_top.def are the item 4 LVS inputs. Its sibling shard of the same submission was refused for capacity (batch_no_capacity, 600 s wait) and went as its own job, the next entry",
+      "instance_id": "i-0f820daf6bd137d8e",
+      "instance_type": "m6i.4xlarge",
+      "availability_zone": "us-east-1d",
+      "lifecycle": "spot",
+      "image_id": "ami-0acb2e711dd62cf72",
+      "commit": "0cf5c630579fab31864d8f333d01b0d956da567e",
+      "source_tarball_sha256": "9b0d641b4dfc092172588e3ede76c71441cfc9acd419b2f34cfdef0900eb6513",
+      "started_at": "2026-12-25T22:09:15Z",
+      "wall_seconds": 1618,
+      "threads": 16,
+      "klt": "0.10.10",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+      "gds_sha256": "7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+      "gds_bytes": 49538198,
+      "committed_gds": true,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true,
+        "cell_exclusions_validated": true,
+        "place_legalized": true,
+        "cts_legalized": true,
+        "route_legalized": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.885,
+        "worst_slack_ns": -22.851,
+        "total_negative_slack_ns": -40446.5,
+        "wirelength_um": 2079838,
+        "fmax_mhz": 15.9107,
+        "estimated_power_mw": 21.2743,
+        "clock_skew_ns": 8.06462,
+        "setup_violation_count": 2544,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.72252,
+        "antenna_violation_count": 16,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -172.882,
+        "worst_hold_slack_ns": 0.33053,
+        "corners": [
+          {
+            "name": "ff_125C_1v98",
+            "setup_slack_ns": -11.9193,
+            "hold_slack_ns": 1.34931,
+            "total_negative_setup_slack_ns": -16057.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 85,
+            "max_capacitance_violation_count": 9,
+            "max_transition_violation_count_vs_library": 85,
+            "max_capacitance_violation_count_vs_library": 9,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_125C_3v60",
+            "setup_slack_ns": 13.5362,
+            "hold_slack_ns": 0.65926,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_125C_5v50",
+            "setup_slack_ns": 20.7789,
+            "hold_slack_ns": 0.44589,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 76,
+            "max_capacitance_violation_count": 12,
+            "max_transition_violation_count_vs_library": 76,
+            "max_capacitance_violation_count_vs_library": 12,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_1v98",
+            "setup_slack_ns": 2.15444,
+            "hold_slack_ns": 1.02648,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_3v60",
+            "setup_slack_ns": 22.0787,
+            "hold_slack_ns": 0.46338,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_n40C_5v50",
+            "setup_slack_ns": 26.7229,
+            "hold_slack_ns": 0.33053,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_1v62",
+            "setup_slack_ns": -172.882,
+            "hold_slack_ns": 5.42309,
+            "total_negative_setup_slack_ns": -389588,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 306,
+            "max_capacitance_violation_count": 18,
+            "max_transition_violation_count_vs_library": 306,
+            "max_capacitance_violation_count_vs_library": 18,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -23.8801,
+            "hold_slack_ns": 1.72252,
+            "total_negative_setup_slack_ns": -43267.6,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_125C_4v50",
+            "setup_slack_ns": 0.04775,
+            "hold_slack_ns": 1.03111,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 74,
+            "max_capacitance_violation_count": 6,
+            "max_transition_violation_count_vs_library": 74,
+            "max_capacitance_violation_count_vs_library": 6,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_1v62",
+            "setup_slack_ns": -160.236,
+            "hold_slack_ns": 5.02642,
+            "total_negative_setup_slack_ns": -358983,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 414,
+            "max_capacitance_violation_count": 26,
+            "max_transition_violation_count_vs_library": 414,
+            "max_capacitance_violation_count_vs_library": 26,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_3v00",
+            "setup_slack_ns": -3.49889,
+            "hold_slack_ns": 1.21359,
+            "total_negative_setup_slack_ns": -2324.33,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_n40C_4v50",
+            "setup_slack_ns": 13.0946,
+            "hold_slack_ns": 0.71498,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_1v80",
+            "setup_slack_ns": -44.4667,
+            "hold_slack_ns": 2.22982,
+            "total_negative_setup_slack_ns": -88873.9,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 217,
+            "max_capacitance_violation_count": 14,
+            "max_transition_violation_count_vs_library": 217,
+            "max_capacitance_violation_count_vs_library": 14,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_3v30",
+            "setup_slack_ns": 8.54721,
+            "hold_slack_ns": 0.8342,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "tt_025C_5v00",
+            "setup_slack_ns": 18.6204,
+            "hold_slack_ns": 0.54061,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_5v00.rpt",
+              "scope": "repo"
+            }
+          }
+        ],
+        "library_limit_report_path": {
+          "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
+          "scope": "repo"
+        },
+        "max_transition_violation_count": 414,
+        "max_capacitance_violation_count": 26,
+        "max_transition_violation_count_vs_library": 414,
+        "max_capacitance_violation_count_vs_library": 26,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.62,
+            "max_layer_usage_pct": 12.52,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825634,
+                "demand": 82597,
+                "usage_pct": 10.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170382,
+                "demand": 146532,
+                "usage_pct": 12.52,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1739,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 10838,
+                "usage_pct": 1.59,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21890,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "blocked_gcell_segments": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19873,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19873,
+              7414,
+              6479,
+              221,
+              9,
+              6,
+              6,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21608,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21890,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21608
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.8111
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ],
+        "generated_clocks": [],
+        "unclocked_registers": 0
+      },
+      "route_drc_errors_by_iteration": [
+        7243,
+        779,
+        542,
+        13,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [
+        19873,
+        7414,
+        6479,
+        221,
+        9,
+        6,
+        6,
+        0
+      ],
+      "antenna_violating_nets": 16,
+      "antenna_violating_pins": 25,
+      "antenna_diodes": 310,
+      "flow_errors": 0
+    },
+    {
+      "job": "rs-20261225T221947Z-e9664179-s00",
+      "note": "independent regeneration of the committed route (#218), on another instance, from commit e966417: the same flow as the committed run, whose GDS, DEF and post-route Verilog it reproduced byte for byte. Submitted alone after the committed shard's sibling was refused for capacity",
+      "instance_id": "i-045cae7683e1ea685",
+      "instance_type": "m6i.4xlarge",
+      "availability_zone": "us-east-1a",
+      "lifecycle": "spot",
+      "image_id": "ami-0acb2e711dd62cf72",
+      "commit": "e9664179bef1e98148d2c69b95c0ecbc1a68be16",
+      "source_tarball_sha256": "a9db69377d893e5345f9a81de6328a27a323c4c15acef7d859c7fae53a022ed4",
+      "started_at": "2026-12-25T22:27:07Z",
+      "wall_seconds": 1584,
+      "threads": 16,
+      "klt": "0.10.10",
+      "openroad": "26Q4-1310-g98c6045c72",
+      "klayout": "0.30.14",
+      "netlist_sha256": "sha256:362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+      "gds_sha256": "7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+      "gds_bytes": 49538198,
+      "committed_gds": false,
+      "checks": {
+        "status_ok": true,
+        "route_reached": true,
+        "gds_written": true,
+        "route_drc_clean": true,
+        "power_pdn": true,
+        "cell_exclusions_validated": true,
+        "place_legalized": true,
+        "cts_legalized": true,
+        "route_legalized": true
+      },
+      "stage_entry": {
+        "name": "route",
+        "die_area_um2": 5762400.0,
+        "core_area_um2": 5654210.0,
+        "utilization_pct": 72.885,
+        "worst_slack_ns": -22.851,
+        "total_negative_slack_ns": -40446.5,
+        "wirelength_um": 2079838,
+        "fmax_mhz": 15.9107,
+        "estimated_power_mw": 21.2743,
+        "clock_skew_ns": 8.06462,
+        "setup_violation_count": 2544,
+        "hold_violation_count": 0,
+        "nominal_hold_slack_ns": 1.72252,
+        "antenna_violation_count": 16,
+        "route_drc_violation_count": 0,
+        "worst_setup_slack_ns": -172.882,
+        "worst_hold_slack_ns": 0.33053,
+        "corners": [
+          {
+            "name": "ff_125C_1v98",
+            "setup_slack_ns": -11.9193,
+            "hold_slack_ns": 1.34931,
+            "total_negative_setup_slack_ns": -16057.3,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 85,
+            "max_capacitance_violation_count": 9,
+            "max_transition_violation_count_vs_library": 85,
+            "max_capacitance_violation_count_vs_library": 9,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_125C_3v60",
+            "setup_slack_ns": 13.5362,
+            "hold_slack_ns": 0.65926,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_125C_5v50",
+            "setup_slack_ns": 20.7789,
+            "hold_slack_ns": 0.44589,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 76,
+            "max_capacitance_violation_count": 12,
+            "max_transition_violation_count_vs_library": 76,
+            "max_capacitance_violation_count_vs_library": 12,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_1v98",
+            "setup_slack_ns": 2.15444,
+            "hold_slack_ns": 1.02648,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_1v98.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ff_n40C_3v60",
+            "setup_slack_ns": 22.0787,
+            "hold_slack_ns": 0.46338,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ff_n40C_5v50",
+            "setup_slack_ns": 26.7229,
+            "hold_slack_ns": 0.33053,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_1v62",
+            "setup_slack_ns": -172.882,
+            "hold_slack_ns": 5.42309,
+            "total_negative_setup_slack_ns": -389588,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 306,
+            "max_capacitance_violation_count": 18,
+            "max_transition_violation_count_vs_library": 306,
+            "max_capacitance_violation_count_vs_library": 18,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_125C_3v00",
+            "setup_slack_ns": -23.8801,
+            "hold_slack_ns": 1.72252,
+            "total_negative_setup_slack_ns": -43267.6,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_125C_4v50",
+            "setup_slack_ns": 0.04775,
+            "hold_slack_ns": 1.03111,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 74,
+            "max_capacitance_violation_count": 6,
+            "max_transition_violation_count_vs_library": 74,
+            "max_capacitance_violation_count_vs_library": 6,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_1v62",
+            "setup_slack_ns": -160.236,
+            "hold_slack_ns": 5.02642,
+            "total_negative_setup_slack_ns": -358983,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 414,
+            "max_capacitance_violation_count": 26,
+            "max_transition_violation_count_vs_library": 414,
+            "max_capacitance_violation_count_vs_library": 26,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "ss_n40C_3v00",
+            "setup_slack_ns": -3.49889,
+            "hold_slack_ns": 1.21359,
+            "total_negative_setup_slack_ns": -2324.33,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "ss_n40C_4v50",
+            "setup_slack_ns": 13.0946,
+            "hold_slack_ns": 0.71498,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 4,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 4,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_4v50.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_1v80",
+            "setup_slack_ns": -44.4667,
+            "hold_slack_ns": 2.22982,
+            "total_negative_setup_slack_ns": -88873.9,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 217,
+            "max_capacitance_violation_count": 14,
+            "max_transition_violation_count_vs_library": 217,
+            "max_capacitance_violation_count_vs_library": 14,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
+              "scope": "repo"
+            }
+          },
+          {
+            "name": "tt_025C_3v30",
+            "setup_slack_ns": 8.54721,
+            "hold_slack_ns": 0.8342,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 0,
+            "max_capacitance_violation_count": 0,
+            "max_transition_violation_count_vs_library": 0,
+            "max_capacitance_violation_count_vs_library": 0,
+            "library_limit_report_path": null
+          },
+          {
+            "name": "tt_025C_5v00",
+            "setup_slack_ns": 18.6204,
+            "hold_slack_ns": 0.54061,
+            "total_negative_setup_slack_ns": 0,
+            "total_negative_hold_slack_ns": 0,
+            "timing_status": "constrained",
+            "max_transition_violation_count": 36,
+            "max_capacitance_violation_count": 5,
+            "max_transition_violation_count_vs_library": 36,
+            "max_capacitance_violation_count_vs_library": 5,
+            "library_limit_report_path": {
+              "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_5v00.rpt",
+              "scope": "repo"
+            }
+          }
+        ],
+        "library_limit_report_path": {
+          "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
+          "scope": "repo"
+        },
+        "max_transition_violation_count": 414,
+        "max_capacitance_violation_count": 26,
+        "max_transition_violation_count_vs_library": 414,
+        "max_capacitance_violation_count_vs_library": 26,
+        "congestion": {
+          "global_route": {
+            "total_overflow": 0,
+            "max_horizontal_overflow": 0,
+            "max_vertical_overflow": 0,
+            "usage_pct": 6.62,
+            "max_layer_usage_pct": 12.52,
+            "overflow_per_layer": {
+              "Metal1": {
+                "resource": 0,
+                "demand": 0,
+                "usage_pct": 0.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal2": {
+                "resource": 825634,
+                "demand": 82597,
+                "usage_pct": 10.0,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal3": {
+                "resource": 1170382,
+                "demand": 146532,
+                "usage_pct": 12.52,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal4": {
+                "resource": 977528,
+                "demand": 1739,
+                "usage_pct": 0.18,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              },
+              "Metal5": {
+                "resource": 680310,
+                "demand": 10838,
+                "usage_pct": 1.59,
+                "max_horizontal_overflow": 0,
+                "max_vertical_overflow": 0,
+                "total_overflow": 0
+              }
+            },
+            "routed_net_count": 21890,
+            "overflow_regions": null,
+            "overflow_by_region": null,
+            "blocked_gcell_segments": null,
+            "max_gcell_usage_pct": null
+          },
+          "detailed_route": {
+            "first_iteration_drc_violation_count": 19873,
+            "iteration_count": 8,
+            "drc_violations_per_iteration": [
+              19873,
+              7414,
+              6479,
+              221,
+              9,
+              6,
+              6,
+              0
+            ],
+            "converged": true
+          },
+          "completeness": {
+            "signal_net_count": 21608,
+            "unrouted_net_count": 0,
+            "partially_routed_net_count": 0,
+            "pin_connectivity": {
+              "status": "checked",
+              "checked_net_count": 21890,
+              "open_nets": [],
+              "def_wired_signal_net_count": 21608
+            }
+          },
+          "placement": {
+            "total_routing_overflow": null,
+            "overflowed_tile_count": null,
+            "final_weighted_congestion": 0.8111
+          },
+          "null_reasons": {
+            "global_route.overflow_regions": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.overflow_by_region": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.blocked_gcell_segments": "no `global_route -congestion_report_file` report was produced or it held no congestion violations",
+            "global_route.max_gcell_usage_pct": "OpenROAD's global router reports usage per routing layer, not per GCell",
+            "placement.total_routing_overflow": "the engine did not print this figure in the stage log",
+            "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
+          }
+        },
+        "timing_status": "constrained",
+        "threads": 16,
+        "clock_roots": [
+          {
+            "port": "clk_i",
+            "period_ns": 40,
+            "clocked_registers": 2815
+          }
+        ],
+        "generated_clocks": [],
+        "unclocked_registers": 0
+      },
+      "route_drc_errors_by_iteration": [
+        7243,
+        779,
+        542,
+        13,
+        0
+      ],
+      "first_pass_drc_errors_by_iteration": [
+        19873,
+        7414,
+        6479,
+        221,
+        9,
+        6,
+        6,
+        0
+      ],
+      "antenna_violating_nets": 16,
+      "antenna_violating_pins": 25,
+      "antenna_diodes": 310,
+      "flow_errors": 0
     }
   ],
-  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured. The last route_runs are layout/submit_route.sh --lvs-repair: the same request with the nine masters of layout/lvs-repair-dont-use.txt in library.dont_use, run on an image that ships gf180mcuD, so their responses list every Liberty corner of the image deck.",
+  "route_runs_note": "Each entry is one `repo-script` shard on the Spot batch fleet's heavy image: layout/submit_route.sh -> layout/fleet_route.sh <threads> -> LAYOUT_THREADS=<threads> layout/run_pnr.sh on the netlist synth/soc_top_synth.v named by netlist_sha256. The response and the OpenROAD metrics of the committed run are in route/ beside this file. Timing figures are klt's in-flow estimates at ss_125C_3v00 with macro paths unconstrained (no macro Liberty is read): not a signoff Fmax, not measured. The last route_runs are layout/submit_route.sh --lvs-repair: the same request with the nine masters of layout/lvs-repair-dont-use.txt in library.dont_use, run on an image that ships gf180mcuD, so their responses list every Liberty corner of the image deck. The last route_runs are #218: layout/submit_route.sh --lvs-repair on klt 0.10.10 at the gf180-sram pin eafc1c9, the current netlist.",
   "unfinished_route_attempts": [
     {
       "job": "rs-20261210T210600Z-6482baf5-s00",

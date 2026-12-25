@@ -7,24 +7,24 @@ are one electrical island each, they are not shorted, and both well and
 substrate ties were checked with no finding. The report is committed as klt
 wrote it.
 
-**Stale against the current netlist (#215).** The GDS this report checked was
-routed from `synth/soc_top_synth.v` at sha256 `f43025bef62a…`, before #215
-regenerated the netlist on klt 0.10.10; the netlist in the tree is
-`362202fb9731…`. The report stands as the record of that layout, but it is
-not cited for item 11: `manifests/gf180-riscv-soc.json` carries no
-`evidence."11"`, and item 11 is `unmet` until the current netlist is routed
-(`netlist_staleness` in [`../stage-evidence.json`](../stage-evidence.json)).
+The GDS this report checked is the route of `synth/soc_top_synth.v` as
+committed (sha256 `362202fb9731…`), made on klt 0.10.10 with the `gf180-sram`
+macros at `eafc1c9` (#218,
+[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)).
+It is cited for item 11 under `evidence."11"` of
+`manifests/gf180-riscv-soc.json`, with item 4's LVS report and the
+`klt place-and-route` response of the same stream.
 
 | | |
 |---|---|
-| Engine | klt 0.10.0 (the pin when the run was made), KLayout 0.30.14, deck `gf180mcu` |
-| Layout | `layout/out/soc_top.gds`, sha256 `03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b` (= `soc_top.gds.sha256`) |
+| Engine | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, deck `gf180mcu` (content hash `7c0dac60…`; klt 0.10.10 ships a newer deck than the `09232d1d…` of the previous report) |
+| Layout | `layout/out/soc_top.gds`, sha256 `7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e` (= `soc_top.gds.sha256`) |
 | Spec | `layout/erc-supply-spec.json`, sha256 `bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe` |
 | Verdict | `erc_status: clean`, `erc_finding_count: 0`, nothing in `erc_coverage.skipped` or `inapplicable` |
 | Supplies | `VDD` and `VSS`: `matched_islands: 1`, `expected_islands: 1` |
-| Ties | `nwell_tie` (each of the 4,996 merged n-wells to `VDD`) and `substrate_tie` (to `VSS`), both in `erc_coverage.checked` |
+| Ties | `nwell_tie` (each of the 5,479 merged n-wells to `VDD`) and `substrate_tie` (to `VSS`), both in `erc_coverage.checked` |
 | Shorts | none through metal, and none through the substrate (`erc.supply_short.substrate` is in `checked`) |
-| Floating gates | none among 196,811 gate nets |
+| Floating gates | none among 191,606 gate nets |
 
 The report's top-level `status` is `not_checked`, and the run exits 4. That
 field is the antenna verdict, which `--findings-only` skips on purpose; the
@@ -72,7 +72,8 @@ a routing layer: 0/0 (cell and die outlines), 55/0 (Dualgate), 112/1 (V5_XTOR),
 ## Reproduce
 
 From the repository root. The full run is single-threaded and prints nothing
-until it ends; it took 17 minutes on a loaded worker (492 s of CPU, 3.5 GB).
+until it ends; on klt 0.10.10 it took about 8 minutes on a loaded worker (the
+previous report, on klt 0.10.0, took 17).
 
 ```sh
 KLT="uvx --from klayout-tools==$(cat .github/klt-version) klt"
@@ -95,9 +96,12 @@ across a `VDD` strap and the `VSS` strap beside it, run with the same spec and
 flags, reads `erc_status: violations`, exit 3, with exactly one finding:
 `erc.supply_short`, `VDD` and `VSS`, `via: metal`. With this
 saved as `short.py`,
-`uvx --from klayout-tools==0.10.0 python -I short.py layout/out/soc_top.gds shorted.gds`
-writes the copy. Its sha256 changes on every write, because KLayout stamps the
-time into the GDS; the copy that was run was
+`uvx --from klayout-tools==$(cat .github/klt-version) python -I short.py layout/out/soc_top.gds shorted.gds`
+writes the copy (klt 0.10.10 has no `klt python`; the previous report was
+made through it on klt 0.10.0). Its sha256 changes on every write, because
+KLayout stamps the time into the GDS; the copy of this stream that was run was
+`a5874bd781cc934a3d473609b8e7c346656516a35f35e28543325eb169481c93`. On the
+previous stream the copy that was run was
 `197fb415ace24fa287260a4caf30683e250157075e8eb6f1038261016f2853d4`, and a second
 one differed from it only in those timestamp records.
 
@@ -121,9 +125,10 @@ touch the cut lines, so only the difference is evidence.
 
 - **The substrate tie is weak.** The substrate is a single polygon, so one P+
   tap that reaches `VSS` satisfies the check for the whole die, SRAMs included.
-  A separate count of the drawn shapes finds 91,276 P+ taps outside the
-  n-wells, all with a contact, 8,433 of them in each SRAM. Whether each one
-  reaches `VSS` was not checked. The region is also the spec's own statement,
+  A separate count of the drawn shapes on the previous stream found 91,276 P+
+  taps outside the n-wells, all with a contact, 8,433 of them in each SRAM;
+  the count was not repeated on this stream, and whether each one reaches
+  `VSS` was not checked either time. The region is also the spec's own statement,
   not a drawn layer, so klt lists this tie under
   `erc_coverage.checked_by_well_assertion`. The n-well tie is stronger: every
   well needs its own tap that reaches `VDD`.
