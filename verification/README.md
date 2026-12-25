@@ -106,6 +106,7 @@ same array the macro model writes ([below](#gate-level-boot-run-soc-gate-gf180))
 | `scripts/check.sh suites` | both groups: the five commands above with the default model, then `seam` |
 | `make -C verification soc-gate-gf180` | `test_boot_gate`: the boot firmware on `synth/soc_top_synth.v` with the pinned gf180mcu cell models and macro model, zero delay |
 | `make -C verification soc-gate-gf180-negative` | the clean run, then the same bench on a scratch copy of the netlist with one cell changed; only the named assertion failures pass the control |
+| `scripts/check.sh gate` | both gate-level targets, the clean run then its negative control; also needs the PDK |
 | `make -C verification archtest` | `test_archtest`: 132 ACT4 images, one cocotb test each, through `klt functional-verification`; builds the images first |
 | `make -C verification archtest-negative` | `rv32i/I/I-add-00` alone with one reference result corrupted; only ACT4's own failure passes the control |
 
@@ -157,8 +158,17 @@ one change in a scratch copy of the netlist, the `icgtp_2`'s `E` wired to the
 tied-low test enable, and requires every test to fail at its named assertion;
 a refused input or a compile error does not pass it. The recorded run, with
 the fault and its expected failures, is
-[`records/soc-gate-gf180/`](records/soc-gate-gf180/). It needs the PDK and
-the venv, not the converted core.
+[`records/soc-gate-gf180/`](records/soc-gate-gf180/).
+
+`scripts/check.sh gate` runs the two targets as one group, and
+`.github/workflows/gate-boot.yml` runs that group: nightly, on manual
+dispatch, and on a pull request that changes the netlist, one of its pins or
+the bench. It is the one workflow that installs the PDK (`gf180mcuD` fetched
+with `ciel` and cached by the open_pdks revision) and the pinned `iverilog`
+(built from the release source, since the hosted image's is not 13.0, and
+cached), so a regenerated netlist cannot merge without having booted. It is
+not a required check and runs no synthesis. The targets need the PDK and the
+venv, not the converted core.
 
 ## Cold start
 
@@ -174,7 +184,7 @@ scripts/fetch-cve2.sh && scripts/convert-cve2.sh
 scripts/fetch-sram-model.sh
 make -C verification xbar periph boot soc soc-negative
 make -C verification seam
-make -C verification soc-gate-gf180 soc-gate-gf180-negative   # also needs the PDK
+scripts/check.sh gate                                         # also needs the PDK
 ```
 
 The two fetchers download the pinned CVE2 sources and the macro model and
@@ -183,9 +193,11 @@ verify every file against `reuse.lock.json`; `convert-cve2.sh` writes
 core or model fails the target with the command that provides it. One test
 skips: `test_xbar.isram_write_and_fetch_in_same_cycle`, which the stamped
 bench skips at `ISRAM_1RW=1` because a single-port SRAM cannot take a
-same-cycle store and fetch. `soc-gate-gf180` reads the PDK from `$PDK_ROOT`
-(default `~/.ciel`) and refuses a tree at another revision; it needs no
-converted core.
+same-cycle store and fetch. `scripts/check.sh gate` is the two
+`soc-gate-gf180` targets: it reads the PDK from `$PDK_ROOT` (default
+`~/.ciel`), refuses a tree at another revision, and needs no converted core.
+To fetch the PDK as the workflow does:
+`ciel enable --pdk-family gf180mcu -l gf180mcu_fd_sc_mcu7t5v0 "$(cat .github/open-pdks-revision)"`.
 
 Every result here is simulation: the cocotb suites at the RTL level, and the
 boot bench on the synthesized netlist at zero delay. Nothing here is measured,
