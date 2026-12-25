@@ -39,6 +39,31 @@ out="$(run)"
 [[ "$out" == *"ok (8 macros, macro-level LEF, pinned views)" && "$out" != *STALE* ]]
 echo "ok - a route made from the committed netlist passes and is not stale"
 
+# The floorplan is held to the macro size the lock records: a macro that
+# leaves the core area, or two that overlap, fails the request check.
+python3 -I - "$scratch/layout/place_and_route.json" <<'PY'
+import json, sys
+p = json.load(open(sys.argv[1]))
+p["macros"][-1]["x_um"] = p["floorplan"]["core_area_um"][2] - 600.0
+json.dump(p, open(sys.argv[1], "w"))
+PY
+if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
+    echo "FAIL - a macro outside the core area passed" >&2; exit 1; fi
+grep -q 'does not fit the core area' "$scratch/fail.log"
+echo "ok - a macro that leaves the core area at the locked size fails"
+cp "$repo/layout/place_and_route.json" "$scratch/layout/"
+python3 -I - "$scratch/layout/macro-views.lock.json" <<'PY'
+import json, sys
+p = json.load(open(sys.argv[1]))
+p["macro_size_um"] = [750.0, 611.625]
+json.dump(p, open(sys.argv[1], "w"))
+PY
+if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
+    echo "FAIL - overlapping macros passed" >&2; exit 1; fi
+grep -q 'overlap at 750.0 um wide' "$scratch/fail.log"
+echo "ok - two macros that overlap at the locked size fail"
+cp "$repo/layout/macro-views.lock.json" "$scratch/layout/"
+
 printf 'module soc_top(); wire n; endmodule\n' > "$scratch/synth/soc_top_synth.v"
 current="$(sha "$scratch/synth/soc_top_synth.v")"
 if run > "$scratch/fail.log" 2>&1; then echo "FAIL - stale route passed without a record" >&2; exit 1; fi

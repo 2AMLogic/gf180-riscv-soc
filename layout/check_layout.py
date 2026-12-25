@@ -7,7 +7,10 @@
 groups of four (spec/sram-instance-plan-decision.md), all placed from the
 macro-level LEF (never the array-core LEF), the power preset set, and the
 macro views named in layout/macro-views.lock.json. Also checks that every
-view hash is a sha256. With no argument, also check any committed routed
+view hash is a sha256, and the floorplan against the macro size the lock
+records: every macro, halo included, inside the core area and no two
+overlapping; when the pinned LEF has been fetched, that size against the
+LEF's own SIZE. With no argument, also check any committed routed
 evidence: the successful route response, power grid and GDS checksum, and
 that the response was made from the committed netlist. A route made from an
 earlier netlist passes only through the record that says so
@@ -61,6 +64,30 @@ check(req["pdk"]["cell_library"] == "gf180mcu_fd_sc_mcu7t5v0", "cell library is 
 check(req["pdk"].get("corner") == "ss_125C_3v00", "corner is not the slow corner of spec/soc.md")
 check("preset" in req.get("power", {}), "power preset missing: no PDN would be built")
 check(req["floorplan"]["method"] == "explicit", "macro placement needs the explicit floorplan")
+# The macro's size is the pinned LEF's; the floorplan is held to it
+# (spec/sram-macro-pin-decision.md). Once the LEF is fetched, the lock's
+# figure is checked against the LEF's own SIZE.
+size = lock.get("macro_size_um")
+check(isinstance(size, list) and len(size) == 2 and all(isinstance(v, float) and v > 0 for v in size),
+      "macro-views.lock.json: macro_size_um must be [width, height] in um")
+if isinstance(size, list) and len(size) == 2:
+    w, h = size
+    cx0, cy0, cx1, cy1 = req["floorplan"]["core_area_um"]
+    boxes = []
+    for m in macros:
+        x, y, halo = m["x_um"], m["y_um"], m.get("halo", 0)
+        check(cx0 <= x - halo and x + w + halo <= cx1 and cy0 <= y - halo and y + h + halo <= cy1,
+              f"{m['instance']}: the {w} x {h} um macro with its {halo} um halo does not fit the core area")
+        boxes.append((x, y, x + w, y + h, m["instance"]))
+    for i, a in enumerate(boxes):
+        for b in boxes[i + 1:]:
+            check(not (a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]),
+                  f"{a[4]} and {b[4]} overlap at {w} um wide")
+    lef = ROOT / "build/sram/sram_256x32.lef"
+    if lef.is_file():
+        m = re.search(r"^\s*SIZE ([\d.]+) BY ([\d.]+) ;", lef.read_text(), re.M)
+        check(m is not None and (float(m.group(1)), float(m.group(2))) == (w, h),
+              f"macro-views.lock.json macro_size_um {size} is not the pinned LEF's SIZE {m.groups() if m else None}")
 excluded = set((ROOT / "layout/lvs-repair-dont-use.txt").read_text().split())
 used = set(re.findall(r"gf180mcu_fd_sc_mcu7t5v0__[a-z0-9_]+", (ROOT / "layout" / req["netlist"]).read_text()))
 check(not used & excluded,
