@@ -1,0 +1,50 @@
+{
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sv_frontend": "sv2v",
+  "sources": [
+    "../../synth/cve2_top_nogate.v",
+    "../../../synth/cve2_clock_gate_icg.v",
+    "../../../rtl/common/rst_sync.sv",
+    "../../../rtl/common/obi_xbar.sv",
+    "../../synth/boot_rom_const.v",
+    "../../../rtl/common/uart.sv",
+    "../../../rtl/common/gpio.sv",
+    "../../../rtl/common/timer.sv",
+    "../../../rtl/common/soc_fabric.sv",
+    "../../../rtl/common/soc_top.sv",
+    "../../../rtl/soc_sram_d.sv",
+    "../../../rtl/soc_sram_i.sv"
+  ],
+  "hdl_toplevel": "soc_top",
+  "parameters": {
+    "ISRAM_AW": 10,
+    "DSRAM_AW": 10,
+    "ISRAM_1RW": 1
+  },
+  "pdk": {
+    "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
+    "corner": "ss_125C_3v00"
+  },
+  "constraints": {
+    "clock_period_ns": 40,
+    "dont_use": [
+      "gf180mcu_fd_sc_mcu7t5v0__and2_*",
+      "gf180mcu_fd_sc_mcu7t5v0__and3_*",
+      "gf180mcu_fd_sc_mcu7t5v0__and4_*",
+      "gf180mcu_fd_sc_mcu7t5v0__or2_*",
+      "gf180mcu_fd_sc_mcu7t5v0__or3_*",
+      "gf180mcu_fd_sc_mcu7t5v0__or4_*"
+    ]
+  },
+  "macros": [
+    {
+      "verilog_blackbox": "../../../rtl/sram_256x32_blackbox.v"
+    }
+  ],
+  "_comment": "INTERIM (issue #34). The macro is declared by its blackbox only (no LEF; klt 0.10 does not need one for synthesis, so the earlier 322-pin array-LEF stand-in is dropped, #43 prerequisite). Macro pins come from rtl/sram_256x32_blackbox.v (unratified, gf180-sram#197). boot_rom is replaced by build/synth/boot_rom_const.v (generated constants, untracked). cve2_clock_gate is replaced at synthesis by synth/cve2_clock_gate_icg.v (one icgtp_2 ICG; spec/clock-gate-decision.md), so expected_latches=0; the stamped module is stripped from the converted core into build/synth/cve2_top_nogate.v by regen.sh. Mapping corner is not a signoff corner.",
+  "structural": {
+    "expected_latches": 0
+  },
+  "run_id": "soc-top"
+}

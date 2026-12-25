@@ -1,0 +1,5 @@
+{
+ "setup": "klt 0.10.10, OpenROAD 26Q3-1510-g6cb3f2b704, 2 threads, seed 1, gf180mcu_fd_sc_mcu7t5v0 at ss_125C_3v00, 40 ns, target_stage cts",
+ "change": "none: layout/place_and_route.json as committed, without the nine excluded masters; the `place` stage failed, so every other run derives from the committed route's request",
+ "netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0"
+}

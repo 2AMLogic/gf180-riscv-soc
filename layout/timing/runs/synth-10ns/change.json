@@ -1,0 +1,4 @@
+{
+ "setup": "klt 0.10.10, OpenROAD 26Q3-1510-g6cb3f2b704, 2 threads, seed 1, gf180mcu_fd_sc_mcu7t5v0 at ss_125C_3v00, 40 ns, target_stage cts",
+ "change": "synthesis `constraints.clock_period_ns` 40 \u2192 10 (netlist `c2f760da\u2026`)"
+}
