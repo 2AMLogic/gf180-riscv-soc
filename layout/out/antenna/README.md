@@ -474,16 +474,32 @@ markers) are gone. They were the SRAM clock and address candidates; with
 behind it, flagged `u_fabric/delaynet_14_clk_i` and its neighbours on the
 first pass, and repaired them.
 
-**What it made worse.** Every other group of the previous stream is still
-open, and there are 38 more: `ANT.16_i_ANT.4` on Metal3 went from 29 groups
-and 223 markers to 39 and 262, and `ANT.16_i_ANT.6` on Metal5 from 5 and 40
-to 37 and 210. All 76 are thin-gate groups on SRAM `macro_q` nets. On 64
-of them no candidate carries an antenna cell, and the deck's only credited
-diffusion is the 1.035 µm² of the macro's own output pin; 10 carry exactly
-one cell (1.445 µm² credited on nine of them); the other two are Metal5 groups
-whose second candidate carries 72 cells. On the previous stream every
-remaining `macro_q` group
-carried one or two cells. The cause is the two models' weights. The router
+**What it made worse.** The deck reports 38 more groups in all (41 to 79):
+`ANT.16_i_ANT.4` on Metal3 gained 10 (29 groups and 223 markers to 39 and
+262), `ANT.16_i_ANT.6` on Metal5 gained 32 (5 and 40 to 37 and 210), and the
+four Metal2 thin-gate groups above are gone. The Metal3 and Metal5 changes are
+not only additions. Comparing the distinct `macro_q` candidate names, supported
+and provisional, within each rule across the two committed classifications:
+
+| Rule | Layer | Previous stream only | Both | This stream only |
+|---|---|---:|---:|---:|
+| `ANT.16_i_ANT.4` | Metal3 | 8 | 21 | 18 |
+| `ANT.16_i_ANT.6` | Metal5 | 4 | 1 | 37 |
+
+So some findings of the previous stream are no longer reported under the same
+rule and net. For example, its supported Metal5 finding at ratio 522.75 on
+`u_fabric/g_isram_1rw.u_isram/u_array/macro_q[1][4]` has no `ANT.16_i_ANT.6` row above.
+
+All 76 thin-gate groups of this stream are on SRAM `macro_q` nets. On 64 of
+them no candidate carries an antenna cell, and the deck's only credited
+diffusion is the 1.035 µm² of the macro's own output pin. The signal net
+carries exactly one cell in the other 12 (1.445 µm² credited in 11 of them).
+Two of those 12 are Metal5 groups that also have a provisional `VDD`
+candidate listing all 72 cells; that is not a diode count for the signal net,
+and the post-route Verilog connects one cell each (`ANTENNA_22` on
+`macro_q[2][17]`, `ANTENNA_62` on `macro_q[1][7]` of the instruction SRAM). On
+the previous stream all but one of the 34 thin-gate `macro_q` groups had a
+candidate with antenna cells. The cause is the two models' weights. The router
 credits the pin's new `ANTENNADIFFAREA` at the tech LEF's
 `ANTENNAGATEPLUSDIFF 15` (0.420 + 15 × 1.035 = 15.9 µm² of denominator), so a
 net such as `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]`, with

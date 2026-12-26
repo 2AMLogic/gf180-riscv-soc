@@ -33,7 +33,7 @@ The compare pairs 24 231 nets and 835 pins. It records 640 entries, all
 baseline recorded 1,134 of them beside its 479 errors. The layout side carries
 top-level `VDD` and `VSS` pins that the Verilog does not declare; the report
 lists them under `pin_set_difference.layout_only_pins`, and they do not affect
-the verdict. The power check inspects all 115 310 instances, the eight SRAMs
+the verdict. The power check inspects all 115 136 instances, the eight SRAMs
 included: every pin that the instantiated masters declare VDD or VSS must
 reach the net every other instance's same-named pin reaches (no expected nets
 were declared). It found none amiss. It says nothing about the power grid's

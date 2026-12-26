@@ -169,7 +169,7 @@ and the `gf180-sram` pin are byte-identical. The routed DEF and the post-route
 Verilog are byte-identical between the two runs as well. The committed GDS is
 the first run's. The second is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
-file `build/fleet-run-b/s00/files/build/fleet/soc_top.gds`, compare it with
+file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
 

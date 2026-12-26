@@ -284,7 +284,7 @@ collected hash to klt. See the fleet instructions in
 (
   set -e
   committed_gds=layout/out/soc_top.gds
-  regenerated_gds=build/fleet-run-b/s00/files/build/fleet/soc_top.gds
+  regenerated_gds=build/fleet-run/s00/files/build/fleet/soc_top.gds
   regenerated_hash=$(sha256sum "$regenerated_gds")
   if ! cmp -s "$regenerated_gds" "$committed_gds"; then
     printf 'Regenerated GDS differs from %s\n' "$committed_gds" >&2
