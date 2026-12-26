@@ -472,7 +472,7 @@ such as 557.49 (gate 0.420 µm², 1.035 µm² credited) only to 419. The router
 accepts one cell on a net the deck rates at 491.47, which takes a denominator
 of 4.07 µm² against the deck's 3.31; the tech LEF declares
 `ANTENNAGATEPLUSDIFF 15` on Metal2 to Metal5 (0.420 + 15 × 0.410 = 6.57), so
-`repair_antennas` has nothing left to repair. By the deck's formula, 35 of
+`repair_antennas` has nothing left to repair. By the deck's formula, 38 of
 the 41 groups clear with one more cell on the net, two groups with two more
 and the Metal5 group at 792.96 with five (47 cells in all), if the deck
 credited each cell's whole 0.4104 µm². The pinned SRAM LEF omits `ANTENNA*`
