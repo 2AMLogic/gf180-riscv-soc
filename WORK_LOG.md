@@ -9,6 +9,27 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-26
+
+- **Issue #230** (closed): Share synthesis input preparation between regen.sh and synth_variant.sh, which reuses stale generated files
+- **PR #235**: refactor(synth): share the synthesis input preparation between regen.sh and synth_variant.sh
+- **PR #234**: Antenna grading of the committed route: both checks recorded, the deck's nets named as open defects (#221)
+- **PR #233**: chore(loom): resync installed Loom to v0.20.186
+- **Issue #218** (closed): Move the SRAM macro pin past the sense-latch fix and route the current netlist
+- **PR #232**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
+
+### 2026-12-25
+
+- **Issue #229** (closed): docs: README and setup-env header are stale now that gate-boot CI installs the PDK
+- **PR #231**: docs: README and setup-env header are stale now that gate-boot CI installs the PDK
+- **PR #226**: chore(loom): resync installed Loom to v0.20.184
+- **Issue #219** (closed): Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models
+- **PR #227**: ci(verification): run the gate-level boot run on a schedule and on pull requests that change the netlist
+- **Issue #220** (closed): Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
+- **PR #228**: layout: find why the logic misses 25 MHz at the slow corner, and name the next change (#220)
+- **Issue #209** (closed): Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale
+- **PR #224**: docs: trim ROADMAP.md to direction, drop hand-kept status sections
+
 ### 2026-12-24
 
 - **PR #216**: Move the klt pin to 0.10.10, regenerate the netlist and mark the route stale
