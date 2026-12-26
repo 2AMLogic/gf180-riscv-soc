@@ -44,8 +44,7 @@ def pin_line(line):
     numbers = [float(x) for x in mark.group(1).split()]
     kind = "cell" if len(numbers) == 5 else "wire"
     return {"kind": kind, "delay": numbers[-2], "time": numbers[-1],
-            "slew": numbers[-3], "fanout": numbers[0] if kind == "cell" else None,
-            "pin": mark.group(3), "master": mark.group(4)}
+            "slew": numbers[-3], "pin": mark.group(3), "master": mark.group(4)}
 
 
 def named(line, text):
@@ -123,8 +122,6 @@ def parse_path(lines):
         "cell_delay_ns": round(sum(r["delay"] for r in cells), 4),
         "wire_delay_ns": round(sum(r["delay"] for r in wires), 4),
         "logic_depth": max(len(cells) - 1, 0),
-        "stages": [{"pin": r["pin"], "master": r["master"], "delay_ns": r["delay"],
-                    "fanout": r["fanout"], "kind": r["kind"]} for r in data],
         "setup_time_ns": abs(setup[0]) if setup else None,
         "crpr_ns": crpr[0] if crpr else None,
         "arrival_ns": arrival, "required_ns": required, "slack_ns": slack,
@@ -201,7 +198,7 @@ def main():
                 path = parse_path(chunk)
                 if path:
                     path["block"] = name[len("BLOCK_"):]
-                    block_worst.append({k: v for k, v in path.items() if k != "stages"})
+                    block_worst.append(path)
     block_worst.sort(key=lambda p: p["slack_ns"])
     result = {
         "header": header,
@@ -221,7 +218,7 @@ def main():
         "worst_path_skew_share": None if not worst or worst["skew_ns"] is None else {
             "slack_ns": worst["slack_ns"], "skew_ns": worst["skew_ns"],
             "slack_at_zero_skew_ns": round(worst["slack_ns"] - worst["skew_ns"], 4)},
-        "paths": [{k: v for k, v in p.items() if k != "stages"} for p in paths if p],
+        "paths": [p for p in paths if p],
         "block_worst": block_worst,
     }
     json.dump(result, sys.stdout, indent=1)
