@@ -1,4 +1,5 @@
 """Normalize shared host paths in a KLayout report and log, then open the final database."""
+import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -13,6 +14,8 @@ def main():
         text = path.read_text(encoding="utf-8")
         for original, replacement in ((root, "[PDK_ROOT]"), (repo, "[REPO]")):
             text = text.replace(escape(original) if path == report else original, replacement)
+        if path == log:
+            text = re.sub(r"[ \t]+(?=\n|$)", "", text)
         path.write_text(text, encoding="utf-8")
 
     database = ReportDatabase()
