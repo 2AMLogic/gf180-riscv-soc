@@ -4,6 +4,7 @@
     python3 -I layout/antenna/classify.py <nets.json> <metrics.json> <classification.json> [--markdown]
 """
 import json
+import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -12,6 +13,32 @@ ROUTER_METRICS = (
     "route_pass:0__antenna__violating__nets", "route_pass:0__antenna__violating__pins",
     "antenna_diodes_count", "antenna__violating__nets", "antenna__violating__pins",
 )
+
+
+def router_passes(metrics):
+    """The router's own antenna verdict at the end of each detailed route pass,
+    from klt's pass-scoped route metrics. Pass 0 is the first route, before any
+    repair; pass k is the reroute after repair pass k."""
+    passes = sorted({int(m.group(1)) for key in metrics
+                     if (m := re.fullmatch(r"route_pass:(\d+)__antenna__violating__nets", key))})
+    return [{"detailed_route_pass": index,
+             "antenna_violating_nets": metrics[f"route_pass:{index}__antenna__violating__nets"],
+             "antenna_violating_pins": metrics.get(f"route_pass:{index}__antenna__violating__pins")}
+            for index in passes]
+
+
+def collapse_passes(passes):
+    """(nets, pins, "k") per pass, folding consecutive passes with the same counts into "j to k"."""
+    folded = []
+    for p in passes:
+        counts = (p["antenna_violating_nets"], p["antenna_violating_pins"])
+        index = p["detailed_route_pass"]
+        if folded and (folded[-1][0], folded[-1][1]) == counts:
+            folded[-1][2].append(index)
+        else:
+            folded.append([counts[0], counts[1], [index]])
+    return [(nets, pins, str(span[0]) if len(span) == 1 else f"{span[0]} to {span[-1]}")
+            for nets, pins, span in folded]
 
 
 def classify(named, metrics):
@@ -60,6 +87,7 @@ def classify(named, metrics):
                                                     for gate in klt).items())),
         "confirmed_overlapping_klt_gates": len(overlaps),
         "router": {key: metrics[key] for key in ROUTER_METRICS if key in metrics},
+        "router_passes": router_passes(metrics),
         "router_overlap": "unknown",
     }
     return {"summary": summary, "deck": deck, "klt": klt}
@@ -109,6 +137,35 @@ def markdown(classification):
                      f"{fmt(group['limit'], 0)} | {fmt(group['gate_area_um2'], 3)} | "
                      f"{fmt(group['diode_area_um2'], 3)} | {fmt(group['perimeter_um'])} | "
                      f"{group['items']} | {names} | {group['klt_overlap']} |")
+    router = s["router"]
+    passes = s.get("router_passes", [])
+    if passes:
+        steps = ", ".join(f"{nets} nets and {pins} pins after route pass {span}" for nets, pins, span in
+                          collapse_passes(passes))
+        lines.extend([
+            "",
+            (f"The router's own check flagged {steps} (pass 0 is the first route, before any repair; pass k is "
+             f"the reroute after repair pass k), and {router.get('antenna__violating__nets', '—')} nets and "
+             f"{router.get('antenna__violating__pins', '—')} pins on the final route, with "
+             f"{router.get('antenna_diodes_count', '—')} diodes inserted in all. The "
+             "[router net list](soc_top.router-antenna.json) names each flagged net and pin per pass with the "
+             "layer, the router's side-area ratio and the limit it exceeded."),
+        ])
+    lines.extend([
+        "",
+        f"klt erc reports **{len(classification['klt'])} violating gates**. Each is an open defect under its model, "
+        "which gives diffusion no credit. A gate whose net identity is not established is `unresolved`.",
+        "",
+        "| Gate | Net | Pin labels | Gate (µm²) | Contacted diffusion | Layer | Ratio | Limit |",
+        "|---|---|---|---:|---|---|---:|---:|",
+    ])
+    for gate in classification["klt"]:
+        net = f"`{gate['net']}`" if gate["net"] else "unresolved"
+        for level in gate["violating_levels"]:
+            lines.append(f"| `{gate['gate_id']}` | {net} | {gate['pin_labels']} | "
+                         f"{fmt(gate['gate_area_um2'], 4)} | "
+                         f"{'yes' if gate['has_contacted_diffusion'] else 'no'} | {level['layer']} | "
+                         f"{fmt(level['ratio'])} | {fmt(level['limit'], 0)} |")
     return "\n".join(lines)
 
 

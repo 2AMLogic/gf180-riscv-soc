@@ -54,7 +54,7 @@
    "released": true
   },
   "input": {
-   "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+   "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
    "role": "layout"
   },
   "spec": {
@@ -66,7 +66,7 @@
    {
     "name": "Metal1",
     "label_layer": "34/10",
-    "label_text_count": 311362
+    "label_text_count": 311426
    },
    {
     "name": "Metal3",
@@ -85,12 +85,12 @@
  },
  "manifest_of": {
   "report": "klt erc --format json, gzip",
-  "report_file_sha256": "c601ba657713df93e0537db20fa625bae292843298307c67d59ff43511d68ad3",
-  "report_json_sha256": "4c54562b48bf74cf02f5ff4267a3f05bf6d314a11d129683d0b9831aa05a60e6",
-  "report_json_bytes": 632030106,
+  "report_file_sha256": "475101e5e61535f3fbf6948146fb264a0f4d4b2c40eec1781bcfdc4836c2a591",
+  "report_json_sha256": "10349baeeec535174f698337974a01e9308895374d79dee205f4426ee6407c6b",
+  "report_json_bytes": 632030687,
   "gate_verdicts": {
-   "pass": 191489,
-   "violate": 117
+   "pass": 191490,
+   "violate": 116
   },
   "gates_kept": "the entries whose antenna_verdict is violate"
  },
@@ -133,9 +133,9 @@
     },
     {
      "layer": "Metal3",
-     "step_area_um2": 841.5232,
-     "cumulative_area_um2": 1637.9882,
-     "antenna_ratio": 322.058238,
+     "step_area_um2": 841.8368,
+     "cumulative_area_um2": 1638.3018,
+     "antenna_ratio": 322.119898,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -144,8 +144,8 @@
     {
      "layer": "Metal4",
      "step_area_um2": 245.1512,
-     "cumulative_area_um2": 1883.1394,
-     "antenna_ratio": 370.259418,
+     "cumulative_area_um2": 1883.453,
+     "antenna_ratio": 370.321077,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -154,8 +154,8 @@
     {
      "layer": "Metal5",
      "step_area_um2": 776.5032,
-     "cumulative_area_um2": 2659.6426,
-     "antenna_ratio": 522.934054,
+     "cumulative_area_um2": 2659.9562,
+     "antenna_ratio": 522.995714,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -291,9 +291,9 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 123.6816,
-     "cumulative_area_um2": 130.2635,
-     "antenna_ratio": 141.360282,
+     "step_area_um2": 123.6956,
+     "cumulative_area_um2": 130.2775,
+     "antenna_ratio": 141.375475,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -302,8 +302,8 @@
     {
      "layer": "Metal3",
      "step_area_um2": 255.6456,
-     "cumulative_area_um2": 385.9091,
-     "antenna_ratio": 418.783614,
+     "cumulative_area_um2": 385.9231,
+     "antenna_ratio": 418.798806,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -318,8 +318,8 @@
     {
      "layer": "Metal4",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 385.9091,
-     "antenna_ratio": 418.783614,
+     "cumulative_area_um2": 385.9231,
+     "antenna_ratio": 418.798806,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -334,8 +334,8 @@
     {
      "layer": "Metal5",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 385.9091,
-     "antenna_ratio": 418.783614,
+     "cumulative_area_um2": 385.9231,
+     "antenna_ratio": 418.798806,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -525,7 +525,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67721",
+   "gate_id": "gate67719",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -612,7 +612,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67734",
+   "gate_id": "gate67732",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -639,9 +639,9 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 108.472,
-     "cumulative_area_um2": 114.986975,
-     "antenna_ratio": 124.782393,
+     "step_area_um2": 105.9632,
+     "cumulative_area_um2": 112.478175,
+     "antenna_ratio": 122.059875,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -650,8 +650,8 @@
     {
      "layer": "Metal3",
      "step_area_um2": 400.0584,
-     "cumulative_area_um2": 515.045375,
-     "antenna_ratio": 558.920646,
+     "cumulative_area_um2": 512.536575,
+     "antenna_ratio": 556.198128,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -660,14 +660,14 @@
       "net": "I,I3",
       "layer": "Metal3",
       "target_layer": "Metal2",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 559 > 400); 'Metal2' has margin (ratio 125 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 556 > 400); 'Metal2' has margin (ratio 122 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
      }
     },
     {
      "layer": "Metal4",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 515.045375,
-     "antenna_ratio": 558.920646,
+     "cumulative_area_um2": 512.536575,
+     "antenna_ratio": 556.198128,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -676,14 +676,14 @@
       "net": "I,I3",
       "layer": "Metal4",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 559 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 556 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
      }
     },
     {
      "layer": "Metal5",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 515.045375,
-     "antenna_ratio": 558.920646,
+     "cumulative_area_um2": 512.536575,
+     "antenna_ratio": 556.198128,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -692,14 +692,14 @@
       "net": "I,I3",
       "layer": "Metal5",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 559 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 556 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67739",
+   "gate_id": "gate67737",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -786,7 +786,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67752",
+   "gate_id": "gate67750",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -873,7 +873,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67765",
+   "gate_id": "gate67763",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -900,9 +900,9 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 116.0488,
-     "cumulative_area_um2": 122.563775,
-     "antenna_ratio": 133.004639,
+     "step_area_um2": 117.6672,
+     "cumulative_area_um2": 124.182175,
+     "antenna_ratio": 134.760906,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -910,9 +910,9 @@
     },
     {
      "layer": "Metal3",
-     "step_area_um2": 354.116,
-     "cumulative_area_um2": 476.679775,
-     "antenna_ratio": 517.286788,
+     "step_area_um2": 351.1872,
+     "cumulative_area_um2": 475.369375,
+     "antenna_ratio": 515.864759,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -921,14 +921,14 @@
       "net": "I,I3",
       "layer": "Metal3",
       "target_layer": "Metal2",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 517 > 400); 'Metal2' has margin (ratio 133 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 516 > 400); 'Metal2' has margin (ratio 135 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
      }
     },
     {
      "layer": "Metal4",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 476.679775,
-     "antenna_ratio": 517.286788,
+     "cumulative_area_um2": 475.369375,
+     "antenna_ratio": 515.864759,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -937,14 +937,14 @@
       "net": "I,I3",
       "layer": "Metal4",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 517 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 516 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
      }
     },
     {
      "layer": "Metal5",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 476.679775,
-     "antenna_ratio": 517.286788,
+     "cumulative_area_um2": 475.369375,
+     "antenna_ratio": 515.864759,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -953,14 +953,14 @@
       "net": "I,I3",
       "layer": "Metal5",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 517 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 516 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67770",
+   "gate_id": "gate67768",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1047,7 +1047,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67775",
+   "gate_id": "gate67773",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1134,7 +1134,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67788",
+   "gate_id": "gate67786",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1221,7 +1221,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67792",
+   "gate_id": "gate67790",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1308,7 +1308,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67794",
+   "gate_id": "gate67792",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1395,7 +1395,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67796",
+   "gate_id": "gate67794",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1482,7 +1482,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67798",
+   "gate_id": "gate67796",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1569,7 +1569,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67800",
+   "gate_id": "gate67798",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1596,9 +1596,9 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 117.6224,
-     "cumulative_area_um2": 124.2043,
-     "antenna_ratio": 134.784916,
+     "step_area_um2": 116.732,
+     "cumulative_area_um2": 123.3139,
+     "antenna_ratio": 133.818665,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -1606,9 +1606,9 @@
     },
     {
      "layer": "Metal3",
-     "step_area_um2": 395.1472,
-     "cumulative_area_um2": 519.3515,
-     "antenna_ratio": 563.593597,
+     "step_area_um2": 395.0408,
+     "cumulative_area_um2": 518.3547,
+     "antenna_ratio": 562.511883,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -1617,14 +1617,14 @@
       "net": "I,I0",
       "layer": "Metal3",
       "target_layer": "Metal2",
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal3' (ratio 564 > 400); 'Metal2' has margin (ratio 135 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal3' (ratio 563 > 400); 'Metal2' has margin (ratio 134 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
      }
     },
     {
      "layer": "Metal4",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 519.3515,
-     "antenna_ratio": 563.593597,
+     "cumulative_area_um2": 518.3547,
+     "antenna_ratio": 562.511883,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -1633,14 +1633,14 @@
       "net": "I,I0",
       "layer": "Metal4",
       "target_layer": null,
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal4' (ratio 564 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal4' (ratio 563 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
      }
     },
     {
      "layer": "Metal5",
      "step_area_um2": 0.0,
-     "cumulative_area_um2": 519.3515,
-     "antenna_ratio": 563.593597,
+     "cumulative_area_um2": 518.3547,
+     "antenna_ratio": 562.511883,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -1649,14 +1649,14 @@
       "net": "I,I0",
       "layer": "Metal5",
       "target_layer": null,
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 564 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 563 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67802",
+   "gate_id": "gate67800",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1743,7 +1743,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67804",
+   "gate_id": "gate67802",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1830,7 +1830,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67806",
+   "gate_id": "gate67804",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -1917,7 +1917,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67808",
+   "gate_id": "gate67806",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -2004,7 +2004,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67810",
+   "gate_id": "gate67808",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -2091,7 +2091,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67812",
+   "gate_id": "gate67810",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -2178,7 +2178,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67816",
+   "gate_id": "gate67814",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -2265,7 +2265,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate67818",
+   "gate_id": "gate67816",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -2352,7 +2352,100 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69151",
+   "gate_id": "gate69150",
+   "net": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 2.0185,
+     "cumulative_area_um2": 2.0185,
+     "antenna_ratio": 3.855778,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 11.37445,
+     "cumulative_area_um2": 13.39295,
+     "antenna_ratio": 25.583477,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 448.0644,
+     "cumulative_area_um2": 461.45735,
+     "antenna_ratio": 881.484909,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I0,Z",
+      "layer": "Metal2",
+      "target_layer": "Metal1",
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal2' (ratio 881 > 400); 'Metal1' has margin (ratio 25.6 <= 400) -- route more of this net's connection through 'Metal1' instead of continuing to accumulate area on 'Metal2'"
+     }
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 606.8188,
+     "cumulative_area_um2": 1068.27615,
+     "antenna_ratio": 2040.64212,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal3",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 2.04e+03 > 400); the violation is already present at the preceding stackup level ('Metal2'), so it carries forward regardless of how routing on 'Metal3' is redistributed -- insert an antenna diode on this net at 'Metal3' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 17.8808,
+     "cumulative_area_um2": 1086.15695,
+     "antenna_ratio": 2074.798376,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 2.07e+03 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 0.0,
+     "cumulative_area_um2": 1086.15695,
+     "antenna_ratio": 2074.798376,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 2.07e+03 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate69152",
    "net": "I,I0,Z",
    "gate_area_um2": 0.5235,
    "antenna_verdict": "violate",
@@ -2445,7 +2538,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69152",
+   "gate_id": "gate69154",
    "net": "I,I0,Z",
    "gate_area_um2": 0.5235,
    "antenna_verdict": "violate",
@@ -2625,7 +2718,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69211",
+   "gate_id": "gate69213",
    "net": "I,I0,Z",
    "gate_area_um2": 0.5235,
    "antenna_verdict": "violate",
@@ -2718,7 +2811,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69277",
+   "gate_id": "gate69280",
    "net": "I,I0,Z",
    "gate_area_um2": 0.5235,
    "antenna_verdict": "violate",
@@ -2811,193 +2904,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69809",
-   "net": "I,I0,Z",
-   "gate_area_um2": 0.5235,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 2.0185,
-     "cumulative_area_um2": 2.0185,
-     "antenna_ratio": 3.855778,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 11.3794,
-     "cumulative_area_um2": 13.3979,
-     "antenna_ratio": 25.592932,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 462.4256,
-     "cumulative_area_um2": 475.8235,
-     "antenna_ratio": 908.927412,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I0,Z",
-      "layer": "Metal2",
-      "target_layer": "Metal1",
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal2' (ratio 909 > 400); 'Metal1' has margin (ratio 25.6 <= 400) -- route more of this net's connection through 'Metal1' instead of continuing to accumulate area on 'Metal2'"
-     }
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 413.3836,
-     "cumulative_area_um2": 889.2071,
-     "antenna_ratio": 1698.580898,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal3",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 1.7e+03 > 400); the violation is already present at the preceding stackup level ('Metal2'), so it carries forward regardless of how routing on 'Metal3' is redistributed -- insert an antenna diode on this net at 'Metal3' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 23.9512,
-     "cumulative_area_um2": 913.1583,
-     "antenna_ratio": 1744.332951,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 1.74e+03 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 315.5856,
-     "cumulative_area_um2": 1228.7439,
-     "antenna_ratio": 2347.170774,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 2.35e+03 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate69810",
-   "net": "I,I0,Z",
-   "gate_area_um2": 0.5235,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 2.0185,
-     "cumulative_area_um2": 2.0185,
-     "antenna_ratio": 3.855778,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 11.37445,
-     "cumulative_area_um2": 13.39295,
-     "antenna_ratio": 25.583477,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 448.0644,
-     "cumulative_area_um2": 461.45735,
-     "antenna_ratio": 881.484909,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I0,Z",
-      "layer": "Metal2",
-      "target_layer": "Metal1",
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal2' (ratio 881 > 400); 'Metal1' has margin (ratio 25.6 <= 400) -- route more of this net's connection through 'Metal1' instead of continuing to accumulate area on 'Metal2'"
-     }
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 606.8188,
-     "cumulative_area_um2": 1068.27615,
-     "antenna_ratio": 2040.64212,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal3",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 2.04e+03 > 400); the violation is already present at the preceding stackup level ('Metal2'), so it carries forward regardless of how routing on 'Metal3' is redistributed -- insert an antenna diode on this net at 'Metal3' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 17.8808,
-     "cumulative_area_um2": 1086.15695,
-     "antenna_ratio": 2074.798376,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 2.07e+03 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 0.0,
-     "cumulative_area_um2": 1086.15695,
-     "antenna_ratio": 2074.798376,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 2.07e+03 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate69813",
+   "gate_id": "gate69282",
    "net": "I,I0,Z",
    "gate_area_um2": 0.5235,
    "antenna_verdict": "violate",
@@ -3090,7 +2997,187 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate69819",
+   "gate_id": "gate69812",
+   "net": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 2.0185,
+     "cumulative_area_um2": 2.0185,
+     "antenna_ratio": 3.855778,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 11.3794,
+     "cumulative_area_um2": 13.3979,
+     "antenna_ratio": 25.592932,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 448.1064,
+     "cumulative_area_um2": 461.5043,
+     "antenna_ratio": 881.574594,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I0,Z",
+      "layer": "Metal2",
+      "target_layer": "Metal1",
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal2' (ratio 882 > 400); 'Metal1' has margin (ratio 25.6 <= 400) -- route more of this net's connection through 'Metal1' instead of continuing to accumulate area on 'Metal2'"
+     }
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 414.2628,
+     "cumulative_area_um2": 875.7671,
+     "antenna_ratio": 1672.907545,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal3",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 1.67e+03 > 400); the violation is already present at the preceding stackup level ('Metal2'), so it carries forward regardless of how routing on 'Metal3' is redistributed -- insert an antenna diode on this net at 'Metal3' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 37.856,
+     "cumulative_area_um2": 913.6231,
+     "antenna_ratio": 1745.220821,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 1.75e+03 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 315.5856,
+     "cumulative_area_um2": 1229.2087,
+     "antenna_ratio": 2348.058644,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 2.35e+03 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate69816",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.046675,
+     "cumulative_area_um2": 6.514975,
+     "antenna_ratio": 7.069967,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 138.8184,
+     "cumulative_area_um2": 145.333375,
+     "antenna_ratio": 157.713918,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 351.1424,
+     "cumulative_area_um2": 496.475775,
+     "antenna_ratio": 538.769154,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 539 > 400); 'Metal2' has margin (ratio 158 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 0.6832,
+     "cumulative_area_um2": 497.158975,
+     "antenna_ratio": 539.510553,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 540 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 12.76,
+     "cumulative_area_um2": 509.918975,
+     "antenna_ratio": 553.357542,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 553 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate69836",
    "net": "A2,ZN",
    "gate_area_um2": 1.057,
    "antenna_verdict": "violate",
@@ -3177,7 +3264,94 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70128",
+   "gate_id": "gate69860",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.046675,
+     "cumulative_area_um2": 6.514975,
+     "antenna_ratio": 7.069967,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 137.4688,
+     "cumulative_area_um2": 143.983775,
+     "antenna_ratio": 156.249349,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 394.1112,
+     "cumulative_area_um2": 538.094975,
+     "antenna_ratio": 583.933776,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 584 > 400); 'Metal2' has margin (ratio 156 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 1.5344,
+     "cumulative_area_um2": 539.629375,
+     "antenna_ratio": 585.598888,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 586 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 13.0064,
+     "cumulative_area_um2": 552.635775,
+     "antenna_ratio": 599.713266,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 600 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate70111",
    "net": "Z",
    "gate_area_um2": 1.68,
    "antenna_verdict": "violate",
@@ -3252,7 +3426,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70253",
+   "gate_id": "gate70284",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3339,7 +3513,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70455",
+   "gate_id": "gate70423",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3426,7 +3600,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70501",
+   "gate_id": "gate70499",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3507,93 +3681,6 @@
       "layer": "Metal5",
       "target_layer": null,
       "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 401 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate70540",
-   "net": "I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 2.410175,
-     "cumulative_area_um2": 5.878475,
-     "antenna_ratio": 6.379246,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 87.6148,
-     "cumulative_area_um2": 93.493275,
-     "antenna_ratio": 101.457705,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 402.3656,
-     "cumulative_area_um2": 495.858875,
-     "antenna_ratio": 538.099702,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I3",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 538 > 400); 'Metal2' has margin (ratio 101 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 2.5144,
-     "cumulative_area_um2": 498.373275,
-     "antenna_ratio": 540.828296,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 541 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 0.0,
-     "cumulative_area_um2": 498.373275,
-     "antenna_ratio": 540.828296,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 541 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
@@ -3687,7 +3774,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70621",
+   "gate_id": "gate70618",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3774,7 +3861,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70808",
+   "gate_id": "gate70801",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3801,9 +3888,9 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 91.1344,
-     "cumulative_area_um2": 98.285875,
-     "antenna_ratio": 106.658573,
+     "step_area_um2": 92.33555,
+     "cumulative_area_um2": 99.487025,
+     "antenna_ratio": 107.962046,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -3811,9 +3898,9 @@
     },
     {
      "layer": "Metal3",
-     "step_area_um2": 302.4952,
-     "cumulative_area_um2": 400.781075,
-     "antenna_ratio": 434.922491,
+     "step_area_um2": 345.268,
+     "cumulative_area_um2": 444.755025,
+     "antenna_ratio": 482.642458,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -3822,14 +3909,14 @@
       "net": "I,I3",
       "layer": "Metal3",
       "target_layer": "Metal2",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 435 > 400); 'Metal2' has margin (ratio 107 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 483 > 400); 'Metal2' has margin (ratio 108 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
      }
     },
     {
      "layer": "Metal4",
-     "step_area_um2": 2.5928,
-     "cumulative_area_um2": 403.373875,
-     "antenna_ratio": 437.736164,
+     "step_area_um2": 10.2088,
+     "cumulative_area_um2": 454.963825,
+     "antenna_ratio": 493.720917,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -3838,14 +3925,14 @@
       "net": "I,I3",
       "layer": "Metal4",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 438 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 494 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
      }
     },
     {
      "layer": "Metal5",
-     "step_area_um2": 104.016,
-     "cumulative_area_um2": 507.389875,
-     "antenna_ratio": 550.612995,
+     "step_area_um2": 96.9584,
+     "cumulative_area_um2": 551.922225,
+     "antenna_ratio": 598.938931,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -3854,14 +3941,101 @@
       "net": "I,I3",
       "layer": "Metal5",
       "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 551 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 599 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate70821",
+   "gate_id": "gate70809",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.675425,
+     "cumulative_area_um2": 7.143725,
+     "antenna_ratio": 7.752279,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 90.0088,
+     "cumulative_area_um2": 97.152525,
+     "antenna_ratio": 105.428676,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 303.2232,
+     "cumulative_area_um2": 400.375725,
+     "antenna_ratio": 434.48261,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 434 > 400); 'Metal2' has margin (ratio 105 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 2.5928,
+     "cumulative_area_um2": 402.968525,
+     "antenna_ratio": 437.296283,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 437 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 104.016,
+     "cumulative_area_um2": 506.984525,
+     "antenna_ratio": 550.173114,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 550 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate70822",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -3948,94 +4122,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate71005",
-   "net": "I,I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 3.683175,
-     "cumulative_area_um2": 7.151475,
-     "antenna_ratio": 7.760689,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 90.03395,
-     "cumulative_area_um2": 97.185425,
-     "antenna_ratio": 105.464379,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 399.8792,
-     "cumulative_area_um2": 497.064625,
-     "antenna_ratio": 539.408166,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I3",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 539 > 400); 'Metal2' has margin (ratio 105 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 9.0888,
-     "cumulative_area_um2": 506.153425,
-     "antenna_ratio": 549.271215,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I3",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 549 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 10.5424,
-     "cumulative_area_um2": 516.695825,
-     "antenna_ratio": 560.711693,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I3",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 561 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate71090",
+   "gate_id": "gate71091",
    "net": "I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -4122,169 +4209,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate71394",
-   "net": "I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 2.410175,
-     "cumulative_area_um2": 5.878475,
-     "antenna_ratio": 6.379246,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 91.66035,
-     "cumulative_area_um2": 97.538825,
-     "antenna_ratio": 105.847884,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 329.4256,
-     "cumulative_area_um2": 426.964425,
-     "antenna_ratio": 463.336327,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I3",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 463 > 400); 'Metal2' has margin (ratio 106 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 7.1904,
-     "cumulative_area_um2": 434.154825,
-     "antenna_ratio": 471.139257,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 471 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 43.0144,
-     "cumulative_area_um2": 477.169225,
-     "antenna_ratio": 517.817933,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 518 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate71447",
-   "net": "I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 2.410175,
-     "cumulative_area_um2": 5.878475,
-     "antenna_ratio": 6.379246,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 95.00545,
-     "cumulative_area_um2": 100.883925,
-     "antenna_ratio": 109.477944,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 120.47,
-     "cumulative_area_um2": 221.353925,
-     "antenna_ratio": 240.210445,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 5.8296,
-     "cumulative_area_um2": 227.183525,
-     "antenna_ratio": 246.536652,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 147.3296,
-     "cumulative_area_um2": 374.513125,
-     "antenna_ratio": 406.416848,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I3",
-      "layer": "Metal5",
-      "target_layer": "Metal4",
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 406 > 400); 'Metal4' has margin (ratio 247 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate71608",
+   "gate_id": "gate71766",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -4458,7 +4383,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate75286",
+   "gate_id": "gate75285",
    "net": "A1,I,Q",
    "gate_area_um2": 0.52,
    "antenna_verdict": "violate",
@@ -4545,7 +4470,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate75934",
+   "gate_id": "gate75932",
    "net": "A1,Q",
    "gate_area_um2": 0.52,
    "antenna_verdict": "violate",
@@ -4632,7 +4557,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate76070",
+   "gate_id": "gate76068",
    "net": "A1,I,Q",
    "gate_area_um2": 0.52,
    "antenna_verdict": "violate",
@@ -4713,7 +4638,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate76206",
+   "gate_id": "gate76201",
    "net": "A1,Q",
    "gate_area_um2": 0.52,
    "antenna_verdict": "violate",
@@ -4794,7 +4719,94 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate105148",
+   "gate_id": "gate102153",
+   "net": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 8.074,
+     "cumulative_area_um2": 8.074,
+     "antenna_ratio": 3.855778,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 15.44695,
+     "cumulative_area_um2": 23.52095,
+     "antenna_ratio": 11.232545,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 418.0372,
+     "cumulative_area_um2": 441.55815,
+     "antenna_ratio": 210.868266,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 583.2176,
+     "cumulative_area_um2": 1024.77575,
+     "antenna_ratio": 489.3867,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I0,Z",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 489 > 400); 'Metal2' has margin (ratio 211 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 11.0152,
+     "cumulative_area_um2": 1035.79095,
+     "antenna_ratio": 494.647063,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 495 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 36.608,
+     "cumulative_area_um2": 1072.39895,
+     "antenna_ratio": 512.129394,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0,Z",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 512 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate105146",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -4881,7 +4893,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate105275",
+   "gate_id": "gate105277",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -4968,7 +4980,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate106487",
+   "gate_id": "gate106488",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -5043,7 +5055,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate107869",
+   "gate_id": "gate107868",
    "net": "A1,I0,Z",
    "gate_area_um2": 2.5195,
    "antenna_verdict": "violate",
@@ -5124,7 +5136,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate108903",
+   "gate_id": "gate108904",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -5211,7 +5223,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate109410",
+   "gate_id": "gate109412",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -5280,93 +5292,6 @@
       "layer": "Metal5",
       "target_layer": "Metal4",
       "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 600 > 400); 'Metal4' has margin (ratio 315 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate111247",
-   "net": "I0,Z",
-   "gate_area_um2": 2.094,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 8.074,
-     "cumulative_area_um2": 8.074,
-     "antenna_ratio": 3.855778,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 12.9092,
-     "cumulative_area_um2": 20.9832,
-     "antenna_ratio": 10.02063,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 366.2156,
-     "cumulative_area_um2": 387.1988,
-     "antenna_ratio": 184.908691,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 623.9212,
-     "cumulative_area_um2": 1011.12,
-     "antenna_ratio": 482.86533,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I0,Z",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 483 > 400); 'Metal2' has margin (ratio 185 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 51.8616,
-     "cumulative_area_um2": 1062.9816,
-     "antenna_ratio": 507.632092,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I0,Z",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 508 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 13.6928,
-     "cumulative_area_um2": 1076.6744,
-     "antenna_ratio": 514.171156,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I0,Z",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 514 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
@@ -5448,7 +5373,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate112934",
+   "gate_id": "gate112936",
    "net": "A1,I,I0,Z",
    "gate_area_um2": 2.5195,
    "antenna_verdict": "violate",
@@ -5697,7 +5622,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate113945",
+   "gate_id": "gate113951",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -5784,7 +5709,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate114357",
+   "gate_id": "gate114356",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -5859,94 +5784,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate114782",
-   "net": "I,I0,Z",
-   "gate_area_um2": 2.094,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 8.074,
-     "cumulative_area_um2": 8.074,
-     "antenna_ratio": 3.855778,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 15.44695,
-     "cumulative_area_um2": 23.52095,
-     "antenna_ratio": 11.232545,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 418.0372,
-     "cumulative_area_um2": 441.55815,
-     "antenna_ratio": 210.868266,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 583.2176,
-     "cumulative_area_um2": 1024.77575,
-     "antenna_ratio": 489.3867,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I0,Z",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 489 > 400); 'Metal2' has margin (ratio 211 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 11.0152,
-     "cumulative_area_um2": 1035.79095,
-     "antenna_ratio": 494.647063,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 495 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 36.608,
-     "cumulative_area_um2": 1072.39895,
-     "antenna_ratio": 512.129394,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0,Z",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I,I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 512 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate115311",
+   "gate_id": "gate115310",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6033,7 +5871,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate115701",
+   "gate_id": "gate115703",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6108,7 +5946,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate115710",
+   "gate_id": "gate115712",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6195,7 +6033,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate115967",
+   "gate_id": "gate115968",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6282,7 +6120,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate116433",
+   "gate_id": "gate116598",
    "net": "I,I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6369,7 +6207,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate116984",
+   "gate_id": "gate116983",
    "net": "I0,Z",
    "gate_area_um2": 2.094,
    "antenna_verdict": "violate",
@@ -6804,94 +6642,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120112",
-   "net": "I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 2.410175,
-     "cumulative_area_um2": 5.878475,
-     "antenna_ratio": 6.379246,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 94.7286,
-     "cumulative_area_um2": 100.607075,
-     "antenna_ratio": 109.177509,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 296.7608,
-     "cumulative_area_um2": 397.367875,
-     "antenna_ratio": 431.21853,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I3",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 431 > 400); 'Metal2' has margin (ratio 109 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 8.5204,
-     "cumulative_area_um2": 405.888275,
-     "antenna_ratio": 440.464759,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 440 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 60.7024,
-     "cumulative_area_um2": 466.590675,
-     "antenna_ratio": 506.338226,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I3",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 506 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate120154",
+   "gate_id": "gate120141",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -6918,9 +6669,183 @@
     },
     {
      "layer": "Metal2",
-     "step_area_um2": 88.6934,
-     "cumulative_area_um2": 95.208375,
-     "antenna_ratio": 103.318909,
+     "step_area_um2": 94.8014,
+     "cumulative_area_um2": 101.316375,
+     "antenna_ratio": 109.947233,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 333.0208,
+     "cumulative_area_um2": 434.337175,
+     "antenna_ratio": 471.337141,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal3' (ratio 471 > 400); 'Metal2' has margin (ratio 110 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 5.614,
+     "cumulative_area_um2": 439.951175,
+     "antenna_ratio": 477.429381,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal4' (ratio 477 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 0.0,
+     "cumulative_area_um2": 439.951175,
+     "antenna_ratio": 477.429381,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 477 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate120153",
+   "net": "I,I0",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4763,
+     "cumulative_area_um2": 3.4763,
+     "antenna_ratio": 3.772436,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.7421,
+     "cumulative_area_um2": 7.2184,
+     "antenna_ratio": 7.833315,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 95.084,
+     "cumulative_area_um2": 102.3024,
+     "antenna_ratio": 111.017254,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 399.9128,
+     "cumulative_area_um2": 502.2152,
+     "antenna_ratio": 544.997504,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I0",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal3' (ratio 545 > 400); 'Metal2' has margin (ratio 111 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 1.0472,
+     "cumulative_area_um2": 503.2624,
+     "antenna_ratio": 546.133912,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal4' (ratio 546 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 0.0,
+     "cumulative_area_um2": 503.2624,
+     "antenna_ratio": 546.133912,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 546 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate120155",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.046675,
+     "cumulative_area_um2": 6.514975,
+     "antenna_ratio": 7.069967,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 88.8502,
+     "cumulative_area_um2": 95.365175,
+     "antenna_ratio": 103.489067,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -6929,8 +6854,8 @@
     {
      "layer": "Metal3",
      "step_area_um2": 220.9424,
-     "cumulative_area_um2": 316.150775,
-     "antenna_ratio": 343.082773,
+     "cumulative_area_um2": 316.307575,
+     "antenna_ratio": 343.25293,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -6938,9 +6863,9 @@
     },
     {
      "layer": "Metal4",
-     "step_area_um2": 0.7112,
-     "cumulative_area_um2": 316.861975,
-     "antenna_ratio": 343.854558,
+     "step_area_um2": 0.868,
+     "cumulative_area_um2": 317.175575,
+     "antenna_ratio": 344.194872,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "pass",
@@ -6949,8 +6874,8 @@
     {
      "layer": "Metal5",
      "step_area_um2": 274.9296,
-     "cumulative_area_um2": 591.791575,
-     "antenna_ratio": 642.204639,
+     "cumulative_area_um2": 592.105175,
+     "antenna_ratio": 642.544954,
      "antenna_ratio_max": 400.0,
      "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
      "verdict": "violate",
@@ -6959,7 +6884,7 @@
       "net": "I,I3",
       "layer": "Metal5",
       "target_layer": "Metal4",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 642 > 400); 'Metal4' has margin (ratio 344 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 643 > 400); 'Metal4' has margin (ratio 344 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
      }
     }
    ],
@@ -7128,7 +7053,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120533",
+   "gate_id": "gate120606",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7215,82 +7140,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120627",
-   "net": "I0",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4763,
-     "cumulative_area_um2": 3.4763,
-     "antenna_ratio": 3.772436,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 2.4691,
-     "cumulative_area_um2": 5.9454,
-     "antenna_ratio": 6.451872,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 85.872,
-     "cumulative_area_um2": 91.8174,
-     "antenna_ratio": 99.639067,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 7.9296,
-     "cumulative_area_um2": 99.747,
-     "antenna_ratio": 108.244167,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 0.5264,
-     "cumulative_area_um2": 100.2734,
-     "antenna_ratio": 108.81541,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 613.4832,
-     "cumulative_area_um2": 713.7566,
-     "antenna_ratio": 774.559523,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I0",
-      "layer": "Metal5",
-      "target_layer": "Metal4",
-      "justification": "net 'I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 775 > 400); 'Metal4' has margin (ratio 109 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate120667",
+   "gate_id": "gate120665",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7377,7 +7227,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120671",
+   "gate_id": "gate120669",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7464,7 +7314,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120680",
+   "gate_id": "gate120678",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7551,7 +7401,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120683",
+   "gate_id": "gate120681",
    "net": "I,I2",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7626,7 +7476,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120706",
+   "gate_id": "gate120704",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7713,7 +7563,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120847",
+   "gate_id": "gate120845",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7800,7 +7650,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120851",
+   "gate_id": "gate120849",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7887,7 +7737,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120859",
+   "gate_id": "gate120857",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -7974,7 +7824,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120861",
+   "gate_id": "gate120859",
    "net": "I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8061,7 +7911,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120871",
+   "gate_id": "gate120869",
    "net": "I,I1",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8136,7 +7986,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120880",
+   "gate_id": "gate120877",
    "net": "I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8223,7 +8073,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120944",
+   "gate_id": "gate120943",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8310,7 +8160,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120952",
+   "gate_id": "gate120951",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8397,7 +8247,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate120958",
+   "gate_id": "gate120957",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8484,7 +8334,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121089",
+   "gate_id": "gate121087",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8571,7 +8421,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121090",
+   "gate_id": "gate121088",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8646,7 +8496,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121102",
+   "gate_id": "gate121101",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8733,7 +8583,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121112",
+   "gate_id": "gate121111",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8820,7 +8670,244 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121118",
+   "gate_id": "gate121116",
+   "net": "I0,Z",
+   "gate_area_um2": 2.094,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 8.074,
+     "cumulative_area_um2": 8.074,
+     "antenna_ratio": 3.855778,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 12.9092,
+     "cumulative_area_um2": 20.9832,
+     "antenna_ratio": 10.02063,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 366.2156,
+     "cumulative_area_um2": 387.1988,
+     "antenna_ratio": 184.908691,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 623.9212,
+     "cumulative_area_um2": 1011.12,
+     "antenna_ratio": 482.86533,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I0,Z",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal3' (ratio 483 > 400); 'Metal2' has margin (ratio 185 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 51.8616,
+     "cumulative_area_um2": 1062.9816,
+     "antenna_ratio": 507.632092,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I0,Z",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal4' (ratio 508 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 13.6928,
+     "cumulative_area_um2": 1076.6744,
+     "antenna_ratio": 514.171156,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I0,Z",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I0,Z' exceeds the antenna-ratio limit at 'Metal5' (ratio 514 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate121120",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.046675,
+     "cumulative_area_um2": 6.514975,
+     "antenna_ratio": 7.069967,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 89.1212,
+     "cumulative_area_um2": 95.636175,
+     "antenna_ratio": 103.783152,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 257.0176,
+     "cumulative_area_um2": 352.653775,
+     "antenna_ratio": 382.695361,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 8.778,
+     "cumulative_area_um2": 361.431775,
+     "antenna_ratio": 392.221134,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 17.9344,
+     "cumulative_area_um2": 379.366175,
+     "antenna_ratio": 411.683315,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": "Metal4",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 412 > 400); 'Metal4' has margin (ratio 392 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate121121",
+   "net": "I,I3",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4683,
+     "cumulative_area_um2": 3.4683,
+     "antenna_ratio": 3.763755,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.046675,
+     "cumulative_area_um2": 6.514975,
+     "antenna_ratio": 7.069967,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 88.3344,
+     "cumulative_area_um2": 94.849375,
+     "antenna_ratio": 102.929327,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 261.2568,
+     "cumulative_area_um2": 356.106175,
+     "antenna_ratio": 386.441861,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 5.7316,
+     "cumulative_area_um2": 361.837775,
+     "antenna_ratio": 392.66172,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 32.6656,
+     "cumulative_area_um2": 394.503375,
+     "antenna_ratio": 428.110011,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I3",
+      "layer": "Metal5",
+      "target_layer": "Metal4",
+      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 428 > 400); 'Metal4' has margin (ratio 393 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate121129",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -8907,157 +8994,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121121",
-   "net": "I,I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 3.046675,
-     "cumulative_area_um2": 6.514975,
-     "antenna_ratio": 7.069967,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 88.3344,
-     "cumulative_area_um2": 94.849375,
-     "antenna_ratio": 102.929327,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 261.2568,
-     "cumulative_area_um2": 356.106175,
-     "antenna_ratio": 386.441861,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 5.7316,
-     "cumulative_area_um2": 361.837775,
-     "antenna_ratio": 392.66172,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 32.6656,
-     "cumulative_area_um2": 394.503375,
-     "antenna_ratio": 428.110011,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I3",
-      "layer": "Metal5",
-      "target_layer": "Metal4",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 428 > 400); 'Metal4' has margin (ratio 393 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate121122",
-   "net": "I,I3",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4683,
-     "cumulative_area_um2": 3.4683,
-     "antenna_ratio": 3.763755,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 3.046675,
-     "cumulative_area_um2": 6.514975,
-     "antenna_ratio": 7.069967,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 89.1212,
-     "cumulative_area_um2": 95.636175,
-     "antenna_ratio": 103.783152,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 257.0176,
-     "cumulative_area_um2": 352.653775,
-     "antenna_ratio": 382.695361,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 8.778,
-     "cumulative_area_um2": 361.431775,
-     "antenna_ratio": 392.221134,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 17.9344,
-     "cumulative_area_um2": 379.366175,
-     "antenna_ratio": 411.683315,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I3",
-      "layer": "Metal5",
-      "target_layer": "Metal4",
-      "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 412 > 400); 'Metal4' has margin (ratio 392 <= 400) -- route more of this net's connection through 'Metal4' instead of continuing to accumulate area on 'Metal5'"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate121149",
+   "gate_id": "gate121154",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9144,7 +9081,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121248",
+   "gate_id": "gate121243",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9231,7 +9168,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121403",
+   "gate_id": "gate121405",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9318,7 +9255,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121420",
+   "gate_id": "gate121426",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9405,7 +9342,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121423",
+   "gate_id": "gate121427",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9492,94 +9429,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121451",
-   "net": "I,I0",
-   "gate_area_um2": 0.9215,
-   "antenna_verdict": "violate",
-   "levels": [
-    {
-     "layer": "Poly2",
-     "step_area_um2": 3.4763,
-     "cumulative_area_um2": 3.4763,
-     "antenna_ratio": 3.772436,
-     "antenna_ratio_max": null,
-     "antenna_ratio_source": null,
-     "verdict": "unchecked",
-     "remedy": null
-    },
-    {
-     "layer": "Metal1",
-     "step_area_um2": 3.1056,
-     "cumulative_area_um2": 6.5819,
-     "antenna_ratio": 7.142594,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal2",
-     "step_area_um2": 80.136,
-     "cumulative_area_um2": 86.7179,
-     "antenna_ratio": 94.105155,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "pass",
-     "remedy": null
-    },
-    {
-     "layer": "Metal3",
-     "step_area_um2": 412.7452,
-     "cumulative_area_um2": 499.4631,
-     "antenna_ratio": 542.01096,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "layer_jumping",
-      "net": "I,I0",
-      "layer": "Metal3",
-      "target_layer": "Metal2",
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal3' (ratio 542 > 400); 'Metal2' has margin (ratio 94.1 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
-     }
-    },
-    {
-     "layer": "Metal4",
-     "step_area_um2": 0.0,
-     "cumulative_area_um2": 499.4631,
-     "antenna_ratio": 542.01096,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0",
-      "layer": "Metal4",
-      "target_layer": null,
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal4' (ratio 542 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
-     }
-    },
-    {
-     "layer": "Metal5",
-     "step_area_um2": 0.0,
-     "cumulative_area_um2": 499.4631,
-     "antenna_ratio": 542.01096,
-     "antenna_ratio_max": 400.0,
-     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
-     "verdict": "violate",
-     "remedy": {
-      "type": "diode_insertion",
-      "net": "I,I0",
-      "layer": "Metal5",
-      "target_layer": null,
-      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 542 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
-     }
-    }
-   ],
-   "has_contacted_diffusion": true
-  },
-  {
-   "gate_id": "gate121458",
+   "gate_id": "gate121449",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9660,6 +9510,93 @@
       "layer": "Metal5",
       "target_layer": null,
       "justification": "net 'I,I3' exceeds the antenna-ratio limit at 'Metal5' (ratio 469 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
+     }
+    }
+   ],
+   "has_contacted_diffusion": true
+  },
+  {
+   "gate_id": "gate121453",
+   "net": "I,I0",
+   "gate_area_um2": 0.9215,
+   "antenna_verdict": "violate",
+   "levels": [
+    {
+     "layer": "Poly2",
+     "step_area_um2": 3.4763,
+     "cumulative_area_um2": 3.4763,
+     "antenna_ratio": 3.772436,
+     "antenna_ratio_max": null,
+     "antenna_ratio_source": null,
+     "verdict": "unchecked",
+     "remedy": null
+    },
+    {
+     "layer": "Metal1",
+     "step_area_um2": 3.1056,
+     "cumulative_area_um2": 6.5819,
+     "antenna_ratio": 7.142594,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal2",
+     "step_area_um2": 80.136,
+     "cumulative_area_um2": 86.7179,
+     "antenna_ratio": 94.105155,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "pass",
+     "remedy": null
+    },
+    {
+     "layer": "Metal3",
+     "step_area_um2": 412.7452,
+     "cumulative_area_um2": 499.4631,
+     "antenna_ratio": 542.01096,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "layer_jumping",
+      "net": "I,I0",
+      "layer": "Metal3",
+      "target_layer": "Metal2",
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal3' (ratio 542 > 400); 'Metal2' has margin (ratio 94.1 <= 400) -- route more of this net's connection through 'Metal2' instead of continuing to accumulate area on 'Metal3'"
+     }
+    },
+    {
+     "layer": "Metal4",
+     "step_area_um2": 0.0,
+     "cumulative_area_um2": 499.4631,
+     "antenna_ratio": 542.01096,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0",
+      "layer": "Metal4",
+      "target_layer": null,
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal4' (ratio 542 > 400); the violation is already present at the preceding stackup level ('Metal3'), so it carries forward regardless of how routing on 'Metal4' is redistributed -- insert an antenna diode on this net at 'Metal4' to bleed off accumulated charge"
+     }
+    },
+    {
+     "layer": "Metal5",
+     "step_area_um2": 0.0,
+     "cumulative_area_um2": 499.4631,
+     "antenna_ratio": 542.01096,
+     "antenna_ratio_max": 400.0,
+     "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+     "verdict": "violate",
+     "remedy": {
+      "type": "diode_insertion",
+      "net": "I,I0",
+      "layer": "Metal5",
+      "target_layer": null,
+      "justification": "net 'I,I0' exceeds the antenna-ratio limit at 'Metal5' (ratio 542 > 400); the violation is already present at the preceding stackup level ('Metal4'), so it carries forward regardless of how routing on 'Metal5' is redistributed -- insert an antenna diode on this net at 'Metal5' to bleed off accumulated charge"
      }
     }
    ],
@@ -9753,7 +9690,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121484",
+   "gate_id": "gate121479",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9840,7 +9777,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121525",
+   "gate_id": "gate121569",
    "net": "I,I0",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -9927,7 +9864,7 @@
    "has_contacted_diffusion": true
   },
   {
-   "gate_id": "gate121719",
+   "gate_id": "gate121720",
    "net": "I,I3",
    "gate_area_um2": 0.9215,
    "antenna_verdict": "violate",
@@ -10133,13 +10070,13 @@
  "check": {
   "schema_version": 1,
   "mode": "check",
-  "report": "build/antenna/soc_top.erc-antenna.report.json.gz",
+  "report": "soc_top.erc-antenna.report.json.gz",
   "status": "match",
   "checks": [
    {
     "field": "provenance.input.content_hash",
-    "expected": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
-    "actual": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+    "expected": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+    "actual": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
     "match": true
    },
    {
