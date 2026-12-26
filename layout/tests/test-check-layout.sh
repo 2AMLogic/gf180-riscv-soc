@@ -7,7 +7,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
-mkdir -p "$scratch"/{synth,manifests,layout/out}
+mkdir -p "$scratch"/{synth,manifests,layout/out/antenna}
 cp "$repo/layout/check_layout.py" "$repo/layout/place_and_route.json" \
    "$repo/layout/macro-views.lock.json" "$repo/layout/lvs-repair-dont-use.txt" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
@@ -16,6 +16,25 @@ printf 'module soc_top(); endmodule\n' > "$scratch/synth/soc_top_synth.v"
 printf 'gds' > "$scratch/layout/out/soc_top.gds"
 sha() { python3 -I -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1"; }
 printf '%s  soc_top.gds\n' "$(sha "$scratch/layout/out/soc_top.gds")" > "$scratch/layout/out/soc_top.gds.sha256"
+
+# The antenna record names the stream it graded and the digest of each of its
+# files. antenna_record STREAM_SHA [UNRESOLVED] writes the fixture's manifest.json, klt
+# erc manifest and deck report around the fixture GDS, whose sha256 is GDS_SHA.
+GDS_SHA="$(sha "$scratch/layout/out/soc_top.gds")"
+antenna_record() {
+    python3 -I - "$1" "${2:-0}" "$GDS_SHA" "$scratch/layout/out/antenna" <<'PY'
+import hashlib, json, os, sys
+stream, unresolved, gds, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
+names = ("soc_top.pdk-antenna.lyrdb", "soc_top.klt-erc-antenna.manifest.json")
+open(os.path.join(out, names[0]), "w").write("deck report")
+json.dump({"provenance": {"input": {"content_hash": "sha256:" + gds}}}, open(os.path.join(out, names[1]), "w"))
+sha = lambda name: hashlib.sha256(open(os.path.join(out, name), "rb").read()).hexdigest()
+json.dump({"schema": "fixture", "stream": {"sha256": stream}, "klt_erc": {"manifest": names[1]},
+           "classification": {"unresolved": unresolved}, "files": {n: {"sha256": sha(n)} for n in names}},
+          open(os.path.join(out, "manifest.json"), "w"))
+PY
+}
+antenna_record "$GDS_SHA"
 
 # The response names the netlist it was routed from; ROUTED is its sha256.
 routed="$(sha "$scratch/synth/soc_top_synth.v")"
@@ -38,6 +57,40 @@ run() { (cd "$scratch" && python3 -I layout/check_layout.py); }
 out="$(run)"
 [[ "$out" == *"ok (8 macros, macro-level LEF, pinned views)" && "$out" != *STALE* ]]
 echo "ok - a route made from the committed netlist passes and is not stale"
+
+# The antenna record is held to the committed stream and to its own digests.
+antenna_record 0000000000000000000000000000000000000000000000000000000000000000
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - an antenna record of another stream passed" >&2; exit 1; fi
+grep -q 'antenna record names another stream' "$scratch/fail.log"
+echo "ok - an antenna record that names another stream fails"
+
+antenna_record "$GDS_SHA"
+printf 'edited deck report' > "$scratch/layout/out/antenna/soc_top.pdk-antenna.lyrdb"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - an edited deck report passed" >&2; exit 1; fi
+grep -q 'soc_top.pdk-antenna.lyrdb does not match the digest in manifest.json' "$scratch/fail.log"
+echo "ok - a deck report edited after the manifest was written fails"
+
+antenna_record "$GDS_SHA"
+printf '{"provenance": {"input": {"content_hash": "sha256:another stream"}}}' \
+    > "$scratch/layout/out/antenna/soc_top.klt-erc-antenna.manifest.json"
+python3 -I - "$scratch/layout/out/antenna" <<'PY'
+import hashlib, json, os, sys
+out = sys.argv[1]
+path = os.path.join(out, "manifest.json")
+manifest = json.load(open(path))
+name = "soc_top.klt-erc-antenna.manifest.json"
+manifest["files"][name]["sha256"] = hashlib.sha256(open(os.path.join(out, name), "rb").read()).hexdigest()
+json.dump(manifest, open(path, "w"))
+PY
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a klt erc manifest graded on another stream passed" >&2; exit 1; fi
+grep -q 'klt erc manifest was not graded on the committed stream' "$scratch/fail.log"
+echo "ok - a klt erc manifest graded on another stream fails"
+
+rm "$scratch/layout/out/antenna/manifest.json"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a route without an antenna record passed" >&2; exit 1; fi
+grep -q 'antenna record missing' "$scratch/fail.log"
+echo "ok - a route without an antenna record fails"
+antenna_record "$GDS_SHA"
 
 # The floorplan is held to the macro size the lock records: a macro that
 # leaves the core area, or two that overlap, fails the request check.

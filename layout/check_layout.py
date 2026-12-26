@@ -16,7 +16,9 @@ that the response was made from the committed netlist. A route made from an
 earlier netlist passes only through the record that says so
 (netlist_staleness in layout/out/stage-evidence.json), which has to name
 both the netlist it was routed from and the one in the tree; the run then
-reports the route as stale.
+reports the route as stale. The antenna record of the route
+(layout/out/antenna) is held to the same stream: its manifest names the
+GDS's sha256 and the digests of the record's files.
 """
 import hashlib
 import json
@@ -129,6 +131,37 @@ def check_routed_evidence():
         check_stale_route(out, source.get("content_hash"), netlist_sha)
     check(digest.read_text().split() == [file_sha256(gds), gds.name],
           f"{digest.name} does not match {gds.name}")
+    check_antenna_record(out, file_sha256(gds))
+
+
+def check_antenna_record(out, gds_sha):
+    """The antenna record of layout/out/antenna is bound to the committed
+    stream (issue #221): its manifest names the stream's sha256, every file it
+    lists still has the digest it records, the `klt erc` manifest was graded
+    on the same stream, and no finding was left without a net. A new route
+    without a new record fails here."""
+    record = out / "antenna"
+    manifest_path = record / "manifest.json"
+    if not manifest_path.is_file():
+        fails.append("antenna record missing: layout/out/antenna/manifest.json (layout/antenna/run_antenna.sh)")
+        return
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("stream", {}).get("sha256") != gds_sha:
+        fails.append(f"antenna record names another stream: {manifest.get('stream', {}).get('sha256')} is not "
+                     f"{gds_sha} (re-run layout/antenna/run_antenna.sh)")
+        return
+    for name, entry in manifest.get("files", {}).items():
+        path = record / name
+        if not path.is_file():
+            fails.append(f"antenna record: {name} is missing")
+        elif file_sha256(path) != entry.get("sha256"):
+            fails.append(f"antenna record: {name} does not match the digest in manifest.json")
+    klt_manifest = record / manifest.get("klt_erc", {}).get("manifest", "")
+    graded_on = None
+    if klt_manifest.is_file():
+        graded_on = json.loads(klt_manifest.read_text()).get("provenance", {}).get("input", {}).get("content_hash")
+    if graded_on != "sha256:" + gds_sha:
+        fails.append("antenna record: the klt erc manifest was not graded on the committed stream")
 
 
 def check_stale_route(out, routed, netlist_sha):

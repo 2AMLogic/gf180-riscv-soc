@@ -1,0 +1,81 @@
+{
+ "schema": "gf180-riscv-soc.antenna-record/1",
+ "stream": {
+  "path": "layout/out/soc_top.gds",
+  "sha256": "7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+  "bytes": 49538198
+ },
+ "klt_erc": {
+  "manifest": "soc_top.klt-erc-antenna.manifest.json",
+  "status": "violations",
+  "erc_status": "clean",
+  "gate_count": 191606,
+  "violating_gates": 117,
+  "report_json_sha256": "4c54562b48bf74cf02f5ff4267a3f05bf6d314a11d129683d0b9831aa05a60e6",
+  "check_status": "match"
+ },
+ "classification": {
+  "file": "soc_top.antenna-classification.json",
+  "nets": 40,
+  "real": 40,
+  "real_by_kind": {
+   "macro_gate": 29,
+   "no_diffusion": 11
+  },
+  "deck_findings": 41,
+  "deck_items": 300,
+  "deck_rules": {
+   "ANT.16_i_ANT.4": 23,
+   "ANT.16_i_ANT.6": 6,
+   "ANT.16_ii_ANT.3": 5,
+   "ANT.16_ii_ANT.4": 7
+  },
+  "model_difference": 0,
+  "model_difference_by_kind": {},
+  "klt_violating_gates": 117,
+  "klt_gates_on_real_nets": 0,
+  "klt_gates_unnamed": 117,
+  "flagged_by_both": 0,
+  "unresolved": 127,
+  "router": {
+   "route_pass:0__antenna__violating__nets": 242,
+   "route_pass:0__antenna__violating__pins": 293,
+   "antenna_diodes_count": 310,
+   "antenna__violating__nets": 16,
+   "antenna__violating__pins": 25
+  }
+ },
+ "router": {
+  "route_pass:0__antenna__violating__nets": 242,
+  "route_pass:0__antenna__violating__pins": 293,
+  "antenna_diodes_count": 310,
+  "antenna__violating__nets": 16,
+  "antenna__violating__pins": 25
+ },
+ "files": {
+  "README.md": {
+   "sha256": "bafa3aa9c59263ef575cf5ae332dd5bc18a5a25c75d351b7d87f3022efa356f1",
+   "bytes": 18401
+  },
+  "soc_top.antenna-classification.json": {
+   "sha256": "d8e028f3b09f9b778493b95744da6aa3b4303677bc3704a037fa9c3fd3f6e48e",
+   "bytes": 102068
+  },
+  "soc_top.antenna-nets.json": {
+   "sha256": "f7d0e1b16f024dbb4b46b5901ceb29bcb530f508c7a74682ac217297e4f8de8b",
+   "bytes": 130865
+  },
+  "soc_top.klt-erc-antenna.manifest.json": {
+   "sha256": "023e857bf1972de59f2b31ab5f6db12b23b95bf02a8f927954aa229caaa7a74c",
+   "bytes": 465042
+  },
+  "soc_top.pdk-antenna.klayout.txt": {
+   "sha256": "a5aebe9eeda30d1f45c5d681ac26a37c6b57c3cf6a5ca7cf574232fae893098b",
+   "bytes": 14199
+  },
+  "soc_top.pdk-antenna.lyrdb": {
+   "sha256": "f218dcb158ff5dc1d4fe7fbb8fcc26d3026fb8a962ad896a8a37792b80b0df27",
+   "bytes": 169682
+  }
+ }
+}
