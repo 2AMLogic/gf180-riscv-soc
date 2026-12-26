@@ -15,17 +15,21 @@ Why is in [`timing/`](timing/README.md) (#220): the deficit at `ss_125C_3v00`
 is cell delay on the core's one-cycle execute path, not clock skew.
 
 **The committed layout is the route of the committed netlist, at the
-`gf180-sram` pin past the sense-latch fix (#218), with eight antenna repair
-passes (#221).** Everything under [`out/`](out/) was made from
+`gf180-sram` pin past the pin antenna data (#221), with eight antenna repair
+passes.** Everything under [`out/`](out/) was made from
 `synth/soc_top_synth.v` as committed (sha256 `362202fb9731…`) on klt 0.10.10,
-with the 8 macros of the pin `eafc1c9`
+with the 8 macros of the pin `78d1e25`
 ([`macro-views.lock.json`](macro-views.lock.json),
-[`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)). The
-response's `provenance.input.content_hash` is that netlist's sha256, and
-`python3 -I layout/check_layout.py` prints no `STALE` line. Before #221 the
+[`spec/sram-macro-pin-antenna-decision.md`](../spec/sram-macro-pin-antenna-decision.md)).
+The response's `provenance.input.content_hash` is that netlist's sha256, and
+`python3 -I layout/check_layout.py` prints no `STALE` line. Before the pin
+move #221 had routed the same netlist at `eafc1c9` with the same eight passes
+(`36e46918…`, at commit `a037b3f`); that LEF carries no pin antenna data, so
+the router inserted 336 diodes and the deck flagged fewer SRAM output nets,
+which [`out/antenna/`](out/antenna/README.md) compares. Before #221 the
 committed GDS was the route of the same netlist with the single default repair
 pass (`7da170b8…`, #218), which left 16 nets violating the router's antenna
-check; #221 replaced it. Before #218 the committed GDS was the route of the
+check. Before #218 the committed GDS was the route of the
 previous netlist (`f43025bef62a…`) with the macro at `4f336bf`, whose sense
 latch misread a stored 0 (gf180-sram#869); that layout is replaced too, and
 the records of both stay in
@@ -38,7 +42,7 @@ is `resolved`; the earlier `route_runs` are kept as recorded).
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `lvs-repair-dont-use.txt` | the nine masters wider than the 28.00 µm tap gap, which `submit_route.sh --lvs-repair` adds to `library.dont_use`; the committed route is that run |
-| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json` (`eafc1c9`, 676.53 × 611.625 µm), hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
+| `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json` (`78d1e25`, 676.53 × 611.625 µm), hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging, the exclusion list, fleet repository provenance and PDK revision rejection; and the repair shard's gate; all with local fixtures |
 | `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
@@ -52,10 +56,11 @@ is `resolved`; the earlier `route_runs` are kept as recorded).
 
 ## The committed route
 
-`layout/submit_route.sh --lvs-repair --repeat 2` produced it at commit
-`eaa3fafe`: two `repo-script` shards of one submission, jobs
-`rs-20261226T101122Z-eaa3fafe-s00` (committed) and `-s01` (its regeneration),
-on `m6i.4xlarge` Spot instances in `us-east-1b`, 2186 s and 2202 s. Each runs
+`layout/submit_route.sh --lvs-repair` produced it at commit `a1adbc1`: two
+submissions of that commit, one `repo-script` shard each, jobs
+`rs-20261226T145028Z-a1adbc15-s00` (committed) and
+`rs-20261226T145456Z-a1adbc15-s00` (its regeneration), on `m6i.4xlarge` Spot
+instances in `us-east-1f`, 2121 s and 2171 s. Each runs
 `layout/fleet_route.sh 16 --lvs-repair`: `layout/place_and_route.json`, with
 `max_antenna_repair_iterations: 8` and the nine masters of
 `lvs-repair-dont-use.txt` in `library.dont_use`, through
@@ -66,28 +71,30 @@ copy of the GDS. `layout/out/` holds what the first job wrote, and
 | | |
 |---|---|
 | Toolchain | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
-| Macro | `gf180-sram` `eafc1c9`, 676.53 × 611.625 µm ([`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)); klt 0.10.10 records the macro LEF at `scope: external`, the fetched `build/sram/` being outside the job's git root |
+| Macro | `gf180-sram` `78d1e25`, 676.53 × 611.625 µm ([`spec/sram-macro-pin-antenna-decision.md`](../spec/sram-macro-pin-antenna-decision.md)), its LEF carrying `ANTENNAGATEAREA` and `ANTENNADIFFAREA` on the signal pins; klt 0.10.10 records the macro LEF at `scope: external`, the fetched `build/sram/` being outside the job's git root |
 | Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
 | Excluded cells | the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)) |
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
-| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.89 % at route |
-| Routing | 2 080 628 µm of wire and 184 717 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | The router's own check reports 0 violating nets and 0 pins after two repair passes (336 diodes added). Both antenna checks were graded on this stream in [`out/antenna/`](out/antenna/README.md) (#221): the PDK deck reports 286 markers in 41 open groups, and `klt erc` flags 116 gate nets |
+| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.87 % at route |
+| Routing | 2 073 027 µm of wire and 183 177 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
+| Antenna | The router's own check reports 0 violating nets and 0 pins after three repair passes (72 diodes added). Both antenna checks were graded on this stream in [`out/antenna/`](out/antenna/README.md) (#221): the PDK deck reports 479 markers in 79 open groups, and `klt erc` flags 125 gate nets. Both counts are higher than on the stream before the pin move (286 in 41, and 116): the pin's diffusion credit makes the router insert fewer diodes on the SRAM output nets |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
-| GDS | `out/soc_top.gds`, 49 558 154 bytes, sha256 `36e46918549da0ba…` |
+| GDS | `out/soc_top.gds`, 49 278 876 bytes, sha256 `5f3112739b55d84e…` |
 
-Detailed routing converged in two repair passes. The first route went 19 873,
+Detailed routing converged in three repair passes. The first route went 19 873,
 7 414, 6 479, 221, 9, 6, 6, 0 violations over eight iterations, and the router's
-antenna check then flagged 242 nets and 293 pins. The first `repair_antennas`
-added 310 diodes and its reroute went 7 243, 779, 542, 13, 0, leaving 16 nets
-and 25 pins violating: the stream before #221 stopped here. The second repair
-added 26 diodes and its reroute went 1 946, 168, 117, 0, after which the check
-reported no violating net or pin. The six remaining passes found nothing to
-repair and rerouted with no violation. The route metrics scope each pass as
-`route_pass:<i>__`, and the antenna record lists the flagged nets per pass.
+antenna check then flagged 56 nets and 58 pins (242 and 293 before the pin
+move: the router now sees the macro's pins). The first `repair_antennas`
+added 58 diodes and its reroute went 2 682, 290, 235, 8, 0, leaving 10 nets
+and 10 pins violating. The second added 10 and its reroute went 796, 30, 18,
+0, leaving 4 and 4. The third added 4 and its reroute went 254, 17, 8, 0,
+after which the check reported no violating net or pin. The five remaining
+passes found nothing to repair and rerouted with no violation. The route
+metrics scope each pass as `route_pass:<i>__`, and the antenna record lists
+the flagged nets per pass.
 
-The placed power grid, measured from the routed DEF by klt: 115 310
-components, of which 20 138 are tapcells, 3 516 endcaps and 68 145 fillers.
+The placed power grid, measured from the routed DEF by klt: 115 136
+components, of which 20 138 are tapcells, 3 516 endcaps and 68 235 fillers.
 VDD carries 875 follow-pin rail segments, 21 344 strap segments and 21 258 PDN
 vias; VSS carries 876, 21 581 and 21 494. `run_pnr.sh` also runs OpenROAD's
 `check_power_grid -floorplanning` on both nets at the floorplan checkpoint,
@@ -148,23 +155,31 @@ in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
-**The GDS reproduces byte for byte.** Two `--lvs-repair` shards of one
-submission, on independent Spot instances, wrote the same `soc_top.gds`, sha256
-`36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0`:
+**The GDS reproduces byte for byte.** Two `--lvs-repair` submissions of one
+commit, on independent Spot instances, wrote the same `soc_top.gds`, sha256
+`5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |
 |---|---|---|---|---|
-| `rs-20261226T101122Z-eaa3fafe-s00` | `eaa3fafe` | `us-east-1b` | 2186 | yes, committed |
-| `rs-20261226T101122Z-eaa3fafe-s01` | `eaa3fafe` | `us-east-1b` | 2202 | yes, the cited regeneration |
+| `rs-20261226T145028Z-a1adbc15-s00` | `a1adbc1` | `us-east-1f` | 2121 | yes, committed |
+| `rs-20261226T145456Z-a1adbc15-s00` | `a1adbc1` | `us-east-1f` | 2171 | yes, the cited regeneration |
 
 Both shards ran the same commit, so the request, the netlist, the flow scripts
 and the `gf180-sram` pin are byte-identical. The routed DEF and the post-route
 Verilog are byte-identical between the two runs as well. The committed GDS is
 the first run's. The second is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
-file `build/fleet-run/s01/files/build/fleet/soc_top.gds`, compare it with
+file `build/fleet-run-b/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
+
+The stream before the pin move, `36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0`,
+was the same netlist and flow at `eafc1c9` with the same eight repair passes.
+It reproduced the same way in two shards of one submission at commit
+`eaa3fafe` (`rs-20261226T101122Z-eaa3fafe-s00`, 2186 s, and `-s01`, 2202 s).
+Its router check flagged 242 nets after the first route and it inserted 336
+diodes; the deck flagged 286 markers in 41 groups on it against 479 in 79
+here. #221 replaced it when the pin moved.
 
 The previous stream, `7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`,
 was the same netlist, macro and flow with the single default repair pass. It
@@ -245,7 +260,9 @@ The 40.27 µm gap between macros leaves room for a VDD/VSS strap pair. The
 
 The macro was 669.33 µm wide until #218 moved the `gf180-sram` pin past the
 side-edge well margin
-([`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)).
+([`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md));
+the pin moved again past the pin antenna data without changing its size
+([`spec/sram-macro-pin-antenna-decision.md`](../spec/sram-macro-pin-antenna-decision.md)).
 The x origins did not move: the last macro ends at 2886.93 µm, 43.07 µm
 inside the core edge, and the gap fell from 47.47 µm to 40.27 µm and still
 holds its strap pair. Every signal pin moved +3.60 µm in x, so the pin
@@ -266,7 +283,7 @@ The first two columns of numbers below are from the netlist before #178
 | | Original die | Revised die | Previous stream (netlist `f43025be…`) | Committed route (netlist `362202fb…`) |
 | --- | --- | --- | --- | --- |
 | Utilization after CTS | 84.00 % | 71.46 % | 72.78 % | 72.86 % |
-| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet | 0, in 1618 s on the fleet with one antenna repair pass and 2186 s with eight |
+| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet | 0, in 1618 s on the fleet with one antenna repair pass, 2186 s with eight at `eafc1c9` and 2121 s with eight at the pin past the pin antenna data |
 
 The original-die checks used OpenROAD `26Q3-1510-g6cb3f2b704`; the previous
 stream and the committed route used `26Q4-1310-g98c6045c72`.

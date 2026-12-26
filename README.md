@@ -141,9 +141,10 @@ Item 2 (Layout) is attested from the committed routed stream,
 ([`manifests/item2.attest.json`](manifests/item2.attest.json)), which binds
 the stream's own sha256 and records that regenerating it with
 `layout/submit_route.sh --lvs-repair` produced the same bytes: two shards of
-the flow at the `gf180-sram` pin `eafc1c9`, on independent Spot instances,
+the flow at the `gf180-sram` pin `78d1e25`, on independent Spot instances,
 wrote the same GDS (#218; #221 routed it again with eight antenna repair
-passes, [`layout/README.md`](layout/README.md)). The
+passes, first at `eafc1c9` and then at this pin, past the pin antenna data;
+[`layout/README.md`](layout/README.md)). The
 stream is the route of the committed netlist: the response's
 `provenance.input.content_hash` is the sha256 of `synth/soc_top_synth.v`.
 Before #218 the evidence was withdrawn (#215): that stream was routed from
@@ -283,7 +284,7 @@ collected hash to klt. See the fleet instructions in
 (
   set -e
   committed_gds=layout/out/soc_top.gds
-  regenerated_gds=build/fleet-run/s01/files/build/fleet/soc_top.gds
+  regenerated_gds=build/fleet-run-b/s00/files/build/fleet/soc_top.gds
   regenerated_hash=$(sha256sum "$regenerated_gds")
   if ! cmp -s "$regenerated_gds" "$committed_gds"; then
     printf 'Regenerated GDS differs from %s\n' "$committed_gds" >&2

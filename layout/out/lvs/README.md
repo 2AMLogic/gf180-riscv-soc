@@ -9,11 +9,13 @@ either side.
 
 The GDS this report checked is the route of `synth/soc_top_synth.v` as
 committed (sha256 `362202fb9731…`), made on klt 0.10.10 with the `gf180-sram`
-macros at `eafc1c9` (#218,
-[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)) and
-eight antenna repair passes (#221). It replaces the report of the stream
-before #221 (GDS `7da170b8…`, the same netlist and macro with one repair
-pass, at commit `8b0b08f`), which had replaced the previous stream's report
+macros at `78d1e25` (#221,
+[`spec/sram-macro-pin-antenna-decision.md`](../../spec/sram-macro-pin-antenna-decision.md))
+and eight antenna repair passes. It replaces the report of the stream before
+the pin move (GDS `36e46918…`, the same netlist at `eafc1c9`, at commit
+`a037b3f`), which had replaced the report of the stream before #221 (GDS
+`7da170b8…`, the same netlist and macro with one repair pass, at commit
+`8b0b08f`), which had replaced the previous stream's report
 (GDS `03cfff9c…`, netlist `f43025be…`, macro `4f336bf`), which #215 had
 withdrawn because that stream was not the layout of the committed netlist; that
 one is at commit `75fbc19`.
@@ -21,9 +23,9 @@ one is at commit `75fbc19`.
 | | |
 |---|---|
 | Engine | `klayout` 0.30.14, deck `gf180mcu` (content hash `7c0dac60…`: klt 0.10.10 ships a newer deck than the `8dcb4331…` of the previous report and of the baseline below); generated and checkable with klt `0.10.10` (`klayout-tools==0.10.10`, `.github/klt-version`) |
-| Layout | `layout/out/soc_top.gds`, sha256 `36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0` (= `soc_top.gds.sha256`) |
-| Reference | `layout/out/route/soc_top.v` (sha256 `9d78f6b4…`), `reference.form: gate-level-verilog`, library `gf180mcu_fd_sc_mcu7t5v0` |
-| Macro | `sram_256x32` abstracted as a pin-only black box on both sides; pin order from `sram_256x32.pinorder.spice` (`gf180-sram` `design/netlist/sram_256x32.spice` at the `reuse.lock.json` commit, `eafc1c9`; a pin-order source only, no local model. Its `.subckt` line is identical to the one at `4f336bf`, so the pin move changes no pin order) |
+| Layout | `layout/out/soc_top.gds`, sha256 `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c` (= `soc_top.gds.sha256`) |
+| Reference | `layout/out/route/soc_top.v` (sha256 `fea73b23…`), `reference.form: gate-level-verilog`, library `gf180mcu_fd_sc_mcu7t5v0` |
+| Macro | `sram_256x32` abstracted as a pin-only black box on both sides; pin order from `sram_256x32.pinorder.spice` (`gf180-sram` `design/netlist/sram_256x32.spice` at the `reuse.lock.json` commit, `78d1e25`; a pin-order source only, no local model. The file is byte-identical at `4f336bf`, `eafc1c9` and `78d1e25`, so the pin moves change no pin order) |
 | Result | `status: match`; `error_count: 0`; `power_connectivity.status: match` |
 
 The compare pairs 24 231 nets and 835 pins. It records 640 entries, all
@@ -48,19 +50,23 @@ with the nine masters of `layout/lvs-repair-dont-use.txt` added to
 Those masters are wider than the 28.00 µm gap between tap cells, where the
 baseline's repair buffers overlapped taps and shorted signals to the supplies
 (below). The request also sets `max_antenna_repair_iterations: 8` (#221), so
-the routed Verilog instantiates 336 antenna cells where the stream before it
-had 310. It instantiates none of the nine. OpenROAD reported no unresolved
-legalization violation at placement, CTS or final routing, and both shards'
-`verdict.json` read `pass: true`.
+the routed Verilog instantiates 72 antenna cells where the stream before the
+pin move had 336: the macro LEF's pin antenna data lets the router accept the
+SRAM output nets with fewer diodes. It instantiates none of the nine. OpenROAD
+reported no unresolved legalization violation at placement, CTS or final
+routing, and both shards' `verdict.json` read `pass: true`.
 
 | Job | Commit | Instance | Zone | Wall (s) | GDS sha256 | |
 |---|---|---|---|---|---|---|
-| `rs-20261226T101122Z-eaa3fafe-s00` | `eaa3fafe` | `i-062518fada7d211fb` | `us-east-1b` | 2186 | `36e46918…` | committed; its `run/soc_top.v` and `run/soc_top.def` are this compare's reference and pin source |
-| `rs-20261226T101122Z-eaa3fafe-s01` | `eaa3fafe` | `i-07e30a73abf43de08` | `us-east-1b` | 2202 | `36e46918…` | independent regeneration, the item 2 evidence |
+| `rs-20261226T145028Z-a1adbc15-s00` | `a1adbc1` | `i-091525cd26b3ff0b0` | `us-east-1f` | 2121 | `5f311273…` | committed; its `run/soc_top.v` and `run/soc_top.def` are this compare's reference and pin source |
+| `rs-20261226T145456Z-a1adbc15-s00` | `a1adbc1` | `i-0543613e1935698ed` | `us-east-1f` | 2171 | `5f311273…` | independent regeneration, the item 2 evidence |
 
-The two shards ran as one `--repeat 2` submission of the same commit and wrote
-the same GDS, DEF and post-route Verilog byte for byte. The stream before
-#221 (`7da170b8…`, at commits `0cf5c630` and `e9664179`, jobs
+The two shards ran as two submissions of the same commit and wrote the same
+GDS, DEF and post-route Verilog byte for byte. The stream before the pin move
+(`36e46918…`, jobs `rs-20261226T101122Z-eaa3fafe-s00` and `-s01`, two shards
+of one `--repeat 2` submission at commit `eaa3fafe`) was compared the same
+way, with the same verdict; its report is at commit `a037b3f`. The stream
+before that (`7da170b8…`, at commits `0cf5c630` and `e9664179`, jobs
 `rs-20261225T220450Z-0cf5c630-s00` and `rs-20261225T221947Z-e9664179-s00`)
 was compared the same way, with the same verdict; its report is at commit
 `8b0b08f`.
@@ -106,7 +112,8 @@ release) grades item 4 from this report with the GDS sha256 as its
 route, `status: mismatch`, 479 errors (459 `topology` instance mismatches, 20
 `net.merged`) and `power_connectivity.status: match`. It names
 `layout/out/soc_top.gds` and `layout/out/route/soc_top.v`, which now hold the
-#221 route, so at `HEAD` its `--check` exits 3 (`drifted`). Its inputs are
+#221 route at the pin past the pin antenna data, so at `HEAD` its `--check`
+exits 3 (`drifted`). Its inputs are
 still at commit `adf5eed`, where the same command on
 `layout/out/lvs/soc_top.lvs.report.json` exits 0 from a checkout of that
 commit. Its route DEF is not committed; replaying the unexcluded request
