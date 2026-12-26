@@ -208,11 +208,17 @@ The zero-delay gate-level boot run on `synth/soc_top_synth.v` needs the PDK
 (`scripts/setup-env.sh --check`) and the venv, not the converted core:
 
 ```
-make -C verification soc-gate-gf180 soc-gate-gf180-negative
+scripts/check.sh gate          # make -C verification soc-gate-gf180 soc-gate-gf180-negative
 ```
 
-It is not in `scripts/check.sh suites`, because CI does not install the PDK;
-its recorded run is `verification/records/soc-gate-gf180/`.
+It is not in `scripts/check.sh suites` or `all`: the `verification` workflow,
+which runs the suites, installs no PDK. CI runs it through
+`.github/workflows/gate-boot.yml`, which installs the PDK and the pinned
+`iverilog` and calls `scripts/check.sh gate`: nightly, on manual dispatch,
+and on a pull request that changes the netlist, one of its pins, the bench,
+`scripts/check.sh` or the workflow itself. Not every pull request runs it: one
+that changes none of those paths does not. Its recorded run is
+`verification/records/soc-gate-gf180/`.
 
 The suites are RTL-level simulation. What each target runs, and what the
 second SRAM model does and does not show, is in
