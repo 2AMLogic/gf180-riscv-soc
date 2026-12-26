@@ -169,20 +169,17 @@ def main():
         return None
 
     paths = [parse_path(chunk) for chunk in split_paths(found.get("PROP_PATHS", []))]
-    violators = []
+    violating_endpoints, by_block, tns_block, by_sub = 0, {}, {}, {}
     for line in found.get("SETUP_VIOLATORS", []):
         mark = VIOLATOR.match(line)
         if mark:
-            violators.append({"endpoint": mark.group(1), "required_ns": float(mark.group(3)),
-                              "arrival_ns": float(mark.group(4)), "slack_ns": float(mark.group(5))})
-    by_block, tns_block, by_sub = {}, {}, {}
-    for v in violators:
-        block, sub = block_of(v["endpoint"])
-        by_block[block] = by_block.get(block, 0) + 1
-        tns_block[block] = round(tns_block.get(block, 0.0) + v["slack_ns"], 4)
-        if sub:
-            key = f"{block}/{sub}"
-            by_sub[key] = by_sub.get(key, 0) + 1
+            violating_endpoints += 1
+            block, sub = block_of(mark.group(1))
+            by_block[block] = by_block.get(block, 0) + 1
+            tns_block[block] = round(tns_block.get(block, 0.0) + float(mark.group(5)), 4)
+            if sub:
+                key = f"{block}/{sub}"
+                by_sub[key] = by_sub.get(key, 0) + 1
     def count(name):
         return sum(1 for line in found.get(name, []) if VIOLATOR.match(line))
     worst = paths[0] if paths else None
@@ -204,7 +201,7 @@ def main():
         },
         "ideal": {"worst_setup_slack_ns": slack_of("IDEAL_WORST"), "tns_ns": slack_of("IDEAL_TNS"),
                   "worst_hold_slack_ns": slack_of("IDEAL_HOLD")},
-        "setup_violating_endpoints": len(violators),
+        "setup_violating_endpoints": violating_endpoints,
         "setup_violating_endpoints_by_block": dict(sorted(by_block.items(), key=lambda kv: -kv[1])),
         "tns_by_block_ns": dict(sorted(tns_block.items(), key=lambda kv: kv[1])),
         "core_violating_endpoints_by_subblock": dict(sorted(by_sub.items(), key=lambda kv: -kv[1])),
