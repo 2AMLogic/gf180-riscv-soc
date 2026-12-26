@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-25T13:15:34Z (snapshot; compare against live labels)_
+_Generated: 2026-12-26T11:11:41Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -19,7 +19,7 @@ _None._
 
 `loom:very-important` (one counts per workspace); every stage takes these first.
 
-- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
+_None._
 
 ## Important
 
@@ -27,15 +27,12 @@ _None._
 
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
-- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist
-- **#219**: Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models
-- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change
+_None._
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -47,13 +44,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#209**: Trim docs/ROADMAP.md to direction: remove the hand-kept status sections that keep going stale
+- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#224**: docs: trim ROADMAP.md to direction, drop hand-kept status sections
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -67,13 +64,14 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
-- **#218**: Move the SRAM macro pin past the sense-latch fix and route the current netlist *(curated)*
-- **#219**: Run the gate-level boot test in a scheduled CI job with the pinned PDK cell models *(curated)*
-- **#220**: Find why the SoC logic misses 25 MHz at the slow corners and recommend the next change *(curated)*
+- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)*
 
 ## Proposed (Architect / Hermit)
 
 - **#222**: Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode *(hermit)* *(held)*
+- **#236**: Remove the unused baseline STA read from the timing runs table *(hermit)*
+- **#237**: Drop discarded per-stage dictionaries from the OpenSTA parser *(hermit)*
+- **#238**: Delete two never-read definitions: time_of() in parse_sta.py and FAULT in check_gate_negative.py *(hermit)*
 
 ## Epics
 
@@ -84,14 +82,14 @@ _None._
 | Bucket | Count |
 |------|-------|
 | Operator merge-risk holds | 0 |
-| Very important | 1 |
-| Important | 3 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 3 |
+| Very important | 0 |
+| Important | 2 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 1 |
-| Held, no other bucket | 4 |
-| PRs awaiting review | 1 |
+| Held, no other bucket | 3 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 5 |
-| Architect / Hermit proposals | 1 |
+| Curated | 3 |
+| Architect / Hermit proposals | 4 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
