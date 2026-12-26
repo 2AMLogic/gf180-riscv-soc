@@ -14,7 +14,9 @@
 #                             .github/workflows/signoff.yml. The item-10
 #                             attestation runs this group
 #                             (manifests/item10-inventory.json).
-#   scripts/check.sh lint     harness, then the RTL lint
+#   scripts/check.sh lint     antenna connectivity and report tests (with the
+#                             KLayout wheel from layout/tests/requirements.txt),
+#                             harness, then the RTL lint
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
 #                             stamped RTL with the origin's behavioural SRAM
 #                             wrapper (at the gf180 target configuration), then
@@ -43,8 +45,7 @@
 # need.
 #
 # Behind `pnpm check:ci|check:all|test|lint`. A missing tool fails the gate; it
-# never skips. Installs nothing: use a venv with the pinned cocotb (.venv is
-# picked up if present; see scripts/setup-env.sh for the pins).
+# never skips. The script installs nothing and uses .venv when present.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -89,6 +90,8 @@ harness() {
     "$PY" -I layout/check_layout.py
     step layout-route-netlist-check
     layout/tests/test-check-layout.sh
+    step layout-antenna-record
+    "$PY" -I layout/tests/test-antenna.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route
@@ -98,6 +101,8 @@ harness() {
 }
 
 lint() {
+    step layout-antenna-klayout
+    "$PY" -I layout/tests/test-antenna-klayout.py -v
     harness
     step lint-rtl
     verification/tools/lint_rtl.sh

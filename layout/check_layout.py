@@ -16,7 +16,9 @@ that the response was made from the committed netlist. A route made from an
 earlier netlist passes only through the record that says so
 (netlist_staleness in layout/out/stage-evidence.json), which has to name
 both the netlist it was routed from and the one in the tree; the run then
-reports the route as stale.
+reports the route as stale. The antenna record of the route
+(layout/out/antenna) is held to the same stream: its manifest names the
+GDS's sha256 and the digests of the record's files.
 """
 import hashlib
 import json
@@ -129,6 +131,45 @@ def check_routed_evidence():
         check_stale_route(out, source.get("content_hash"), netlist_sha)
     check(digest.read_text().split() == [file_sha256(gds), gds.name],
           f"{digest.name} does not match {gds.name}")
+    check_antenna_record(out, file_sha256(gds))
+
+
+def check_antenna_record(out, gds_sha):
+    """Require the complete antenna evidence set for the committed stream."""
+    record = out / "antenna"
+    manifest_path = record / "manifest.json"
+    if not manifest_path.is_file():
+        fails.append("antenna record missing: layout/out/antenna/manifest.json (layout/antenna/run_antenna.sh)")
+        return
+    manifest = json.loads(manifest_path.read_text())
+    recorded_sha = manifest.get("stream", {}).get("sha256")
+    if recorded_sha != gds_sha:
+        fails.append(f"antenna record names another stream: {recorded_sha} is not "
+                     f"{gds_sha} (re-run layout/antenna/run_antenna.sh)")
+        return
+
+    required = json.loads((ROOT / "layout/antenna/evidence-files.json").read_text())
+    entries = manifest.get("files", {})
+    for name in sorted(set(entries) - set(required)):
+        fails.append(f"antenna record: {name} is outside the published evidence set")
+    for name in required:
+        path = record / name
+        if not path.is_file():
+            fails.append(f"antenna record: required evidence {name} is missing")
+        elif name not in entries:
+            fails.append(f"antenna record: required evidence {name} is not listed in manifest.json")
+        elif file_sha256(path) != entries[name].get("sha256"):
+            fails.append(f"antenna record: {name} does not match the digest in manifest.json")
+        elif path.stat().st_size != entries[name].get("bytes"):
+            fails.append(f"antenna record: {name} does not match the size in manifest.json")
+
+    name = "soc_top.klt-erc-antenna.manifest.json"
+    check(manifest.get("klt_erc", {}).get("manifest") == name,
+          f"antenna record: manifest.json must refer to {name}")
+    if (record / name).is_file():
+        provenance = json.loads((record / name).read_text()).get("provenance", {})
+        check(provenance.get("input", {}).get("content_hash") == "sha256:" + gds_sha,
+              "antenna record: the klt erc manifest was not graded on the committed stream")
 
 
 def check_stale_route(out, routed, netlist_sha):

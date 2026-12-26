@@ -139,5 +139,7 @@ touch the cut lines, so only the difference is evidence.
   cell carries its own supply labels, and the
   [LVS](../lvs/README.md) power check covers every instance's supply pins.
 - **Structure only.** Nothing here says anything about IR drop,
-  electromigration or tap spacing. Antenna rules were not graded; the route
-  still has 20 antenna-violating nets ([`layout/README.md`](../../README.md)).
+  electromigration or tap spacing. Antenna rules are graded apart from this
+  report, on the same stream. The PDK deck reports 320 markers in 48 open
+  groups, and `klt erc` flags 117 gate nets. The router reports 16 violating
+  nets and 25 pins after repair. [Antenna record for #221](../antenna/README.md)

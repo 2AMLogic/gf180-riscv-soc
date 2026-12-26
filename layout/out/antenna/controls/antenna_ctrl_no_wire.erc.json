@@ -1,0 +1,224 @@
+{
+  "schema_version": 2,
+  "file": {
+    "path": null,
+    "scope": "external"
+  },
+  "top": "antenna_ctrl",
+  "spec": "layout/erc-supply-spec.json",
+  "pdk": "gf180mcu",
+  "findings_only": false,
+  "gate_role": "Poly2",
+  "gate_count": 1,
+  "antenna_tables_omitted": false,
+  "gates": [
+    {
+      "gate_id": "gate0",
+      "net": "I",
+      "gate_area_um2": 1.102,
+      "antenna_verdict": "pass",
+      "levels": [
+        {
+          "layer": "Poly2",
+          "step_area_um2": 2.021,
+          "cumulative_area_um2": 2.021,
+          "antenna_ratio": 1.833938,
+          "antenna_ratio_max": null,
+          "antenna_ratio_source": null,
+          "verdict": "unchecked",
+          "remedy": null
+        },
+        {
+          "layer": "Metal1",
+          "step_area_um2": 0.325,
+          "cumulative_area_um2": 2.346,
+          "antenna_ratio": 2.128857,
+          "antenna_ratio_max": 400.0,
+          "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.2', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+          "verdict": "pass",
+          "remedy": null
+        },
+        {
+          "layer": "Metal2",
+          "step_area_um2": 0.0,
+          "cumulative_area_um2": 2.346,
+          "antenna_ratio": 2.128857,
+          "antenna_ratio_max": 400.0,
+          "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.3', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+          "verdict": "pass",
+          "remedy": null
+        },
+        {
+          "layer": "Metal3",
+          "step_area_um2": 0.0,
+          "cumulative_area_um2": 2.346,
+          "antenna_ratio": 2.128857,
+          "antenna_ratio_max": 400.0,
+          "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.4', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+          "verdict": "pass",
+          "remedy": null
+        },
+        {
+          "layer": "Metal4",
+          "step_area_um2": 0.0,
+          "cumulative_area_um2": 2.346,
+          "antenna_ratio": 2.128857,
+          "antenna_ratio_max": 400.0,
+          "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.5', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+          "verdict": "pass",
+          "remedy": null
+        },
+        {
+          "layer": "Metal5",
+          "step_area_um2": 0.0,
+          "cumulative_area_um2": 2.346,
+          "antenna_ratio": 2.128857,
+          "antenna_ratio_max": 400.0,
+          "antenna_ratio_source": "https://github.com/google/gf180mcu-pdk/blob/f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7/libs.tech/klayout/tech/drc/rule_decks/antenna.rb rule 'ANT.16_i_ANT.6', gf180mcu-pdk f6eeac7, w/o-diode limit (area approximates perimeter)",
+          "verdict": "pass",
+          "remedy": null
+        }
+      ]
+    }
+  ],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null
+    }
+  ],
+  "erc_findings": [],
+  "erc_finding_count": 0,
+  "erc_status": "clean",
+  "status": "clean",
+  "coverage": {
+    "scope": "antenna",
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "antenna:[\"gate0\",\"Metal1\"]",
+      "antenna:[\"gate0\",\"Metal2\"]",
+      "antenna:[\"gate0\",\"Metal3\"]",
+      "antenna:[\"gate0\",\"Metal4\"]",
+      "antenna:[\"gate0\",\"Metal5\"]"
+    ],
+    "skipped": [],
+    "inapplicable": [
+      {
+        "id": "antenna:[\"gate_reference_levels\"]",
+        "reason": "gate_reference_level",
+        "count": 1
+      }
+    ],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": []
+  },
+  "erc_coverage": {
+    "scope": "connectivity",
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "erc.floating_gate:[\"gate0\"]",
+      "erc.missing_tie:[\"nwell_tie\"]",
+      "erc.missing_tie:[\"substrate_tie\"]",
+      "erc.net_connectivity:[\"VDD\"]",
+      "erc.net_connectivity:[\"VSS\"]",
+      "erc.supply_short",
+      "erc.supply_short.substrate"
+    ],
+    "skipped": [],
+    "inapplicable": [],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": [],
+    "missing_tie_checked": true,
+    "checked_by_assertion": [],
+    "checked_by_well_assertion": [
+      "erc.missing_tie:[\"substrate_tie\"]"
+    ],
+    "layers_in_stream_without_declaration": [
+      "21/10",
+      "63/63",
+      "204/10"
+    ],
+    "well_assertion_coverage": [],
+    "well_selection_coverage": [],
+    "tap_class_coverage": []
+  },
+  "ties_disclosure": null,
+  "provenance": {
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "gf180mcu",
+      "source": "built-in",
+      "version": null
+    },
+    "deck": {
+      "name": "gf180mcu",
+      "content_hash": "sha256:7c0dac6079468624089ff27ed55de0b45b9718653d7798c26fff1833df1f848c",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:2830cae139c41fc0b255bb1e5a46be3ee0c3c9771b66e63bfd0537ea21f6aeea",
+      "role": "layout"
+    },
+    "spec": {
+      "content_hash": "sha256:bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe"
+    },
+    "devices": [],
+    "net_exclusions": [],
+    "label_layers": [
+      {
+        "name": "Metal1",
+        "label_layer": "34/10",
+        "label_text_count": 6
+      },
+      {
+        "name": "Metal3",
+        "label_layer": "42/10",
+        "label_text_count": 0
+      },
+      {
+        "name": "Metal5",
+        "label_layer": "81/10",
+        "label_text_count": 0
+      }
+    ],
+    "substrate_bodies": [
+      {
+        "kind": "substrate",
+        "id": "vsubs",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "-430,1760,3790,4350",
+        "ties": [
+          "nwell_tie"
+        ]
+      }
+    ]
+  }
+}

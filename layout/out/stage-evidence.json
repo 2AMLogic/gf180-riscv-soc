@@ -2515,5 +2515,72 @@
       "submitted_at": "2026-12-10T21:06:00Z",
       "outcome": "no GDS within the 7200 s job cap; the shard had reached no terminal state and nothing was collected when this was written (2026-12-10T23:23Z)"
     }
-  ]
+  ],
+  "antenna": {
+    "record": "layout/out/antenna/ (README.md, manifest.json)",
+    "issue": 221,
+    "recorded": "2026-12-26",
+    "stream_sha256": "7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+    "klt_erc": {
+      "tool": "klt erc 0.10.10, --deck gf180mcu --pdk gf180mcu",
+      "status": "violations",
+      "gate_nets": 191606,
+      "violating_gate_nets": 117,
+      "report_json_sha256": "4c54562b48bf74cf02f5ff4267a3f05bf6d314a11d129683d0b9831aa05a60e6",
+      "tied_to_a_net": 5,
+      "confirmed_overlapping_gates": 0
+    },
+    "pdk_deck": {
+      "tool": "KLayout 0.30.12, gf180mcuD antenna.rb at open_pdks f6eeac7",
+      "items": 320,
+      "groups": 48,
+      "rules": {
+        "ANT.16_i_ANT.3": {
+          "groups": 4,
+          "items": 16
+        },
+        "ANT.16_i_ANT.4": {
+          "groups": 28,
+          "items": 217
+        },
+        "ANT.16_i_ANT.6": {
+          "groups": 6,
+          "items": 45
+        },
+        "ANT.16_ii_ANT.3": {
+          "groups": 5,
+          "items": 12
+        },
+        "ANT.16_ii_ANT.4": {
+          "groups": 5,
+          "items": 30
+        }
+      },
+      "associations": {
+        "supported": {
+          "groups": 30,
+          "items": 238
+        },
+        "provisional": {
+          "groups": 15,
+          "items": 76
+        },
+        "unresolved": {
+          "groups": 3,
+          "items": 6
+        }
+      },
+      "supported_nets": 30
+    },
+    "router": {
+      "route_pass:0__antenna__violating__nets": 242,
+      "route_pass:0__antenna__violating__pins": 293,
+      "antenna_diodes_count": 310,
+      "antenna__violating__nets": 16,
+      "antenna__violating__pins": 25
+    },
+    "controls": "layout/antenna/run_controls.sh: a planted 3 mm Metal1 wire on an unprotected inv_1 input is flagged by both tools; a diode-protected wire only by klt erc; a 1.5 mm x 0.23 um wire only by the deck",
+    "statement": "Antenna rules graded on the committed stream by klt erc and the PDK antenna deck (#221). Deck groups are open defects. See the antenna record for supported and provisional net associations, unresolved findings, and the measured limits.",
+    "router_overlap": "unknown"
+  }
 }

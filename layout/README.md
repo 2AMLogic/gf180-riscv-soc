@@ -8,7 +8,9 @@ response. The route is clean by the
 router's own check; the foundry DRC deck has not been run on it (item 3), its LVS
 (item 4) against its as-built Verilog is a recorded `match`, see
 [`out/lvs/`](out/lvs/README.md), its supply ERC (item 11) is a recorded `clean`, see
-[`out/erc/`](out/erc/README.md), and the in-flow timing estimate is short of the 25 MHz target.
+[`out/erc/`](out/erc/README.md), its antenna rules are graded in
+[`out/antenna/`](out/antenna/README.md) with open antenna defects (#221),
+and the in-flow timing estimate is short of the 25 MHz target.
 Why is in [`timing/`](timing/README.md) (#220): the deficit at `ss_125C_3v00`
 is cell delay on the core's one-cycle execute path, not clock skew.
 
@@ -36,11 +38,12 @@ is `resolved`; the earlier `route_runs` are kept as recorded).
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging, the exclusion list, fleet repository provenance and PDK revision rejection; and the repair shard's gate; all with local fixtures |
 | `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
-| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
+| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. The antenna record of `out/antenna/` must belong to the same stream: its manifest names the GDS's SHA-256 and the digest of each required evidence file. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
 | `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
+| `antenna/`, `out/antenna/` | the antenna grading of the committed GDS (#221): both checks' reports, supported and provisional net associations, open defects, and the negative controls; `layout/antenna/run_antenna.sh` regenerates the record |
 | `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the #218 route of the current netlist last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
 
 ## The committed route
@@ -62,7 +65,7 @@ wrote, and `out/route/place_and_route.request.json` is the request it ran.
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.89 % at route |
 | Routing | 2 079 838 µm of wire and 184 667 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | 16 violating nets and 25 pins after repair (310 diodes added); not antenna-clean |
+| Antenna | 16 nets and 25 pins still violate the router's own check after repair (310 diodes added). Both antenna checks were graded on this stream in [`out/antenna/`](out/antenna/README.md) (#221): the PDK deck reports 320 markers in 48 open groups, and `klt erc` flags 117 gate nets |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
 | GDS | `out/soc_top.gds`, 49 538 198 bytes, sha256 `7da170b88394c3de…` |
 
