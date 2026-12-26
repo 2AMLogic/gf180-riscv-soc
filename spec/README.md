@@ -21,8 +21,13 @@ Ratified spec and decision records for this block.
 - [`macro-views-interim-decision.md`](macro-views-interim-decision.md) —
   INTERIM: handling of the missing macro Liberty and macro-level LEF.
 - [`macro-layout-views-decision.md`](macro-layout-views-decision.md) — the
-  macro-level LEF and GDS are pinned (`gf180-sram` `4f336bf`) for layout;
-  supersedes the LEF half of the interim record.
+  macro-level LEF and GDS are pinned for layout (`gf180-sram` `4f336bf`);
+  supersedes the LEF half of the interim record. Its pin and macro size are
+  superseded by the next record.
+- [`sram-macro-pin-decision.md`](sram-macro-pin-decision.md) — the
+  `gf180-sram` pin at `eafc1c9`, past the sense-latch fix (gf180-sram#869)
+  and the side-edge well margin (#867); the 676.53 × 611.625 µm macro on the
+  unchanged floorplan.
 - [`stamped-harness-decision.md`](stamped-harness-decision.md) — the
   PDK-independent cocotb harness and record linter are adopted unmodified as
   stamped copies; defines the `reuse.lock.json` `stamped` entry schema, and

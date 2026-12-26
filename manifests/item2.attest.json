@@ -15,7 +15,7 @@
         "check": "stream_readable",
         "role": "layout",
         "passed": true,
-        "content_hash": "sha256:03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b"
+        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
       },
       {
         "check": "top_cell_non_empty",
@@ -34,9 +34,9 @@
     ]
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.10",
+    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
+    "klt_reinstall_spec": "klayout-tools==0.10.10",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
@@ -45,11 +45,11 @@
         "path": "layout/out/soc_top.gds",
         "scope": "repo"
       },
-      "content_hash": "sha256:03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b"
+      "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
     },
     "regeneration": {
       "generator": "layout/submit_route.sh --lvs-repair",
-      "regenerated_hash": "sha256:03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b"
+      "regenerated_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
     }
   }
 }

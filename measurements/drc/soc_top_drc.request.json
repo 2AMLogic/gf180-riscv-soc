@@ -10,5 +10,5 @@
   "batch": {
     "capacity_wait_s": 600
   },
-  "_comment": "Full curated gf180mcu deck on the committed routed stream, top soc_top. Re-run: klt drc measurements/drc/soc_top_drc.request.json --backend batch --batch-timeout-s 3480 --wait-for-capacity 600 --batch-include layout/out/soc_top.gds --format json (the report and, on a stopped run, its partial artifact land beside `output`). The GDS is 51 MB and the tree's tracked files exceed the batch 64 MiB cap, so the upload is narrowed to the stream alone; the deck travels inside klt."
+  "_comment": "Full curated gf180mcu deck on the committed routed stream, top soc_top: layout/out/soc_top.gds at sha256 7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e, the route of the current netlist (#218; python3 -I layout/check_layout.py checks the stream against soc_top.gds.sha256). Re-run: klt drc measurements/drc/soc_top_drc.request.json --backend batch --batch-timeout-s 3480 --wait-for-capacity 600 --batch-include layout/out/soc_top.gds --format json (the report and, on a stopped run, its partial artifact land beside `output`). The GDS is 50 MB and the tree's tracked files exceed the batch 64 MiB cap, so the upload is narrowed to the stream alone; the deck travels inside klt."
 }

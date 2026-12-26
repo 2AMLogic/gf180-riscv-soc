@@ -2,17 +2,18 @@
   "version": 1,
   "from": "2AMLogic/gf180-sram",
   "edge": "gf180-sram",
-  "note": "The macro-level views the layout flow places. The commit is the gf180-sram edge in reuse.lock.json; each file is fetched at that commit and its sha256 must match. The array-core LEF (views/sram_256x32_array.lef) is not used.",
+  "note": "The macro-level views the layout flow places. The commit is the gf180-sram edge in reuse.lock.json; each file is fetched at that commit and its sha256 must match. The array-core LEF (views/sram_256x32_array.lef) is not used. macro_size_um is the LEF's SIZE, which layout/check_layout.py holds the floorplan to and, once the LEF is fetched, checks against the LEF itself (spec/sram-macro-pin-decision.md).",
+  "macro_size_um": [676.53, 611.625],
   "files": [
     {
       "upstream": "views/sram_256x32.lef",
       "dest": "sram_256x32.lef",
-      "sha256": "795ec4d49e4a212353daefb85189eeae3297e1c9d940dad5a7c44d5af789f110"
+      "sha256": "310bbe855e7a0e55b5f7e93e7094b0dd34b208f64abbfdc3133934118e71ec70"
     },
     {
       "upstream": "layout/macro/sram_256x32.gds",
       "dest": "sram_256x32.gds",
-      "sha256": "6f676f00bea7d557c714a2cf58403ce512060a32fe4e0b88a5346166a3a9657c"
+      "sha256": "ac091fa9c7211ec88c437dda35237fb6898ee71948b0f85f221e1a5c4a27c5fe"
     }
   ]
 }

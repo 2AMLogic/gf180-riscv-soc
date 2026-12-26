@@ -9,9 +9,12 @@ unless a report says `status: clean` and its coverage is disclosed there.
 [`soc_top_drc.request.json`](soc_top_drc.request.json): the full curated
 `gf180mcu` deck (`engine: curated`, no rule selection), top `soc_top`, PDK
 `gf180mcuD`, on `layout/out/soc_top.gds`, sha256
-`03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b`, the LVS
-repair route (#210). The stream is checked against `soc_top.gds.sha256` before
-each run (`python3 -I layout/check_layout.py`).
+`7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`, the
+route of the current netlist with the `gf180-sram` macro past the sense-latch
+fix (#218). The stream is checked against `soc_top.gds.sha256` before
+each run (`python3 -I layout/check_layout.py`). The runs below were made on
+the previous stream, `03cfff9c895f715d…` (#210), which #218 replaced; none
+was launched, so nothing in them depends on the stream.
 
 ```
 klt drc measurements/drc/soc_top_drc.request.json --backend batch \
@@ -22,7 +25,7 @@ klt drc measurements/drc/soc_top_drc.request.json --backend batch \
 - `--backend batch`: the deck runs on the Spot batch fleet, never on the
   submitting host.
 - `--batch-include`: the batch upload is capped at 64 MiB and the tree's
-  tracked files are 114 MB, so only the stream (51 MB) is uploaded. The deck
+  tracked files are 119 MB, so only the stream (50 MB) is uploaded. The deck
   travels inside klt.
 - `--batch-timeout-s 3480`: the fleet's whole-job ceiling is 3600 s and the
   job adds 120 s of overhead, so this is the largest runner timeout the
