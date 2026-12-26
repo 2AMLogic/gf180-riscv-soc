@@ -29,7 +29,6 @@ def f(value, digits=2, sign=False):
 
 def runs_table(names):
     base = load("baseline", "response.json")
-    base_sta = load("baseline", "sta.json")
     print("| Run | Change | Netlist sha256 | Worst slack (ns) | Δ baseline | TNS (ns) | Violating endpoints | Fmax (MHz) | Skew metric (ns) | Hold (ns) | STA worst, ideal / propagated (ns) |")
     print("|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|")
     for run in names:
