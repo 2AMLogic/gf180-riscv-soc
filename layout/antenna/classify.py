@@ -4,27 +4,18 @@
     python3 -I layout/antenna/classify.py <nets.json> <metrics.json> <classification.json> [--markdown]
 """
 import json
-import re
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+# Make the sibling module available when run with python -I.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from router_nets import router_passes
 
 ROUTER_METRICS = (
     "route_pass:0__antenna__violating__nets", "route_pass:0__antenna__violating__pins",
     "antenna_diodes_count", "antenna__violating__nets", "antenna__violating__pins",
 )
-
-
-def router_passes(metrics):
-    """The router's own antenna verdict at the end of each detailed route pass,
-    from klt's pass-scoped route metrics. Pass 0 is the first route, before any
-    repair; pass k is the reroute after repair pass k."""
-    passes = sorted({int(m.group(1)) for key in metrics
-                     if (m := re.fullmatch(r"route_pass:(\d+)__antenna__violating__nets", key))})
-    return [{"detailed_route_pass": index,
-             "antenna_violating_nets": metrics[f"route_pass:{index}__antenna__violating__nets"],
-             "antenna_violating_pins": metrics.get(f"route_pass:{index}__antenna__violating__pins")}
-            for index in passes]
 
 
 def collapse_passes(passes):

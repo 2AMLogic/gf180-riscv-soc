@@ -503,10 +503,11 @@ an `inv_1` input, with the test geometry described below.
 
 From the repository root with uvx, the pinned gf180mcuD PDK and standalone
 KLayout, run the grading and copy the resulting evidence into the record.
-The second argument is the route stage's OpenROAD log of the collected route
-shard; without it the record cannot bind the router's flagged nets. To
-refresh this README's generated tables and the stage evidence, run
-`record_manifest.py` after copying the published files.
+Pass the output directory and the route stage's OpenROAD `stdout.log` from
+the collected shard. The script checks the ordered repair passes and the
+final check against the committed route metrics before starting grading.
+After copying the published files, run `record_manifest.py` to refresh this
+README's generated tables and the stage evidence.
 
 ```sh
 layout/antenna/run_antenna.sh build/antenna \
