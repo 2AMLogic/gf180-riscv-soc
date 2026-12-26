@@ -100,5 +100,6 @@ their two cold starts are `local_only` in the item 9 inventory, and the
 `--check` re-attestation carries their committed outcome instead of running
 them. What CI does run of that suite is toolchain-free, in
 `scripts/check.sh harness`: the manifest tool, the local request and
-negative-control tools, the archive fetcher against a `file://` fixture, the
-`fetch-import.sh` divergence check, and `--check-act4` against stub tools.
+negative-control tools, the archive fetcher against a `file://` fixture and
+against a loopback HTTP upstream that answers 503, the `fetch-import.sh`
+divergence check, and `--check-act4` against stub tools.
