@@ -10,7 +10,9 @@ wrote it.
 The GDS this report checked is the route of `synth/soc_top_synth.v` as
 committed (sha256 `362202fb9731…`), made on klt 0.10.10 with the `gf180-sram`
 macros at `eafc1c9` (#218,
-[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)).
+[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)) and
+eight antenna repair passes (#221); it replaces the report of the stream
+before #221 (GDS `7da170b8…`, at commit `8b0b08f`), which read the same.
 It is cited for item 11 under `evidence."11"` of
 `manifests/gf180-riscv-soc.json`, with item 4's LVS report and the
 `klt place-and-route` response of the same stream.
@@ -18,7 +20,7 @@ It is cited for item 11 under `evidence."11"` of
 | | |
 |---|---|
 | Engine | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, deck `gf180mcu` (content hash `7c0dac60…`; klt 0.10.10 ships a newer deck than the `09232d1d…` of the previous report) |
-| Layout | `layout/out/soc_top.gds`, sha256 `7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e` (= `soc_top.gds.sha256`) |
+| Layout | `layout/out/soc_top.gds`, sha256 `36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0` (= `soc_top.gds.sha256`) |
 | Spec | `layout/erc-supply-spec.json`, sha256 `bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe` |
 | Verdict | `erc_status: clean`, `erc_finding_count: 0`, nothing in `erc_coverage.skipped` or `inapplicable` |
 | Supplies | `VDD` and `VSS`: `matched_islands: 1`, `expected_islands: 1` |
@@ -72,8 +74,8 @@ a routing layer: 0/0 (cell and die outlines), 55/0 (Dualgate), 112/1 (V5_XTOR),
 ## Reproduce
 
 From the repository root. The full run is single-threaded and prints nothing
-until it ends; on klt 0.10.10 it took about 8 minutes on a loaded worker (the
-previous report, on klt 0.10.0, took 17).
+until it ends; on klt 0.10.10 it took about 5 minutes on a loaded worker, beside
+a concurrent LVS (the previous report, on klt 0.10.0, took 17).
 
 ```sh
 KLT="uvx --from klayout-tools==$(cat .github/klt-version) klt"
@@ -93,17 +95,19 @@ Neither altered layout is committed.
 
 **Supply short.** A copy of the GDS with one 2.0 × 0.5 µm Metal4 rectangle
 across a `VDD` strap and the `VSS` strap beside it, run with the same spec and
-flags, reads `erc_status: violations`, exit 3, with exactly one finding:
+flags, reads `erc_status: violations`, exit 3, with exactly one finding
+(repeated on this stream with the same result):
 `erc.supply_short`, `VDD` and `VSS`, `via: metal`. With this
 saved as `short.py`,
 `uvx --from klayout-tools==$(cat .github/klt-version) python -I short.py layout/out/soc_top.gds shorted.gds`
 writes the copy (klt 0.10.10 has no `klt python`; the previous report was
 made through it on klt 0.10.0). Its sha256 changes on every write, because
 KLayout stamps the time into the GDS; the copy of this stream that was run was
-`a5874bd781cc934a3d473609b8e7c346656516a35f35e28543325eb169481c93`. On the
-previous stream the copy that was run was
-`197fb415ace24fa287260a4caf30683e250157075e8eb6f1038261016f2853d4`, and a second
-one differed from it only in those timestamp records.
+`dced93b7aa916e043976c6074484a2ab1cf64877648d78afbef620f0e0d139fa`. On the
+stream before #221 the copy that was run was
+`a5874bd781cc934a3d473609b8e7c346656516a35f35e28543325eb169481c93`; on the
+one before that, `197fb415ace24fa287260a4caf30683e250157075e8eb6f1038261016f2853d4`,
+and a second one differed from it only in those timestamp records.
 
 ```python
 import sys
@@ -115,8 +119,10 @@ top.shapes(ly.layer(46, 0)).insert(db.DBox(34.0, 1000.0, 36.0, 1000.5))
 ly.write(sys.argv[2])
 ```
 
-**Missing tap contacts.** This one ran on a 120 × 120 µm clip of the logic
-area (1440, 1000 to 1560, 1120 µm), not on the full layout. Removing the 24
+**Missing tap contacts.** This one ran on the stream before #221
+(`7da170b8…`), on a 120 × 120 µm clip of the logic area (1440, 1000 to
+1560, 1120 µm), not on the full layout; it was not repeated on this stream,
+whose tap rows and wells are the same cells at the same places. Removing the 24
 contacts on one n-well's taps added exactly one finding, `erc.missing_tie` on
 that well. The unmodified clip already has 12 findings, all on shapes that
 touch the cut lines, so only the difference is evidence.
@@ -125,10 +131,10 @@ touch the cut lines, so only the difference is evidence.
 
 - **The substrate tie is weak.** The substrate is a single polygon, so one P+
   tap that reaches `VSS` satisfies the check for the whole die, SRAMs included.
-  A separate count of the drawn shapes on the previous stream found 91,276 P+
-  taps outside the n-wells, all with a contact, 8,433 of them in each SRAM;
-  the count was not repeated on this stream, and whether each one reaches
-  `VSS` was not checked either time. The region is also the spec's own statement,
+  A separate count of the drawn shapes on the stream before #218
+  (`03cfff9c…`) found 91,276 P+ taps outside the n-wells, all with a contact,
+  8,433 of them in each SRAM; the count was not repeated on the two streams
+  since, and whether each one reaches `VSS` was not checked either time. The region is also the spec's own statement,
   not a drawn layer, so klt lists this tie under
   `erc_coverage.checked_by_well_assertion`. The n-well tie is stronger: every
   well needs its own tap that reaches `VDD`.
@@ -140,6 +146,6 @@ touch the cut lines, so only the difference is evidence.
   [LVS](../lvs/README.md) power check covers every instance's supply pins.
 - **Structure only.** Nothing here says anything about IR drop,
   electromigration or tap spacing. Antenna rules are graded apart from this
-  report, on the same stream. The PDK deck reports 320 markers in 48 open
-  groups, and `klt erc` flags 117 gate nets. The router reports 16 violating
-  nets and 25 pins after repair. [Antenna record for #221](../antenna/README.md)
+  report, on the same stream. The PDK deck reports 286 markers in 41 open
+  groups, and `klt erc` flags 116 gate nets; the router's own check reports
+  none after eight repair passes. [Antenna record for #221](../antenna/README.md)

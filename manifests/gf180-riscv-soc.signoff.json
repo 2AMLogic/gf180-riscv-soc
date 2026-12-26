@@ -210,7 +210,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -219,7 +219,7 @@
             "path": "layout/out/soc_top.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+          "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
           "input_verified": true,
           "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
           "source": "layout/out/soc_top.gds",
@@ -231,7 +231,7 @@
           },
           "regeneration": {
             "generator": "layout/submit_route.sh --lvs-repair",
-            "regenerated_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+            "regenerated_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
             "executed_by_klt": false
           }
         }
@@ -264,7 +264,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -276,8 +276,8 @@
         "reference_drift": {
           "state": "current",
           "reference": "layout/out/route/soc_top.v",
-          "cited_reference_sha256": "9f5a0ad843d64cbf114ab734991e1a2e78899a48d77a651228c1efc43a4f4fc9",
-          "current_reference_sha256": "9f5a0ad843d64cbf114ab734991e1a2e78899a48d77a651228c1efc43a4f4fc9"
+          "cited_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8",
+          "current_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8"
         }
       }
     },
@@ -515,7 +515,7 @@
         "command": null,
         "kind": "erc",
         "check_status": "not_checked",
-        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -530,7 +530,7 @@
             "command": null,
             "kind": "erc",
             "check_status": "not_checked",
-            "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+            "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -545,7 +545,7 @@
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e",
+            "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -557,8 +557,8 @@
             "reference_drift": {
               "state": "current",
               "reference": "layout/out/route/soc_top.v",
-              "cited_reference_sha256": "9f5a0ad843d64cbf114ab734991e1a2e78899a48d77a651228c1efc43a4f4fc9",
-              "current_reference_sha256": "9f5a0ad843d64cbf114ab734991e1a2e78899a48d77a651228c1efc43a4f4fc9"
+              "cited_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8",
+              "current_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8"
             }
           },
           {

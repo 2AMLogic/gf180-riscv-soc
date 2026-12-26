@@ -18,7 +18,8 @@ earlier netlist passes only through the record that says so
 both the netlist it was routed from and the one in the tree; the run then
 reports the route as stale. The antenna record of the route
 (layout/out/antenna) is held to the same stream: its manifest names the
-GDS's sha256 and the digests of the record's files.
+GDS's sha256 and the digests of the record's files. The complete router
+net list must agree with the route metrics.
 """
 import hashlib
 import json
@@ -27,6 +28,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "layout/antenna"))
+from router_nets import NET_LIST, ROUTE_METRICS, validate_record
+
 fails = []
 stale = []
 
@@ -162,6 +166,12 @@ def check_antenna_record(out, gds_sha):
             fails.append(f"antenna record: {name} does not match the digest in manifest.json")
         elif path.stat().st_size != entries[name].get("bytes"):
             fails.append(f"antenna record: {name} does not match the size in manifest.json")
+
+    if (record / NET_LIST).is_file():
+        try:
+            validate_record(record / NET_LIST, out / ROUTE_METRICS)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            fails.append(f"antenna record: invalid router antenna evidence: {error}")
 
     name = "soc_top.klt-erc-antenna.manifest.json"
     check(manifest.get("klt_erc", {}).get("manifest") == name,

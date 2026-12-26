@@ -14,6 +14,7 @@ from pathlib import Path
 
 from classify import markdown
 from parse_lyrdb import read_items
+from router_nets import NET_LIST, ROUTE_METRICS, validate_record
 
 STREAM = Path("layout/out/soc_top.gds")
 KLT_MANIFEST = "soc_top.klt-erc-antenna.manifest.json"
@@ -106,6 +107,10 @@ def main():
     missing = [name for name in required if not (out / name).is_file()]
     if missing:
         parser.exit(1, f"record_manifest: missing required evidence: {', '.join(missing)}\n")
+    try:
+        validate_record(out / NET_LIST, STREAM.parent / ROUTE_METRICS)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"record_manifest: invalid router antenna evidence: {error}\n")
 
     klt = read_json(out / KLT_MANIFEST)
     classification = read_json(out / CLASSIFICATION)

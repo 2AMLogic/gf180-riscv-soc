@@ -7,11 +7,19 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
-mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/antenna}
+mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
 cp "$repo/layout/check_layout.py" "$repo/layout/place_and_route.json" \
    "$repo/layout/macro-views.lock.json" "$repo/layout/lvs-repair-dont-use.txt" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
-cp "$repo/layout/antenna/evidence-files.json" "$scratch/layout/antenna/"
+cp "$repo/layout/antenna/"{evidence-files.json,router_nets.py} "$scratch/layout/antenna/"
+cat > "$scratch/layout/out/route/soc_top_route_metrics.json" <<'JSON'
+{
+  "route_pass:0__antenna__violating__nets": 0,
+  "route_pass:0__antenna__violating__pins": 0,
+  "antenna__violating__nets": 0,
+  "antenna__violating__pins": 0
+}
+JSON
 printf '%s\n' '{"evidence": {"2": {"file": "manifests/item2.attest.json"}}}' > "$scratch/manifests/gf180-riscv-soc.json"
 printf 'module soc_top(); endmodule\n' > "$scratch/synth/soc_top_synth.v"
 printf 'gds' > "$scratch/layout/out/soc_top.gds"
@@ -21,7 +29,7 @@ printf '%s  soc_top.gds\n' "$(sha "$scratch/layout/out/soc_top.gds")" > "$scratc
 # Build lightweight copies of all the published paths around the fixture GDS.
 GDS_SHA="$(sha "$scratch/layout/out/soc_top.gds")"
 antenna_record() {
-    python3 -I - "$1" "$GDS_SHA" "$scratch/layout" <<'PYFIXTURE'
+    python3 -I - "$1" "$GDS_SHA" "$scratch/layout" "${2:-complete}" <<'PYFIXTURE'
 import hashlib
 import json
 import sys
@@ -31,12 +39,20 @@ stream, gds, layout = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 out = layout / "out/antenna"
 names = json.loads((layout / "antenna/evidence-files.json").read_text())
 klt = "soc_top.klt-erc-antenna.manifest.json"
+router = "soc_top.router-antenna.json"
+counts = {"nets": {}, "net_violations": 0, "pin_violations": 0}
+passes = [{"repair_pass": 1, "of": 1, **counts}, {"repair_pass": None, "of": None, **counts}]
+if sys.argv[4] == "final-only":
+    passes = passes[-1:]
+evidence = {
+    klt: {"provenance": {"input": {"content_hash": "sha256:" + gds}}},
+    router: {"schema": "gf180-riscv-soc.router-antenna-nets/1", "passes": passes},
+}
 files = {}
 for name in names:
     artifact = out / name
     artifact.parent.mkdir(exist_ok=True)
-    contents = (json.dumps({"provenance": {"input": {"content_hash": "sha256:" + gds}}})
-                if name == klt else "sample evidence")
+    contents = json.dumps(evidence[name]) if name in evidence else "sample evidence"
     artifact.write_text(contents)
     files[name] = {"sha256": hashlib.sha256(contents.encode()).hexdigest(), "bytes": len(contents)}
 (out / "manifest.json").write_text(json.dumps({
@@ -73,6 +89,11 @@ antenna_record 0000000000000000000000000000000000000000000000000000000000000000
 if run > "$scratch/fail.log" 2>&1; then echo "FAIL - an antenna record of another stream passed" >&2; exit 1; fi
 grep -q 'antenna record names another stream' "$scratch/fail.log"
 echo "ok - an antenna record that names another stream fails"
+
+antenna_record "$GDS_SHA" final-only
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a final-only router net list passed" >&2; exit 1; fi
+grep -q 'invalid router antenna evidence: expected 1 ordered repair passes' "$scratch/fail.log"
+echo "ok - matching digests cannot hide a missing router repair pass"
 
 antenna_record "$GDS_SHA"
 printf 'edited deck report' > "$scratch/layout/out/antenna/soc_top.pdk-antenna.lyrdb"

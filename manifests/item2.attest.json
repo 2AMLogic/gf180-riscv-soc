@@ -15,7 +15,7 @@
         "check": "stream_readable",
         "role": "layout",
         "passed": true,
-        "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0"
       },
       {
         "check": "top_cell_non_empty",
@@ -45,11 +45,11 @@
         "path": "layout/out/soc_top.gds",
         "scope": "repo"
       },
-      "content_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+      "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0"
     },
     "regeneration": {
       "generator": "layout/submit_route.sh --lvs-repair",
-      "regenerated_hash": "sha256:7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e"
+      "regenerated_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0"
     }
   }
 }

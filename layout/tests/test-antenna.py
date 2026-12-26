@@ -1,6 +1,8 @@
 """Toolchain-free antenna record and runner regressions."""
+import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -11,9 +13,38 @@ LAYOUT = Path(__file__).resolve().parents[1]
 ANTENNA = LAYOUT / "antenna"
 sys.path.insert(0, str(ANTENNA))
 
-from classify import classify
+from classify import classify, collapse_passes
 from klt_manifest import validate_report
 from parse_lyrdb import read_items
+from router_nets import NET_LIST, ROUTE_METRICS, parse, router_passes, validate_passes, validate_record
+
+ROUTE_OUT = LAYOUT / "out"
+REPAIR_BLOCK = """\
+===KLT_ANTENNA_CANDIDATES_BEGIN===
+KLT_ANTENNA_REPAIR_PASS pass=1 of 1
+Net: net_a
+  Pin:   u1/I (inv_1)
+    Layer: Metal1
+      Partial area ratio:    1.13
+      Required ratio:    0.00 (Gate area)
+    Layer: Metal3
+      Partial area ratio:  444.23
+      Required ratio:  400.00 (Side area) (VIOLATED)
+  Pin:   u2/I (inv_1)
+    Layer: Metal3
+      Partial area ratio:  10.00
+      Required ratio:  400.00 (Side area)
+[INFO ANT-0002] Found 1 net violations.
+[INFO ANT-0001] Found 1 pin violations.
+===KLT_ANTENNA_CANDIDATES_END===
+"""
+FINAL_BLOCK = """\
+===KLT_ANTENNA_VIOLATIONS_BEGIN===
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+===KLT_ANTENNA_VIOLATIONS_END===
+"""
+REPAIR_COUNTS = {"route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1}
 
 
 class RecordTest(unittest.TestCase):
@@ -81,6 +112,125 @@ class RecordTest(unittest.TestCase):
         self.assertEqual([gate["deck_overlap"] for gate in result["klt"]], ["unknown", "observed", "unknown"])
         with self.assertRaises(ValueError):
             classify({**report, "deck_items": 9}, {})
+
+    def test_router_passes_come_from_the_scoped_route_metrics(self):
+        metrics = {"route_pass:0__antenna__violating__nets": 242, "route_pass:0__antenna__violating__pins": 293,
+                   "route_pass:2__antenna__violating__nets": 0, "antenna__violating__nets": 0,
+                   "route_pass:1__antenna__violating__nets": 16}
+        self.assertEqual(router_passes(metrics), [
+            {"detailed_route_pass": 0, "antenna_violating_nets": 242, "antenna_violating_pins": 293},
+            {"detailed_route_pass": 1, "antenna_violating_nets": 16, "antenna_violating_pins": None},
+            {"detailed_route_pass": 2, "antenna_violating_nets": 0, "antenna_violating_pins": None}])
+        self.assertEqual(router_passes({}), [])
+        counted = {"route_pass:%d__antenna__violating__nets" % i: n for i, n in enumerate([5, 0, 0, 3, 0])}
+        self.assertEqual(collapse_passes(router_passes(counted)),
+                         [(5, None, "0"), (0, None, "1 to 2"), (3, None, "3"), (0, None, "4")])
+
+    def test_route_log_parser_keeps_the_violated_levels_per_pass(self):
+        passes = parse(REPAIR_BLOCK + FINAL_BLOCK)
+        validate_passes(passes, {
+            **REPAIR_COUNTS,
+            "antenna__violating__nets": 0, "antenna__violating__pins": 0,
+        })
+        self.assertEqual(passes[0]["nets"], {"net_a": [
+            {"pin": "u1/I", "master": "inv_1", "violated_levels": [
+                {"layer": "Metal3", "model": "Side area", "ratio": 444.23, "limit": 400.0}]}]})
+
+    def test_published_router_net_list_matches_the_route_metrics(self):
+        validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
+
+    def test_manifest_publishes_final_counts_without_pin_details(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            layout_out = root / "layout/out"
+            out = layout_out / "antenna"
+            shutil.copytree(ROUTE_OUT / "antenna", out)
+            (layout_out / "soc_top.gds").symlink_to(ROUTE_OUT / "soc_top.gds")
+            metrics_path = layout_out / ROUTE_METRICS
+            metrics_path.parent.mkdir()
+            metrics = {
+                **REPAIR_COUNTS,
+                "antenna__violating__nets": 1, "antenna__violating__pins": 1,
+            }
+            metrics_path.write_text(json.dumps(metrics))
+            named = json.loads((out / "soc_top.antenna-nets.json").read_text())
+            (out / "soc_top.antenna-classification.json").write_text(json.dumps(classify(named, metrics)))
+
+            log = root / "route.log"
+            log.write_text(REPAIR_BLOCK + FINAL_BLOCK.replace("Found 0", "Found 1"))
+            router = out / NET_LIST
+            result = subprocess.run([sys.executable, "-I", str(ANTENNA / "router_nets.py"),
+                                     str(log), str(metrics_path), str(router)],
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(router.read_text())["passes"][-1], {
+                "repair_pass": None, "of": None, "nets": None, "net_violations": 1, "pin_violations": 1,
+            })
+
+            manifest_path = out / "manifest.json"
+            manifest_path.unlink()
+            result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out)],
+                                    cwd=root, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads(manifest_path.read_text())
+            self.assertEqual(manifest["files"][NET_LIST]["sha256"], hashlib.sha256(router.read_bytes()).hexdigest())
+
+    def test_manifest_refuses_incomplete_router_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "antenna"
+            shutil.copytree(ROUTE_OUT / "antenna", out)
+            manifest = out / "manifest.json"
+            published = manifest.read_bytes()
+            source = json.loads((out / NET_LIST).read_text())
+            passes = source["passes"]
+            cases = {
+                "wrong stage": ([], "ordered repair passes"),
+                "final only": (passes[-1:], "ordered repair passes"),
+                "out of order": ([passes[1], passes[0], *passes[2:]], "ordered repair passes"),
+                "missing final": (passes[:-1], "ordered repair passes"),
+                "wrong pass total": ([{**passes[0], "of": 1}, *passes[1:]], "inconsistent repair pass total"),
+                "wrong final count": (
+                    [*passes[:-1], {**passes[-1], "pin_violations": 1, "nets": None}], "final block reports"),
+                "missing net listing": ([{**passes[0], "nets": {}}, *passes[1:]], "repair pass 1 lists"),
+                "unavailable repair listing": ([{**passes[0], "nets": None}, *passes[1:]], "invalid net listing"),
+            }
+            for case, (states, error) in cases.items():
+                with self.subTest(case=case):
+                    (out / NET_LIST).write_text(json.dumps({**source, "passes": states}))
+                    result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out)],
+                                            cwd=LAYOUT.parent, text=True, capture_output=True)
+                    self.assertEqual(result.returncode, 1, result.stderr)
+                    self.assertIn(error, result.stderr)
+                    self.assertEqual(manifest.read_bytes(), published)
+
+    def test_grading_rejects_missing_or_incomplete_log_before_tool_setup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scratch = Path(tmp)
+            out = scratch / "out"
+            tool = scratch / "uvx"
+            tool.write_text("#!/bin/sh\ntouch \"$ANTENNA_TEST_TOOL_MARKER\"\nexit 1\n")
+            tool.chmod(0o755)
+            marker = scratch / "invoked"
+            env = {**os.environ, "PATH": f"{scratch}:{os.environ['PATH']}",
+                   "ANTENNA_TEST_TOOL_MARKER": str(marker)}
+            final_only = scratch / "final.log"
+            final_only.write_text(FINAL_BLOCK)
+            unclosed = scratch / "unclosed.log"
+            unclosed.write_text(FINAL_BLOCK.removesuffix("===KLT_ANTENNA_VIOLATIONS_END===\n"))
+            cases = {
+                "omitted": ([], 2, "OUT_DIR ROUTE_LOG"),
+                "wrong stage": ([ROUTE_OUT / "route/run_pnr.stderr.txt"], 1, "ordered repair passes"),
+                "final only": ([final_only], 1, "ordered repair passes"),
+                "unclosed final": ([unclosed], 1, "unterminated antenna block"),
+            }
+            for case, (args, code, error) in cases.items():
+                with self.subTest(case=case):
+                    result = subprocess.run(["bash", str(ANTENNA / "run_antenna.sh"), str(out), *args],
+                                            text=True, capture_output=True, env=env)
+                    self.assertEqual(result.returncode, code, result.stderr)
+                    self.assertIn(error, result.stderr)
+                    self.assertFalse(marker.exists(), "grading invoked uvx")
+                    self.assertFalse((out / NET_LIST).exists())
 
     def test_published_deck_results(self):
         record = LAYOUT / "out/antenna"

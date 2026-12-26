@@ -4,33 +4,37 @@
 `synth/soc_top_synth.v`, with the 8 `gf180-sram` macros placed from the
 pinned macro-level LEF and a power grid. The netlist is routed. The routed GDS
 is committed under [`out/`](out/) with its sha256 and the `klt place-and-route`
-response. The route is clean by the
-router's own check; the foundry DRC deck has not been run on it (item 3), its LVS
-(item 4) against its as-built Verilog is a recorded `match`, see
-[`out/lvs/`](out/lvs/README.md), its supply ERC (item 11) is a recorded `clean`, see
-[`out/erc/`](out/erc/README.md), its antenna rules are graded in
-[`out/antenna/`](out/antenna/README.md) with open antenna defects (#221),
-and the in-flow timing estimate is short of the 25 MHz target.
+response. The route is clean by the router's own DRC and antenna checks; the
+foundry DRC deck has not been run on it (item 3), its LVS (item 4) against its
+as-built Verilog is a recorded `match`, see [`out/lvs/`](out/lvs/README.md), its
+supply ERC (item 11) is a recorded `clean`, see [`out/erc/`](out/erc/README.md),
+its antenna rules are graded in [`out/antenna/`](out/antenna/README.md): the
+open defects the PDK antenna deck and `klt erc` still report are listed there
+(#221), and the in-flow timing estimate is short of the 25 MHz target.
 Why is in [`timing/`](timing/README.md) (#220): the deficit at `ss_125C_3v00`
 is cell delay on the core's one-cycle execute path, not clock skew.
 
 **The committed layout is the route of the committed netlist, at the
-`gf180-sram` pin past the sense-latch fix (#218).** Everything under
-[`out/`](out/) was made from `synth/soc_top_synth.v` as committed (sha256
-`362202fb9731…`) on klt 0.10.10, with the 8 macros of the pin `eafc1c9`
+`gf180-sram` pin past the sense-latch fix (#218), with eight antenna repair
+passes (#221).** Everything under [`out/`](out/) was made from
+`synth/soc_top_synth.v` as committed (sha256 `362202fb9731…`) on klt 0.10.10,
+with the 8 macros of the pin `eafc1c9`
 ([`macro-views.lock.json`](macro-views.lock.json),
 [`spec/sram-macro-pin-decision.md`](../spec/sram-macro-pin-decision.md)). The
 response's `provenance.input.content_hash` is that netlist's sha256, and
-`python3 -I layout/check_layout.py` prints no `STALE` line. Before #218 the
-committed GDS was the route of the previous netlist (`f43025bef62a…`) with
-the macro at `4f336bf`, whose sense latch misread a stored 0
-(gf180-sram#869); that layout is replaced, and its records stay in
+`python3 -I layout/check_layout.py` prints no `STALE` line. Before #221 the
+committed GDS was the route of the same netlist with the single default repair
+pass (`7da170b8…`, #218), which left 16 nets violating the router's antenna
+check; #221 replaced it. Before #218 the committed GDS was the route of the
+previous netlist (`f43025bef62a…`) with the macro at `4f336bf`, whose sense
+latch misread a stored 0 (gf180-sram#869); that layout is replaced too, and
+the records of both stay in
 [`out/stage-evidence.json`](out/stage-evidence.json) (`netlist_staleness`
 is `resolved`; the earlier `route_runs` are kept as recorded).
 
 | File | What |
 |---|---|
-| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`); the committed route ran it on klt 0.10.10, the pin |
+| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`, `max_antenna_repair_iterations: 8`); the committed route ran it on klt 0.10.10, the pin |
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
 | `lvs-repair-dont-use.txt` | the nine masters wider than the 28.00 µm tap gap, which `submit_route.sh --lvs-repair` adds to `library.dont_use`; the committed route is that run |
@@ -41,20 +45,23 @@ is `resolved`; the earlier `route_runs` are kept as recorded).
 | `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. The antenna record of `out/antenna/` must belong to the same stream: its manifest names the GDS's SHA-256 and the digest of each required evidence file. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
-| `out/route/` | that run's archived request, stage metrics, its two empty route DRC reports, the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
+| `out/route/` | that run's archived request, stage metrics, its nine empty route DRC reports (one per detailed route pass), the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
-| `antenna/`, `out/antenna/` | the antenna grading of the committed GDS (#221): both checks' reports, supported and provisional net associations, open defects, and the negative controls; `layout/antenna/run_antenna.sh` regenerates the record |
-| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the #218 route of the current netlist last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
+| `antenna/`, `out/antenna/` | the antenna grading of the committed GDS (#221): both checks' reports, supported and provisional net associations, open defects, the router's own flagged nets per repair pass, and the negative controls; `layout/antenna/run_antenna.sh` regenerates the record |
+| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the #218 route of the current netlist and then the two #221 shards last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
 
 ## The committed route
 
-`layout/submit_route.sh --lvs-repair` produced it at commit `0cf5c630`: one
-`repo-script` shard, job `rs-20261225T220450Z-0cf5c630-s00`, on an `m6i.4xlarge` Spot
-instance in `us-east-1d`, 1618 s. The job runs `layout/fleet_route.sh 16 --lvs-repair`:
-`layout/place_and_route.json` with the nine masters of `lvs-repair-dont-use.txt`
-in `library.dont_use`, through `LAYOUT_THREADS=16 layout/run_pnr.sh`, then the
-shard's gate and an unchanged copy of the GDS. `layout/out/` holds what that job
-wrote, and `out/route/place_and_route.request.json` is the request it ran.
+`layout/submit_route.sh --lvs-repair --repeat 2` produced it at commit
+`eaa3fafe`: two `repo-script` shards of one submission, jobs
+`rs-20261226T101122Z-eaa3fafe-s00` (committed) and `-s01` (its regeneration),
+on `m6i.4xlarge` Spot instances in `us-east-1b`, 2186 s and 2202 s. Each runs
+`layout/fleet_route.sh 16 --lvs-repair`: `layout/place_and_route.json`, with
+`max_antenna_repair_iterations: 8` and the nine masters of
+`lvs-repair-dont-use.txt` in `library.dont_use`, through
+`LAYOUT_THREADS=16 layout/run_pnr.sh`, then the shard's gate and an unchanged
+copy of the GDS. `layout/out/` holds what the first job wrote, and
+`out/route/place_and_route.request.json` is the request both ran.
 
 | | |
 |---|---|
@@ -64,17 +71,23 @@ wrote, and `out/route/place_and_route.request.json` is the request it ran.
 | Excluded cells | the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)) |
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.89 % at route |
-| Routing | 2 079 838 µm of wire and 184 667 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | 16 nets and 25 pins still violate the router's own check after repair (310 diodes added). Both antenna checks were graded on this stream in [`out/antenna/`](out/antenna/README.md) (#221): the PDK deck reports 320 markers in 48 open groups, and `klt erc` flags 117 gate nets |
+| Routing | 2 080 628 µm of wire and 184 717 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
+| Antenna | The router's own check reports 0 violating nets and 0 pins after two repair passes (336 diodes added). Both antenna checks were graded on this stream in [`out/antenna/`](out/antenna/README.md) (#221): the PDK deck reports 286 markers in 41 open groups, and `klt erc` flags 116 gate nets |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
-| GDS | `out/soc_top.gds`, 49 538 198 bytes, sha256 `7da170b88394c3de…` |
+| GDS | `out/soc_top.gds`, 49 558 154 bytes, sha256 `36e46918549da0ba…` |
 
-Detailed routing converged in two passes. The first went 19 873, 7 414, 6 479,
-221, 9, 6, 6, 0 violations over eight iterations. `repair_antennas` then
-added 310 diodes and rerouted, and the final pass went 7 243, 779, 542, 13, 0.
+Detailed routing converged in two repair passes. The first route went 19 873,
+7 414, 6 479, 221, 9, 6, 6, 0 violations over eight iterations, and the router's
+antenna check then flagged 242 nets and 293 pins. The first `repair_antennas`
+added 310 diodes and its reroute went 7 243, 779, 542, 13, 0, leaving 16 nets
+and 25 pins violating: the stream before #221 stopped here. The second repair
+added 26 diodes and its reroute went 1 946, 168, 117, 0, after which the check
+reported no violating net or pin. The six remaining passes found nothing to
+repair and rerouted with no violation. The route metrics scope each pass as
+`route_pass:<i>__`, and the antenna record lists the flagged nets per pass.
 
-The placed power grid, measured from the routed DEF by klt: 115 291
-components, of which 20 138 are tapcells, 3 516 endcaps and 68 152 fillers.
+The placed power grid, measured from the routed DEF by klt: 115 310
+components, of which 20 138 are tapcells, 3 516 endcaps and 68 145 fillers.
 VDD carries 875 follow-pin rail segments, 21 344 strap segments and 21 258 PDN
 vias; VSS carries 876, 21 581 and 21 494. `run_pnr.sh` also runs OpenROAD's
 `check_power_grid -floorplanning` on both nets at the floorplan checkpoint,
@@ -101,11 +114,12 @@ own check, not the foundry deck's.
 
 ## Reproduce the layout
 
-The detailed route runs for about 27 minutes on 16 cores, so it goes to the
-Spot batch fleet's heavy image, from a dispatch worker with the 2am checkout:
+The detailed route runs for about 37 minutes on 16 cores with eight repair
+passes (27 with one), so it goes to the Spot batch fleet's heavy image, from a
+dispatch worker with the 2am checkout:
 
 ```sh
-layout/submit_route.sh --lvs-repair     # the committed route: the nine too-wide masters excluded
+layout/submit_route.sh --lvs-repair     # the committed route: eight antenna repair passes, the nine too-wide masters excluded
 layout/submit_route.sh                  # the earlier route without the exclusion (the #188 LVS baseline stream)
 layout/submit_route.sh --threads 2      # the thread count run_pnr.sh defaults to
 layout/submit_route.sh --repeat 2       # identical shards, to compare their GDS hashes
@@ -134,26 +148,33 @@ in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
-**The GDS reproduces byte for byte.** Two `--lvs-repair` shards on
-independent Spot instances wrote the same `soc_top.gds`, sha256
-`7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`:
+**The GDS reproduces byte for byte.** Two `--lvs-repair` shards of one
+submission, on independent Spot instances, wrote the same `soc_top.gds`, sha256
+`36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |
 |---|---|---|---|---|
-| `rs-20261225T220450Z-0cf5c630-s00` | `0cf5c630` | `us-east-1d` | 1618 | yes, committed |
-| `rs-20261225T221947Z-e9664179-s00` | `e966417` | `us-east-1a` | 1584 | yes, the cited regeneration |
+| `rs-20261226T101122Z-eaa3fafe-s00` | `eaa3fafe` | `us-east-1b` | 2186 | yes, committed |
+| `rs-20261226T101122Z-eaa3fafe-s01` | `eaa3fafe` | `us-east-1b` | 2202 | yes, the cited regeneration |
 
-The two commits differ only in `layout/check_layout.py`, its test and the
-`macro_size_um` line of `layout/macro-views.lock.json`: the request, the
-netlist, the flow scripts and the `gf180-sram` pin are byte-identical. The
-routed DEF and the post-route Verilog are byte-identical between the two runs
-as well. The committed GDS is the first run's. The second is the regeneration
-that `manifests/item2.attest.json` cites. For a new attestation, hash the
-collected file `build/fleet-run-b/s00/files/build/fleet/soc_top.gds`, compare
-it with `layout/out/soc_top.gds`, and use the collected file's digest as
+Both shards ran the same commit, so the request, the netlist, the flow scripts
+and the `gf180-sram` pin are byte-identical. The routed DEF and the post-route
+Verilog are byte-identical between the two runs as well. The committed GDS is
+the first run's. The second is the regeneration that
+`manifests/item2.attest.json` cites. For a new attestation, hash the collected
+file `build/fleet-run/s01/files/build/fleet/soc_top.gds`, compare it with
+`layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
 
-The previous stream, `03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b`,
+The previous stream, `7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`,
+was the same netlist, macro and flow with the single default repair pass. It
+reproduced the same way in two shards at commits `0cf5c630` and `e966417`
+(`rs-20261225T220450Z-0cf5c630-s00`, 1618 s, and
+`rs-20261225T221947Z-e9664179-s00`, 1584 s). Its one repair pass and reroute
+match `route_pass:1` of this stream in every DRC iteration count and in the 16
+nets and 25 pins its check left violating; #221 replaced it.
+
+The stream before that, `03cfff9c895f715dd96caea0fd358bd721ae1649c1a3ef02c385597eadb5568b`,
 reproduced the same way in two shards at commit `811974d5`
 (`rs-20261223T082016Z-811974d5-s00`, 1192 s, and
 `rs-20261223T083914Z-811974d5-s00`, 1235 s). It was the route of the netlist
@@ -245,7 +266,7 @@ The first two columns of numbers below are from the netlist before #178
 | | Original die | Revised die | Previous stream (netlist `f43025be…`) | Committed route (netlist `362202fb…`) |
 | --- | --- | --- | --- | --- |
 | Utilization after CTS | 84.00 % | 71.46 % | 72.78 % | 72.86 % |
-| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet | 0, in 1618 s on the fleet |
+| Detailed routing | 7 937 violations in iteration 2 when a 50-minute cap ended the run | not run there | 0, in 1153 s on the fleet | 0, in 1618 s on the fleet with one antenna repair pass and 2186 s with eight |
 
 The original-die checks used OpenROAD `26Q3-1510-g6cb3f2b704`; the previous
 stream and the committed route used `26Q4-1310-g98c6045c72`.
