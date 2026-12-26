@@ -27,7 +27,12 @@ Ratified spec and decision records for this block.
 - [`sram-macro-pin-decision.md`](sram-macro-pin-decision.md) — the
   `gf180-sram` pin at `eafc1c9`, past the sense-latch fix (gf180-sram#869)
   and the side-edge well margin (#867); the 676.53 × 611.625 µm macro on the
-  unchanged floorplan.
+  unchanged floorplan. Its pin and LEF digest are superseded by the next
+  record.
+- [`sram-macro-pin-antenna-decision.md`](sram-macro-pin-antenna-decision.md) —
+  the `gf180-sram` pin at `78d1e25`, past the pin antenna data
+  (gf180-sram#1059): same macro, same floorplan, a LEF that tells the router
+  what sits behind each pin.
 - [`stamped-harness-decision.md`](stamped-harness-decision.md) — the
   PDK-independent cocotb harness and record linter are adopted unmodified as
   stamped copies; defines the `reuse.lock.json` `stamped` entry schema, and
