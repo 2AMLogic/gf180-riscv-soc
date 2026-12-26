@@ -163,10 +163,25 @@ toolchain-free (`scripts/check.sh harness`).
   has no archive form, so it cannot serve `riscv-arch-test`. The file also
   hashes with a loop instead of `hashlib.file_digest`, which Python 3.11
   introduced, because CI's `signoff` job runs `scripts/check.sh harness` on
-  Python 3.10. `verification/tools/tests/test_fetch_import.py` fails on any
-  other difference from the origin's file. When the origin restores the
-  guards, the file can be stamped again, and that job then needs Python 3.11
-  or later.
+  Python 3.10. **Amended** (2026-12-26, #254): both downloads retry a
+  transient failure (a timeout, an HTTP 408, 429, 500, 502, 503 or 504) up to
+  six times, with `curl`'s backoff of 1, 2, 4, 8, 16 and 32 s, so one download
+  holds for at most 63 s and then fails as before. The origin's `--retry 2`
+  gave up after three attempts in 3 s, which a short
+  `raw.githubusercontent.com` 503 outlasted, failing the `smoke` job at
+  "Fetch and convert the CVE2 core". A 404 is not retried, so a wrong pin
+  still fails at once. The budget is the one `CURL` array of the file;
+  `FETCH_IMPORT_RETRY_DELAY` replaces the backoff with a fixed delay, and
+  only the tests set it. Both download paths are held to it by
+  `test_fetch_import.py` and `test_fetch_arch_test.py` against the loopback
+  HTTP upstream of `verification/tools/tests/loopback_http.py`: three 503s
+  and then the pinned bytes publish the verified tree in one invocation, and
+  a persistent 503 exhausts the seven attempts, exits 1 with its FAIL line,
+  leaves no staging directory and leaves an earlier output tree in place.
+  `verification/tools/tests/test_fetch_import.py` fails on any other
+  difference from the origin's file. When the origin restores the guards and
+  widens the retry, the file can be stamped again, and that job then needs
+  Python 3.11 or later.
 
 ## Evidence
 

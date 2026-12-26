@@ -1,4 +1,4 @@
-"""Exit-status tests for scripts/fetch-arch-test.sh against a local file:// archive.
+"""Exit-status tests for scripts/fetch-arch-test.sh against a local fixture.
 
     python3 -I verification/tools/tests/test_fetch_arch_test.py
 
@@ -6,13 +6,21 @@ The entry point fetches riscv-arch-test as one tarball and verifies the whole
 tree against the manifest reuse.lock.json names. The fixture is a tarball with
 one top-level directory, as GitHub serves a commit, and a manifest that lists
 its files and symlinks. No network: the lock, output directory and archive are
-a fixture tree. TMPDIR points at nothing, so a fetcher that staged there would
+a fixture tree, served over file:// or by the loopback HTTP upstream of
+loopback_http.py. TMPDIR points at nothing, so a fetcher that staged there would
 fail.
+
+The retry budget of the archive download is exercised against that upstream,
+which answers 503 a set number of times before serving the tarball. The retry
+delay is a whole second at least, so those tests set
+FETCH_IMPORT_RETRY_DELAY=1 rather than wait out the backoff of 1, 2, 4, 8, 16
+and 32 s that a real download gets.
 """
 import hashlib
 import io
 import json
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -20,12 +28,15 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 SCRIPT = REPO / "scripts" / "fetch-arch-test.sh"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import loopback_http  # noqa: E402
 
 COMMIT = "00112233445566778899aabbccddeeff00112233"
 OTHER = "89abcdef0123456789abcdef0123456789abcdef"
 A = b"module a; endmodule\n"
 B = b"module b; endmodule\n"
 NOT_AS_LOCKED = "archive member type, path or link target differs from the lock"
+RETRIES = 6  # curl --retry in scripts/fetch-import.sh
 
 
 class FetchArchTest(unittest.TestCase):
@@ -40,9 +51,10 @@ class FetchArchTest(unittest.TestCase):
         self.extra = None  # an archive member the manifest does not list
         self.out = self.root / "out"
 
-    def pack(self, listed=True):
+    def pack(self, listed=True, archive_url=None):
         """Write the fixture archive, and with it the lock and the manifest of
-        the fixture tree as it was first packed; returns the archive's path."""
+        the fixture tree as it was first packed; returns the archive's path.
+        The lock names archive_url, or the archive's file:// URI."""
         archive = self.root / "act.tgz"
         with tarfile.open(archive, "w:gz") as tar:
             for name, content in self.tree.items():
@@ -60,7 +72,7 @@ class FetchArchTest(unittest.TestCase):
                 info.size = len(self.extra[1])
                 tar.addfile(info, io.BytesIO(self.extra[1]))
         lock = {"imports": [{"from": "riscv-non-isa/riscv-arch-test", "commit": self.commit, "mode": "fetched",
-                             "archive": archive.as_uri(), "manifest": "act_manifest.json"}]}
+                             "archive": archive_url or archive.as_uri(), "manifest": "act_manifest.json"}]}
         (self.root / "reuse.lock.json").write_text(json.dumps(lock))
         if listed:
             (self.root / "act_manifest.json").write_text(json.dumps({
@@ -69,9 +81,9 @@ class FetchArchTest(unittest.TestCase):
                 "symlinks": {n: c[1] for n, c in self.tree.items() if isinstance(c, tuple)}}))
         return archive
 
-    def run_script(self):
+    def run_script(self, **extra_env):
         env = {"PATH": "/usr/bin:/bin", "TMPDIR": str(self.root / "no-tmp"),
-               "ARCHTEST_LOCK": str(self.root / "reuse.lock.json"), "ARCHTEST_OUT": str(self.out)}
+               "ARCHTEST_LOCK": str(self.root / "reuse.lock.json"), "ARCHTEST_OUT": str(self.out), **extra_env}
         r = subprocess.run([str(SCRIPT)], capture_output=True, text=True, env=env, check=False)
         staged = [p.name for p in self.root.glob(".fetch-import.*")]
         self.assertEqual(staged, [], "the fetcher left its staging directory behind")
@@ -170,6 +182,34 @@ class FetchArchTest(unittest.TestCase):
         archive = self.pack()
         archive.unlink()
         self.assert_refused(self.run_script(), "FAIL  archive download failed")
+
+    def test_three_503s_then_the_archive_publishes_the_tree_in_one_invocation(self):
+        archive = self.pack()
+        upstream = loopback_http.Upstream({"/act.tgz": archive.read_bytes()}, outages=3)
+        self.addCleanup(upstream.close)
+        self.pack(archive_url=upstream.url + "/act.tgz")
+        r = self.run_script(FETCH_IMPORT_RETRY_DELAY="1")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual((self.out / "rtl/a.sv").read_bytes(), A)
+        self.assertEqual((self.out / "link.ld").readlink(), Path("rtl/b.sv"))
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["link.ld", "rtl"])
+        self.assertIn(f"ok    fetched 2 riscv-arch-test files @ {COMMIT} into {self.out}", r.stdout)
+        self.assertEqual(upstream.hits, ["/act.tgz"] * 4)
+
+    def test_persistent_503s_exhaust_the_retry_budget_and_leave_the_old_tree(self):
+        self.pack()
+        self.out.mkdir()
+        (self.out / "stale.sv").write_text("// from an earlier fetch\n")
+        upstream = loopback_http.Upstream({}, outages=None)
+        self.addCleanup(upstream.close)
+        self.pack(archive_url=upstream.url + "/act.tgz")
+        r = self.run_script(FETCH_IMPORT_RETRY_DELAY="1")
+        self.assertEqual(r.returncode, 1, r.stderr)
+        self.assertIn(f"FAIL  archive download failed ({upstream.url}/act.tgz)", r.stderr)
+        self.assertEqual(r.stderr.count("curl: (22) The requested URL returned error: 503"), RETRIES + 1)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), ["stale.sv"])
+        self.assertEqual((self.out / "stale.sv").read_text(), "// from an earlier fetch\n")
+        self.assertEqual(upstream.hits, ["/act.tgz"] * (RETRIES + 1))
 
 
 if __name__ == "__main__":

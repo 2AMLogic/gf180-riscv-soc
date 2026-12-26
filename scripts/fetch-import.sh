@@ -28,9 +28,11 @@
 #
 # Local copy, not stamped (spec/archtest-decision.md): sky130-riscv-soc
 # 92cc92e with the two guards its 0867839 dropped restored, so that a failed
-# download is exit 1 with a FAIL line, as the header above promises, and with
+# download is exit 1 with a FAIL line, as the header above promises, with
 # hashlib.file_digest (Python 3.11) replaced by a loop, so the file runs on the
-# Python 3.10 that .github/workflows/signoff.yml pins.
+# Python 3.10 that .github/workflows/signoff.yml pins, and with the retry
+# budget of both downloads widened (CURL, below), which the origin left at
+# curl's --retry 2.
 set -euo pipefail
 
 IMPORT="" LOCK="" OUT="" BASE_URL="" LAYOUT="" LABEL=""
@@ -90,9 +92,19 @@ mapfile -t pin < "$STAGE/pin"
 COMMIT="${pin[0]}"
 ARCHIVE="${pin[1]}"
 
+# A short outage of the host (raw.githubusercontent.com answered 503 for a few
+# seconds, #254) outlasted the origin's --retry 2: three attempts in 3 s. A
+# transient failure (a timeout, an HTTP 408, 429, 500, 502, 503 or 504; a 404
+# is final) is retried up to six times more, 1, 2, 4, 8, 16 and 32 s later, so
+# one download holds for at most 63 s and then fails as before.
+# FETCH_IMPORT_RETRY_DELAY (whole seconds) replaces that backoff with a fixed
+# delay; the tests use it.
+CURL=(curl -fsS --retry 6)
+[[ -z "${FETCH_IMPORT_RETRY_DELAY:-}" ]] || CURL+=(--retry-delay "$FETCH_IMPORT_RETRY_DELAY")
+
 if [[ "$ARCHIVE" != "-" ]]; then
     [[ "$LAYOUT" == tree ]] || { echo "FAIL  an archive import must use --layout tree" >&2; exit 1; }
-    if ! curl -fsSL --retry 2 -o "$STAGE/archive.tar.gz" "$ARCHIVE"; then
+    if ! "${CURL[@]}" -L -o "$STAGE/archive.tar.gz" "$ARCHIVE"; then
         echo "FAIL  archive download failed ($ARCHIVE)" >&2
         exit 1
     fi
@@ -159,7 +171,7 @@ else
         dest="$STAGE/tree/$path"
         if [[ "$LAYOUT" == flat ]]; then dest="$STAGE/tree/$(basename "$path")"; fi
         mkdir -p "$(dirname "$dest")"
-        if ! curl -fsS --retry 2 -o "$dest" "$BASE_URL/$COMMIT/$path"; then
+        if ! "${CURL[@]}" -o "$dest" "$BASE_URL/$COMMIT/$path"; then
             echo "FAIL  $path: download failed ($BASE_URL/$COMMIT/$path)" >&2
             exit 1
         fi

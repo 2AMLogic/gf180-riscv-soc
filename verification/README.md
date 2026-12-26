@@ -33,6 +33,7 @@ and its hashes are pinned in [`../reuse.lock.json`](../reuse.lock.json), which
 | `tools/tests/test_runner_layer.py`, `tools/tests/test_fetch_sram_model.py` | local |
 | `tools/tests/test_gate_boot.py` | local |
 | `tools/tests/test_archtest_layer.py`, `test_fetch_arch_test.py`, `test_fetch_import.py`, `test_setup_env_check.py` | local |
+| `tools/tests/loopback_http.py` | local: the loopback HTTP upstream the two fetch tests use for the retry budget of `scripts/fetch-import.sh` (#254) |
 | `records/` | local: run records |
 | `README.md` | local |
 
