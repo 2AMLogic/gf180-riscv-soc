@@ -103,21 +103,32 @@ def parse_block(lines, repair):
     return state
 
 
-def parse(text):
+def logical_lines(lines):
+    """The lines splitlines() gives for the whole text, read one line at a time.
+
+    File iteration splits on newlines only, so each line read is split again
+    for the other separators.
+    """
+    for line in lines:
+        yield from line.splitlines()
+
+
+def parse(lines):
     passes = []
     block = None
-    for line in text.splitlines():
+    block_lines = []
+    for line in lines:
         if line in BLOCK_END:
             if block is not None:
                 raise ValueError(f"unterminated antenna block: {block}")
-            block, lines = line, []
+            block, block_lines = line, []
         elif line in BLOCK_END.values():
             if block is None or line != BLOCK_END[block]:
                 raise ValueError(f"unexpected antenna block end: {line}")
-            passes.append(parse_block(iter(lines), repair=block == REPAIR_BEGIN))
+            passes.append(parse_block(iter(block_lines), repair=block == REPAIR_BEGIN))
             block = None
         elif block is not None:
-            lines.append(line)
+            block_lines.append(line)
     if block is not None:
         raise ValueError(f"unterminated antenna block: {block}")
     return passes
@@ -168,7 +179,8 @@ def main():
         sys.exit("usage: router_nets.py ROUTE_LOG ROUTE_METRICS OUTPUT_JSON")
     log, metrics, out = map(Path, sys.argv[1:])
     try:
-        passes = parse(log.read_text())
+        with log.open() as stream:
+            passes = parse(logical_lines(stream))
         validate_passes(passes, json.loads(metrics.read_text()))
         out.write_text(json.dumps({
             "schema": SCHEMA,

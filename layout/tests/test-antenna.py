@@ -16,7 +16,7 @@ sys.path.insert(0, str(ANTENNA))
 from classify import classify, collapse_passes
 from klt_manifest import validate_report
 from parse_lyrdb import read_items
-from router_nets import NET_LIST, ROUTE_METRICS, parse, router_passes, validate_passes, validate_record
+from router_nets import NET_LIST, ROUTE_METRICS, logical_lines, parse, router_passes, validate_passes, validate_record
 
 ROUTE_OUT = LAYOUT / "out"
 REPAIR_BLOCK = """\
@@ -127,7 +127,7 @@ class RecordTest(unittest.TestCase):
                          [(5, None, "0"), (0, None, "1 to 2"), (3, None, "3"), (0, None, "4")])
 
     def test_route_log_parser_keeps_the_violated_levels_per_pass(self):
-        passes = parse(REPAIR_BLOCK + FINAL_BLOCK)
+        passes = parse((REPAIR_BLOCK + FINAL_BLOCK).splitlines())
         validate_passes(passes, {
             **REPAIR_COUNTS,
             "antenna__violating__nets": 0, "antenna__violating__pins": 0,
@@ -135,6 +135,47 @@ class RecordTest(unittest.TestCase):
         self.assertEqual(passes[0]["nets"], {"net_a": [
             {"pin": "u1/I", "master": "inv_1", "violated_levels": [
                 {"layer": "Metal3", "model": "Side area", "ratio": 444.23, "limit": 400.0}]}]})
+
+    def test_log_read_line_by_line_splits_like_the_whole_text(self):
+        cases = {
+            "lf": b"[INFO P-001] a\nb\n",
+            "blank lines": b"\n\n\n",
+            "crlf": b"a\r\n\r\nb\r\n",
+            "cr": b"a\r\rb\r",
+            "mixed newlines": b"a\r\nb\rc\n\rd",
+            "no final newline": b"a\nb",
+            "form feed and vertical tab": b"a\vb\x0bc\n\vd\x0b",
+            "other separators": "a\x1cb\x1dc\x1ee\x85f\u2028g\u2029h\n".encode(),
+            "only a separator": b"\v",
+            "empty": b"",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "route.log"
+            for case, data in cases.items():
+                with self.subTest(case=case):
+                    path.write_bytes(data)
+                    with path.open() as stream:
+                        self.assertEqual(list(logical_lines(stream)), path.read_text().splitlines())
+
+    def test_cli_output_does_not_depend_on_line_separators(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            metrics = root / "metrics.json"
+            metrics.write_text(json.dumps({
+                **REPAIR_COUNTS, "antenna__violating__nets": 0, "antenna__violating__pins": 0}))
+            text = "[INFO P-001] routing\n" + REPAIR_BLOCK + FINAL_BLOCK + "[INFO] finished"
+            outputs = []
+            for case, data in {"lf": text, "crlf": text.replace("\n", "\r\n"),
+                               "other separators": text.replace("\n", "\v")}.items():
+                with self.subTest(case=case):
+                    log, out = root / f"{case}.log", root / f"{case}.json"
+                    log.write_bytes(data.encode())
+                    result = subprocess.run([sys.executable, "-I", str(ANTENNA / "router_nets.py"),
+                                             str(log), str(metrics), str(out)], text=True, capture_output=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    outputs.append(out.read_bytes())
+            self.assertEqual(len(set(outputs)), 1)
+            self.assertEqual(json.loads(outputs[0])["passes"][0]["repair_pass"], 1)
 
     def test_published_router_net_list_matches_the_route_metrics(self):
         validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
