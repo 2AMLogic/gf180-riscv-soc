@@ -52,11 +52,6 @@ def named(line, text):
     return (float(mark.group(1)), float(mark.group(2))) if mark else None
 
 
-def time_of(line, text):
-    mark = re.match(rf"^\s*({NUM})\s+{re.escape(text)}\s*$", line)
-    return float(mark.group(1)) if mark else None
-
-
 def block_of(pin):
     parts = pin.rsplit("/", 1)[0].split("/")
     parts = parts[:-1] if len(parts) > 1 else parts

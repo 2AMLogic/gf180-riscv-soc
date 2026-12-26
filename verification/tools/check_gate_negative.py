@@ -42,9 +42,6 @@ RESULTS = SCRATCH / "results.xml"
 LOG = SCRATCH / "make.log"
 TIMEOUT_SECONDS = 1800
 
-FAULT = ("module cve2_clock_gate: the icgtp_2's E is wired to scan_cg_en_i, the core's "
-         "test enable (tied low in soc_top), instead of en_i, so the gate never opens")
-
 # What the faulted copy has to fail with, test by test (cocotb's results.xml
 # carries one testcase per test; a failure's error_msg is the AssertionError).
 EXPECTED = {
