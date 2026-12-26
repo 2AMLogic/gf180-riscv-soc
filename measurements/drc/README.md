@@ -9,9 +9,9 @@ unless a report says `status: clean` and its coverage is disclosed there.
 [`soc_top_drc.request.json`](soc_top_drc.request.json): the full curated
 `gf180mcu` deck (`engine: curated`, no rule selection), top `soc_top`, PDK
 `gf180mcuD`, on `layout/out/soc_top.gds`, sha256
-`7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e`, the
+`36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0`, the
 route of the current netlist with the `gf180-sram` macro past the sense-latch
-fix (#218). The stream is checked against `soc_top.gds.sha256` before
+fix (#218) and eight antenna repair passes (#221). The stream is checked against `soc_top.gds.sha256` before
 each run (`python3 -I layout/check_layout.py`). The runs below were made on
 the previous stream, `03cfff9c895f715d…` (#210), which #218 replaced; none
 was launched, so nothing in them depends on the stream.
