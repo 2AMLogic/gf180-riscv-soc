@@ -1,21 +1,21 @@
 {
   "global_route__fastroute__run_s": 0,
-  "global_route__fastroute__initial_rsmt_s": 0.000738915,
-  "global_route__fastroute__route_l_s": 0.0078751,
-  "global_route__fastroute__congestion_rsmt_s": 0.00431357,
-  "global_route__fastroute__new_route_l_s": 0.00817748,
-  "global_route__fastroute__spiral_s": 0.0081716,
-  "global_route__fastroute__route_z_s": 0.00141784,
-  "global_route__fastroute__monotonic_s": 0.0162741,
-  "global_route__fastroute__overflow_iterations_s": 4.07e-07,
-  "global_route__fastroute__finalization_s": 0.0998822,
+  "global_route__fastroute__initial_rsmt_s": 0.000138178,
+  "global_route__fastroute__route_l_s": 0.000869249,
+  "global_route__fastroute__congestion_rsmt_s": 0.000511836,
+  "global_route__fastroute__new_route_l_s": 0.000781164,
+  "global_route__fastroute__spiral_s": 0.000805214,
+  "global_route__fastroute__route_z_s": 0.00013224,
+  "global_route__fastroute__monotonic_s": 0.00404148,
+  "global_route__fastroute__overflow_iterations_s": 4.84e-07,
+  "global_route__fastroute__finalization_s": 0.0251052,
   "global_route__fastroute__snapshot_batch_route_s": 0,
   "global_route__fastroute__snapshot_batch_apply_s": 0,
   "global_route__fastroute__snapshot_batch_sync_s": 0,
   "global_route__fastroute__snapshot_batch_count": 0,
   "global_route__fastroute__snapshot_batch_nets": 0,
   "global_route__fastroute__snapshot_batch_wave_count": 0,
-  "global_route__vias": 2883,
+  "global_route__vias": 396,
   "global_route__wirelength": 2621631,
   "global_route__detour__ratio": 0.999842,
   "global_route__detour__ratio__max": 1.33333,
@@ -49,25 +49,94 @@
   "dpl__instance__displacement__total": 1313.2,
   "dpl__instance__displacement__max": 24.64,
   "dpl__hpwl__delta": -126.379,
-  "dpl__legalize__runtime": 0.395758,
-  "antenna_diodes_count": 310,
-  "route__drc_errors__iter:0": 7243,
-  "route__wirelength__iter:0": 2082468,
-  "route__drc_errors__iter:1": 779,
-  "route__wirelength__iter:1": 2080532,
-  "route__drc_errors__iter:2": 542,
-  "route__wirelength__iter:2": 2080045,
-  "route__drc_errors__iter:3": 13,
-  "route__wirelength__iter:3": 2079991,
-  "route__drc_errors__iter:4": 0,
-  "route__wirelength__iter:4": 2079838,
+  "dpl__legalize__runtime": 0.731307,
+  "antenna_diodes_count": 336,
+  "route_pass:1__route__drc_errors__iter:0": 7243,
+  "route_pass:1__route__wirelength__iter:0": 2082468,
+  "route_pass:1__route__drc_errors__iter:1": 779,
+  "route_pass:1__route__wirelength__iter:1": 2080532,
+  "route_pass:1__route__drc_errors__iter:2": 542,
+  "route_pass:1__route__wirelength__iter:2": 2080045,
+  "route_pass:1__route__drc_errors__iter:3": 13,
+  "route_pass:1__route__wirelength__iter:3": 2079991,
+  "route_pass:1__route__drc_errors__iter:4": 0,
+  "route_pass:1__route__wirelength__iter:4": 2079838,
+  "route_pass:1__route__drc_errors": 0,
+  "route_pass:1__route__wirelength": 2079838,
+  "route_pass:1__route__vias": 184667,
+  "route_pass:1__route__vias__singlecut": 184667,
+  "route_pass:1__route__vias__multicut": 0,
+  "route_pass:1__antenna__violating__nets": 16,
+  "route_pass:1__antenna__violating__pins": 25,
+  "route_pass:2__route__drc_errors__iter:0": 1946,
+  "route_pass:2__route__wirelength__iter:0": 2081518,
+  "route_pass:2__route__drc_errors__iter:1": 168,
+  "route_pass:2__route__wirelength__iter:1": 2080711,
+  "route_pass:2__route__drc_errors__iter:2": 117,
+  "route_pass:2__route__wirelength__iter:2": 2080628,
+  "route_pass:2__route__drc_errors__iter:3": 0,
+  "route_pass:2__route__wirelength__iter:3": 2080628,
+  "route_pass:2__route__drc_errors": 0,
+  "route_pass:2__route__wirelength": 2080628,
+  "route_pass:2__route__vias": 184717,
+  "route_pass:2__route__vias__singlecut": 184717,
+  "route_pass:2__route__vias__multicut": 0,
+  "route_pass:2__antenna__violating__nets": 0,
+  "route_pass:2__antenna__violating__pins": 0,
+  "route_pass:3__route__drc_errors__iter:0": 0,
+  "route_pass:3__route__wirelength__iter:0": 2080628,
+  "route_pass:3__route__drc_errors": 0,
+  "route_pass:3__route__wirelength": 2080628,
+  "route_pass:3__route__vias": 184717,
+  "route_pass:3__route__vias__singlecut": 184717,
+  "route_pass:3__route__vias__multicut": 0,
+  "route_pass:3__antenna__violating__nets": 0,
+  "route_pass:3__antenna__violating__pins": 0,
+  "route_pass:4__route__drc_errors__iter:0": 0,
+  "route_pass:4__route__wirelength__iter:0": 2080628,
+  "route_pass:4__route__drc_errors": 0,
+  "route_pass:4__route__wirelength": 2080628,
+  "route_pass:4__route__vias": 184717,
+  "route_pass:4__route__vias__singlecut": 184717,
+  "route_pass:4__route__vias__multicut": 0,
+  "route_pass:4__antenna__violating__nets": 0,
+  "route_pass:4__antenna__violating__pins": 0,
+  "route_pass:5__route__drc_errors__iter:0": 0,
+  "route_pass:5__route__wirelength__iter:0": 2080628,
+  "route_pass:5__route__drc_errors": 0,
+  "route_pass:5__route__wirelength": 2080628,
+  "route_pass:5__route__vias": 184717,
+  "route_pass:5__route__vias__singlecut": 184717,
+  "route_pass:5__route__vias__multicut": 0,
+  "route_pass:5__antenna__violating__nets": 0,
+  "route_pass:5__antenna__violating__pins": 0,
+  "route_pass:6__route__drc_errors__iter:0": 0,
+  "route_pass:6__route__wirelength__iter:0": 2080628,
+  "route_pass:6__route__drc_errors": 0,
+  "route_pass:6__route__wirelength": 2080628,
+  "route_pass:6__route__vias": 184717,
+  "route_pass:6__route__vias__singlecut": 184717,
+  "route_pass:6__route__vias__multicut": 0,
+  "route_pass:6__antenna__violating__nets": 0,
+  "route_pass:6__antenna__violating__pins": 0,
+  "route_pass:7__route__drc_errors__iter:0": 0,
+  "route_pass:7__route__wirelength__iter:0": 2080628,
+  "route_pass:7__route__drc_errors": 0,
+  "route_pass:7__route__wirelength": 2080628,
+  "route_pass:7__route__vias": 184717,
+  "route_pass:7__route__vias__singlecut": 184717,
+  "route_pass:7__route__vias__multicut": 0,
+  "route_pass:7__antenna__violating__nets": 0,
+  "route_pass:7__antenna__violating__pins": 0,
+  "route__drc_errors__iter:0": 0,
+  "route__wirelength__iter:0": 2080628,
   "route__drc_errors": 0,
-  "route__wirelength": 2079838,
-  "route__vias": 184667,
-  "route__vias__singlecut": 184667,
+  "route__wirelength": 2080628,
+  "route__vias": 184717,
+  "route__vias__singlecut": 184717,
   "route__vias__multicut": 0,
-  "antenna__violating__nets": 16,
-  "antenna__violating__pins": 25,
+  "antenna__violating__nets": 0,
+  "antenna__violating__pins": 0,
   "timing__setup__ws": -22.851,
   "timing__setup__tns": -40446.5,
   "timing__hold__ws": 1.72252,
@@ -75,18 +144,18 @@
   "design__nets": 23258,
   "design__die__area": 5762400.0,
   "design__core__area": 5654210.0,
-  "design__instance__count": 115291,
-  "design__instance__area": 4121070.0,
-  "design__instance__count__stdcell": 47131,
-  "design__instance__area__stdcell": 810810,
+  "design__instance__count": 115310,
+  "design__instance__area": 4121190.0,
+  "design__instance__count__stdcell": 47157,
+  "design__instance__area__stdcell": 810924,
   "design__instance__count__macros": 8,
   "design__instance__area__macros": 3310260.0,
   "design__instance__count__padcells": 0,
   "design__instance__area__padcells": 0,
   "design__instance__count__cover": 0,
   "design__instance__area__cover": 0,
-  "design__instance__utilization": 0.72885,
-  "design__instance__utilization__stdcell": 0.345916,
+  "design__instance__utilization": 0.72887,
+  "design__instance__utilization__stdcell": 0.345965,
   "design__rows": 1758,
   "design__rows:GF018hv5v_mcu_sc7": 1758,
   "design__sites": 1038692,
@@ -95,87 +164,134 @@
   "timing__fmax": 15910700.0,
   "power__internal__total": 0.016434,
   "power__switching__total": 0.0047976,
-  "power__leakage__total": 4.26964e-05,
+  "power__leakage__total": 4.27036e-05,
   "power__total": 0.0212743,
   "clock__skew__setup": 8.06462,
   "clock__period_ns__636c6b5f69": 40,
   "clock__registers__636c6b5f69": 2815,
   "timing__unclocked__registers": 0,
-  "flow__warnings__count": 3997,
+  "flow__warnings__count": 3986,
   "flow__errors__count": 0,
   "flow__warnings__count:DRT-0349": 8,
   "flow__warnings__count:EST-0026": 1001,
-  "flow__warnings__count:GRT-0243": 1,
+  "flow__warnings__count:GRT-0243": 2,
   "flow__warnings__count:STA-2402": 1,
   "flow__warnings__type_count": 4,
   "klt__repeated_metrics": {
     "global_route__fastroute__run_s": [
       0,
+      0,
       0
     ],
     "global_route__fastroute__initial_rsmt_s": [
-      0.0467478,
-      0.000738915
+      0.0465468,
+      0.00073317,
+      0.000138178
     ],
     "global_route__fastroute__route_l_s": [
-      0.046274,
-      0.0078751
+      0.045136,
+      0.00773735,
+      0.000869249
     ],
     "global_route__fastroute__congestion_rsmt_s": [
-      0.0893651,
-      0.00431357
+      0.0875676,
+      0.00421226,
+      0.000511836
     ],
     "global_route__fastroute__new_route_l_s": [
-      0.0620729,
-      0.00817748
+      0.0611292,
+      0.00800254,
+      0.000781164
     ],
     "global_route__fastroute__spiral_s": [
-      0.0702212,
-      0.0081716
+      0.067758,
+      0.00816763,
+      0.000805214
     ],
     "global_route__fastroute__route_z_s": [
-      0.0133011,
-      0.00141784
+      0.0124207,
+      0.00138419,
+      0.00013224
     ],
     "global_route__fastroute__monotonic_s": [
-      0.0731709,
-      0.0162741
+      0.0707037,
+      0.0157775,
+      0.00404148
     ],
     "global_route__fastroute__overflow_iterations_s": [
-      1.61875,
-      4.07e-07
+      1.55595,
+      5.45e-07,
+      4.84e-07
     ],
     "global_route__fastroute__finalization_s": [
-      1.4432,
-      0.0998822
+      1.3724,
+      0.0951606,
+      0.0251052
     ],
     "global_route__fastroute__snapshot_batch_route_s": [
+      0,
       0,
       0
     ],
     "global_route__fastroute__snapshot_batch_apply_s": [
       0,
+      0,
       0
     ],
     "global_route__fastroute__snapshot_batch_sync_s": [
+      0,
       0,
       0
     ],
     "global_route__fastroute__snapshot_batch_count": [
       0,
+      0,
       0
     ],
     "global_route__fastroute__snapshot_batch_nets": [
+      0,
       0,
       0
     ],
     "global_route__fastroute__snapshot_batch_wave_count": [
       0,
+      0,
       0
     ],
     "global_route__vias": [
       186214,
-      2883
+      2883,
+      396
+    ],
+    "dpl__total__moves": [
+      61,
+      61
+    ],
+    "dpl__instance__displacement__total": [
+      1313.2,
+      1313.2
+    ],
+    "dpl__instance__displacement__max": [
+      24.64,
+      24.64
+    ],
+    "dpl__hpwl__delta": [
+      -126.379,
+      -126.379
+    ],
+    "dpl__legalize__runtime": [
+      0.37586,
+      0.731307
+    ],
+    "antenna_diodes_count": [
+      310,
+      336,
+      336,
+      336,
+      336,
+      336,
+      336,
+      336
     ]
   }
 }
