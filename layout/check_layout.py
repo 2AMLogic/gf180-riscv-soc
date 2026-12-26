@@ -133,9 +133,10 @@ def check_routed_evidence():
     source = report.get("provenance", {}).get("input", {})
     if source.get("content_hash") != "sha256:" + netlist_sha:
         check_stale_route(out, source.get("content_hash"), netlist_sha)
-    check(digest.read_text().split() == [file_sha256(gds), gds.name],
+    gds_sha = file_sha256(gds)
+    check(digest.read_text().split() == [gds_sha, gds.name],
           f"{digest.name} does not match {gds.name}")
-    check_antenna_record(out, file_sha256(gds))
+    check_antenna_record(out, gds_sha)
 
 
 def check_antenna_record(out, gds_sha):
