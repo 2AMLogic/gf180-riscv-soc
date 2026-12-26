@@ -10,16 +10,19 @@ either side.
 The GDS this report checked is the route of `synth/soc_top_synth.v` as
 committed (sha256 `362202fb9731…`), made on klt 0.10.10 with the `gf180-sram`
 macros at `eafc1c9` (#218,
-[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)).
-It replaces the previous stream's report (GDS `03cfff9c…`, netlist
-`f43025be…`, macro `4f336bf`), which #215 had withdrawn because that stream
-was not the layout of the committed netlist; it is at commit `75fbc19`.
+[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)) and
+eight antenna repair passes (#221). It replaces the report of the stream
+before #221 (GDS `7da170b8…`, the same netlist and macro with one repair
+pass, at commit `8b0b08f`), which had replaced the previous stream's report
+(GDS `03cfff9c…`, netlist `f43025be…`, macro `4f336bf`), which #215 had
+withdrawn because that stream was not the layout of the committed netlist; that
+one is at commit `75fbc19`.
 
 | | |
 |---|---|
 | Engine | `klayout` 0.30.14, deck `gf180mcu` (content hash `7c0dac60…`: klt 0.10.10 ships a newer deck than the `8dcb4331…` of the previous report and of the baseline below); generated and checkable with klt `0.10.10` (`klayout-tools==0.10.10`, `.github/klt-version`) |
-| Layout | `layout/out/soc_top.gds`, sha256 `7da170b88394c3ded41d658d53d83d8ca654d6d56f0bf15f8992adf6d7af088e` (= `soc_top.gds.sha256`) |
-| Reference | `layout/out/route/soc_top.v` (sha256 `9f5a0ad8…`), `reference.form: gate-level-verilog`, library `gf180mcu_fd_sc_mcu7t5v0` |
+| Layout | `layout/out/soc_top.gds`, sha256 `36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0` (= `soc_top.gds.sha256`) |
+| Reference | `layout/out/route/soc_top.v` (sha256 `9d78f6b4…`), `reference.form: gate-level-verilog`, library `gf180mcu_fd_sc_mcu7t5v0` |
 | Macro | `sram_256x32` abstracted as a pin-only black box on both sides; pin order from `sram_256x32.pinorder.spice` (`gf180-sram` `design/netlist/sram_256x32.spice` at the `reuse.lock.json` commit, `eafc1c9`; a pin-order source only, no local model. Its `.subckt` line is identical to the one at `4f336bf`, so the pin move changes no pin order) |
 | Result | `status: match`; `error_count: 0`; `power_connectivity.status: match` |
 
@@ -28,7 +31,7 @@ The compare pairs 24 231 nets and 835 pins. It records 640 entries, all
 baseline recorded 1,134 of them beside its 479 errors. The layout side carries
 top-level `VDD` and `VSS` pins that the Verilog does not declare; the report
 lists them under `pin_set_difference.layout_only_pins`, and they do not affect
-the verdict. The power check inspects all 115 291 instances, the eight SRAMs
+the verdict. The power check inspects all 115 310 instances, the eight SRAMs
 included: every pin that the instantiated masters declare VDD or VSS must
 reach the net every other instance's same-named pin reaches (no expected nets
 were declared). It found none amiss. It says nothing about the power grid's
@@ -44,22 +47,23 @@ with the nine masters of `layout/lvs-repair-dont-use.txt` added to
 [`out/route/place_and_route.request.json`](../route/place_and_route.request.json).
 Those masters are wider than the 28.00 µm gap between tap cells, where the
 baseline's repair buffers overlapped taps and shorted signals to the supplies
-(below). The routed Verilog instantiates none of the nine. OpenROAD reported
-no unresolved legalization violation at placement, CTS or final routing, and
-the shards' `verdict.json` read `pass: true`.
+(below). The request also sets `max_antenna_repair_iterations: 8` (#221), so
+the routed Verilog instantiates 336 antenna cells where the stream before it
+had 310. It instantiates none of the nine. OpenROAD reported no unresolved
+legalization violation at placement, CTS or final routing, and both shards'
+`verdict.json` read `pass: true`.
 
 | Job | Commit | Instance | Zone | Wall (s) | GDS sha256 | |
 |---|---|---|---|---|---|---|
-| `rs-20261225T220450Z-0cf5c630-s00` | `0cf5c630` | `i-0f820daf6bd137d8e` | `us-east-1d` | 1618 | `7da170b8…` | committed; its `run/soc_top.v` and `run/soc_top.def` are this compare's reference and pin source |
-| `rs-20261225T221947Z-e9664179-s00` | `e966417` | `i-045cae7683e1ea685` | `us-east-1a` | 1584 | `7da170b8…` | independent regeneration, the item 2 evidence |
+| `rs-20261226T101122Z-eaa3fafe-s00` | `eaa3fafe` | `i-062518fada7d211fb` | `us-east-1b` | 2186 | `36e46918…` | committed; its `run/soc_top.v` and `run/soc_top.def` are this compare's reference and pin source |
+| `rs-20261226T101122Z-eaa3fafe-s01` | `eaa3fafe` | `i-07e30a73abf43de08` | `us-east-1b` | 2202 | `36e46918…` | independent regeneration, the item 2 evidence |
 
-The regeneration shard went as its own job: the fleet's shared Spot budget
-was saturated. The committed shard's submission carried `--repeat 2`, and its
-second shard was refused for capacity (`batch_no_capacity`) after its 600 s
-wait; the regeneration was then submitted alone and launched on its first
-attempt. The two commits differ only in `layout/check_layout.py`, its test and
-the `macro_size_um` line of `layout/macro-views.lock.json`; the request, the
-netlist, the flow scripts and the `gf180-sram` pin are byte-identical.
+The two shards ran as one `--repeat 2` submission of the same commit and wrote
+the same GDS, DEF and post-route Verilog byte for byte. The stream before
+#221 (`7da170b8…`, at commits `0cf5c630` and `e9664179`, jobs
+`rs-20261225T220450Z-0cf5c630-s00` and `rs-20261225T221947Z-e9664179-s00`)
+was compared the same way, with the same verdict; its report is at commit
+`8b0b08f`.
 
 The DEF (45 MB, not committed) supplied `layout.def_pins` / `def_net_names`.
 The request names it at `build/lvs/soc_top.def`, so a rerun needs the route
@@ -102,7 +106,7 @@ release) grades item 4 from this report with the GDS sha256 as its
 route, `status: mismatch`, 479 errors (459 `topology` instance mismatches, 20
 `net.merged`) and `power_connectivity.status: match`. It names
 `layout/out/soc_top.gds` and `layout/out/route/soc_top.v`, which now hold the
-#218 route, so at `HEAD` its `--check` exits 3 (`drifted`). Its inputs are
+#221 route, so at `HEAD` its `--check` exits 3 (`drifted`). Its inputs are
 still at commit `adf5eed`, where the same command on
 `layout/out/lvs/soc_top.lvs.report.json` exits 0 from a checkout of that
 commit. Its route DEF is not committed; replaying the unexcluded request
