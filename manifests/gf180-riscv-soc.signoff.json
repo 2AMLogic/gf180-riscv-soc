@@ -210,7 +210,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+        "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -219,7 +219,7 @@
             "path": "layout/out/soc_top.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+          "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
           "input_verified": true,
           "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
           "source": "layout/out/soc_top.gds",
@@ -231,7 +231,7 @@
           },
           "regeneration": {
             "generator": "layout/submit_route.sh --lvs-repair",
-            "regenerated_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+            "regenerated_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
             "executed_by_klt": false
           }
         }
@@ -264,7 +264,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+        "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -276,8 +276,8 @@
         "reference_drift": {
           "state": "current",
           "reference": "layout/out/route/soc_top.v",
-          "cited_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8",
-          "current_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8"
+          "cited_reference_sha256": "fea73b23608ada43a5142f0976a2d7f299de75423801a6f0a7e875d0e522c3e0",
+          "current_reference_sha256": "fea73b23608ada43a5142f0976a2d7f299de75423801a6f0a7e875d0e522c3e0"
         }
       }
     },
@@ -515,7 +515,7 @@
         "command": null,
         "kind": "erc",
         "check_status": "not_checked",
-        "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+        "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -530,7 +530,7 @@
             "command": null,
             "kind": "erc",
             "check_status": "not_checked",
-            "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+            "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -545,7 +545,7 @@
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0",
+            "content_hash": "sha256:5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -557,8 +557,8 @@
             "reference_drift": {
               "state": "current",
               "reference": "layout/out/route/soc_top.v",
-              "cited_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8",
-              "current_reference_sha256": "9d78f6b4aff1db781d9afec8930d11d55889bd45812c2c0df140606d138d16b8"
+              "cited_reference_sha256": "fea73b23608ada43a5142f0976a2d7f299de75423801a6f0a7e875d0e522c3e0",
+              "current_reference_sha256": "fea73b23608ada43a5142f0976a2d7f299de75423801a6f0a7e875d0e522c3e0"
             }
           },
           {

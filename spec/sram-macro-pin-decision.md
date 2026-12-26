@@ -1,6 +1,9 @@
 # Decision record: the `gf180-sram` pin past the sense-latch fix
 
-**Status**: Decided, 2026-12-25
+**Status**: Decided, 2026-12-25. The pin and the LEF digest below are
+superseded by [`sram-macro-pin-antenna-decision.md`](sram-macro-pin-antenna-decision.md)
+(2026-12-26, #221): the `gf180-sram` edge is at `78d1e25` and the LEF carries
+pin antenna data. The macro size and decisions 2 to 4 are not.
 **Supersedes**: the pin and the macro size stated in
 [`macro-layout-views-decision.md`](macro-layout-views-decision.md) (2026-12-10).
 Decisions 1 to 3 of that record and its "What stays in force" are unchanged.

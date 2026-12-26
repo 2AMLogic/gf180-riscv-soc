@@ -9,10 +9,11 @@ wrote it.
 
 The GDS this report checked is the route of `synth/soc_top_synth.v` as
 committed (sha256 `362202fb9731…`), made on klt 0.10.10 with the `gf180-sram`
-macros at `eafc1c9` (#218,
-[`spec/sram-macro-pin-decision.md`](../../spec/sram-macro-pin-decision.md)) and
-eight antenna repair passes (#221); it replaces the report of the stream
-before #221 (GDS `7da170b8…`, at commit `8b0b08f`), which read the same.
+macros at `78d1e25` (#221,
+[`spec/sram-macro-pin-antenna-decision.md`](../../spec/sram-macro-pin-antenna-decision.md))
+and eight antenna repair passes; it replaces the report of the stream before
+the pin move (GDS `36e46918…`, at commit `a037b3f`) and of the stream before
+#221 (GDS `7da170b8…`, at commit `8b0b08f`), which read the same.
 It is cited for item 11 under `evidence."11"` of
 `manifests/gf180-riscv-soc.json`, with item 4's LVS report and the
 `klt place-and-route` response of the same stream.
@@ -20,7 +21,7 @@ It is cited for item 11 under `evidence."11"` of
 | | |
 |---|---|
 | Engine | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, deck `gf180mcu` (content hash `7c0dac60…`; klt 0.10.10 ships a newer deck than the `09232d1d…` of the previous report) |
-| Layout | `layout/out/soc_top.gds`, sha256 `36e46918549da0bad99a1264f93d8710a5890dec62eb436ad96b41037aad49d0` (= `soc_top.gds.sha256`) |
+| Layout | `layout/out/soc_top.gds`, sha256 `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c` (= `soc_top.gds.sha256`) |
 | Spec | `layout/erc-supply-spec.json`, sha256 `bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe` |
 | Verdict | `erc_status: clean`, `erc_finding_count: 0`, nothing in `erc_coverage.skipped` or `inapplicable` |
 | Supplies | `VDD` and `VSS`: `matched_islands: 1`, `expected_islands: 1` |
@@ -96,13 +97,16 @@ Neither altered layout is committed.
 **Supply short.** A copy of the GDS with one 2.0 × 0.5 µm Metal4 rectangle
 across a `VDD` strap and the `VSS` strap beside it, run with the same spec and
 flags, reads `erc_status: violations`, exit 3, with exactly one finding
-(repeated on this stream with the same result):
+(repeated on every stream up to the one before the pin move, with the same
+result; it was not repeated on this stream, whose straps are the request's
+unchanged preset):
 `erc.supply_short`, `VDD` and `VSS`, `via: metal`. With this
 saved as `short.py`,
 `uvx --from klayout-tools==$(cat .github/klt-version) python -I short.py layout/out/soc_top.gds shorted.gds`
 writes the copy (klt 0.10.10 has no `klt python`; the previous report was
 made through it on klt 0.10.0). Its sha256 changes on every write, because
-KLayout stamps the time into the GDS; the copy of this stream that was run was
+KLayout stamps the time into the GDS; the copy run on the stream before the
+pin move (`36e46918…`) was
 `dced93b7aa916e043976c6074484a2ab1cf64877648d78afbef620f0e0d139fa`. On the
 stream before #221 the copy that was run was
 `a5874bd781cc934a3d473609b8e7c346656516a35f35e28543325eb169481c93`; on the
@@ -146,6 +150,6 @@ touch the cut lines, so only the difference is evidence.
   [LVS](../lvs/README.md) power check covers every instance's supply pins.
 - **Structure only.** Nothing here says anything about IR drop,
   electromigration or tap spacing. Antenna rules are graded apart from this
-  report, on the same stream. The PDK deck reports 286 markers in 41 open
-  groups, and `klt erc` flags 116 gate nets; the router's own check reports
+  report, on the same stream. The PDK deck reports 479 markers in 79 open
+  groups, and `klt erc` flags 125 gate nets; the router's own check reports
   none after eight repair passes. [Antenna record for #221](../antenna/README.md)
