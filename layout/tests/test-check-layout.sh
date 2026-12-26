@@ -7,32 +7,42 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
-mkdir -p "$scratch"/{synth,manifests,layout/out/antenna}
+mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/antenna}
 cp "$repo/layout/check_layout.py" "$repo/layout/place_and_route.json" \
    "$repo/layout/macro-views.lock.json" "$repo/layout/lvs-repair-dont-use.txt" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
+cp "$repo/layout/antenna/evidence-files.json" "$scratch/layout/antenna/"
 printf '%s\n' '{"evidence": {"2": {"file": "manifests/item2.attest.json"}}}' > "$scratch/manifests/gf180-riscv-soc.json"
 printf 'module soc_top(); endmodule\n' > "$scratch/synth/soc_top_synth.v"
 printf 'gds' > "$scratch/layout/out/soc_top.gds"
 sha() { python3 -I -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1"; }
 printf '%s  soc_top.gds\n' "$(sha "$scratch/layout/out/soc_top.gds")" > "$scratch/layout/out/soc_top.gds.sha256"
 
-# The antenna record names the stream it graded and the digest of each of its
-# files. antenna_record STREAM_SHA [UNRESOLVED] writes the fixture's manifest.json, klt
-# erc manifest and deck report around the fixture GDS, whose sha256 is GDS_SHA.
+# Build lightweight copies of all the published paths around the fixture GDS.
 GDS_SHA="$(sha "$scratch/layout/out/soc_top.gds")"
 antenna_record() {
-    python3 -I - "$1" "${2:-0}" "$GDS_SHA" "$scratch/layout/out/antenna" <<'PY'
-import hashlib, json, os, sys
-stream, unresolved, gds, out = sys.argv[1], int(sys.argv[2]), sys.argv[3], sys.argv[4]
-names = ("soc_top.pdk-antenna.lyrdb", "soc_top.klt-erc-antenna.manifest.json")
-open(os.path.join(out, names[0]), "w").write("deck report")
-json.dump({"provenance": {"input": {"content_hash": "sha256:" + gds}}}, open(os.path.join(out, names[1]), "w"))
-sha = lambda name: hashlib.sha256(open(os.path.join(out, name), "rb").read()).hexdigest()
-json.dump({"schema": "fixture", "stream": {"sha256": stream}, "klt_erc": {"manifest": names[1]},
-           "classification": {"unresolved": unresolved}, "files": {n: {"sha256": sha(n)} for n in names}},
-          open(os.path.join(out, "manifest.json"), "w"))
-PY
+    python3 -I - "$1" "$GDS_SHA" "$scratch/layout" <<'PYFIXTURE'
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+stream, gds, layout = sys.argv[1], sys.argv[2], Path(sys.argv[3])
+out = layout / "out/antenna"
+names = json.loads((layout / "antenna/evidence-files.json").read_text())
+klt = "soc_top.klt-erc-antenna.manifest.json"
+files = {}
+for name in names:
+    artifact = out / name
+    artifact.parent.mkdir(exist_ok=True)
+    contents = (json.dumps({"provenance": {"input": {"content_hash": "sha256:" + gds}}})
+                if name == klt else "sample evidence")
+    artifact.write_text(contents)
+    files[name] = {"sha256": hashlib.sha256(contents.encode()).hexdigest(), "bytes": len(contents)}
+(out / "manifest.json").write_text(json.dumps({
+    "stream": {"sha256": stream}, "klt_erc": {"manifest": klt}, "files": files,
+}))
+PYFIXTURE
 }
 antenna_record "$GDS_SHA"
 
@@ -71,6 +81,39 @@ grep -q 'soc_top.pdk-antenna.lyrdb does not match the digest in manifest.json' "
 echo "ok - a deck report edited after the manifest was written fails"
 
 antenna_record "$GDS_SHA"
+control="controls/antenna_ctrl_diode.gds"
+printf 'tampered' > "$scratch/layout/out/antenna/$control"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - an edited control passed" >&2; exit 1; fi
+grep -Fq "$control does not match the digest" "$scratch/fail.log"
+echo "ok - the digest binds control GDS files"
+
+antenna_record "$GDS_SHA"
+python3 -I - "$scratch/layout/out/antenna/manifest.json" "$control" <<'PYFIXTURE'
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+manifest = json.loads(path.read_text())
+del manifest["files"][sys.argv[2]]
+path.write_text(json.dumps(manifest))
+PYFIXTURE
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - omitting an item from the manifest passed" >&2; exit 1; fi
+grep -Fq "required evidence $control is not listed" "$scratch/fail.log"
+echo "ok - a forged manifest with an omitted control fails"
+
+rm "$scratch/layout/out/antenna/$control"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - omitting required evidence passed" >&2; exit 1; fi
+grep -Fq "required evidence $control is missing" "$scratch/fail.log"
+if python3 "$repo/layout/antenna/record_manifest.py" "$scratch/layout/out/antenna" > "$scratch/fail.log" 2>&1; then
+    echo "FAIL - generated a manifest with missing evidence" >&2
+    exit 1
+fi
+grep -Fq "missing required evidence: $control" "$scratch/fail.log"
+echo "ok - missing evidence fails manifest generation and validation"
+
+
+antenna_record "$GDS_SHA"
 printf '{"provenance": {"input": {"content_hash": "sha256:another stream"}}}' \
     > "$scratch/layout/out/antenna/soc_top.klt-erc-antenna.manifest.json"
 python3 -I - "$scratch/layout/out/antenna" <<'PY'
@@ -79,7 +122,8 @@ out = sys.argv[1]
 path = os.path.join(out, "manifest.json")
 manifest = json.load(open(path))
 name = "soc_top.klt-erc-antenna.manifest.json"
-manifest["files"][name]["sha256"] = hashlib.sha256(open(os.path.join(out, name), "rb").read()).hexdigest()
+data = open(os.path.join(out, name), "rb").read()
+manifest["files"][name] = {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data)}
 json.dump(manifest, open(path, "w"))
 PY
 if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a klt erc manifest graded on another stream passed" >&2; exit 1; fi
