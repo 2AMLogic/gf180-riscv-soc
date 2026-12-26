@@ -187,10 +187,10 @@ suites and the architectural tests on the RTL, the interim gate-level netlist,
 the routed layout and the graded T1 record. Use the commands below to reproduce them.
 
 ```
-python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 && . .venv/bin/activate   # pins: docs/environment.md
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.0.1 -r layout/tests/requirements.txt && . .venv/bin/activate
 scripts/fetch-cve2.sh && scripts/convert-cve2.sh   # converted CVE2 core (needs sv2v); fetched, never committed
 scripts/fetch-sram-model.sh   # gf180-sram behavioural macro model; fetched, never committed
-scripts/check.sh lint         # stamped-file hashes, record lint, fixture tests, RTL lint (needs Verilator)
+scripts/check.sh lint         # antenna tests (KLayout), stamped-file hashes, record lint, fixture tests, RTL lint (Verilator)
 scripts/check.sh suites       # the origin's cocotb suites on this repo's RTL, with both SRAM models
 scripts/check.sh all          # lint, then the suites
 ```

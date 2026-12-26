@@ -51,6 +51,10 @@ jobs:
         run: |
           scripts/fetch-cve2.sh
           scripts/convert-cve2.sh
+      - name: Install KLayout for the antenna tests
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r layout/tests/requirements.txt
       - name: Record linter, fixture tests and RTL lint
         run: scripts/check.sh lint
 
