@@ -8,8 +8,10 @@ route stage's OpenROAD log.
 violating pin and, per layer, the partial ratio against its required ratio;
 the violated line ends in `(VIOLATED)`. klt brackets the report before each
 repair with `KLT_ANTENNA_CANDIDATES` markers and the final check with
-`KLT_ANTENNA_VIOLATIONS` markers. Keep only pins with a violated level, and
-check the pass sequence and counts against the route metrics.
+`KLT_ANTENNA_VIOLATIONS` markers. The final check runs without `-verbose`:
+a nonzero summary with no listing is recorded with `"nets": null` to mark
+the net and pin details as unavailable. Keep only pins with a violated
+level, and check the pass sequence and counts against the route metrics.
 """
 import json
 import re
@@ -96,6 +98,8 @@ def parse_block(lines, repair):
     # The verbose listing prints every pin of a violating net.
     for name, pins in state["nets"].items():
         state["nets"][name] = [pin for pin in pins if pin["violated_levels"]]
+    if not repair and not state["nets"] and (state.get("net_violations") or state.get("pin_violations")):
+        state["nets"] = None
     return state
 
 
@@ -141,6 +145,8 @@ def validate_passes(passes, metrics):
         if any(type(value) is not int for value in reported) or reported != expected:
             raise ValueError(f"{label} reports {reported} (nets, pins), route metrics say {expected}")
         nets = state["nets"]
+        if index is None and nets is None and expected != (0, 0):
+            continue
         if not isinstance(nets, dict) or any(not isinstance(pins, list) for pins in nets.values()):
             raise ValueError(f"{label} has an invalid net listing")
         actual = len(nets), sum(len(pins) for pins in nets.values())

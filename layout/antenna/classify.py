@@ -139,7 +139,7 @@ def markdown(classification):
              f"the reroute after repair pass k), and {router.get('antenna__violating__nets', '—')} nets and "
              f"{router.get('antenna__violating__pins', '—')} pins on the final route, with "
              f"{router.get('antenna_diodes_count', '—')} diodes inserted in all. The "
-             "[router net list](soc_top.router-antenna.json) names each flagged net and pin per pass with the "
+             "[router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the "
              "layer, the router's side-area ratio and the limit it exceeded."),
         ])
     lines.extend([

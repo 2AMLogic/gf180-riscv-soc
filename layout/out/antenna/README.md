@@ -95,7 +95,7 @@ Supported candidates name 29 distinct routed nets. klt reports 116 violating gat
 | `ANT.16_ii_ANT.3` | Metal2 | 478.12 | 400 | 0.501 | 0.000 | 444.03 | 3 | `u_fabric/u_dsram/u_array/macro_q[1][18]` (provisional) | unknown |
 | `ANT.16_ii_ANT.3` | Metal2 | 477.46 | 400 | 0.501 | 0.000 | 443.42 | 2 | — | unknown |
 
-The router's own check flagged 242 nets and 293 pins after route pass 0, 16 nets and 25 pins after route pass 1, 0 nets and 0 pins after route pass 2 to 7 (pass 0 is the first route, before any repair; pass k is the reroute after repair pass k), and 0 nets and 0 pins on the final route, with 336 diodes inserted in all. The [router net list](soc_top.router-antenna.json) names each flagged net and pin per pass with the layer, the router's side-area ratio and the limit it exceeded.
+The router's own check flagged 242 nets and 293 pins after route pass 0, 16 nets and 25 pins after route pass 1, 0 nets and 0 pins after route pass 2 to 7 (pass 0 is the first route, before any repair; pass k is the reroute after repair pass k), and 0 nets and 0 pins on the final route, with 336 diodes inserted in all. The [router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the layer, the router's side-area ratio and the limit it exceeded.
 
 klt erc reports **116 violating gates**. Each is an open defect under its model, which gives diffusion no credit. A gate whose net identity is not established is `unresolved`.
 
@@ -506,6 +506,9 @@ KLayout, run the grading and copy the resulting evidence into the record.
 Pass the output directory and the route stage's OpenROAD `stdout.log` from
 the collected shard. The script checks the ordered repair passes and the
 final check against the committed route metrics before starting grading.
+The repair checks provide the flagged nets and pins. The final check
+provides counts only. When those counts are nonzero, the router record
+uses `"nets": null` for the unavailable final listing.
 After copying the published files, run `record_manifest.py` to refresh this
 README's generated tables and the stage evidence.
 

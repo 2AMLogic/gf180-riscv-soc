@@ -1,4 +1,5 @@
 """Toolchain-free antenna record and runner regressions."""
+import hashlib
 import json
 import os
 import shutil
@@ -18,12 +19,32 @@ from parse_lyrdb import read_items
 from router_nets import NET_LIST, ROUTE_METRICS, parse, router_passes, validate_passes, validate_record
 
 ROUTE_OUT = LAYOUT / "out"
+REPAIR_BLOCK = """\
+===KLT_ANTENNA_CANDIDATES_BEGIN===
+KLT_ANTENNA_REPAIR_PASS pass=1 of 1
+Net: net_a
+  Pin:   u1/I (inv_1)
+    Layer: Metal1
+      Partial area ratio:    1.13
+      Required ratio:    0.00 (Gate area)
+    Layer: Metal3
+      Partial area ratio:  444.23
+      Required ratio:  400.00 (Side area) (VIOLATED)
+  Pin:   u2/I (inv_1)
+    Layer: Metal3
+      Partial area ratio:  10.00
+      Required ratio:  400.00 (Side area)
+[INFO ANT-0002] Found 1 net violations.
+[INFO ANT-0001] Found 1 pin violations.
+===KLT_ANTENNA_CANDIDATES_END===
+"""
 FINAL_BLOCK = """\
 ===KLT_ANTENNA_VIOLATIONS_BEGIN===
 [INFO ANT-0002] Found 0 net violations.
 [INFO ANT-0001] Found 0 pin violations.
 ===KLT_ANTENNA_VIOLATIONS_END===
 """
+REPAIR_COUNTS = {"route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1}
 
 
 class RecordTest(unittest.TestCase):
@@ -106,29 +127,9 @@ class RecordTest(unittest.TestCase):
                          [(5, None, "0"), (0, None, "1 to 2"), (3, None, "3"), (0, None, "4")])
 
     def test_route_log_parser_keeps_the_violated_levels_per_pass(self):
-        log = "\n".join([
-            "===KLT_ANTENNA_CANDIDATES_BEGIN===",
-            "KLT_ANTENNA_REPAIR_PASS pass=1 of 1",
-            "Net: net_a",
-            "  Pin:   u1/I (inv_1)",
-            "    Layer: Metal1",
-            "      Partial area ratio:    1.13",
-            "      Required ratio:    0.00 (Gate area) ",
-            "    Layer: Metal3",
-            "      Partial area ratio:  444.23",
-            "      Required ratio:  400.00 (Side area) (VIOLATED)",
-            "  Pin:   u2/I (inv_1)",
-            "    Layer: Metal3",
-            "      Partial area ratio:  10.00",
-            "      Required ratio:  400.00 (Side area) ",
-            "[INFO ANT-0002] Found 1 net violations.",
-            "[INFO ANT-0001] Found 1 pin violations.",
-            "===KLT_ANTENNA_CANDIDATES_END===",
-            FINAL_BLOCK,
-        ])
-        passes = parse(log)
+        passes = parse(REPAIR_BLOCK + FINAL_BLOCK)
         validate_passes(passes, {
-            "route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1,
+            **REPAIR_COUNTS,
             "antenna__violating__nets": 0, "antenna__violating__pins": 0,
         })
         self.assertEqual(passes[0]["nets"], {"net_a": [
@@ -137,6 +138,42 @@ class RecordTest(unittest.TestCase):
 
     def test_published_router_net_list_matches_the_route_metrics(self):
         validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
+
+    def test_manifest_publishes_final_counts_without_pin_details(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            layout_out = root / "layout/out"
+            out = layout_out / "antenna"
+            shutil.copytree(ROUTE_OUT / "antenna", out)
+            (layout_out / "soc_top.gds").symlink_to(ROUTE_OUT / "soc_top.gds")
+            metrics_path = layout_out / ROUTE_METRICS
+            metrics_path.parent.mkdir()
+            metrics = {
+                **REPAIR_COUNTS,
+                "antenna__violating__nets": 1, "antenna__violating__pins": 1,
+            }
+            metrics_path.write_text(json.dumps(metrics))
+            named = json.loads((out / "soc_top.antenna-nets.json").read_text())
+            (out / "soc_top.antenna-classification.json").write_text(json.dumps(classify(named, metrics)))
+
+            log = root / "route.log"
+            log.write_text(REPAIR_BLOCK + FINAL_BLOCK.replace("Found 0", "Found 1"))
+            router = out / NET_LIST
+            result = subprocess.run([sys.executable, "-I", str(ANTENNA / "router_nets.py"),
+                                     str(log), str(metrics_path), str(router)],
+                                    text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(router.read_text())["passes"][-1], {
+                "repair_pass": None, "of": None, "nets": None, "net_violations": 1, "pin_violations": 1,
+            })
+
+            manifest_path = out / "manifest.json"
+            manifest_path.unlink()
+            result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out)],
+                                    cwd=root, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            manifest = json.loads(manifest_path.read_text())
+            self.assertEqual(manifest["files"][NET_LIST]["sha256"], hashlib.sha256(router.read_bytes()).hexdigest())
 
     def test_manifest_refuses_incomplete_router_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -152,8 +189,10 @@ class RecordTest(unittest.TestCase):
                 "out of order": ([passes[1], passes[0], *passes[2:]], "ordered repair passes"),
                 "missing final": (passes[:-1], "ordered repair passes"),
                 "wrong pass total": ([{**passes[0], "of": 1}, *passes[1:]], "inconsistent repair pass total"),
-                "wrong final count": ([*passes[:-1], {**passes[-1], "pin_violations": 1}], "final block reports"),
+                "wrong final count": (
+                    [*passes[:-1], {**passes[-1], "pin_violations": 1, "nets": None}], "final block reports"),
                 "missing net listing": ([{**passes[0], "nets": {}}, *passes[1:]], "repair pass 1 lists"),
+                "unavailable repair listing": ([{**passes[0], "nets": None}, *passes[1:]], "invalid net listing"),
             }
             for case, (states, error) in cases.items():
                 with self.subTest(case=case):
