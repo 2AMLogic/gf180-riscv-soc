@@ -93,12 +93,16 @@ checks = {
     "route_drc_clean": report.get("route_drc_violation_count") == 0,
     "power_pdn": report.get("power", {}).get("pdn") is True,
 }
-exclusions = report.get("cell_exclusions", {})
+exclusions = report.get("cell_exclusions")
+exclusions = exclusions if isinstance(exclusions, dict) else {}
+effective = exclusions.get("effective")
 excluded = request.get("library", {}).get("dont_use", [])
 checks["cell_exclusions_validated"] = (
     bool(excluded)
+    and isinstance(effective, list)
+    and all(isinstance(cell, str) for cell in effective)
     and exclusions.get("validated") is True
-    and all(cell in exclusions.get("effective", []) for cell in excluded)
+    and all(cell in effective for cell in excluded)
 )
 for stage in ("place", "cts", "route"):
     metrics_path = Path(sys.argv[2]).parent / "run" / f"soc_top_{stage}_metrics.json"

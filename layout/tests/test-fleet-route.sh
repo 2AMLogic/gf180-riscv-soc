@@ -87,10 +87,13 @@ jq -e '.checks.cell_exclusions_validated == false and .pass == false' build/flee
 cp "$repo/layout/place_and_route.json" layout/
 echo "ok - the shard rejected a request without the exclusion"
 
-# The gate requires every excluded master and a validation klt confirmed.
-for variant in '.effective = ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]' '.validated = null'; do
-    jq ".cell_exclusions$variant" response.json > partial.json
-    mv partial.json response.json
+# The gate requires every excluded master as an exact member of a JSON array
+# of strings, and a validation klt confirmed. Every case starts from the same
+# passing response, so each one fails for its own reason alone.
+cp response.json passing.json
+for variant in '.effective = ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]' '.validated = null' \
+               '.effective |= (map(. + "_other") | join(" "))' '.effective += [7]'; do
+    jq ".cell_exclusions$variant" passing.json > response.json
     rm -f build/fleet/pdk.json
     if bash layout/fleet_route.sh 16 > exclusion.log 2>&1; then
         echo "FAIL - the shard accepted cell exclusions with $variant" >&2
@@ -99,6 +102,7 @@ for variant in '.effective = ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]' '.validated = 
     jq -e '.checks.cell_exclusions_validated == false and .pass == false' build/fleet/verdict.json > /dev/null
     echo "ok - the shard rejected cell exclusions with $variant"
 done
+mv passing.json response.json
 
 for args in "16 --lvs-repair" "--lvs-repair" "sixteen"; do
     rm -f build/fleet/pdk.json
