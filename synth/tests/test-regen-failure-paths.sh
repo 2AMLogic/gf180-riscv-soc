@@ -74,8 +74,8 @@ new_scratch() {
     scratch="$(mktemp -d)"
     mkdir -p "$scratch/synth" "$scratch/firmware/boot" "$scratch/bin" \
         "$scratch/build/cve2" "$scratch/tmp" "$scratch/.github"
-    cp synth/regen.sh synth/gen_boot_rom.py synth/soc_top.request.json \
-        "$scratch/synth/"
+    cp synth/regen.sh synth/prepare_inputs.sh synth/gen_boot_rom.py \
+        synth/soc_top.request.json "$scratch/synth/"
     cp firmware/boot/boot_rom.hex "$scratch/firmware/boot/"
     cp .github/klt-version "$scratch/.github/"
     # The seeded CVE2 top skips scripts/fetch-cve2.sh.

@@ -9,6 +9,7 @@ Gate-level netlist of `soc_top` against `gf180mcu_fd_sc_mcu7t5v0` with the
 | `soc_top_synth.v` | the netlist (generated, committed) |
 | `cve2_clock_gate_icg.v` | synthesis-time stand-in for `cve2_clock_gate` (one `icgtp_2`) |
 | `gen_boot_rom.py` | generates the boot ROM constants to `build/synth/boot_rom_const.v` (untracked) from `firmware/boot/boot_rom.hex` |
+| `prepare_inputs.sh` | rewrites the two generated inputs the request lists under `build/synth/` (untracked) on every run: `boot_rom_const.v` through `gen_boot_rom.py`, and `cve2_top_nogate.v`, the converted core without `cve2_clock_gate`; `regen.sh` and `layout/timing/synth_variant.sh` call it |
 | `regen.sh` | regenerates the netlist on the pinned `klt`; `--check` fails if it differs byte-for-byte |
 | `compare_netlists.py` | compares two netlists of this design as cell graphs after dropping the cells nothing reads; for the check that a regeneration changed nothing else |
 | `records/` | dated records of a netlist change: cell counts before and after, the comparison and its controls |
@@ -91,9 +92,9 @@ It is history, not a description of the committed request.
   never maps) is replaced at synthesis by `cve2_clock_gate_icg.v`, one
   `icgtp_2` cell ([`spec/clock-gate-decision.md`](../spec/clock-gate-decision.md)).
   The request sets `structural.expected_latches` to 0; the netlist holds only
-  library cells and `sram_256x32`. The stamped RTL is untouched; `regen.sh`
-  strips the module from the converted core into `build/synth/`. CTS and STA
-  of the gate are open (#23).
+  library cells and `sram_256x32`. The stamped RTL is untouched;
+  `prepare_inputs.sh`, which `regen.sh` runs, strips the module from the
+  converted core into `build/synth/`. CTS and STA of the gate are open (#23).
 - **What has run on this netlist.** The boot firmware, at zero delay, through
   this netlist's `icgtp_2` and its generated boot ROM:
   [`../verification/records/soc-gate-gf180/20261224T102118Z-bac8104/`](../verification/records/soc-gate-gf180/20261224T102118Z-bac8104/README.md)

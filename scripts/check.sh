@@ -9,8 +9,9 @@
 #   scripts/check.sh stamped  stamped-file hashes (reuse.lock.json)
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
 #                             record lint, fixture tests (including the ACT4
-#                             tools), regen failure-path tests and layout flow
-#                             tests. It runs on the Python 3.10 pinned by
+#                             tools), regen failure-path tests, the synthesis
+#                             input tests and layout flow tests. It runs on
+#                             the Python 3.10 pinned by
 #                             .github/workflows/signoff.yml. The item-10
 #                             attestation runs this group
 #                             (manifests/item10-inventory.json).
@@ -85,6 +86,8 @@ harness() {
     "$PY" -I verification/tools/tests/test_fetch_sram_model.py
     step regen-failure-paths
     synth/tests/test-regen-failure-paths.sh
+    step prepare-inputs
+    synth/tests/test-prepare-inputs.sh
     step layout-request
     "$PY" -I layout/check_layout.py
     step layout-route-netlist-check
