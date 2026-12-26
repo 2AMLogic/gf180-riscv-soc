@@ -36,7 +36,7 @@ through a decision record. See [Recommendation](#recommendation).
 | Netlist | `synth/soc_top_synth.v`, sha256 `362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0`. `synth_variant.sh 40 40` reproduces it byte for byte on the toolchain below ([`runs/synth-40/`](runs/synth-40/)). `synth-10ns` places `c2f760da5586f09a…` and `synth-andor` `aa1d9ae183122109…` |
 | Tools | klt 0.10.10 (`a798840b…`, the pin in `.github/klt-version`), OpenROAD `26Q3-1510-g6cb3f2b704` (klt's docker wrapper, `openroad/orfs@sha256:bb7f3169…`), Yosys `0.67+post` (`b8e7da6f`), sv2v v0.0.13 |
 | PDK, library, corner | `gf180mcuD`, open_pdks `f6eeac7`; `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00` (Liberty deck `sha256:5d2f37ba…`), interconnect corner `nom` |
-| Request | [`layout/out/route/place_and_route.request.json`](../out/route/place_and_route.request.json), the committed route's, with `target_stage: cts` and its artifacts under `build/`: 40 ns on `clk_i`, `seed: 1`, 2 threads, the nine masters of `lvs-repair-dont-use.txt` excluded |
+| Request | [`layout/out/route/place_and_route.request.json`](../out/route/place_and_route.request.json), the committed route's, with `target_stage: cts` and its artifacts under `build/`: 40 ns on `clk_i`, `seed: 1`, 2 threads, the nine masters wider than the tap gap excluded (`library.dont_use`) |
 | Macro views | `gf180-sram` `4f336bf8…` ([`macro-views.lock.json`](../macro-views.lock.json)), the pin before #218, for every run |
 | Timing basis | klt's in-flow figures: the `report_*_metric` values at the end of the `cts` stage, ideal clock, placement-estimated parasitics. The path reports: [`sta_probe.tcl`](sta_probe.tcl), OpenSTA in the same OpenROAD on the stage's ODB, parasitics re-estimated on the final placement, with a propagated and with an ideal clock |
 
@@ -44,11 +44,13 @@ The committed evidence was made on klt 0.10.0, OpenROAD 26Q4-1310, 16
 threads and the previous netlist, and is routed, so it is not compared with
 these runs; the baseline was run fresh.
 
-`layout/place_and_route.json` without the exclusion, which is what
-`LAYOUT_TARGET_STAGE=cts layout/run_pnr.sh` derives, fails at `place` on
-this toolchain: `[WARNING DPL-0701] NegotiationLegalizer did not fully
-converge. Violations remain: 4` ([`runs/no-exclusion/`](runs/no-exclusion/)).
-Every other run therefore derives from the committed route's request.
+The request without the exclusion — `layout/place_and_route.json` as
+committed before #222, and what `LAYOUT_TARGET_STAGE=cts layout/run_pnr.sh`
+derived then — fails at `place` on this toolchain: `[WARNING DPL-0701]
+NegotiationLegalizer did not fully converge. Violations remain: 4`
+([`runs/no-exclusion/`](runs/no-exclusion/)). Every other run therefore
+derives from the committed route's request, which since #222 is
+`layout/place_and_route.json` itself.
 
 ## The ten worst register-to-register paths at `ss_125C_3v00`
 

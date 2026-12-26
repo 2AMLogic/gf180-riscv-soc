@@ -139,14 +139,17 @@ the envelope regenerated in the same PR (see Reproduce).
 Item 2 (Layout) is attested from the committed routed stream,
 [`layout/out/soc_top.gds`](layout/out/soc_top.gds)
 ([`manifests/item2.attest.json`](manifests/item2.attest.json)), which binds
-the stream's own sha256 and records that regenerating it with
-`layout/submit_route.sh --lvs-repair` produced the same bytes: two shards of
-the flow at the `gf180-sram` pin `78d1e25`, on independent Spot instances,
-wrote the same GDS (#218; #221 routed it again with eight antenna repair
-passes, first at `eafc1c9` and then at this pin, past the pin antenna data;
-[`layout/README.md`](layout/README.md)). The
-stream is the route of the committed netlist: the response's
-`provenance.input.content_hash` is the sha256 of `synth/soc_top_synth.v`.
+the stream's own sha256 and records that regenerating it produced the same
+bytes: two shards of the flow at the `gf180-sram` pin `78d1e25`, on
+independent Spot instances, wrote the same GDS (#218; #221 routed it again
+with eight antenna repair passes, first at `eafc1c9` and then at this pin,
+past the pin antenna data; [`layout/README.md`](layout/README.md)). The
+envelope's generator string, `layout/submit_route.sh --lvs-repair`, is the
+form the command took then; #222 has since put the cell exclusion in
+`layout/place_and_route.json` and removed the flag, so
+`layout/submit_route.sh` is the replay today. The stream is the route of the
+committed netlist: the response's `provenance.input.content_hash` is the
+sha256 of `synth/soc_top_synth.v`.
 Before #218 the evidence was withdrawn (#215): that stream was routed from
 the previous netlist with the pre-fix macro.
 
@@ -275,10 +278,11 @@ results land.
 
 Item 2's envelope carries a regeneration claim, and the recipe below is how
 it was made (#218; the cited regeneration is the second shard named in
-[`layout/README.md`](layout/README.md)). After collecting a fresh route, hash
-the collected GDS and compare it with the committed stream before passing the
-collected hash to klt. See the fleet instructions in
-[`layout/README.md`](layout/README.md).
+[`layout/README.md`](layout/README.md); the generator string changed with #222,
+when `--lvs-repair` was removed, and the envelope records it at the next
+re-attestation). After collecting a fresh route, hash the collected GDS and
+compare it with the committed stream before passing the collected hash to
+klt. See the fleet instructions in [`layout/README.md`](layout/README.md).
 
 ```sh
 (
@@ -291,7 +295,7 @@ collected hash to klt. See the fleet instructions in
     exit 1
   fi
   $KLT signoff --attest 2 --input "$committed_gds" \
-    --generator "layout/submit_route.sh --lvs-repair" \
+    --generator "layout/submit_route.sh" \
     --regenerated-hash "sha256:${regenerated_hash%% *}" \
     -o manifests/item2.attest.json
 )

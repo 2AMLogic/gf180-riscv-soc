@@ -42,11 +42,12 @@ Verilog, not a commercial-tool LVS.
 
 ## How the layout and its reference were produced
 
-`layout/submit_route.sh --lvs-repair` produced both, on the Spot batch fleet's
-heavy image. Its request is `layout/place_and_route.json`
-with the nine masters of `layout/lvs-repair-dont-use.txt` added to
-`library.dont_use`; the archived copy is
-[`out/route/place_and_route.request.json`](../route/place_and_route.request.json).
+The `--lvs-repair` form of `layout/submit_route.sh` produced both, on the Spot
+batch fleet's heavy image (#222 has since moved the exclusion into the request
+and removed the flag). Its request is `layout/place_and_route.json` with the
+nine masters wider than the tap gap in `library.dont_use`; the archived copy
+is [`out/route/place_and_route.request.json`](../route/place_and_route.request.json),
+which since #222 is `layout/place_and_route.json` byte for byte.
 Those masters are wider than the 28.00 µm gap between tap cells, where the
 baseline's repair buffers overlapped taps and shorted signals to the supplies
 (below). The request also sets `max_antenna_repair_iterations: 8` (#221), so
@@ -73,7 +74,7 @@ was compared the same way, with the same verdict; its report is at commit
 
 The DEF (45 MB, not committed) supplied `layout.def_pins` / `def_net_names`.
 The request names it at `build/lvs/soc_top.def`, so a rerun needs the route
-replay `layout/submit_route.sh --lvs-repair` and a copy of the shard's
+replay `layout/submit_route.sh` and a copy of the shard's
 `run/soc_top.def` to that path. LVS itself is a local run of about six minutes:
 
 ```sh
@@ -116,8 +117,11 @@ route, `status: mismatch`, 479 errors (459 `topology` instance mismatches, 20
 exits 3 (`drifted`). Its inputs are
 still at commit `adf5eed`, where the same command on
 `layout/out/lvs/soc_top.lvs.report.json` exits 0 from a checkout of that
-commit. Its route DEF is not committed; replaying the unexcluded request
-(`layout/submit_route.sh`) recovers it.
+commit. Its route DEF is not committed. Replaying that route takes the same
+checkout: the unexcluded request is `layout/place_and_route.json` at
+`adf5eed`, and the `layout/submit_route.sh` of that commit, run plain, replays
+it. Since #222 the request at `HEAD` carries the exclusion and
+`layout/submit_route.sh` replays only the `match` stream above.
 
 ## Physical cause of the baseline's signal mismatch
 
@@ -168,16 +172,17 @@ The tap gap is 28.00 µm at most (29.12 µm pitch less the 1.12 µm tap), and
 `buf_16` at exactly 28.00 µm fits. Nine non-fill masters of the pinned library
 are wider than the gap and cannot be placed legally there: `buf_20`,
 `bufz_16`, `clkbuf_20`, `invz_12`, `invz_16`, `oai222_4`, `oai33_4`,
-`sdffrsnq_4` and `sdffsnq_4`. `layout/lvs-repair-dont-use.txt` lists them, and
-`--lvs-repair` adds them to `library.dont_use` of the archived route request.
-None is in `synth/soc_top_synth.v`, which `layout/check_layout.py` checks. klt
-0.10.0 has no default exclusion for this library.
+`sdffrsnq_4` and `sdffsnq_4`. `library.dont_use` of
+`layout/place_and_route.json` lists them, and every route path runs that
+request: `layout/run_pnr.sh` checks it through `layout/check_layout.py`, which
+fails a request without the list and one whose netlist uses a listed master.
+klt 0.10.0 has no default exclusion for this library.
 
 To route again, from a commit with the flow, on a worker with the batch submit
 profile:
 
 ```sh
-layout/submit_route.sh --lvs-repair --repeat 2 --out build/lvs-repair
+layout/submit_route.sh --repeat 2
 ```
 
 The job retains the exact request in
@@ -185,8 +190,7 @@ The job retains the exact request in
 validated cell exclusions and rejects unresolved placement violations or
 `DPL-0701` warnings during placement, CTS or final routing. When antenna
 repair inserts diodes, the route metrics must also record detailed-placement
-displacement. A route reporting zero inserted diodes can pass without it. A
-plain `layout/submit_route.sh` replays the unexcluded request that wrote the
-baseline stream. On a saturated fleet the submitter waits
+displacement. A route reporting zero inserted diodes can pass without it. On a
+saturated fleet the submitter waits
 `--wait-for-capacity 600` per shard and then exits non-zero without launching;
 repeat it.
