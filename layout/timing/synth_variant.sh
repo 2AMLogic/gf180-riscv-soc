@@ -29,18 +29,9 @@ pin="$(cat .github/klt-version)"
 have="$(klt --version 2>/dev/null || true)"; have="${have%%$'\n'*}"; have="${have##* }"
 [[ "$have" == "$pin" ]] || { echo "synth_variant: klt on PATH is '${have:-unknown}', .github/klt-version pins '$pin'" >&2; exit 1; }
 
-mkdir -p build/synth
-[[ -s build/synth/boot_rom_const.v ]] || python3 -I synth/gen_boot_rom.py firmware/boot/boot_rom.hex build/synth/boot_rom_const.v
-[[ -s build/synth/cve2_top_nogate.v ]] || python3 -I - build/cve2/cve2_top.v build/synth/cve2_top_nogate.v <<'PY'
-import re, sys
-src, dst = sys.argv[1:3]
-text = open(src).read()
-pat = re.compile(r"^module cve2_clock_gate \(.*?^endmodule[^\n]*\n", re.S | re.M)
-text, n = pat.subn("", text)
-if n != 1:
-    sys.exit(f"synth_variant: expected exactly one cve2_clock_gate module in {src}, found {n}")
-open(dst, "w").write(text)
-PY
+# The generated inputs under build/synth/ are rewritten on every run, so a
+# variant synthesizes the current boot image and converted core.
+synth/prepare_inputs.sh
 
 dir=build/timing/synth-"$name"
 mkdir -p "$dir"

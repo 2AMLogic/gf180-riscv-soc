@@ -236,7 +236,7 @@ and it would still leave the path about 40 levels deep, with the 11 cells of
 | File | What |
 |---|---|
 | `probe.sh` | derives `layout/place_and_route.json` with `target_stage: cts` and one change, and runs `klt place-and-route` at 2 threads; `synth-10ns` differs from `baseline` in `netlist`, `repair-margin` in `constraints.setup_margin_ns`, `cts-buffer` in `library.cts_buffer`, and in nothing else |
-| `synth_variant.sh` | synthesizes `synth/soc_top.request.json` with one synthesis clock period and optional overrides, into `build/`; the committed netlist is never rewritten |
+| `synth_variant.sh` | synthesizes `synth/soc_top.request.json` with one synthesis clock period and optional overrides, into `build/`; the committed netlist is never rewritten. Its generated inputs under `build/synth/` come from `synth/prepare_inputs.sh`, which rewrites them on every run |
 | `sta.sh`, `sta_probe.tcl`, `parse_sta.py` | the OpenSTA session on a probe's post-CTS ODB, and the summary of its report as JSON |
 | `summarize.py` | prints the four tables above from `runs/`; `TABLE=runs|paths|blocks|block_paths` |
 | `runs/<name>/` | `overrides.json`, the run's one change against `layout/place_and_route.json`; the derived `request.json`, klt's `response.json`, the stage's `soc_top_cts_metrics.json`, `sta.json` and `change.json`. `runs/baseline/sta.txt` is the full STA report |

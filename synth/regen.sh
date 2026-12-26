@@ -40,26 +40,11 @@ have="${have##* }"
 
 [[ -r build/cve2/cve2_top.v ]] || { scripts/fetch-cve2.sh && scripts/convert-cve2.sh; }
 
-# the constant ROM is generated from the boot image; it must be current.
-# Generated into the untracked build tree: it is an input to the run below,
-# never a checked-in artifact.
-mkdir -p build/synth
-python3 -I synth/gen_boot_rom.py firmware/boot/boot_rom.hex build/synth/boot_rom_const.v
-
-# cve2_clock_gate is replaced at synthesis by synth/cve2_clock_gate_icg.v
-# (spec/clock-gate-decision.md). sv2v merged the stamped module into
-# cve2_top.v, so a copy without it goes to the untracked build tree; the stamped
-# sources and build/cve2/cve2_top.v are untouched.
-python3 -I - build/cve2/cve2_top.v build/synth/cve2_top_nogate.v <<'PY'
-import re, sys
-src, dst = sys.argv[1:3]
-text = open(src).read()
-pat = re.compile(r"^module cve2_clock_gate \(.*?^endmodule[^\n]*\n", re.S | re.M)
-text, n = pat.subn("", text)
-if n != 1:
-    sys.exit(f"regen: expected exactly one cve2_clock_gate module in {src}, found {n}")
-open(dst, "w").write(text)
-PY
+# The two generated inputs the request lists under build/synth/ — the boot
+# ROM as constants, and the converted core without the stamped
+# cve2_clock_gate — are rewritten on every run, so the synthesis reads the
+# current boot image and converted core, never a file left by an earlier one.
+synth/prepare_inputs.sh
 
 mode="${1:-}"
 if [[ -n "$mode" && "$mode" != "--check" ]]; then
