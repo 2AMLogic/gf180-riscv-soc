@@ -38,42 +38,43 @@ is `resolved`; the earlier `route_runs` are kept as recorded).
 
 | File | What |
 |---|---|
-| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`, `max_antenna_repair_iterations: 8`); the committed route ran it on klt 0.10.10, the pin |
+| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`, `max_antenna_repair_iterations: 8`, and `library.dont_use` excluding the nine masters wider than the 28.00 µm tap gap); the committed route ran it on klt 0.10.10, the pin, and `out/route/place_and_route.request.json` is this file byte for byte |
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
-| `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result |
-| `lvs-repair-dont-use.txt` | the nine masters wider than the 28.00 µm tap gap, which `submit_route.sh --lvs-repair` adds to `library.dont_use`; the committed route is that run |
+| `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result. There is one route path: both read `place_and_route.json` as committed, exclusion included |
 | `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json` (`78d1e25`, 676.53 × 611.625 µm), hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
-| `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging, the exclusion list, fleet repository provenance and PDK revision rejection; and the repair shard's gate; all with local fixtures |
+| `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging with the committed request untouched, fleet repository provenance and PDK revision rejection; and the shard's gate, which rejects a partial, unvalidated or malformed exclusion (not a JSON array of strings) and a request without one; all with local fixtures |
 | `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
-| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), no excluded master in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. The antenna record of `out/antenna/` must belong to the same stream: its manifest names the GDS's SHA-256 and the digest of each required evidence file. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
+| `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), the tap-gap exclusion present in `library.dont_use` and none of its masters in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. The antenna record of `out/antenna/` must belong to the same stream: its manifest names the GDS's SHA-256 and the digest of each required evidence file. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
-| `out/route/` | that run's archived request, stage metrics, its nine empty route DRC reports (one per detailed route pass), the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
+| `out/route/` | that run's archived request (identical to `place_and_route.json`), stage metrics, its nine empty route DRC reports (one per detailed route pass), the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
 | `antenna/`, `out/antenna/` | the antenna grading of the committed GDS (#221): both checks' reports, supported and provisional net associations, open defects, the router's own flagged nets per repair pass, and the negative controls; `layout/antenna/run_antenna.sh` regenerates the record |
 | `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the #218 route of the current netlist and then the two #221 shards last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
 
 ## The committed route
 
-`layout/submit_route.sh --lvs-repair` produced it at commit `a1adbc1`: two
-submissions of that commit, one `repo-script` shard each, jobs
+The `--lvs-repair` form of `layout/submit_route.sh` produced it at commit
+`a1adbc1`: two submissions of that commit, one `repo-script` shard each, jobs
 `rs-20261226T145028Z-a1adbc15-s00` (committed) and
 `rs-20261226T145456Z-a1adbc15-s00` (its regeneration), on `m6i.4xlarge` Spot
 instances in `us-east-1f`, 2121 s and 2171 s. Each runs
 `layout/fleet_route.sh 16 --lvs-repair`: `layout/place_and_route.json`, with
-`max_antenna_repair_iterations: 8` and the nine masters of
-`lvs-repair-dont-use.txt` in `library.dont_use`, through
-`LAYOUT_THREADS=16 layout/run_pnr.sh`, then the shard's gate and an unchanged
-copy of the GDS. `layout/out/` holds what the first job wrote, and
-`out/route/place_and_route.request.json` is the request both ran.
+`max_antenna_repair_iterations: 8` and the nine masters wider than the tap gap
+in `library.dont_use`, through `LAYOUT_THREADS=16 layout/run_pnr.sh`, then the
+shard's gate and an unchanged copy of the GDS. `layout/out/` holds what the
+first job wrote, and `out/route/place_and_route.request.json` is the request
+both ran. Since #222 that exclusion is in `layout/place_and_route.json` itself,
+byte for byte, and the flag is gone: `layout/submit_route.sh` at `HEAD` submits
+the request the committed route ran.
 
 | | |
 |---|---|
 | Toolchain | klt 0.10.10 (`.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
 | Macro | `gf180-sram` `78d1e25`, 676.53 × 611.625 µm ([`spec/sram-macro-pin-antenna-decision.md`](../spec/sram-macro-pin-antenna-decision.md)), its LEF carrying `ANTENNAGATEAREA` and `ANTENNADIFFAREA` on the signal pins; klt 0.10.10 records the macro LEF at `scope: external`, the fetched `build/sram/` being outside the job's git root |
 | Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
-| Excluded cells | the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)) |
+| Excluded cells | `library.dont_use` of the request: the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)), which is why no route path can omit it |
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 72.87 % at route |
 | Routing | 2 073 027 µm of wire and 183 177 vias; route DRC 0; no unresolved legalization violation at placement, CTS or final routing |
@@ -126,18 +127,24 @@ passes (27 with one), so it goes to the Spot batch fleet's heavy image, from a
 dispatch worker with the 2am checkout:
 
 ```sh
-layout/submit_route.sh --lvs-repair     # the committed route: eight antenna repair passes, the nine too-wide masters excluded
-layout/submit_route.sh                  # the earlier route without the exclusion (the #188 LVS baseline stream)
+layout/submit_route.sh                  # the committed route: eight antenna repair passes, the nine too-wide masters excluded
 layout/submit_route.sh --threads 2      # the thread count run_pnr.sh defaults to
 layout/submit_route.sh --repeat 2       # identical shards, to compare their GDS hashes
 ```
 
+There is one route path (#222). Until #222 the exclusion was applied only by a
+`--lvs-repair` flag that rewrote the archived request, and the plain command
+replayed the request without it, the #188 LVS baseline stream, which is
+recorded shorting signals to the supplies. That request is no longer in the
+tree: to replay it, check out `adf5eed` and run `layout/submit_route.sh`
+there.
+
 Outputs land under `build/fleet-run/sNN/files/build/fleet/`: the response, the
-GDS with its sha256, and the flow's Tcl, metrics, DRC reports, DEF, netlist and
-OpenROAD logs under `run/`. A shard that does not reach a completed route with
-0 route violations and the power grid built exits non-zero
-(`verdict.json` records which check failed); a `--lvs-repair` shard must also
-carry the validated cell exclusions and legal placement. `submit_route.sh`
+request, the GDS with its sha256, and the flow's Tcl, metrics, DRC reports, DEF,
+netlist and OpenROAD logs under `run/`. A shard that does not reach a completed
+route with 0 route violations and the power grid built exits non-zero
+(`verdict.json` records which check failed); it must also carry the validated
+cell exclusions and a legal placement after every stage. `submit_route.sh`
 passes `--wait-for-capacity 600` and never falls back to a local run; when the
 fleet is full it reports the refusal and the submission is repeated later.
 
@@ -155,8 +162,9 @@ in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
-**The GDS reproduces byte for byte.** Two `--lvs-repair` submissions of one
-commit, on independent Spot instances, wrote the same `soc_top.gds`, sha256
+**The GDS reproduces byte for byte.** Two submissions of one commit, on
+independent Spot instances (the `--lvs-repair` form, before #222), wrote the
+same `soc_top.gds`, sha256
 `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |
@@ -197,7 +205,10 @@ before #215 with the macro at `4f336bf`, and #218 replaced it.
 
 The earlier request, without the exclusion, wrote `fa9eccd7701f7a473243b0376d8519617d9cd1759d97ddae231878c5d1764603`
 in four runs. That stream is the #188 LVS baseline
-([`out/lvs/`](out/lvs/README.md)) and is no longer at `layout/out/soc_top.gds`:
+([`out/lvs/`](out/lvs/README.md)) and is no longer at `layout/out/soc_top.gds`,
+and since #222 its request is no longer in the tree either: it is the
+`layout/place_and_route.json` of commit `adf5eed`, where a plain
+`layout/submit_route.sh` replays it. The runs:
 
 | Job | Commit | Threads | Zone | Wall (s) |
 |---|---|---|---|---|
@@ -223,7 +234,7 @@ engine, image or thread count may route differently. A two-thread shard of the u
 (`layout/fleet_route.sh 2`, job `rs-20261210T210600Z-6482baf5-s00`) had
 written no GDS when its 7200 s job cap was reached, so whether
 `layout/run_pnr.sh` at its default thread count gives the same bytes is not
-known: reproduce the committed GDS with `layout/submit_route.sh --lvs-repair`.
+known: reproduce the committed GDS with `layout/submit_route.sh`.
 
 For the short physical check, which runs in under a minute on a dispatch
 worker, use the pinned `klt` (`0.10.10`; `run_pnr.sh` refuses any other), an
@@ -245,7 +256,11 @@ committed request and route without EDA tools. Its negative controls, run on
 a scratch copy of this tree after #218: with one comment line appended to
 `synth/soc_top_synth.v` it fails (`does not match the input netlist ...`);
 with a digit of `soc_top.gds.sha256` changed, or one byte appended to the GDS,
-it fails (`soc_top.gds.sha256 does not match soc_top.gds`); unaltered it
+it fails (`soc_top.gds.sha256 does not match soc_top.gds`). After #222, with
+`library` removed from `layout/place_and_route.json`, or its `dont_use`
+emptied (the request of the #188 baseline), it fails (`library.dont_use must
+list the masters wider than the tap gap: it is missing or empty`), in the
+`request` mode `run_pnr.sh` runs as well. Unaltered it
 passes and prints no `STALE` line. `layout/tests/test-check-layout.sh` covers
 the same on a fixture.
 

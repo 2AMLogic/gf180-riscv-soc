@@ -8,11 +8,13 @@ mkdir -p "$scratch/bin" "$scratch/repo"/{.github,layout,scripts}
 export TEST_PDK_ROOT="$scratch/pdk"
 export TEST_SUBMITTED="$scratch/submitted"
 export TEST_UVX_LOG="$scratch/uvx.log"
+export TEST_COMMITTED_REQUEST="$repo/layout/place_and_route.json"
 export REPO_SCRIPT_SUBMIT="$scratch/submit.py"
 export PATH="$scratch/bin:$PATH"
+read -r cell corner < <(jq -r '[.pdk.cell_library, .pdk.corner] | join(" ")' "$TEST_COMMITTED_REQUEST")
 deck="$TEST_PDK_ROOT/gf180mcuD"
-mkdir -p "$deck/libs.ref/cells"/{lef,techlef,gds,lib} "$deck/libs.tech/klayout/tech"
-touch "$deck/libs.ref/cells/lib"/cells__{slow,dirty}.lib "$deck/libs.tech/klayout/tech"/gf180mcu.{lyt,lyp,map}
+mkdir -p "$deck/libs.ref/$cell"/{lef,techlef,gds,lib} "$deck/libs.tech/klayout/tech"
+touch "$deck/libs.ref/$cell/lib/${cell}__${corner}.lib" "$deck/libs.tech/klayout/tech"/gf180mcu.{lyt,lyp,map}
 
 cat > "$scratch/bin/uvx" <<'PY'
 #!/usr/bin/env python3
@@ -40,12 +42,12 @@ import sys
 import tarfile
 
 assert sys.argv[sys.argv.index("--repo") + 1] == "2AMLogic/gf180-riscv-soc"
-repair = os.environ.get("TEST_LVS_REPAIR") == "1"
-assert sys.argv[sys.argv.index("--shard") + 1] == ("16 --lvs-repair" if repair else "16")
+assert sys.argv[sys.argv.index("--shard") + 1] == "16"
 assert "--dry-run" in sys.argv
 with tarfile.open(sys.argv[sys.argv.index("--tarball") + 1]) as archive:
-    request = json.load(archive.extractfile("./layout/place_and_route.json"))
-    assert request.get("library", {}).get("dont_use") == ([
+    archived = archive.extractfile("./layout/place_and_route.json").read()
+    assert archived == Path(os.environ["TEST_COMMITTED_REQUEST"]).read_bytes()
+    assert json.loads(archived).get("library", {}).get("dont_use") == [
         "gf180mcu_fd_sc_mcu7t5v0__buf_20",
         "gf180mcu_fd_sc_mcu7t5v0__bufz_16",
         "gf180mcu_fd_sc_mcu7t5v0__clkbuf_20",
@@ -55,23 +57,22 @@ with tarfile.open(sys.argv[sys.argv.index("--tarball") + 1]) as archive:
         "gf180mcu_fd_sc_mcu7t5v0__oai33_4",
         "gf180mcu_fd_sc_mcu7t5v0__sdffrsnq_4",
         "gf180mcu_fd_sc_mcu7t5v0__sdffsnq_4",
-    ] if repair else None)
+    ]
     sources = archive.extractfile("./pdk/gf180mcuD/SOURCES").read()
     assert sources == b"open_pdks test-revision\n"
     assert archive.getmember("./layout/submit_route.sh").isfile()
     libs = sorted(n for n in archive.getnames() if n.endswith(".lib"))
-Path(os.environ["TEST_SUBMITTED"]).write_text(
-    "\n".join(libs) + "\n" + sys.argv[sys.argv.index("--pip") + 1] + "\n"
-    + sys.argv[sys.argv.index("--commit") + 1] + "\n")
+    Path(os.environ["TEST_SUBMITTED"]).write_text(
+        "\n".join(libs) + "\n" + sys.argv[sys.argv.index("--pip") + 1] + "\n"
+        + sys.argv[sys.argv.index("--commit") + 1] + "\n")
 PY
 
 cd "$scratch/repo"
-cp "$repo/layout/submit_route.sh" "$repo/layout/lvs-repair-dont-use.txt" layout/
+cp "$repo/layout/submit_route.sh" "$repo/layout/place_and_route.json" layout/
 cp "$repo/.github/klt-version" .github/
 printf '%s\n' 'test-revision' > .github/open-pdks-revision
 # The submitter must not take the revision from scripts/setup-env.sh: that pin is a decoy.
 printf '%s\n' '#!/usr/bin/env bash' 'PIN_OPEN_PDKS_REV="decoy-revision"' > scripts/setup-env.sh
-printf '%s\n' '{"pdk":{"cell_library":"cells","corner":"slow"}}' > layout/place_and_route.json
 git init -q
 git remote add origin https://github.com/2AMLogic/gf180-riscv-soc
 git add .github layout scripts
@@ -81,7 +82,7 @@ git -c user.name=Fixture -c user.email=fixture@example.invalid -c commit.gpgsign
 printf '%s\n' 'open_pdks test-revision' > "$deck/SOURCES"
 bash layout/submit_route.sh --dry-run
 [[ -f "$TEST_SUBMITTED" ]]
-echo "ok - fresh checkout staged the pinned PDK and recorded a suffixless origin"
+echo "ok - fresh checkout staged the pinned PDK, the committed request with its nine exclusions, and a suffixless origin"
 
 export TEST_SUBMITTED="$scratch/submitted-with-wrong-pdk"
 printf '%s\n' 'open_pdks wrong-revision' > "$deck/SOURCES"
@@ -100,22 +101,14 @@ printf '%s\n' 'open_pdks test-revision' > "$deck/SOURCES"
 committed_klt="$(cat .github/klt-version)"
 printf '%s\n' '0.0.0-dirty' > .github/klt-version
 printf '%s\n' 'dirty-revision' > .github/open-pdks-revision
-printf '%s\n' '{"pdk":{"cell_library":"cells","corner":"dirty"}}' > layout/place_and_route.json
+printf '%s\n' '{"pdk":{"cell_library":"cells","corner":"dirty"},"library":{"dont_use":["gf180mcu_fd_sc_mcu7t5v0__dirty"]}}' > layout/place_and_route.json
 bash layout/submit_route.sh --dry-run
-[[ "$(sed -n 1p "$TEST_SUBMITTED")" == ./pdk/gf180mcuD/libs.ref/cells/lib/cells__slow.lib ]]
+[[ "$(sed -n 1p "$TEST_SUBMITTED")" == "./pdk/gf180mcuD/libs.ref/$cell/lib/${cell}__${corner}.lib" ]]
 [[ "$(wc -l < "$TEST_SUBMITTED")" -eq 3 ]]
 [[ "$(sed -n 2p "$TEST_SUBMITTED")" == "klayout-tools==$committed_klt" ]]
 [[ "$(sed -n 3p "$TEST_SUBMITTED")" == "$(git rev-parse HEAD)" ]]
 [[ "$(sort -u "$TEST_UVX_LOG")" == "klayout-tools==$committed_klt open_pdks test-revision" ]]
-echo "ok - a dirty working tree did not change the archived corner, pins or klt version"
-
-TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
-echo "ok - LVS repair staged the cell exclusions and requested the placement check"
-
-# An uncommitted edit to the exclusion list must not reach the payload.
-printf '%s\n' 'gf180mcu_fd_sc_mcu7t5v0__dirty' > layout/lvs-repair-dont-use.txt
-TEST_LVS_REPAIR=1 bash layout/submit_route.sh --lvs-repair --dry-run
-echo "ok - LVS repair read the exclusion list from the archived tree"
+echo "ok - a dirty working tree did not change the archived request, corner, pins or klt version"
 
 # An installed deck at the wrong archived revision still fails with dirty pins.
 export TEST_SUBMITTED="$scratch/submitted-dirty-wrong"

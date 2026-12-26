@@ -9,7 +9,7 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
 cp "$repo/layout/check_layout.py" "$repo/layout/place_and_route.json" \
-   "$repo/layout/macro-views.lock.json" "$repo/layout/lvs-repair-dont-use.txt" "$scratch/layout/"
+   "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
 cp "$repo/layout/antenna/"{evidence-files.json,router_nets.py} "$scratch/layout/antenna/"
 cat > "$scratch/layout/out/route/soc_top_route_metrics.json" <<'JSON'
@@ -181,6 +181,22 @@ if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail
 grep -q 'overlap at 750.0 um wide' "$scratch/fail.log"
 echo "ok - two macros that overlap at the locked size fail"
 cp "$repo/layout/macro-views.lock.json" "$scratch/layout/"
+
+for variant in 'del(.library)' '.library.dont_use = []' '.library = null'; do
+    jq "$variant" "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
+    if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
+        echo "FAIL - a request with the cell exclusion removed ($variant) passed" >&2; exit 1; fi
+    grep -q 'library.dont_use must list the masters wider than the tap gap: it is missing or empty' "$scratch/fail.log"
+done
+echo "ok - a request whose cell exclusion is missing or empty fails"
+cp "$repo/layout/place_and_route.json" "$scratch/layout/"
+
+printf '%s\n' 'module soc_top(); gf180mcu_fd_sc_mcu7t5v0__buf_20 u_buf (); endmodule' > "$scratch/synth/soc_top_synth.v"
+if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
+    echo "FAIL - a netlist that uses an excluded master passed" >&2; exit 1; fi
+grep -q 'the request excludes cells the input netlist uses: gf180mcu_fd_sc_mcu7t5v0__buf_20' "$scratch/fail.log"
+printf '%s\n' 'module soc_top(); endmodule' > "$scratch/synth/soc_top_synth.v"
+echo "ok - an excluded master in the input netlist fails"
 
 printf 'module soc_top(); wire n; endmodule\n' > "$scratch/synth/soc_top_synth.v"
 current="$(sha "$scratch/synth/soc_top_synth.v")"

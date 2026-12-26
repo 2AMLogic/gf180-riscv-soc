@@ -5,8 +5,10 @@
 
 `request` checks layout/place_and_route.json: eight sram_256x32 macros, two
 groups of four (spec/sram-instance-plan-decision.md), all placed from the
-macro-level LEF (never the array-core LEF), the power preset set, and the
-macro views named in layout/macro-views.lock.json. Also checks that every
+macro-level LEF (never the array-core LEF), the power preset set, the macro
+views named in layout/macro-views.lock.json, and the masters too wide for the
+tap gap excluded (library.dont_use, which #188 showed a route cannot do
+without). Also checks that every
 view hash is a sha256, and the floorplan against the macro size the lock
 records: every macro, halo included, inside the core area and no two
 overlapping; when the pinned LEF has been fetched, that size against the
@@ -94,10 +96,14 @@ if isinstance(size, list) and len(size) == 2:
         m = re.search(r"^\s*SIZE ([\d.]+) BY ([\d.]+) ;", lef.read_text(), re.M)
         check(m is not None and (float(m.group(1)), float(m.group(2))) == (w, h),
               f"macro-views.lock.json macro_size_um {size} is not the pinned LEF's SIZE {m.groups() if m else None}")
-excluded = set((ROOT / "layout/lvs-repair-dont-use.txt").read_text().split())
+library = req.get("library")
+excluded = library.get("dont_use") if isinstance(library, dict) else None
+if not (isinstance(excluded, list) and excluded and all(isinstance(cell, str) and cell for cell in excluded)):
+    fails.append("library.dont_use must list the masters wider than the tap gap: it is missing or empty")
+    excluded = []
 used = set(re.findall(r"gf180mcu_fd_sc_mcu7t5v0__[a-z0-9_]+", (ROOT / "layout" / req["netlist"]).read_text()))
-check(not used & excluded,
-      "the LVS repair excludes cells the input netlist uses: " + ", ".join(sorted(used & excluded)))
+check(not used & set(excluded),
+      "the request excludes cells the input netlist uses: " + ", ".join(sorted(used & set(excluded))))
 
 
 def file_sha256(path):
