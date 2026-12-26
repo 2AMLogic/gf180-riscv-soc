@@ -27,13 +27,14 @@
 #   bad boot image    a boot image that is not 1024 words -> exit 1; the
 #                     generated ROM is not replaced
 #   no core           no build/cve2/cve2_top.v -> exit 1 naming the file
+#   mktemp failure    failure to allocate the second file cleans up the first
 #
-# Every case that reaches build/synth/ also checks it holds the two inputs
-# and nothing else: no scratch file from the rewrite is left behind.
+# The tests also check for scratch files left behind under build/synth/.
 #
 # Cases (the callers):
 #   regen.sh          stale generated inputs are rewritten before synthesis
-#   synth_variant.sh  the same, through layout/timing/synth_variant.sh
+#                     a directory at either output preserves the prior run
+#   synth_variant.sh  stale generated inputs are rewritten before synthesis
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 
@@ -313,6 +314,44 @@ expect_output "synth_variant stale inputs" "build/timing/synth-drift-test/.klt/s
 expect_rom "synth_variant stale inputs"
 expect_nogate "synth_variant stale inputs"
 expect_only "synth_variant stale inputs"
+
+# 8. A directory at either output path must stop preparation before regen
+#    clears the previous synthesis run.
+for output in boot_rom_const.v cve2_top_nogate.v; do
+    new_scratch
+    collision="$scratch/build/synth/$output"
+    report="$scratch/synth/.klt/synthesize/soc-top/saved.rpt"
+    mkdir -p "$collision" "$(dirname "$report")"
+    printf 'previous synthesis\n' > "$report"
+    cp "$scratch/netlist.v" "$scratch/synth/soc_top_synth.v"
+    run env "KLT_STUB_NETLIST=$scratch/netlist.v" synth/regen.sh --check
+    expect_rc "$output directory" 1 "$run_rc"
+    expect_stderr "$output directory" "build/synth/$output"
+    if [[ -d "$collision" && -z "$(find "$collision" -mindepth 1 -print -quit)" ]]; then
+        ok "$output directory stays empty"
+    else
+        bad "$output directory" "the output directory changed"
+    fi
+    if [[ -f "$report" && "$(<"$report")" == 'previous synthesis' ]]; then
+        ok "$output directory preserves the previous synthesis report"
+    else
+        bad "$output directory" "previous synthesis report lost"
+    fi
+done
+
+# 9. Fail the second temporary file allocation after the first succeeds.
+new_scratch
+stale_inputs
+cat > "$scratch/bin/mktemp" <<'EOF'
+#!/usr/bin/env bash
+[[ -e "$0.called" ]] && exit 1
+touch "$0.called"
+exec "$REAL_MKTEMP" "$@"
+EOF
+chmod +x "$scratch/bin/mktemp"
+run env "REAL_MKTEMP=$(command -v mktemp)" synth/prepare_inputs.sh
+expect_rc "second mktemp failure" 1 "$run_rc"
+expect_only "second mktemp failure"
 
 echo "----------------------------------------"
 echo "test-prepare-inputs: $pass passed, $fail failed"

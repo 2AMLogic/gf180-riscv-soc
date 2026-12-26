@@ -23,13 +23,14 @@ cd "$(dirname "$0")/.."
 
 mkdir -p build/synth
 tmp_boot="$(mktemp build/synth/.boot_rom_const.XXXXXX)"
+tmp_nogate=""
+trap 'rm -f -- "$tmp_boot" "$tmp_nogate"' EXIT
 tmp_nogate="$(mktemp build/synth/.cve2_top_nogate.XXXXXX)"
-trap 'rm -f "$tmp_boot" "$tmp_nogate"' EXIT
 
 # The constant ROM replaces the stamped rtl/common/boot_rom.sv, which the
 # Yosys front end cannot read ($readmemh, plusargs).
 python3 -I synth/gen_boot_rom.py firmware/boot/boot_rom.hex "$tmp_boot"
-mv -f "$tmp_boot" build/synth/boot_rom_const.v
+mv -fT -- "$tmp_boot" build/synth/boot_rom_const.v
 
 # cve2_clock_gate is replaced at synthesis by synth/cve2_clock_gate_icg.v
 # (spec/clock-gate-decision.md). sv2v merged the stamped module into
@@ -45,4 +46,4 @@ if n != 1:
     sys.exit(f"prepare_inputs: expected exactly one cve2_clock_gate module in {src}, found {n}")
 open(dst, "w").write(text)
 PY
-mv -f "$tmp_nogate" build/synth/cve2_top_nogate.v
+mv -fT -- "$tmp_nogate" build/synth/cve2_top_nogate.v
