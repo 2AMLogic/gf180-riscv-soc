@@ -9,8 +9,33 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-27
+
+- **PR #258**: chore(loom): resync installed Loom to v0.20.192
+
 ### 2026-12-26
 
+- **PR #257**: Scan the OpenROAD antenna log line by line instead of loading it whole
+- **PR #256**: Widen the retry budget of both fetch-import.sh downloads past a CDN 503
+- **PR #253**: Write both netlist comparison snapshots in one Yosys run per input
+- **PR #252**: Fold setup violators into their totals without an intermediate list
+- **PR #249**: Put the tap-gap cell exclusion in the route request and remove --lvs-repair
+- **PR #248**: Hash the routed GDS once per layout check (#247)
+- **PR #246**: chore(loom): resync installed Loom to v0.20.187
+- **PR #245**: Route and grade the SoC at the gf180-sram pin past the pin antenna data (#221)
+- **PR #242**: refactor: delete two never-read definitions
+- **PR #241**: Drop the unused baseline STA read from the timing runs table
+- **PR #243**: Drop the discarded per-stage projection from the OpenSTA parser
+- **PR #240**: Route with eight antenna repair passes; regrade antenna, LVS and ERC on the new stream
+- **Issue #255** (closed): Scan OpenROAD antenna log sections without loading the whole log
+- **Issue #254** (closed): CI flake: smoke step 'Fetch and convert the CVE2 core' fails on a raw.githubusercontent 503 (retry budget too short)
+- **Issue #251** (closed): Write both netlist comparison snapshots in one Yosys run per input
+- **Issue #250** (closed): Aggregate OpenSTA setup violations directly from report rows
+- **Issue #222** (closed): Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode
+- **Issue #247** (closed): Hash the routed GDS once per layout check
+- **Issue #238** (closed): Delete two never-read definitions: time_of() in parse_sta.py and FAULT in check_gate_negative.py
+- **Issue #236** (closed): Remove the unused baseline STA read from the timing runs table
+- **Issue #237** (closed): Drop discarded per-stage dictionaries from the OpenSTA parser
 - **Issue #230** (closed): Share synthesis input preparation between regen.sh and synth_variant.sh, which reuses stale generated files
 - **PR #235**: refactor(synth): share the synthesis input preparation between regen.sh and synth_variant.sh
 - **PR #234**: Antenna grading of the committed route: both checks recorded, the deck's nets named as open defects (#221)
@@ -234,17 +259,4 @@ triage role. Newest first.
 ### 2026-10-28
 
 - **PR #44**: feat: add gf180 SRAM wrappers and a reproducible gate-level netlist
-
-### 2026-10-27
-
-- **PR #42**: refactor: share one stamped-hash check script across gate, CI and inventory
-- **PR #41**: feat: stamp origin integration RTL, boot firmware and CVE2 scripts
-- **PR #39**: docs(spec): decide region sizes and single-port instruction SRAM (rows 8, 8a)
-- **PR #36**: feat(signoff): attest T1 item 10 repo hygiene
-- **Issue #40** (closed): Dedupe stamped-file hash check into one script
-- **Issue #33** (closed): T1 item 1 (b/4): re-pin sky130-riscv-soc and stamp the integration RTL, firmware boot and CVE2 imports
-- **Issue #32** (closed): T1 item 1 (a/4): decision records for rows 8 and 8a, and the origin fix issue
-- **Issue #21** (closed): T1 item 10 (repo hygiene): repo-hygiene inventory and klt signoff --attest 10 envelope
-- **PR #31**: feat(signoff): record T1 item 6 as not applicable for the digital block
-- **Issue #28** (closed): T1 item 6 (statistical rows): hash-bound not-applicable statement for the ratified spec
 
