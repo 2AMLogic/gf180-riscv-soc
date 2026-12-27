@@ -2,6 +2,19 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-27
+
+- **PR #42**: refactor: share one stamped-hash check script across gate, CI and inventory
+- **PR #41**: feat: stamp origin integration RTL, boot firmware and CVE2 scripts
+- **PR #39**: docs(spec): decide region sizes and single-port instruction SRAM (rows 8, 8a)
+- **PR #36**: feat(signoff): attest T1 item 10 repo hygiene
+- **Issue #40** (closed): Dedupe stamped-file hash check into one script
+- **Issue #33** (closed): T1 item 1 (b/4): re-pin sky130-riscv-soc and stamp the integration RTL, firmware boot and CVE2 imports
+- **Issue #32** (closed): T1 item 1 (a/4): decision records for rows 8 and 8a, and the origin fix issue
+- **Issue #21** (closed): T1 item 10 (repo hygiene): repo-hygiene inventory and klt signoff --attest 10 envelope
+- **PR #31**: feat(signoff): record T1 item 6 as not applicable for the digital block
+- **Issue #28** (closed): T1 item 6 (statistical rows): hash-bound not-applicable statement for the ratified spec
+
 ### 2026-10-23
 
 - **PR #18**: fix: run the real verification checks from the package.json gate scripts

@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-26T11:11:41Z (snapshot; compare against live labels)_
+_Generated: 2026-12-27T23:08:52Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -44,7 +44,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets
+_None._
 
 ## PRs Awaiting Review
 
@@ -54,7 +54,7 @@ _None._
 
 ## Approved (Awaiting Merge)
 
-PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
+PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides), and PRs marked `*(draft: not queued)*` are drafts the Champion queue skips.
 
 _None._
 
@@ -64,14 +64,11 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
-- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)*
+- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-- **#222**: Put the LVS-repair cell exclusion in the place-and-route request and remove the --lvs-repair mode *(hermit)* *(held)*
-- **#236**: Remove the unused baseline STA read from the timing runs table *(hermit)*
-- **#237**: Drop discarded per-stage dictionaries from the OpenSTA parser *(hermit)*
-- **#238**: Delete two never-read definitions: time_of() in parse_sta.py and FAULT in check_gate_negative.py *(hermit)*
+- **#244**: Read the antenna deck report directly when naming nets *(hermit)* *(held)*
 
 ## Epics
 
@@ -85,11 +82,11 @@ _None._
 | Very important | 0 |
 | Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 3 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 3 |
-| Architect / Hermit proposals | 4 |
+| Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
