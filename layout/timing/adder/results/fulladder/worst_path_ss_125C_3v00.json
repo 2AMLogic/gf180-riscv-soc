@@ -1,0 +1,446 @@
+[
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_230_",
+  "cell": "nor4_4",
+  "delay_ns": 0.8524,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_235_",
+  "cell": "nand3_2",
+  "delay_ns": 1.0402,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/place2624",
+  "cell": "clkbuf_8",
+  "delay_ns": 0.9288,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_241_",
+  "cell": "nor3_4",
+  "delay_ns": 0.3185,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_248_",
+  "cell": "or4_2",
+  "delay_ns": 2.1609,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_249_",
+  "cell": "nand2_2",
+  "delay_ns": 0.4625,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_259_",
+  "cell": "aoi21_2",
+  "delay_ns": 0.4952,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_262_",
+  "cell": "oai211_2",
+  "delay_ns": 1.0531,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/place2529",
+  "cell": "clkbuf_8",
+  "delay_ns": 0.9603,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_0575_",
+  "cell": "inv_2",
+  "delay_ns": 0.4025,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_0578_",
+  "cell": "oai31_4",
+  "delay_ns": 1.2193,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_0579_",
+  "cell": "aoi21_2",
+  "delay_ns": 0.7114,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_0589_",
+  "cell": "oai221_2",
+  "delay_ns": 1.3735,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_0593_",
+  "cell": "aoi21_2",
+  "delay_ns": 0.8129,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1088_",
+  "cell": "aoi22_1",
+  "delay_ns": 1.2368,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1089_",
+  "cell": "oai21_1",
+  "delay_ns": 0.7175,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa1",
+  "cell": "addf_2",
+  "delay_ns": 1.8751,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa2",
+  "cell": "addf_2",
+  "delay_ns": 1.777,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa3",
+  "cell": "addf_2",
+  "delay_ns": 1.778,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa4",
+  "cell": "addf_2",
+  "delay_ns": 1.7924,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa5",
+  "cell": "addf_2",
+  "delay_ns": 1.7806,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa6",
+  "cell": "addf_2",
+  "delay_ns": 1.7925,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa7",
+  "cell": "addf_2",
+  "delay_ns": 1.7811,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa8",
+  "cell": "addf_2",
+  "delay_ns": 1.7902,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa9",
+  "cell": "addf_2",
+  "delay_ns": 1.7996,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa10",
+  "cell": "addf_2",
+  "delay_ns": 1.7978,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa11",
+  "cell": "addf_2",
+  "delay_ns": 1.8283,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa12",
+  "cell": "addf_2",
+  "delay_ns": 2.1319,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa13",
+  "cell": "addf_2",
+  "delay_ns": 1.8233,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa14",
+  "cell": "addf_2",
+  "delay_ns": 1.7724,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa15",
+  "cell": "addf_2",
+  "delay_ns": 1.7768,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa16",
+  "cell": "addf_2",
+  "delay_ns": 1.7812,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa17",
+  "cell": "addf_2",
+  "delay_ns": 1.7768,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa18",
+  "cell": "addf_2",
+  "delay_ns": 1.7938,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa19",
+  "cell": "addf_2",
+  "delay_ns": 1.7768,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa20",
+  "cell": "addf_2",
+  "delay_ns": 1.7807,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa21",
+  "cell": "addf_2",
+  "delay_ns": 1.7939,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa22",
+  "cell": "addf_2",
+  "delay_ns": 1.8666,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa23",
+  "cell": "addf_2",
+  "delay_ns": 1.8627,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa24",
+  "cell": "addf_2",
+  "delay_ns": 1.7962,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa25",
+  "cell": "addf_2",
+  "delay_ns": 1.8461,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa26",
+  "cell": "addf_2",
+  "delay_ns": 1.7964,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa27",
+  "cell": "addf_2",
+  "delay_ns": 1.7723,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa28",
+  "cell": "addf_2",
+  "delay_ns": 1.7859,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa29",
+  "cell": "addf_2",
+  "delay_ns": 1.7932,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa30",
+  "cell": "addf_2",
+  "delay_ns": 1.7922,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa31",
+  "cell": "addf_2",
+  "delay_ns": 1.8309,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/u_adder/u_fa32",
+  "cell": "addf_1",
+  "delay_ns": 2.5315,
+  "block": "ALU adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1169_",
+  "cell": "nor4_1",
+  "delay_ns": 1.1026,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1171_",
+  "cell": "nand4_1",
+  "delay_ns": 0.9052,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1177_",
+  "cell": "nor2_2",
+  "delay_ns": 1.2857,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/place1634",
+  "cell": "clkbuf_8",
+  "delay_ns": 0.8765,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1202_",
+  "cell": "oai222_2",
+  "delay_ns": 0.8815,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/alu_i/_1203_",
+  "cell": "or2_2",
+  "delay_ns": 1.5123,
+  "block": "ALU, not under u_adder"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/_0657_",
+  "cell": "and4_2",
+  "delay_ns": 1.0337,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/_0669_",
+  "cell": "or4_4",
+  "delay_ns": 1.7183,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/_0695_",
+  "cell": "nor4_2",
+  "delay_ns": 0.8038,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_529_",
+  "cell": "nand2_1",
+  "delay_ns": 0.4214,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_531_",
+  "cell": "and4_2",
+  "delay_ns": 1.3236,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_536_",
+  "cell": "and2_4",
+  "delay_ns": 0.8099,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_537_",
+  "cell": "nor2_4",
+  "delay_ns": 0.5627,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_543_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.3948,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/controller_i/_544_",
+  "cell": "nor2_4",
+  "delay_ns": 0.9662,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/_19_",
+  "cell": "clkinv_3",
+  "delay_ns": 0.4612,
+  "block": "buffers inserted by place-and-route"
+ },
+ {
+  "instance": "u_core/u_cve2_core/_20_",
+  "cell": "nor2_4",
+  "delay_ns": 0.9197,
+  "block": "buffers inserted by place-and-route"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/_3599_",
+  "cell": "clkinv_3",
+  "delay_ns": 0.4558,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/_3600_",
+  "cell": "nor2_4",
+  "delay_ns": 0.6729,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/place1371",
+  "cell": "clkbuf_8",
+  "delay_ns": 0.8759,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_241_",
+  "cell": "inv_4",
+  "delay_ns": 0.2219,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_242_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.7092,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/place1365",
+  "cell": "buf_12",
+  "delay_ns": 0.977,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/place1364",
+  "cell": "buf_16",
+  "delay_ns": 0.6741,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_281_",
+  "cell": "oai221_4",
+  "delay_ns": 0.6659,
+  "block": "cs_registers_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_282_",
+  "cell": "oai21_1",
+  "delay_ns": 0.8052,
+  "block": "cs_registers_i"
+ }
+]
