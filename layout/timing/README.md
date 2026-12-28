@@ -225,6 +225,9 @@ and it would still leave the path about 40 levels deep, with the 11 cells of
 `id_stage_i` and the 15 of `cs_registers_i` next, before 25 MHz closes at
 `ss_125C_3v00`.
 
+**Follow-up (#261).** A prefix adder and an `addf_*` ripple adder were then
+synthesized and timed at all five corners: [`adder/`](adder/README.md).
+
 ## What is not established
 
 - Timing through the SRAM macros, and any corner other than `ss_125C_3v00`.
