@@ -23,6 +23,7 @@ and `verification/tools/lint_rtl.sh` lints at that configuration.
 of the macro at the pinned commit (`views/sram_256x32.v`, functional only), so
 the wrappers simulate with that model in place of the blackbox:
 `make -C verification seam` runs the origin's fabric and UART benches over
-them (`spec/testbench-stamping-decision.md`). Nothing above changes: the pin
+them (`spec/testbench-stamping-decision.md`), and firmware that reads and
+writes the D-SRAM through the core (`seam-fw`, `verification/README.md`). Nothing above changes: the pin
 list, polarity and read latency stay PROVISIONAL, and the model carries no
 timing.

@@ -27,6 +27,8 @@ and its hashes are pinned in [`../reuse.lock.json`](../reuse.lock.json), which
 | `tools/check_soc_negative.py` | local: validates the UART negative control's cocotb result |
 | `tools/check_gate_inputs.py`, `tools/check_gate_negative.py` | local: the pin check and the planted-fault negative control of the gate-level boot run |
 | `tests/soc_gate_gf180/` | local: `test_boot_gate.py`, the boot bench for the synthesized netlist |
+| `tests/soc_seam_gf180/` | local: the firmware that reads and writes D-SRAM, over either SRAM model ([below](#firmware-through-the-sram-seam-seam-fw)) |
+| `tools/check_seam_negative.py` | local: the broken write-mask negative control of the seam firmware run |
 | `tools/check_stamped.py`, `tools/tests/test_check_stamped.py` | local |
 | `tools/lint_rtl.sh`, `tools/tests/test_lint_rtl.py` | local, de-stamped ([`../spec/rtl-stamping-decision.md`](../spec/rtl-stamping-decision.md)) |
 | `tools/archtest_paths.py`, `tools/archtest_request.py`, `tools/check_archtest_negative.py` | local: validate ACT4 output paths, select the requested RTL, and check the negative control |
@@ -55,6 +57,8 @@ The layer
 - defines `soc-gate-gf180` and `soc-gate-gf180-negative`, the zero-delay
   gate-level boot run on this repo's netlist and its planted-fault control
   ([below](#gate-level-boot-run-soc-gate-gf180));
+- defines `seam-fw` and `seam-fw-negative`, the firmware runs through the gf180
+  SRAM seam ([below](#firmware-through-the-sram-seam-seam-fw));
 - deletes every compiled simulator under `sim_build/` before each target, so
   each run is compiled from the sources named on its own command line. Both
   models write to the same `sim_build/<suite>` directory, and cocotb would
@@ -70,7 +74,7 @@ runner layer use it to run a deliberately broken copy; nothing else needs it.
 | `SRAM_MODEL` | What stands in for the two SRAMs | Benches |
 | --- | --- | --- |
 | `behavioural` (default) | `models/soc_sram_i_behavioural.sv`, the origin's behavioural wrapper | every stamped bench |
-| `seam` | `rtl/soc_sram_i.sv` and `rtl/soc_sram_d.sv`, this repo's wrappers over the `gf180-sram` behavioural macro model | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo`, `soc-negative` |
+| `seam` | `rtl/soc_sram_i.sv` and `rtl/soc_sram_d.sv`, this repo's wrappers over the `gf180-sram` behavioural macro model | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo`, `soc-negative`; `seam-fw` and `seam-fw-negative` name their own sources |
 
 The macro model is `views/sram_256x32.v` of `gf180-sram` at the commit pinned
 in `reuse.lock.json`, functional only (no timing). `scripts/fetch-sram-model.sh`
@@ -80,19 +84,52 @@ and the `seam` targets run that check first.
 
 `tests/lib/soc_top_bench.py` reads firmware results straight out of the
 behavioural D-SRAM (`u_fabric.u_dsram.mem`). The macro array has no such
-memory, so `boot` and `soc-gpio`/`soc-timer` run only with `behavioural`; on
-the seam the layer stops them with a message instead of running them. On the
-seam, `soc-banner` and `soc-echo` check the UART transcript only
-(`SOC_GATE=1`, the stamped switch for a D-SRAM that cannot be peeked).
+memory, so the stamped `boot`, `soc-gpio` and `soc-timer` targets run only with
+`behavioural`; with `SRAM_MODEL=seam` the layer stops them with a message. Their
+tests do run on the seam, through `seam-fw`
+([below](#firmware-through-the-sram-seam-seam-fw)). On the seam, `soc-banner`
+and `soc-echo` check the UART transcript only (`SOC_GATE=1`, the stamped switch
+for a D-SRAM that cannot be peeked).
 
 The banner and echo firmware never access the SRAMs, so on the seam those two
-show only that `soc_top` elaborates and boots with the seam in it. `xbar-1rw`
-is the bench that drives the seam's memory path: the fabric's OBI ports into
-`soc_sram_i`, four macros per side, byte masks through `WEN`, and the 4 KB
-boundary. No stamped bench reads the SRAMs back through the core on the seam.
-The repo-owned gate-level bench does, on the synthesized netlist: it reads the
-firmware's result block out of the bank-0 macro instance's `mem` array, the
-same array the macro model writes ([below](#gate-level-boot-run-soc-gate-gf180)).
+show only that `soc_top` elaborates and boots with the seam in it. The seam's
+memory path is driven by `xbar-1rw` (the fabric's OBI ports into `soc_sram_i`,
+four macros per side, byte masks through `WEN`, the 4 KB boundary) and, through
+the core, by `seam-fw`. The repo-owned gate-level bench reads the boot result
+block out of the bank-0 macro on the synthesized netlist
+([below](#gate-level-boot-run-soc-gate-gf180)).
+
+### Firmware through the SRAM seam (`seam-fw`)
+
+`seam-fw` runs four ROM images on the RTL `soc_top`, each once over the
+behavioural wrapper and once over the gf180 seam with the macro model, and
+fails unless the two runs' result blocks are equal:
+
+| Target | Firmware | Checks | Words compared |
+| --- | --- | --- | --- |
+| `seam-fw-boot` | `firmware/boot/boot_rom.hex` | the stamped `tests/boot/test_boot.py` tests, unchanged | 0 to 7 |
+| `seam-fw-gpio` | `firmware/soc/gpio.hex` | the stamped `tests/soc/test_gpio.py` test | 0 to 8 |
+| `seam-fw-timer` | `firmware/soc/timer.hex` | the stamped `tests/soc/test_timer.py` test | 0 to 5 |
+| `seam-fw-bytes` | `firmware/seam/bytes.hex` | `test_seam_bytes.py`: `sb` to each byte lane and `sh` to both halves, the whole word checked so a changed neighbouring lane shows, and `lbu`/`lhu` of what was stored | 0 to 12 |
+
+`tests/soc_seam_gf180/seam_mem.py` replaces only the stamped benches' D-SRAM
+peek: on the seam it reads and preloads the `mem` arrays of the four
+`sram_256x32` instances of `u_fabric.u_dsram.u_array`. An X or Z in any word
+read fails the run. The result blocks of these images are all in bank 0, so
+these runs say nothing about the bank select; `xbar-1rw` covers it at the
+fabric ports.
+
+`seam-fw-negative` runs `seam-fw-bytes`, then again on a scratch copy of
+`rtl/soc_sram_d.sv` with byte lane 2 write-enabled on every write. Only the
+named assertion (the `sb` to lane 0 also changed lane 2) passes the control; a
+compile error, missing tool or timeout does not.
+
+Only `seam-fw-bytes` has a repo-owned image: the stamped firmware stores with
+`sw` only. CI installs no RISC-V compiler, so `firmware/seam/bytes.hex` is
+checked in, built by `RISCV_PREFIX=riscv64-unknown-elf firmware/seam/build.sh`
+with `riscv64-unknown-elf-gcc` 16.1.0 (the ACT4 toolchain); `--check` with the
+same prefix compares it. These are RTL simulation results, not measurements
+and not timing.
 
 ### Targets
 
@@ -103,7 +140,9 @@ same array the macro model writes ([below](#gate-level-boot-run-soc-gate-gf180))
 | `make -C verification boot` | `test_boot` |
 | `make -C verification soc` | `test_banner`, `test_echo`, `test_gpio`, `test_timer` |
 | `make -C verification soc-negative` | `test_banner` with one expected byte perturbed; only a fresh failure with that exact mismatch passes the control |
-| `make -C verification seam` | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo` and `soc-negative` with `SRAM_MODEL=seam` |
+| `make -C verification seam` | `xbar-1rw`, `periph-decode`, `soc-banner`, `soc-echo` and `soc-negative` with `SRAM_MODEL=seam`, then `seam-fw` and `seam-fw-negative` |
+| `make -C verification seam-fw` | the boot, GPIO, timer and byte/halfword store firmware over both SRAM models, result blocks compared |
+| `make -C verification seam-fw-negative` | `seam-fw-bytes`, then the same with one write-mask bit broken; only the named assertion passes the control |
 | `scripts/check.sh suites` | both groups: the five commands above with the default model, then `seam` |
 | `make -C verification soc-gate-gf180` | `test_boot_gate`: the boot firmware on `synth/soc_top_synth.v` with the pinned gf180mcu cell models and macro model, zero delay |
 | `make -C verification soc-gate-gf180-negative` | the clean run, then the same bench on a scratch copy of the netlist with one cell changed; only the named assertion failures pass the control |

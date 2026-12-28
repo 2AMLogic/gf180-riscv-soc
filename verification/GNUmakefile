@@ -66,12 +66,61 @@ soc-banner soc-echo: export SOC_GATE = 1
 .PHONY: needs-behavioural-sram
 $(PEEK_LEAVES): needs-behavioural-sram
 needs-behavioural-sram:
-	@echo "the boot and the soc-gpio and soc-timer benches read the behavioural D-SRAM (u_fabric.u_dsram.mem) through tests/lib/soc_top_bench.py; the gf180 seam has none, so run them with SRAM_MODEL=behavioural" >&2; exit 1
+	@echo "the boot and the soc-gpio and soc-timer benches read the behavioural D-SRAM (u_fabric.u_dsram.mem) through tests/lib/soc_top_bench.py; the gf180 seam has none, so run them with SRAM_MODEL=behavioural, or run their tests on the seam with seam-fw-boot, seam-fw-gpio and seam-fw-timer" >&2; exit 1
 endif
 
 .PHONY: seam
 seam:
-	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative
+	$(MAKE) --no-print-directory -C $(HERE) SRAM_MODEL=seam xbar-1rw periph-decode soc-banner soc-echo soc-negative seam-fw seam-fw-negative
+
+# Firmware that reads and writes D-SRAM, run through the core over each SRAM
+# model in SEAM_FW_MODELS (tests/soc_seam_gf180): the stamped boot, GPIO and
+# timer tests with their D-SRAM peek pointed at the macro arrays, and the
+# repo-owned byte/halfword store image. Each run writes its result block, and
+# with both models the two files have to be equal. These targets name their own
+# sources, so SRAM_MODEL does not change them. SEAM_RTL is where the two gf180
+# wrappers are read from; the negative control points it at a faulted copy.
+SEAM_RTL ?= $(REPO)/rtl
+SEAM_FW_MODELS ?= behavioural seam
+SEAM_FW_BUILD ?= $(HERE)/sim_build/seam_fw
+SEAM_FW_TESTS := boot gpio timer bytes
+SEAM_FW_LEAVES := $(addprefix seam-fw-,$(SEAM_FW_TESTS))
+SEAM_FW_SRAM_behavioural = $(SRAM_BEHAVIOURAL)
+SEAM_FW_SRAM_seam = $(SEAM_RTL)/soc_sram_i.sv $(SEAM_RTL)/soc_sram_d.sv $(MACRO_MODEL)
+SEAM_FW_HEX_boot := $(REPO)/firmware/boot/boot_rom.hex
+SEAM_FW_HEX_gpio := $(REPO)/firmware/soc/gpio.hex
+SEAM_FW_HEX_timer := $(REPO)/firmware/soc/timer.hex
+SEAM_FW_HEX_bytes := $(REPO)/firmware/seam/bytes.hex
+
+# $(1): firmware name, $(2): SRAM model. The blank line ends the recipe line.
+define seam_fw_run
+@rm -f "$(SEAM_FW_BUILD)_$(1)_$(2)/result-block.txt"
++SEAM_FW_MODEL=$(2) SEAM_FW_DUMP="$(SEAM_FW_BUILD)_$(1)_$(2)/result-block.txt" SOC_GATE= SOC_PERTURB= \
+$(MAKE) -f $(HERE)/cocotb.mk \
+    TESTDIR=$(HERE)/tests/soc_seam_gf180 TOPLEVEL=soc_top MODULE=test_seam_$(1) \
+    VERILOG_SOURCES="$(RTL)/obi_xbar.sv $(RTL)/boot_rom.sv $(SEAM_FW_SRAM_$(2)) $(RTL)/uart.sv $(RTL)/gpio.sv $(RTL)/timer.sv $(RTL)/soc_fabric.sv $(RTL)/rst_sync.sv $(CVE2_V) $(RTL)/soc_top.sv" \
+    PLUSARGS=+rom_hex=$(SEAM_FW_HEX_$(1)) \
+    SIM_BUILD="$(SEAM_FW_BUILD)_$(1)_$(2)" \
+    COCOTB_RESULTS_FILE="$(SEAM_FW_BUILD)_$(1)_$(2)/results.xml"
+
+endef
+
+.PHONY: seam-fw seam-fw-negative $(SEAM_FW_LEAVES)
+seam-fw: $(SEAM_FW_LEAVES)
+
+$(SEAM_FW_LEAVES): export COMPILE_ARGS = $(SOC_ARGS)
+$(SEAM_FW_LEAVES): fresh | sram-model
+$(SEAM_FW_LEAVES): seam-fw-%:
+	$(CHECK_COCOTB)
+	$(CHECK_CVE2)
+	$(foreach model,$(SEAM_FW_MODELS),$(call seam_fw_run,$*,$(model)))
+	$(if $(word 2,$(SEAM_FW_MODELS)),cmp "$(SEAM_FW_BUILD)_$*_behavioural/result-block.txt" "$(SEAM_FW_BUILD)_$*_seam/result-block.txt")
+
+# The lane check must be able to fail: with one write-mask bit of the D-SRAM
+# wrapper stuck on in a scratch copy (tools/check_seam_negative.py), the byte
+# store test has to fail at its named assertion.
+seam-fw-negative: seam-fw-bytes
+	@SEAM_NEGATIVE_MAKE="$(MAKE)" "$(PYTHON_BIN)" -I "$(HERE)/tools/check_seam_negative.py"
 
 # Zero-delay gate-level boot run: synth/soc_top_synth.v with the pinned
 # gf180mcu_fd_sc_mcu7t5v0 Verilog cell models (FUNCTIONAL: no specify blocks,

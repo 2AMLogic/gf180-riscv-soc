@@ -102,6 +102,17 @@ over a repo-owned bench (`verification/tests/soc_gate_gf180/`); its record is
 #29. Besides `seam`, the layer now adds those two targets and the three
 `archtest` ones.
 
+**Superseded in part** (2026-12-28, #262): "`boot`, `soc-gpio` and `soc-timer`
+on the seam". Their stamped targets still refuse the seam, but their tests now
+run on it: the layer's `seam-fw` targets import the stamped tests unchanged and
+point only the D-SRAM peek at the macro arrays
+(`verification/tests/soc_seam_gf180/seam_mem.py`), over both SRAM models, and
+compare the two result blocks. A repo-owned image, `firmware/seam/bytes.hex`,
+adds byte and halfword stores, which no stamped firmware makes, with a
+broken-write-mask negative control. `seam` runs these too. So the statement
+under Evidence below that only `xbar-1rw` exercises the SRAMs on the seam held
+for the record cited there, not for the benches as they stand now.
+
 ## Evidence
 
 The run record is `verification/records/soc-rtl/`. It is RTL-level

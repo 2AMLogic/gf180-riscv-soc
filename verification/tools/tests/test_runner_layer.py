@@ -2,6 +2,7 @@
 
     python3 -I verification/tools/tests/test_runner_layer.py
 """
+import importlib.util
 import re
 import shlex
 import shutil
@@ -23,7 +24,8 @@ STUB_MODEL_MISSING = '#!/bin/sh\necho "stub: model missing" >&2\nexit 1\n'
 FABRIC_ARGS = "-Psoc_fabric.ISRAM_1RW=1 -Psoc_fabric.ISRAM_AW=10 -Psoc_fabric.DSRAM_AW=10"
 SOC_ARGS = "-Psoc_top.ISRAM_1RW=1 -Psoc_top.ISRAM_AW=10 -Psoc_top.DSRAM_AW=10"
 BEHAVIOURAL = "/verification/models/soc_sram_i_behavioural.sv"
-SEAM_SUITE = ["xbar-1rw", "periph-decode", "soc-banner", "soc-echo", "soc-negative"]
+SEAM_SUITE = ["xbar-1rw", "periph-decode", "soc-banner", "soc-echo", "soc-negative",
+              "seam-fw", "seam-fw-negative"]
 STANDALONE = {"periph-uart": "uart.sv", "periph-gpio": "gpio.sv",
               "periph-timer": "timer.sv", "xbar-rst": "rst_sync.sv"}
 
@@ -217,6 +219,87 @@ class SeamModel(LayerTree):
                 self.assertIn("behavioural D-SRAM", r.stderr)
                 self.assertIn("SRAM_MODEL=behavioural", r.stderr)
                 self.assertNotIn("STUB-ARGS", r.stdout)
+
+
+class SeamFirmware(LayerTree):
+    """seam-fw-*: each firmware over both SRAM models, result blocks compared."""
+
+    HEX = {"boot": "firmware/boot/boot_rom.hex", "gpio": "firmware/soc/gpio.hex",
+           "timer": "firmware/soc/timer.hex", "bytes": "firmware/seam/bytes.hex"}
+
+    def runs(self, out):
+        return re.findall(r"^STUB-ARGS (.*)$", out, re.MULTILINE)
+
+    def test_each_firmware_runs_on_both_models_and_compares_them(self):
+        for name, image in self.HEX.items():
+            with self.subTest(name=name):
+                out = self.make(f"seam-fw-{name}").stdout
+                behavioural, seam = self.runs(out)
+                for run in (behavioural, seam):
+                    self.assertIn(f"MODULE=test_seam_{name} ", run)
+                    self.assertIn(f"PLUSARGS=+rom_hex={self.root}/{image} ", run)
+                self.assertIn(BEHAVIOURAL, behavioural)
+                self.assertNotIn("soc_sram_d.sv", behavioural)
+                for f in ("rtl/soc_sram_i.sv", "rtl/soc_sram_d.sv", "build/sram-model/sram_256x32.v"):
+                    self.assertIn(f, seam)
+                self.assertNotIn(BEHAVIOURAL, seam)
+                self.assertRegex(out, rf'(?m)^cmp ".*seam_fw_{name}_behavioural/result-block.txt" ')
+                self.assertLess(out.index("rm -f"), out.index("STUB-ARGS"))
+
+    def test_the_targets_get_the_gf180_parameters(self):
+        out = self.make("seam-fw-bytes").stdout
+        self.assertEqual(self.env(out, "COMPILE_ARGS"), SOC_ARGS)
+
+    def test_stale_simulators_are_removed_before_the_run(self):
+        stale = self.root / "verification" / "sim_build" / "seam_fw_boot_seam" / "sim.vvp"
+        stale.parent.mkdir(parents=True)
+        stale.write_text("compiled from other sources\n")
+        self.executable("scripts/fetch-sram-model.sh", STUB_MODEL_OK)
+        r = self.make("seam-fw-boot", "SEAM_FW_MODELS=seam", dry=False)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertFalse(stale.exists())
+
+    def test_a_missing_macro_model_stops_before_the_bench(self):
+        self.executable("scripts/fetch-sram-model.sh", STUB_MODEL_MISSING)
+        r = self.make("seam-fw-boot", dry=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("stub: model missing", r.stderr)
+        self.assertNotIn("STUB-ARGS", r.stdout)
+
+
+class SeamNegative(unittest.TestCase):
+    """tools/check_seam_negative.py accepts the named failure and nothing else."""
+
+    def setUp(self):
+        spec = importlib.util.spec_from_file_location(
+            "check_seam_negative", VERIFICATION / "tools/check_seam_negative.py")
+        self.tool = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.tool)
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+
+    def results(self, message, error_type="AssertionError", names=("byte_and_halfword_stores", "result_block")):
+        suite = ET.Element("testsuite")
+        cases = [ET.SubElement(suite, "testcase", name=name) for name in names]
+        if message is not None:
+            ET.SubElement(cases[0], "failure", error_type=error_type, error_msg=message)
+        path = Path(self._tmp.name) / "results.xml"
+        ET.ElementTree(suite).write(path)
+        return path
+
+    def test_the_fault_applies_to_the_committed_wrapper_once(self):
+        clean = (VERIFICATION.parent / "rtl/soc_sram_d.sv").read_text()
+        faulted = self.tool.plant(clean)
+        self.assertNotEqual(faulted, clean)
+        with self.assertRaises(ValueError):
+            self.tool.plant(faulted)
+
+    def test_only_the_named_assertion_passes_the_control(self):
+        self.tool.check_failure(self.results(self.tool.EXPECTED))
+        for args in ((None,), ("seam-fw: wait: timeout",), (self.tool.EXPECTED, "RuntimeError"),
+                     (self.tool.EXPECTED, "AssertionError", ("byte_and_halfword_stores",))):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.tool.check_failure(self.results(*args))
 
 
 class SocNegative(LayerTree):

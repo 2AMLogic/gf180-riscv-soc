@@ -21,8 +21,10 @@
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
 #                             stamped RTL with the origin's behavioural SRAM
 #                             wrapper (at the gf180 target configuration), then
-#                             the benches that need no behavioural D-SRAM on
-#                             the gf180 SRAM seam with the fetched macro model.
+#                             `make seam` on the gf180 SRAM seam with the
+#                             fetched macro model, including the firmware that
+#                             reads and writes D-SRAM (seam-fw and its negative
+#                             control).
 #                             Needs iverilog, cocotb, the converted CVE2 core
 #                             and scripts/fetch-sram-model.sh
 #   scripts/check.sh gate     the zero-delay gate-level boot run: the boot
