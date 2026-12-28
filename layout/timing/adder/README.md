@@ -120,7 +120,8 @@ The stages are in
 [`results/prefix/worst_path_ss_125C_3v00.json`](results/prefix/worst_path_ss_125C_3v00.json).
 Inside `multdiv_i` the path is `xor3`/`xnor3` reduction followed by a long
 `aoi21`/`oai21` chain, which looks like the carry of the multiply-accumulate;
-it was not traced to source lines. That is the next thing to shorten.
+it was not traced to source lines. [The multiplier carry study](../multcarry/README.md)
+(#267) traces and shortens it.
 
 The `baseline` worst path, for comparison, runs IF/ID → `id_stage_i` (16
 cells, 17.1 ns) → ALU (34 cells, 36.7 ns) → `cs_registers_i` (8 cells,
