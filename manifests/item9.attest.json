@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 240/240 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 284/284 attestation checks passed (klt signoff --attest)",
   "source": "manifests/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 240,
-    "passed_count": 240,
+    "check_count": 284,
+    "passed_count": 284,
     "checks": [
       {
         "check": "present",
@@ -81,6 +81,13 @@
         "path": "verification/tests/soc/test_timer.py",
         "passed": true,
         "content_hash": "sha256:62138ae37d57412011a7f8b34ad9c4887f85b672a93df08d8c06cf17f8a46210"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "passed": true,
+        "content_hash": "sha256:09c95d794974d89d6948c2901a1585d60b636319f6ff043ed3c88e7df325ca29"
       },
       {
         "check": "present",
@@ -254,7 +261,7 @@
         "testbench": "verification/tests/archtest/test_archtest.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -460,6 +467,22 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
         "path": "scripts/convert-cve2.sh",
         "passed": true,
         "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
@@ -476,9 +499,17 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/boot/test_boot.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -503,6 +534,22 @@
         "path": "verification/models/soc_sram_i_behavioural.sv",
         "passed": true,
         "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/tests/soc_seam_gf180/seam_mem.py",
+        "passed": true,
+        "content_hash": "sha256:3c35b76f68b985d2b6beb7c20e28841b790deee5bb45c0f70716464d67a7b55a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "path": "verification/tests/soc_seam_gf180/test_seam_boot.py",
+        "passed": true,
+        "content_hash": "sha256:b23eb71e6785dfd94119cc71970933ed009507d9bc296d79252c88b9f9aec179"
       },
       {
         "check": "present",
@@ -606,7 +653,7 @@
         "testbench": "verification/tests/periph/test_decode.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -670,7 +717,7 @@
         "testbench": "verification/tests/periph/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -726,7 +773,7 @@
         "testbench": "verification/tests/periph/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -782,7 +829,7 @@
         "testbench": "verification/tests/periph/test_uart.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -934,7 +981,7 @@
         "testbench": "verification/tests/soc/test_banner.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1102,7 +1149,7 @@
         "testbench": "verification/tests/soc/test_echo.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1212,6 +1259,22 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
         "path": "scripts/convert-cve2.sh",
         "passed": true,
         "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
@@ -1228,9 +1291,17 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1255,6 +1326,22 @@
         "path": "verification/models/soc_sram_i_behavioural.sv",
         "passed": true,
         "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/tests/soc_seam_gf180/seam_mem.py",
+        "passed": true,
+        "content_hash": "sha256:3c35b76f68b985d2b6beb7c20e28841b790deee5bb45c0f70716464d67a7b55a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "path": "verification/tests/soc_seam_gf180/test_seam_gpio.py",
+        "passed": true,
+        "content_hash": "sha256:c654312690a1990984197bc25ccce1872df1b7200c416b4e4984b23bc939f41e"
       },
       {
         "check": "present",
@@ -1340,6 +1427,22 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
         "path": "scripts/convert-cve2.sh",
         "passed": true,
         "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
@@ -1356,9 +1459,17 @@
         "check": "present",
         "role": "testbench_dependency",
         "testbench": "verification/tests/soc/test_timer.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1383,6 +1494,190 @@
         "path": "verification/models/soc_sram_i_behavioural.sv",
         "passed": true,
         "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/tests/soc_seam_gf180/seam_mem.py",
+        "passed": true,
+        "content_hash": "sha256:3c35b76f68b985d2b6beb7c20e28841b790deee5bb45c0f70716464d67a7b55a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "path": "verification/tests/soc_seam_gf180/test_seam_timer.py",
+        "passed": true,
+        "content_hash": "sha256:5221dbb78c698a6674d0788f7d3ec6bbd0dc0fdce1497240acb3686e03dbcc7a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "firmware/seam/bytes.S",
+        "passed": true,
+        "content_hash": "sha256:2dce8affe8bdaecc9d85f6a0c9abdb58ac38452c71211d6ec3927fa6aca092b4"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "firmware/seam/bytes.hex",
+        "passed": true,
+        "content_hash": "sha256:f47002791c9aac8295f66eb83b5be93f66ec3c4ce1c96b8e6a593351d14b5102"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:ff12838d621ec13a9add8a12a5a2bb61c5a72f6c46a126bd65731fd9ae8fd342"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/boot_rom.sv",
+        "passed": true,
+        "content_hash": "sha256:c916354996771d105d903205a49416d2cb56f2fe4f8643c226cdd3400a48ed0a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/gpio.sv",
+        "passed": true,
+        "content_hash": "sha256:a7800f53030b5699ba62e86da2f8e7b49c519bb53f7a3549f346fe158eb937e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/obi_xbar.sv",
+        "passed": true,
+        "content_hash": "sha256:b6b0ad1a10b6b3a12314d92f0e3fe4116cfc2567aeeee7a9c49b5710c1c17563"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/rst_sync.sv",
+        "passed": true,
+        "content_hash": "sha256:4dce9a6ba45905a9569e2965beefe2d8ddac56d1e7a6c934ce09e28b92999f73"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/soc_fabric.sv",
+        "passed": true,
+        "content_hash": "sha256:a2041aee25bab15aaf973842798a84b5ac18305536a44ee9b675f9d1b3706a1f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/soc_top.sv",
+        "passed": true,
+        "content_hash": "sha256:64665a2dc88778cef7e207eb78ffce9d2a4f9770f396eac8be947fa0e75d01ee"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/timer.sv",
+        "passed": true,
+        "content_hash": "sha256:894cdf96da88cba81d9c14d32822cd33a547114699fc4e19d527a7087aa4c881"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/common/uart.sv",
+        "passed": true,
+        "content_hash": "sha256:446c2cd6fb645688e14db650ea5fa64a205c36bf6ac215a56513646397b7d306"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/soc_sram_d.sv",
+        "passed": true,
+        "content_hash": "sha256:297a0b521a96df9b9a0fbcd306b9f69fc76907ea91b9ab3551be120bb1cc5e03"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "rtl/soc_sram_i.sv",
+        "passed": true,
+        "content_hash": "sha256:6abb40ed80ee1405ad226c967ffb795fa5990bbb306686396460589b939044b8"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "scripts/convert-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:c2019952553730fd00b8721856cf771b58ccb9a6767aec20379a78b5e1553963"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "scripts/fetch-cve2.sh",
+        "passed": true,
+        "content_hash": "sha256:e95ceba154ae33cdf42d4d2608a2256c6fea3c49820082ff73c764a5b031b986"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "scripts/fetch-sram-model.sh",
+        "passed": true,
+        "content_hash": "sha256:179a8d8f126ec3000bd3e4697c470bed89b7e6c0d386610bd0d64414e98f0ff3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "verification/GNUmakefile",
+        "passed": true,
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "verification/Makefile",
+        "passed": true,
+        "content_hash": "sha256:da49ffe65873849815a8247dde22e291d62308292efc55b815b0d7bbc898ec53"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "verification/cocotb.mk",
+        "passed": true,
+        "content_hash": "sha256:11c4810b9e82f15d78d3d72caa13f63c3d62a98ddacf6600e11bcc414b27aaf2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "verification/models/soc_sram_i_behavioural.sv",
+        "passed": true,
+        "content_hash": "sha256:b81749981c6d4d1edfdac965ed699adf570cbcd40a26d74b1eba897e4b7791a6"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "path": "verification/tools/check_seam_negative.py",
+        "passed": true,
+        "content_hash": "sha256:14d5612359154514cd3a9be8799a64ba0afbb2e8b544cf6902178a01ace599b5"
       },
       {
         "check": "present",
@@ -1422,7 +1717,7 @@
         "testbench": "verification/tests/xbar/test_rst_sync.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1542,7 +1837,7 @@
         "testbench": "verification/tests/xbar/test_xbar.py",
         "path": "verification/GNUmakefile",
         "passed": true,
-        "content_hash": "sha256:5622be6bc81c3a4c5f8a988a8b94045ea9674aedb3b1f202e11e7a6386404b16"
+        "content_hash": "sha256:4de150a58acb0b67f906f6cfd432e7d43c1006e9c8b199ed41febf1907404e92"
       },
       {
         "check": "present",
@@ -1604,7 +1899,8 @@
           "verification/tests/soc/test_banner.py",
           "verification/tests/soc/test_echo.py",
           "verification/tests/soc/test_gpio.py",
-          "verification/tests/soc/test_timer.py"
+          "verification/tests/soc/test_timer.py",
+          "verification/tests/soc_seam_gf180/test_seam_bytes.py"
         ]
       },
       {
@@ -1630,7 +1926,18 @@
           "verification/tests/soc/test_banner.py",
           "verification/tests/soc/test_echo.py",
           "verification/tests/soc/test_gpio.py",
-          "verification/tests/soc/test_timer.py"
+          "verification/tests/soc/test_timer.py",
+          "verification/tests/soc_seam_gf180/test_seam_bytes.py"
+        ]
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "verification/tests/soc_seam_gf180/seam_mem.py",
+        "passed": true,
+        "content_hash": "sha256:3c35b76f68b985d2b6beb7c20e28841b790deee5bb45c0f70716464d67a7b55a",
+        "testbenches": [
+          "verification/tests/soc_seam_gf180/test_seam_bytes.py"
         ]
       },
       {
@@ -1669,11 +1976,27 @@
         "check": "command",
         "role": "cold_start",
         "testbench": "verification/tests/boot/test_boot.py",
+        "name": "behavioural",
         "argv": [
           "make",
           "-C",
           "verification",
           "boot"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/boot/test_boot.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "seam-fw-boot"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -1849,6 +2172,7 @@
         "check": "command",
         "role": "cold_start",
         "testbench": "verification/tests/soc/test_gpio.py",
+        "name": "behavioural",
         "argv": [
           "make",
           "-C",
@@ -1862,12 +2186,73 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "verification/tests/soc/test_gpio.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "seam-fw-gpio"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "verification/tests/soc/test_timer.py",
+        "name": "behavioural",
         "argv": [
           "make",
           "-C",
           "verification",
           "soc-timer"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc/test_timer.py",
+        "name": "seam",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "seam-fw-timer"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "name": "rejects-broken-write-mask",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "seam-fw-negative"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "name": "stores",
+        "argv": [
+          "make",
+          "-C",
+          "verification",
+          "seam-fw-bytes"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -1964,7 +2349,7 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/tests/boot/test_boot.py",
-        "declared": 16,
+        "declared": 21,
         "passed": true
       },
       {
@@ -2013,14 +2398,21 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/tests/soc/test_gpio.py",
-        "declared": 16,
+        "declared": 21,
         "passed": true
       },
       {
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/tests/soc/test_timer.py",
-        "declared": 16,
+        "declared": 21,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/tests/soc_seam_gf180/test_seam_bytes.py",
+        "declared": 21,
         "passed": true
       },
       {
@@ -2102,7 +2494,7 @@
         "value": "0.10.10"
       }
     ],
-    "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The cocotb benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the five cold starts named seam. On the seam only xbar-1rw exercises the SRAMs: the banner and echo firmware never access them. boot, soc-gpio and soc-timer have no seam run because they read the behavioural D-SRAM. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. The riscv-arch-test (ACT4) bench backs spec rows a1-core and a7-firmware-verification-plan: it runs the 132 self-checking images ACT4 selects for the SoC out of 7167 candidates at riscv-arch-test 9929db1c, the pin spec/soc.md names, one cocotb test per image through klt functional-verification, with ACT4's own self-check halt as the verdict. It runs on a RAM that exists only in the testbench, the instruction SRAM 512 KB deep as the RTL's default two-port memory, with the behavioural wrapper for both SRAMs: it exercises the core through the crossbar, boot ROM, UART and timer, and says nothing about the gf180-sram macro, the SRAM seam, the 4 KB regions or the single-port arbitration of row 8a. Its two cold starts need the ACT4 toolchain (Sail, riscv64-unknown-elf-gcc, Ruby with the udb gems, uv, jq, patch), which CI does not have, so they are local_only and carry the outcome recorded where that toolchain is. Every other ACT4 candidate is listed with the reason it is skipped in verification/tests/archtest/selection.txt. Not in this inventory: soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded runs are verification/records/soc-rtl/20261210T134248Z-8aaa5c3 and verification/records/archtest/20261210T184147Z-1e776c5."
+    "description": "RTL-level simulation with Icarus Verilog and cocotb; nothing here is measured and nothing here is timing. The cocotb benches are stamped unmodified from sky130-riscv-soc e0a4e18 and run on this repo's RTL at the gf180 target configuration (ISRAM_1RW=1, 1024 words per SRAM). Two SRAM models. behavioural: the origin's behavioural soc_sram_i, which every bench runs on; it is the model the benches' D-SRAM peek needs. seam: rtl/soc_sram_i.sv and rtl/soc_sram_d.sv over the gf180-sram behavioural macro model at the pinned commit, fetched by scripts/fetch-sram-model.sh and not committed; it stands for the cold starts named seam. On the seam xbar-1rw exercises the SRAMs from the fabric ports, and the seam-fw targets exercise the D-SRAM through the core; the banner and echo firmware never access them. The stamped boot, soc-gpio and soc-timer targets read the behavioural D-SRAM, so their tests run on the seam through seam-fw-boot, seam-fw-gpio and seam-fw-timer (tests/soc_seam_gf180), which import them unchanged, read the macro model's memory instead, run both SRAM models and require equal result blocks. seam-fw-bytes runs the repo-owned firmware/seam/bytes.hex (byte stores to every lane, halfword stores to both halves) on both models; its negative control sticks one write-mask bit on in a copy of rtl/soc_sram_d.sv and requires the named assertion to fail. test_xbar.isram_write_and_fetch_in_same_cycle is skipped by the stamped bench at ISRAM_1RW=1: a single-port SRAM cannot take a same-cycle store and fetch. The riscv-arch-test (ACT4) bench backs spec rows a1-core and a7-firmware-verification-plan: it runs the 132 self-checking images ACT4 selects for the SoC out of 7167 candidates at riscv-arch-test 9929db1c, the pin spec/soc.md names, one cocotb test per image through klt functional-verification, with ACT4's own self-check halt as the verdict. It runs on a RAM that exists only in the testbench, the instruction SRAM 512 KB deep as the RTL's default two-port memory, with the behavioural wrapper for both SRAMs: it exercises the core through the crossbar, boot ROM, UART and timer, and says nothing about the gf180-sram macro, the SRAM seam, the 4 KB regions or the single-port arbitration of row 8a. Its two cold starts need the ACT4 toolchain (Sail, riscv64-unknown-elf-gcc, Ruby with the udb gems, uv, jq, patch), which CI does not have, so they are local_only and carry the outcome recorded where that toolchain is. Every other ACT4 candidate is listed with the reason it is skipped in verification/tests/archtest/selection.txt. Not in this inventory: soc-gate and the post-route netlist runs (issues 27 and 29); and the stamped default build, two-port instruction SRAM with 8 KB per side, which the macro cannot serve. The recorded runs are verification/records/soc-rtl/20261210T134248Z-8aaa5c3 and verification/records/archtest/20261210T184147Z-1e776c5."
   },
   "provenance": {
     "klt_version": "0.10.10",
@@ -2116,7 +2508,7 @@
         "path": "manifests/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:388c8520ea16afc49d67b02a689ee261b25100351439da7f6cabb356e81e6b6d"
+      "content_hash": "sha256:be34dd80b3fb6b686f01409edaa70ae047a6ef4b2f379606fd1e3b6d69ce2180"
     }
   }
 }
