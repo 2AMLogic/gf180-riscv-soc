@@ -1,0 +1,974 @@
+{
+ "status": "preliminary pre-route STA; not signoff evidence",
+ "design": {
+  "netlist": "synth/soc_top_synth.v",
+  "netlist_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+  "checkpoint": "soc_top_cts.odb (post clock-tree synthesis, unrouted)",
+  "checkpoint_sha256": "ed8711f8c96973b3e9b934d291e4d3fa5afcba219be8a8a666c9347101659467",
+  "request_corner": "ss_125C_3v00"
+ },
+ "tools": {
+  "openroad": "26Q3-1510-g6cb3f2b704",
+  "klt_of_checkpoint": "0.10.10"
+ },
+ "pdk": {
+  "variant": "gf180mcuD",
+  "sources": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "cell_library": "gf180mcu_fd_sc_mcu7t5v0"
+ },
+ "sram_liberty_commit": "4bd198270ebd03b223607cd4e2c5e1dc105e56e8",
+ "constraints": {
+  "clock": "clk_i",
+  "period_ns": 40,
+  "clock_treatment": "propagated through the inserted clock tree; no uncertainty, derate or transition constraint",
+  "io": "no input or output delays; no case analysis; no timing exceptions"
+ },
+ "interconnect": "estimate_parasitics -placement, set_wire_rc -layer Metal2, one technology RC at every corner",
+ "corners": [
+  {
+   "logic": "ss_n40C_3v00",
+   "sram": "ss_n40C_2v97",
+   "voltage_offset_mv": -30,
+   "std_lib": {
+    "file": "gf180mcu_fd_sc_mcu7t5v0__ss_n40C_3v00.lib",
+    "sha256": "08847da4bb78d75ba004e79bb1540dd43fa8d4ed694b84ed5c182d0809520a93"
+   },
+   "sram_lib": {
+    "file": "views/liberty/sram_256x32__ss_n40C_2v97.lib",
+    "sha256": "79a2afa3a96cc9fa00a7998d4020b013b894507d68bedf6734c00ac034977955"
+   },
+   "result": {
+    "instances": [
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ss_n40C_2v97",
+      "cell": "sram_256x32"
+     }
+    ],
+    "paths": {
+     "std": {
+      "setup": {
+       "slack_ns": -5.6178,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D",
+       "library_check_ns": -0.2674
+      },
+      "hold": {
+       "slack_ns": 1.2091,
+       "startpoint": "u_fabric/u_gpio/_245_",
+       "endpoint": "u_fabric/u_gpio/_253_",
+       "startpoint_pin": "u_fabric/u_gpio/_245_/Q",
+       "endpoint_pin": "u_fabric/u_gpio/_253_/D",
+       "library_check_ns": 0.275
+      }
+     },
+     "enter": {
+      "setup": {
+       "slack_ns": -0.7214,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]",
+       "library_check_ns": 0.0
+      },
+      "hold": {
+       "slack_ns": 2.8313,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN",
+       "library_check_ns": 0.75
+      }
+     },
+     "leave": {
+      "setup": {
+       "slack_ns": 12.224,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D",
+       "clk_to_q_ns": 4.9734,
+       "cells_after_q": 15,
+       "library_check_ns": -0.6072
+      },
+      "hold": {
+       "slack_ns": 9.0183,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+       "endpoint": "u_core/u_cve2_core/load_store_unit_i/_965_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]",
+       "endpoint_pin": "u_core/u_cve2_core/load_store_unit_i/_965_/D",
+       "clk_to_q_ns": 4.293,
+       "cells_after_q": 4,
+       "library_check_ns": -0.176
+      }
+     },
+     "between": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "other_paths": {
+     "ASYNC": {
+      "setup": {
+       "slack_ns": 28.8383,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_/RN"
+      },
+      "hold": {
+       "slack_ns": 3.3965,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_fabric/u_uart/_833_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_fabric/u_uart/_833_/RN"
+      }
+     },
+     "GATING": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "pins": {
+     "A": {
+      "pins": 64,
+      "setup": 64,
+      "hold": 64
+     },
+     "CEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "D": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "GWEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "WEN": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "Q": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     }
+    },
+    "macro_clock_arrival_ns": [
+     5.192719,
+     5.823284
+    ],
+    "macro_clock_slew_max_ns": 0.464434,
+    "q_net_load": {
+     "nets": 256,
+     "min_pf": 0.0065,
+     "max_pf": 0.146,
+     "below_table": 31,
+     "above_table": 64
+    }
+   },
+   "report_sha256": "92c81453d3b8e88072106810f32fe2e0fbd5720eae0276dfc0244483445f0be7",
+   "covered": true
+  },
+  {
+   "logic": "ss_125C_3v00",
+   "sram": "ss_125C_2v97",
+   "voltage_offset_mv": -30,
+   "std_lib": {
+    "file": "gf180mcu_fd_sc_mcu7t5v0__ss_125C_3v00.lib",
+    "sha256": "5d2f37ba6f43e33aeba26dc1da55c96394a862eeec4148043f1d48bdf65ccea6"
+   },
+   "sram_lib": {
+    "file": "views/liberty/sram_256x32__ss_125C_2v97.lib",
+    "sha256": "8daf517dd88d09bd6c826b837d5a03aa9a7bd85458ea4be3855f1b1f25dab4b7"
+   },
+   "result": {
+    "instances": [
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ss_125C_2v97",
+      "cell": "sram_256x32"
+     }
+    ],
+    "paths": {
+     "std": {
+      "setup": {
+       "slack_ns": -26.7648,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_639_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_639_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D",
+       "library_check_ns": -0.4693
+      },
+      "hold": {
+       "slack_ns": 1.7085,
+       "startpoint": "u_fabric/u_gpio/_245_",
+       "endpoint": "u_fabric/u_gpio/_253_",
+       "startpoint_pin": "u_fabric/u_gpio/_245_/Q",
+       "endpoint_pin": "u_fabric/u_gpio/_253_/D",
+       "library_check_ns": 0.3597
+      }
+     },
+     "enter": {
+      "setup": {
+       "slack_ns": -19.5551,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_639_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_639_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]",
+       "library_check_ns": 0.0
+      },
+      "hold": {
+       "slack_ns": 4.361,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN",
+       "library_check_ns": 0.75
+      }
+     },
+     "leave": {
+      "setup": {
+       "slack_ns": 0.6206,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D",
+       "clk_to_q_ns": 6.9094,
+       "cells_after_q": 15,
+       "library_check_ns": -0.9446
+      },
+      "hold": {
+       "slack_ns": 12.7176,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+       "endpoint": "u_core/u_cve2_core/load_store_unit_i/_966_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[29]",
+       "endpoint_pin": "u_core/u_cve2_core/load_store_unit_i/_966_/D",
+       "clk_to_q_ns": 6.0971,
+       "cells_after_q": 4,
+       "library_check_ns": -0.2594
+      }
+     },
+     "between": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "other_paths": {
+     "ASYNC": {
+      "setup": {
+       "slack_ns": 24.2185,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_/RN"
+      },
+      "hold": {
+       "slack_ns": 4.9568,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_fabric/u_uart/_833_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_fabric/u_uart/_833_/RN"
+      }
+     },
+     "GATING": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "pins": {
+     "A": {
+      "pins": 64,
+      "setup": 64,
+      "hold": 64
+     },
+     "CEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "D": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "GWEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "WEN": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "Q": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     }
+    },
+    "macro_clock_arrival_ns": [
+     7.276709,
+     8.151875
+    ],
+    "macro_clock_slew_max_ns": 0.676318,
+    "q_net_load": {
+     "nets": 256,
+     "min_pf": 0.0066,
+     "max_pf": 0.146,
+     "below_table": 31,
+     "above_table": 64
+    }
+   },
+   "report_sha256": "131c68bcec24f136d459c3ebad4752b77c72cb6ba4a1e9b21659831379b109d0",
+   "covered": true
+  },
+  {
+   "logic": "tt_025C_3v30",
+   "sram": "tt_025C_3v30",
+   "voltage_offset_mv": 0,
+   "std_lib": {
+    "file": "gf180mcu_fd_sc_mcu7t5v0__tt_025C_3v30.lib",
+    "sha256": "f9dee07cf158324934b0c59144d970a2e8313f43533ede6283ec3c136f82fe53"
+   },
+   "sram_lib": {
+    "file": "views/liberty/sram_256x32__tt_025C_3v30.lib",
+    "sha256": "a7ef07c9642eec42a7f0274bd183d1bb95e451509c692e33405d253782e61ca7"
+   },
+   "result": {
+    "instances": [
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__tt_025C_3v30",
+      "cell": "sram_256x32"
+     }
+    ],
+    "paths": {
+     "std": {
+      "setup": {
+       "slack_ns": 6.9811,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D",
+       "library_check_ns": -0.2273
+      },
+      "hold": {
+       "slack_ns": 0.8288,
+       "startpoint": "u_fabric/u_gpio/_245_",
+       "endpoint": "u_fabric/u_gpio/_253_",
+       "startpoint_pin": "u_fabric/u_gpio/_245_/Q",
+       "endpoint_pin": "u_fabric/u_gpio/_253_/D",
+       "library_check_ns": 0.1945
+      }
+     },
+     "enter": {
+      "setup": {
+       "slack_ns": 10.4259,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]",
+       "library_check_ns": 0.0
+      },
+      "hold": {
+       "slack_ns": 1.7669,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN",
+       "library_check_ns": 0.75
+      }
+     },
+     "leave": {
+      "setup": {
+       "slack_ns": 19.2172,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D",
+       "clk_to_q_ns": 4.3287,
+       "cells_after_q": 15,
+       "library_check_ns": -0.1984
+      },
+      "hold": {
+       "slack_ns": 7.1605,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+       "endpoint": "u_core/u_cve2_core/load_store_unit_i/_965_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]",
+       "endpoint_pin": "u_core/u_cve2_core/load_store_unit_i/_965_/D",
+       "clk_to_q_ns": 3.7386,
+       "cells_after_q": 4,
+       "library_check_ns": -0.1238
+      }
+     },
+     "between": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "other_paths": {
+     "ASYNC": {
+      "setup": {
+       "slack_ns": 31.7459,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_/RN"
+      },
+      "hold": {
+       "slack_ns": 2.5556,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_fabric/u_uart/_833_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_fabric/u_uart/_833_/RN"
+      }
+     },
+     "GATING": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "pins": {
+     "A": {
+      "pins": 64,
+      "setup": 64,
+      "hold": 64
+     },
+     "CEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "D": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "GWEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "WEN": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "Q": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     }
+    },
+    "macro_clock_arrival_ns": [
+     3.811522,
+     4.267049
+    ],
+    "macro_clock_slew_max_ns": 0.363603,
+    "q_net_load": {
+     "nets": 256,
+     "min_pf": 0.0066,
+     "max_pf": 0.146,
+     "below_table": 31,
+     "above_table": 64
+    }
+   },
+   "report_sha256": "04e2457ca96d3d51606d60bc1f985af7d6c62e72ea27eba9aec10dd62e17d6a4",
+   "covered": true
+  },
+  {
+   "logic": "ff_n40C_3v60",
+   "sram": "ff_n40C_3v63",
+   "voltage_offset_mv": 30,
+   "std_lib": {
+    "file": "gf180mcu_fd_sc_mcu7t5v0__ff_n40C_3v60.lib",
+    "sha256": "a222740b574d0699c8a416400bd9746ecb8556bc87a515ab7fb80f911e2cd74b"
+   },
+   "sram_lib": {
+    "file": "views/liberty/sram_256x32__ff_n40C_3v63.lib",
+    "sha256": "8029079528deac41872447d62e2eb0e117a979e5d28050dbea3bd5505602eee4"
+   },
+   "result": {
+    "instances": [
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ff_n40C_3v63",
+      "cell": "sram_256x32"
+     }
+    ],
+    "paths": {
+     "std": {
+      "setup": {
+       "slack_ns": 21.1003,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D",
+       "library_check_ns": -0.132
+      },
+      "hold": {
+       "slack_ns": 0.4624,
+       "startpoint": "u_fabric/u_gpio/_245_",
+       "endpoint": "u_fabric/u_gpio/_253_",
+       "startpoint_pin": "u_fabric/u_gpio/_245_/Q",
+       "endpoint_pin": "u_fabric/u_gpio/_253_/D",
+       "library_check_ns": 0.125
+      }
+     },
+     "enter": {
+      "setup": {
+       "slack_ns": 23.009,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_695_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_695_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]",
+       "library_check_ns": 0.0
+      },
+      "hold": {
+       "slack_ns": 0.6654,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN",
+       "library_check_ns": 0.75
+      }
+     },
+     "leave": {
+      "setup": {
+       "slack_ns": 27.4268,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D",
+       "clk_to_q_ns": 3.0086,
+       "cells_after_q": 15,
+       "library_check_ns": -0.1147
+      },
+      "hold": {
+       "slack_ns": 4.5743,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D",
+       "clk_to_q_ns": 2.5682,
+       "cells_after_q": 4,
+       "library_check_ns": -0.0645
+      }
+     },
+     "between": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "other_paths": {
+     "ASYNC": {
+      "setup": {
+       "slack_ns": 34.9071,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_/RN"
+      },
+      "hold": {
+       "slack_ns": 1.5598,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_fabric/u_uart/_823_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_fabric/u_uart/_823_/RN"
+      }
+     },
+     "GATING": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "pins": {
+     "A": {
+      "pins": 64,
+      "setup": 64,
+      "hold": 64
+     },
+     "CEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "D": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "GWEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "WEN": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "Q": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     }
+    },
+    "macro_clock_arrival_ns": [
+     2.305297,
+     2.578905
+    ],
+    "macro_clock_slew_max_ns": 0.220893,
+    "q_net_load": {
+     "nets": 256,
+     "min_pf": 0.0066,
+     "max_pf": 0.1461,
+     "below_table": 31,
+     "above_table": 64
+    }
+   },
+   "report_sha256": "e6465852b5b1b0a35b6432df6e456413a5f36272a0f4e423df389c0a165dd414",
+   "covered": true
+  },
+  {
+   "logic": "ff_125C_3v60",
+   "sram": "ff_125C_3v63",
+   "voltage_offset_mv": 30,
+   "std_lib": {
+    "file": "gf180mcu_fd_sc_mcu7t5v0__ff_125C_3v60.lib",
+    "sha256": "f7d93ac4452c3388e27e8f88149c4f6a4ed1aaed344e93cec095914d374ed945"
+   },
+   "sram_lib": {
+    "file": "views/liberty/sram_256x32__ff_125C_3v63.lib",
+    "sha256": "05648d9cd96dad7cfc945f8f40f8dbe9ad257febe4309096ac51e49e83763be8"
+   },
+   "result": {
+    "instances": [
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[1].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[2].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     },
+     {
+      "instance": "u_fabric/u_dsram/u_array/g_macro[3].u_macro",
+      "library": "sram_256x32__ff_125C_3v63",
+      "cell": "sram_256x32"
+     }
+    ],
+    "paths": {
+     "std": {
+      "setup": {
+       "slack_ns": 12.1127,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_629_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_629_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D",
+       "library_check_ns": -0.2313
+      },
+      "hold": {
+       "slack_ns": 0.6567,
+       "startpoint": "u_fabric/u_gpio/_245_",
+       "endpoint": "u_fabric/u_gpio/_253_",
+       "startpoint_pin": "u_fabric/u_gpio/_245_/Q",
+       "endpoint_pin": "u_fabric/u_gpio/_253_/D",
+       "library_check_ns": 0.1706
+      }
+     },
+     "enter": {
+      "setup": {
+       "slack_ns": 15.1957,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/_629_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/_629_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]",
+       "library_check_ns": 0.0
+      },
+      "hold": {
+       "slack_ns": 1.2099,
+       "startpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_",
+       "endpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro",
+       "startpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q",
+       "endpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN",
+       "library_check_ns": 0.75
+      }
+     },
+     "leave": {
+      "setup": {
+       "slack_ns": 22.2064,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D",
+       "clk_to_q_ns": 4.131,
+       "cells_after_q": 15,
+       "library_check_ns": -0.3917
+      },
+      "hold": {
+       "slack_ns": 6.4617,
+       "startpoint": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro",
+       "endpoint": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_",
+       "startpoint_pin": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]",
+       "endpoint_pin": "u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D",
+       "clk_to_q_ns": 3.5831,
+       "cells_after_q": 4,
+       "library_check_ns": -0.0908
+      }
+     },
+     "between": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "other_paths": {
+     "ASYNC": {
+      "setup": {
+       "slack_ns": 32.8344,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_core/u_cve2_core/cs_registers_i/gen_cntrs[3].gen_imp.mcounters_variable_i/_495_/RN"
+      },
+      "hold": {
+       "slack_ns": 2.2989,
+       "startpoint": "u_rst_sync/_1_",
+       "endpoint": "u_fabric/u_uart/_833_",
+       "startpoint_pin": "u_rst_sync/_1_/Q",
+       "endpoint_pin": "u_fabric/u_uart/_833_/RN"
+      }
+     },
+     "GATING": {
+      "setup": null,
+      "hold": null
+     }
+    },
+    "pins": {
+     "A": {
+      "pins": 64,
+      "setup": 64,
+      "hold": 64
+     },
+     "CEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "D": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "GWEN": {
+      "pins": 8,
+      "setup": 8,
+      "hold": 8
+     },
+     "WEN": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     },
+     "Q": {
+      "pins": 256,
+      "setup": 256,
+      "hold": 256
+     }
+    },
+    "macro_clock_arrival_ns": [
+     3.255408,
+     3.640191
+    ],
+    "macro_clock_slew_max_ns": 0.314696,
+    "q_net_load": {
+     "nets": 256,
+     "min_pf": 0.0066,
+     "max_pf": 0.1461,
+     "below_table": 31,
+     "above_table": 64
+    }
+   },
+   "report_sha256": "d2584672430e1ec0a4ede5cb5902e1933feadd2355c74084ba350f4d2596976f",
+   "covered": true
+  }
+ ]
+}
