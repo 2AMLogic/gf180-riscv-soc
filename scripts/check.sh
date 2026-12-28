@@ -97,6 +97,8 @@ harness() {
     layout/tests/test-check-layout.sh
     step layout-antenna-record
     "$PY" -I layout/tests/test-antenna.py
+    step layout-macro-sta
+    "$PY" -I layout/tests/test-macro-sta.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route

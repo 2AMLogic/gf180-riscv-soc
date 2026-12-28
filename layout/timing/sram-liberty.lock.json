@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "from": "2AMLogic/gf180-sram",
+  "commit": "4bd198270ebd03b223607cd4e2c5e1dc105e56e8",
+  "note": "SRAM Liberty inputs of the preliminary macro-path STA (issue #263). This commit is NOT the gf180-sram consumes edge in reuse.lock.json and does not move it. layout/timing/fetch-sram-liberty.sh also fetches the LEF and GDS at this commit and requires the digests of layout/macro-views.lock.json, and the macro schematic netlist the Liberty headers cite (design/netlist/sram_256x32.spice at 70515821) by digest, which establishes that these views describe the macro the SoC places. These pairings are preliminary and outside signoff (spec/soc.md, STA corner set).",
+  "macro_identity": [
+    {
+      "upstream": "design/netlist/sram_256x32.spice",
+      "sha256": "3229b739044abbbf8a6f00701cf434e04e39b65d99109f8f22366144ee822643",
+      "cited_revision": "70515821"
+    }
+  ],
+  "supporting": [
+    {
+      "upstream": "views/reports/sram_256x32.liberty-coverage.json",
+      "sha256": "b63bf67975302d2d6d2de47953a6e2805b7b6667f38d855d83e5b78428c34af6"
+    },
+    {
+      "upstream": "views/reports/sram_256x32.liberty-check.json",
+      "sha256": "34a63ee8aadef2dd31a397ffb2b2767be728fad55f39d81fe0c631cc34d66402"
+    }
+  ],
+  "corners": [
+    {
+      "logic": "ss_n40C_3v00",
+      "sram": "ss_n40C_2v97",
+      "voltage_offset_mv": -30,
+      "upstream": "views/liberty/sram_256x32__ss_n40C_2v97.lib",
+      "sha256": "79a2afa3a96cc9fa00a7998d4020b013b894507d68bedf6734c00ac034977955"
+    },
+    {
+      "logic": "ss_125C_3v00",
+      "sram": "ss_125C_2v97",
+      "voltage_offset_mv": -30,
+      "upstream": "views/liberty/sram_256x32__ss_125C_2v97.lib",
+      "sha256": "8daf517dd88d09bd6c826b837d5a03aa9a7bd85458ea4be3855f1b1f25dab4b7"
+    },
+    {
+      "logic": "tt_025C_3v30",
+      "sram": "tt_025C_3v30",
+      "voltage_offset_mv": 0,
+      "upstream": "views/liberty/sram_256x32__tt_025C_3v30.lib",
+      "sha256": "a7ef07c9642eec42a7f0274bd183d1bb95e451509c692e33405d253782e61ca7"
+    },
+    {
+      "logic": "ff_n40C_3v60",
+      "sram": "ff_n40C_3v63",
+      "voltage_offset_mv": 30,
+      "upstream": "views/liberty/sram_256x32__ff_n40C_3v63.lib",
+      "sha256": "8029079528deac41872447d62e2eb0e117a979e5d28050dbea3bd5505602eee4"
+    },
+    {
+      "logic": "ff_125C_3v60",
+      "sram": "ff_125C_3v63",
+      "voltage_offset_mv": 30,
+      "upstream": "views/liberty/sram_256x32__ff_125C_3v63.lib",
+      "sha256": "05648d9cd96dad7cfc945f8f40f8dbe9ad257febe4309096ac51e49e83763be8"
+    }
+  ]
+}

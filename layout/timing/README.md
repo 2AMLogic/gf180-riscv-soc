@@ -5,6 +5,9 @@ macro Liberty is read, every run stops after clock-tree synthesis on an
 unrouted design with placement-estimated parasitics, and nothing here is a
 signoff Fmax or measured. The corner is `ss_125C_3v00` throughout.
 
+A later preliminary run times the SRAM macro paths at five corners:
+[`MACRO-STA.md`](MACRO-STA.md) (#263).
+
 ## Finding
 
 The deficit is cell delay on the core's one-cycle execute path. It is not
