@@ -9,8 +9,8 @@
 # request (objects merge one level at a time, other values replace). A
 # relative path in an override resolves against the repo root. The request
 # goes to build/timing/NAME/request.json, the `klt place-and-route` response
-# to build/timing/NAME/response.json. klt refuses an existing non-empty
-# out/, so a rerun needs a new NAME.
+# to build/timing/NAME/response.json. A successful run writes checkpoint.json
+# with the digests of its inputs and ODB. A rerun needs a new NAME.
 #
 # Needs on PATH: klt at the release in .github/klt-version (any other is
 # refused), an openroad, python3, and the macro views in build/sram/
@@ -32,7 +32,8 @@ have="$(klt --version 2>/dev/null || true)"; have="${have%%$'\n'*}"; have="${hav
 [[ "$have" == "$pin" ]] || { echo "probe: klt on PATH is '${have:-unknown}', .github/klt-version pins '$pin'" >&2; exit 1; }
 
 dir=build/timing/"$name"
-mkdir -p "$dir"
+mkdir -p build/timing
+mkdir "$dir" || { echo "probe: use a new run name" >&2; exit 1; }
 python3 -I - layout/place_and_route.json "$overrides" "$dir/request.json" <<'PY'
 import json, os, sys
 base, overrides, out = sys.argv[1:4]
@@ -49,7 +50,7 @@ def merge(dst, src):
             dst[key] = value
 
 def rebase(path, root):
-    if path is not None and not os.path.isabs(path):
+    if path is not None:
         return os.path.relpath(os.path.normpath(os.path.join(root, path)), os.path.dirname(out))
 
 merge(request, extra)
@@ -58,9 +59,10 @@ request.setdefault("outputs", {})["dir"] = "out"
 request["netlist"] = rebase(request["netlist"], "." if "netlist" in extra else os.path.dirname(base))
 for macro in request.get("macros", []):
     for key in ("lef", "gds"):
-        macro[key] = rebase(macro.get(key), os.path.dirname(base))
+        macro[key] = rebase(macro.get(key), "." if "macros" in extra else os.path.dirname(base))
 open(out, "w").write(json.dumps(request, indent=2) + "\n")
 PY
 
-klt place-and-route --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" \
-    "$dir/request.json" --format json > "$dir/response.json"
+python3 -I layout/timing/checkpoint.py "$dir" klt place-and-route \
+    --pdk "${PDK_VARIANT:-gf180mcuD}" --threads "${LAYOUT_THREADS:-2}" \
+    "$dir/request.json" --format json

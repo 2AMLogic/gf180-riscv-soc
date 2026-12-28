@@ -28,54 +28,58 @@ an SRAM read output.
 - Paths **out of SRAM meet setup at all five corners**, by only 0.62 ns at
   `ss_125C_3v00`. That figure rests on a CLK-to-Q value extrapolated beyond
   the table (see [Limits](#limits-of-the-result)).
-- Hold meets in every class at every corner. The smallest is +0.46 ns
-  (standard cell, `ff_n40C_3v60`); the smallest at a macro pin is +0.67 ns
-  (into `CEN`, `ff_n40C_3v60`).
+- OpenSTA reports positive hold slack for every timed class. At
+  `ff_n40C_3v60`, the minimum is +0.46 ns between standard cells, +0.67 ns
+  into `CEN` and +4.57 ns out of SRAM. That output margin can be optimistic.
+  The fast-cold minimum-delay path uses a 2.5682 ns CLK-to-Q arc from a table
+  characterized at the **last** Q crossing across bits and reads. The earliest
+  Q crossing needed to bound hold is uncharacterized.
+  [Characterization measurements](https://github.com/2AMLogic/gf180-sram/blob/4bd198270ebd03b223607cd4e2c5e1dc105e56e8/views/reports/sram_256x32.liberty-coverage.json#L31-L32)
 
 ## Worst path per class
 
-| Logic corner | SRAM view | Offset (mV) | Path class | Check | Slack (ns) | Startpoint | Endpoint |
-|---|---|---:|---|---|---:|---|---|
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | standard cells only | setup | -5.6178 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | standard cells only | hold | 1.2091 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | into SRAM | setup | -0.7214 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | into SRAM | hold | 2.8313 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | out of SRAM | setup | 12.2240 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | out of SRAM | hold | 9.0183 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]` | `u_core/u_cve2_core/load_store_unit_i/_965_/D` |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | SRAM to SRAM | setup |  | no timed path | no timed path |
-| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | SRAM to SRAM | hold |  | no timed path | no timed path |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | standard cells only | setup | -26.7648 | `u_core/u_cve2_core/if_stage_i/_639_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | standard cells only | hold | 1.7085 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | into SRAM | setup | -19.5551 | `u_core/u_cve2_core/if_stage_i/_639_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | into SRAM | hold | 4.3610 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | out of SRAM | setup | 0.6206 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | out of SRAM | hold | 12.7176 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[29]` | `u_core/u_cve2_core/load_store_unit_i/_966_/D` |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | SRAM to SRAM | setup |  | no timed path | no timed path |
-| `ss_125C_3v00` | `ss_125C_2v97` | -30 | SRAM to SRAM | hold |  | no timed path | no timed path |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | standard cells only | setup | 6.9811 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | standard cells only | hold | 0.8288 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | into SRAM | setup | 10.4259 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | into SRAM | hold | 1.7669 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | out of SRAM | setup | 19.2172 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | out of SRAM | hold | 7.1605 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]` | `u_core/u_cve2_core/load_store_unit_i/_965_/D` |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | SRAM to SRAM | setup |  | no timed path | no timed path |
-| `tt_025C_3v30` | `tt_025C_3v30` | +0 | SRAM to SRAM | hold |  | no timed path | no timed path |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | standard cells only | setup | 21.1003 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | standard cells only | hold | 0.4624 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | into SRAM | setup | 23.0090 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | into SRAM | hold | 0.6654 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | out of SRAM | setup | 27.4268 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | out of SRAM | hold | 4.5743 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D` |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | SRAM to SRAM | setup |  | no timed path | no timed path |
-| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | SRAM to SRAM | hold |  | no timed path | no timed path |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | standard cells only | setup | 12.1127 | `u_core/u_cve2_core/if_stage_i/_629_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | standard cells only | hold | 0.6567 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | into SRAM | setup | 15.1957 | `u_core/u_cve2_core/if_stage_i/_629_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | into SRAM | hold | 1.2099 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | out of SRAM | setup | 22.2064 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | out of SRAM | hold | 6.4617 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D` |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | SRAM to SRAM | setup |  | no timed path | no timed path |
-| `ff_125C_3v60` | `ff_125C_3v63` | +30 | SRAM to SRAM | hold |  | no timed path | no timed path |
+| Logic corner | SRAM view | Offset (mV) | Path class | Check | Slack (ns) | Startpoint | Endpoint | Coverage |
+|---|---|---:|---|---|---:|---|---|---|
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | standard cells only | setup | -5.6178 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | standard cells only | hold | 1.2091 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | into SRAM | setup | -0.7214 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | into SRAM | hold | 2.8313 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | out of SRAM | setup | 12.2240 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | out of SRAM | hold | 9.0183 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]` | `u_core/u_cve2_core/load_store_unit_i/_965_/D` | covered |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | SRAM to SRAM | setup |  |  |  | uncovered (no timed path) |
+| `ss_n40C_3v00` | `ss_n40C_2v97` | -30 | SRAM to SRAM | hold |  |  |  | uncovered (no timed path) |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | standard cells only | setup | -26.7648 | `u_core/u_cve2_core/if_stage_i/_639_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | standard cells only | hold | 1.7085 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | into SRAM | setup | -19.5551 | `u_core/u_cve2_core/if_stage_i/_639_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | into SRAM | hold | 4.3610 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | out of SRAM | setup | 0.6206 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | out of SRAM | hold | 12.7176 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[29]` | `u_core/u_cve2_core/load_store_unit_i/_966_/D` | covered |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | SRAM to SRAM | setup |  |  |  | uncovered (no timed path) |
+| `ss_125C_3v00` | `ss_125C_2v97` | -30 | SRAM to SRAM | hold |  |  |  | uncovered (no timed path) |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | standard cells only | setup | 6.9811 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | standard cells only | hold | 0.8288 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | into SRAM | setup | 10.4259 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | into SRAM | hold | 1.7669 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | out of SRAM | setup | 19.2172 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | out of SRAM | hold | 7.1605 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[28]` | `u_core/u_cve2_core/load_store_unit_i/_965_/D` | covered |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | SRAM to SRAM | setup |  |  |  | uncovered (no timed path) |
+| `tt_025C_3v30` | `tt_025C_3v30` | +0 | SRAM to SRAM | hold |  |  |  | uncovered (no timed path) |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | standard cells only | setup | 21.1003 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | standard cells only | hold | 0.4624 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | into SRAM | setup | 23.0090 | `u_core/u_cve2_core/if_stage_i/_695_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | into SRAM | hold | 0.6654 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | out of SRAM | setup | 27.4268 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | out of SRAM | hold | 4.5743 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D` | covered |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | SRAM to SRAM | setup |  |  |  | uncovered (no timed path) |
+| `ff_n40C_3v60` | `ff_n40C_3v63` | +30 | SRAM to SRAM | hold |  |  |  | uncovered (no timed path) |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | standard cells only | setup | 12.1127 | `u_core/u_cve2_core/if_stage_i/_629_/Q` | `u_core/u_cve2_core/cs_registers_i/gen_cntrs[1].gen_imp.mcounters_variable_i/_477_/D` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | standard cells only | hold | 0.6567 | `u_fabric/u_gpio/_245_/Q` | `u_fabric/u_gpio/_253_/D` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | into SRAM | setup | 15.1957 | `u_core/u_cve2_core/if_stage_i/_629_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/A[7]` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | into SRAM | hold | 1.2099 | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/_418_/Q` | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro/CEN` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | out of SRAM | setup | 22.2064 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro/Q[1]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_913_/D` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | out of SRAM | hold | 6.4617 | `u_fabric/g_isram_1rw.u_isram/u_array/g_macro[1].u_macro/Q[25]` | `u_core/u_cve2_core/if_stage_i/prefetch_buffer_i/fifo_i/_844_/D` | covered |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | SRAM to SRAM | setup |  |  |  | uncovered (no timed path) |
+| `ff_125C_3v60` | `ff_125C_3v63` | +30 | SRAM to SRAM | hold |  |  |  | uncovered (no timed path) |
 
 **SRAM-to-SRAM paths** are counted in their own class (launched at a macro
 `CLK`, ending on a macro input) and in neither "Into" nor "Out". The run finds
@@ -91,7 +95,10 @@ input digests.
 At every corner the run lists all eight instances (four
 `g_isram_1rw.u_isram`, four `u_dsram`) resolved to cell `sram_256x32` of that
 corner's `sram_256x32__<corner>` library (section `INSTANCES`), and refuses the
-corner otherwise. At `ss_125C_3v00`:
+corner otherwise. For setup and hold separately, a covered input path must
+show a library input check, and a covered output path must show a read
+CLK-to-Q arc. The corresponding macro pin must have finite slack for that
+check. The slow-hot report shows both.
 
 - **Macro input check** (`PATH_enter_setup`): data arrives at
   `u_isram/.../g_macro[0].u_macro/A[7]` at 66.83 ns; required is 47.28 ns, the
@@ -132,8 +139,9 @@ covered has a timed path, not every transition checked.
 | Clock | propagated through the inserted clock tree; no uncertainty, derate or transition constraint |
 | Interconnect | estimate_parasitics -placement, set_wire_rc -layer Metal2, one technology RC at every corner |
 
-The same checkpoint, constraints and estimate serve all five corners; only the
-two Liberty files change.
+The probe-time record binds the request, klt response, netlist and physical
+view digests to this ODB. All five corners use the same checkpoint, constraints
+and interconnect estimate. [Checkpoint record](runs/macro-sta/checkpoint.json)
 
 | Logic corner | Standard-cell Liberty SHA-256 | SRAM Liberty path (at the commit below) | SRAM Liberty SHA-256 |
 |---|---|---|---|
@@ -179,8 +187,8 @@ Observed in this run:
 - **`Q` loads leave the table.** Over 256 nets the load is 0.0065 to 0.146 pF:
   64 are above 0.1 pF and 31 below 0.02 pF, so OpenSTA extrapolates. The worst
   `ss_125C` out-of-SRAM path drives 0.12 pF.
-- **`CLK` slew at the macros is 0.22 to 0.68 ns** across corners, against
-  0.08 ns characterized; the one-point slew axis cannot respond to it.
+- **The per-corner maximum SRAM `CLK` slew ranges from 0.22 to 0.68 ns.**
+  The table has a single 0.08 ns slew point.
 - **The checkpoint was optimized without the macro views.** klt ran
   place-and-route with no `macros[].lib`, so repair and clock-tree synthesis
   saw no macro timing. Macro `CLK` arrival is 7.28 to 8.15 ns at `ss_125C`.
@@ -206,6 +214,18 @@ layout/timing/macro_sta.py macro-sta    # five corners -> build/timing/macro-sta
 python3 -I layout/tests/test-macro-sta.py
 ```
 
-A rerun needs a new probe name. `macro_sta.py` exits 1 and leaves a corner's
-slack blank, with the reason, if a view is missing or unusable; all five were
-usable in this run. Negative slack does not fail the script.
+Use a new name for each placement run. The probe records the request, netlist,
+LEF and GDS digests before placement, checks them again after CTS, then records
+the response and ODB digests in `checkpoint.json`. Before starting OpenROAD,
+`macro_sta.py` checks that record, the netlist digest in the klt response and
+the locked SRAM identity. Older probes without this record require a fresh
+placement run.
+
+The timing fetch stops if shared evidence fails verification. It warns for each
+unavailable Liberty and installs the verified corners. The driver times each
+available pair. For a missing view or missing path evidence it marks the corner
+uncovered, gives a reason in `record.json` and `tables.md`, leaves its slack
+blank and exits 1 after processing the remaining corners. A covered corner
+requires standard-cell, SRAM-input and SRAM-output paths for both setup and
+hold. An empty SRAM-to-SRAM class is valid for this design. Negative slack is
+a timing result.

@@ -10,7 +10,6 @@ to build/timing/NAME/macro-sta/. A corner whose views are missing or unusable
 is recorded as uncovered, with the reason and no slack. Exit 1 if any corner is
 uncovered; negative slack is a result, not a failure.
 """
-import hashlib
 import json
 import os
 import re
@@ -18,6 +17,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checkpoint import read_json, sha256, verified_checkpoint
 
 ROOT = Path(__file__).resolve().parents[2]
 CLASSES = {"std": "standard cells only", "enter": "into SRAM",
@@ -29,12 +31,8 @@ Q_TABLE_PF = (0.020, 0.100)  # index_2 of every shipped Q arc
 PIN_FAMILIES = ("A", "CEN", "D", "GWEN", "WEN", "Q")
 
 
-def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-
-
 def section(text, name):
-    found = re.search(rf"===M263_{name}_BEGIN===\n(.*?)===M263_{name}_END===", text, re.S)
+    found = re.search(rf"===M263_{name}_BEGIN===\n(.*?)===M263_{name}_END===", text, re.DOTALL)
     if not found:
         raise ValueError(f"report has no {name} section")
     return found.group(1)
@@ -42,11 +40,13 @@ def section(text, name):
 
 def path_result(block):
     """Worst path of one report_checks block, or None when it reports no path."""
-    start = re.search(r"^Startpoint: (\S+)", block, re.M)
+    start = re.search(r"^Startpoint: (\S+)", block, re.MULTILINE)
     if not start:
-        return None
-    end = re.search(r"^Endpoint: (\S+)", block, re.M)
-    slack = re.search(r"^\s*(-?\d+\.\d+)\s+slack", block, re.M)
+        if block.strip() == "No paths found.":
+            return None
+        raise ValueError("path report has neither a startpoint nor an explicit no-path result")
+    end = re.search(r"^Endpoint: (\S+)", block, re.MULTILINE)
+    slack = re.search(r"^\s*(-?\d+\.\d+)\s+slack", block, re.MULTILINE)
     if not end or not slack:
         raise ValueError("path without an endpoint or a slack")
     result = {"slack_ns": float(slack.group(1)), "startpoint": start.group(1),
@@ -72,15 +72,21 @@ def path_result(block):
 
 
 def pin_coverage(block):
-    """Per pin family: pins, and pins with a finite setup and hold slack."""
+    """Count coverage by family and retain the timed pin names for path checks."""
+    timed = {"setup": set(), "hold": set()}
     out = {f: {"pins": 0, "setup": 0, "hold": 0} for f in PIN_FAMILIES}
     for line in block.splitlines():
-        _, _, port, *slacks = line.split()
-        row = out[port.split("[")[0]]
+        tag, name, port, setup, hold = line.split()
+        family = port.split("[")[0]
+        if tag != "pin" or family not in out:
+            raise ValueError(f"unexpected pin coverage row: {line}")
+        row = out[family]
         row["pins"] += 1
-        for check, value in zip(("setup", "hold"), slacks):
-            row[check] += abs(float(value)) < 1e6 if value != "INF" else 0
-    return out
+        for check, value in (("setup", setup), ("hold", hold)):
+            if abs(float(value)) < 1e6:
+                row[check] += 1
+                timed[check].add(name)
+    return out, timed
 
 
 def q_loads(block):
@@ -93,21 +99,56 @@ def q_loads(block):
             "above_table": sum(v > Q_TABLE_PF[1] for v in loads)}
 
 
+def path_gap(cls, path, timed_pins, macros):
+    """Evidence needed for one setup or hold path in this design."""
+    if path is None:
+        return "no timed path"
+    if cls in ("enter", "between"):
+        if path["endpoint"] not in macros or "library_check_ns" not in path:
+            return "missing SRAM input timing check"
+        if path.get("endpoint_pin") not in timed_pins:
+            return "SRAM endpoint pin has no finite slack"
+    if cls in ("leave", "between"):
+        if path["startpoint"] not in macros or "clk_to_q_ns" not in path:
+            return "missing SRAM read CLK-to-Q arc"
+        if path.get("startpoint_pin") not in timed_pins:
+            return "SRAM launch pin has no finite slack"
+    return None
+
+
+class MissingPaths(ValueError):
+    def __init__(self, missing, gaps):
+        super().__init__("missing path evidence: " + ", ".join(missing))
+        self.uncovered_paths = gaps
+
+
 def parse(text, instances_expected):
-    """The result of one corner's report. Raises ValueError if unusable."""
-    errors = re.findall(r"^(?:Error|\[ERROR|.*unknown path group).*", text, re.M)
+    """Read the class results and reject any corner missing required timing evidence."""
+    errors = re.findall(r"^(?:Error|\[ERROR|.*unknown path group).*", text, re.MULTILINE)
     if errors:
         raise ValueError(errors[0])
     instances = [line.split()[1:] for line in section(text, "INSTANCES").splitlines()
                  if line.startswith("instance ")]
     if len(instances) != instances_expected:
         raise ValueError(f"{len(instances)} SRAM instances, expected {instances_expected}")
-    unresolved = [i for i in instances if i[2] != "sram_256x32"
-                  or not i[1].startswith("sram_256x32__")]
-    if unresolved:
-        raise ValueError(f"instance not resolved to the SRAM Liberty cell: {unresolved[0]}")
+    for name, library, cell in instances:
+        if cell != "sram_256x32" or not library.startswith("sram_256x32__"):
+            raise ValueError(f"instance {name} not resolved to the SRAM Liberty cell: {library} {cell}")
     paths = {c: {k: path_result(section(text, f"PATH_{c}_{k}")) for k in ("setup", "hold")}
              for c in CLASSES}
+    pins, timed = pin_coverage(section(text, "PINS"))
+    macros = {name for name, _, _ in instances}
+    gaps = {}
+    missing = []
+    for cls, checks in paths.items():
+        for check, path in checks.items():
+            reason = path_gap(cls, path, timed[check], macros)
+            if reason:
+                gaps.setdefault(cls, {})[check] = reason
+                if cls != "between" or path is not None:
+                    missing.append(f"{CLASSES[cls]} {check} ({reason})")
+    if missing:
+        raise MissingPaths(missing, gaps)
     for check in ("setup", "hold"):
         worst = path_result(section(text, f"PATH_all_{check}"))
         classed = [p[check]["slack_ns"] for p in paths.values() if p[check]]
@@ -117,9 +158,11 @@ def parse(text, instances_expected):
              for o in OTHER}
     clocks = [line.split() for line in section(text, "MACRO_CLOCK").splitlines()
               if line.startswith("clk ")]
+    if not clocks or any(len(clock) != 5 for clock in clocks):
+        raise ValueError("missing macro clock arrival or slew")
     return {"instances": [{"instance": n, "library": lib, "cell": cell} for n, lib, cell in instances],
             "paths": paths, "other_paths": other,
-            "pins": pin_coverage(section(text, "PINS")),
+            "pins": pins, "uncovered_paths": gaps,
             "macro_clock_arrival_ns": [min(float(c[3]) for c in clocks), max(float(c[2]) for c in clocks)],
             "macro_clock_slew_max_ns": max(float(c[4]) for c in clocks),
             "q_net_load": q_loads(section(text, "Q_NETS"))}
@@ -134,25 +177,31 @@ def fmt(result, field):
 
 
 def tables(record):
-    out = ["| Logic corner | SRAM view | Offset (mV) | Path class | Check | Slack (ns) | Startpoint | Endpoint |",
-           "|---|---|---:|---|---|---:|---|---|"]
+    out = ["| Logic corner | SRAM view | Offset (mV) | Path class | Check | Slack (ns) | Startpoint | Endpoint | Coverage |",
+           "|---|---|---:|---|---|---:|---|---|---|"]
     for corner in record["corners"]:
         for cls, label in CLASSES.items():
             for check in ("setup", "hold"):
                 result = corner["result"]["paths"][cls][check] if corner["covered"] else None
-                if cls == "between" and result is None and corner["covered"]:
-                    start = end = "no timed path"
-                else:
-                    start, end = fmt(result, "startpoint"), fmt(result, "endpoint")
+                reason = corner.get("uncovered_paths", {}).get(cls, {}).get(check)
+                coverage = "covered" if result else f"uncovered ({reason or corner.get('reason', 'no timed path')})"
+                start, end = fmt(result, "startpoint"), fmt(result, "endpoint")
                 out.append(f"| `{corner['logic']}` | `{corner['sram']}` | {corner['voltage_offset_mv']:+d} "
-                           f"| {label} | {check} | {fmt(result, 'slack_ns')} | {start} | {end} |")
+                           f"| {label} | {check} | {fmt(result, 'slack_ns')} | {start} | {end} | {coverage} |")
     return "\n".join(out) + "\n"
 
 
 def main(name):
     run = ROOT / "build/timing" / name
-    request = json.loads((run / "request.json").read_text())
-    lock = json.loads((ROOT / "layout/timing/sram-liberty.lock.json").read_text())
+    request = read_json(run / "request.json")
+    response = read_json(run / "response.json")
+    lock = read_json(ROOT / "layout/timing/sram-liberty.lock.json")
+    placed = read_json(ROOT / "layout/macro-views.lock.json")
+    proof = verified_checkpoint(run, request, response, placed)
+    views = Path(os.environ.get("SRAM_LIBERTY_OUT") or ROOT / "build/sram-liberty").resolve()
+    for view in placed["files"] + lock["macro_identity"] + lock["supporting"]:
+        if sha256(views / view["upstream"]) != view["sha256"]:
+            raise ValueError(f"shared SRAM evidence differs from the lock: {view['upstream']}")
     library = request["pdk"]["cell_library"]
     variant = os.environ.get("PDK_VARIANT", "gf180mcuD")
     pdk = Path(os.environ.get("PDK_ROOT") or Path.home() / ".ciel") / variant
@@ -160,18 +209,19 @@ def main(name):
     out = run / "macro-sta"
     out.mkdir(exist_ok=True)
     openroad = shutil.which("openroad")
-    if not openroad or not odb.is_file():
-        sys.exit(f"macro_sta: need openroad on PATH and {odb}")
+    if not openroad:
+        sys.exit("macro_sta: need openroad on PATH")
     netlist = (run / request["netlist"]).resolve()
     record = {
         "status": "preliminary pre-route STA; not signoff evidence",
-        "design": {"netlist": str(netlist.relative_to(ROOT)), "netlist_sha256": sha256(netlist),
+        "design": {"netlist": os.path.relpath(netlist, ROOT), "netlist_sha256": proof["netlist_sha256"],
                    "checkpoint": "soc_top_cts.odb (post clock-tree synthesis, unrouted)",
-                   "checkpoint_sha256": sha256(odb), "request_corner": request["pdk"]["corner"]},
+                   "checkpoint_sha256": proof["checkpoint_sha256"], "request_corner": request["pdk"]["corner"],
+                   "physical_views": proof["physical_views"], "request_sha256": proof["request_sha256"],
+                   "response_sha256": proof["response_sha256"]},
         "tools": {"openroad": subprocess.run([openroad, "-version"], capture_output=True, text=True,
                                              check=True).stdout.strip(),
-                  "klt_of_checkpoint": json.loads((run / "response.json").read_text())
-                  ["provenance"]["klt_version"]},
+                  "klt_of_checkpoint": response["provenance"]["klt_version"]},
         "pdk": {"variant": variant, "sources": (pdk / "SOURCES").read_text().strip(),
                 "cell_library": library},
         "sram_liberty_commit": lock["commit"],
@@ -184,7 +234,7 @@ def main(name):
     expected = len(request["macros"])
     for corner in lock["corners"]:
         std = pdk / "libs.ref" / library / "lib" / f"{library}__{corner['logic']}.lib"
-        sram = ROOT / "build/sram-liberty" / corner["upstream"]
+        sram = views / corner["upstream"]
         entry = {k: corner[k] for k in ("logic", "sram", "voltage_offset_mv")}
         record["corners"].append(entry)
         try:
@@ -201,17 +251,20 @@ def main(name):
                        KLT_OPENROAD_INPUT_FILES="\n".join(map(str, (odb, std, sram))))
             done = subprocess.run([openroad, "-no_init", "-exit", "-threads",
                                    os.environ.get("LAYOUT_THREADS", "2"), "layout/timing/macro_sta.tcl"],
-                                  cwd=ROOT, env=env, capture_output=True, text=True)
+                                  cwd=ROOT, env=env, capture_output=True, text=True, check=False)
             report = out / f"{corner['logic']}.txt"
             report.write_text(done.stdout.replace(str(ROOT) + "/", "").replace(str(pdk.parent), "$PDK_ROOT"))
             (out / f"{corner['logic']}.stderr").write_text(done.stderr)
             if done.returncode:
                 raise ValueError(f"openroad exit {done.returncode}")
-            entry["result"] = parse(done.stdout, expected)
             entry["report_sha256"] = sha256(report)
-            entry["covered"] = True
-        except ValueError as error:
+            result = parse(done.stdout, expected)
+            entry["uncovered_paths"] = result.pop("uncovered_paths")
+            entry.update(covered=True, result=result)
+        except (ValueError, OSError) as error:
             entry.update(covered=False, reason=str(error))
+            if isinstance(error, MissingPaths):
+                entry["uncovered_paths"] = error.uncovered_paths
     (out / "record.json").write_text(json.dumps(record, indent=1) + "\n")
     (out / "tables.md").write_text(tables(record))
     print(tables(record))
@@ -221,4 +274,7 @@ def main(name):
 if __name__ == "__main__":
     if len(sys.argv) != 2 or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", sys.argv[1]):
         sys.exit("usage: layout/timing/macro_sta.py NAME")
-    sys.exit(main(sys.argv[1]))
+    try:
+        sys.exit(main(sys.argv[1]))
+    except (KeyError, OSError, ValueError) as error:
+        sys.exit(f"macro_sta: {error}")
