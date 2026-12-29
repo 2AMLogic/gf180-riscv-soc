@@ -5471,8 +5471,8 @@
       "gate_nets": 191606,
       "violating_gate_nets": 120,
       "report_json_sha256": "70e4ee035268793fd2d1e71385c3fece9264bd686e8c57c15a9836a71e568487",
-      "tied_to_a_net": 5,
-      "confirmed_overlapping_gates": 0
+      "tied_to_a_net": 120,
+      "confirmed_overlapping_gates": 14
     },
     "pdk_deck": {
       "tool": "KLayout 0.30.12, gf180mcuD antenna.rb at open_pdks f6eeac7",
@@ -5490,19 +5490,19 @@
       },
       "associations": {
         "supported": {
-          "groups": 5,
-          "items": 44
+          "groups": 17,
+          "items": 121
         },
         "provisional": {
-          "groups": 10,
-          "items": 73
+          "groups": 0,
+          "items": 0
         },
         "unresolved": {
-          "groups": 2,
-          "items": 4
+          "groups": 0,
+          "items": 0
         }
       },
-      "supported_nets": 5
+      "supported_nets": 17
     },
     "router": {
       "route_pass:0__antenna__violating__nets": 54,
