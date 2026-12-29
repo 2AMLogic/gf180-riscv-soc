@@ -149,9 +149,7 @@ def parse_latency(lines):
     return out
 
 
-def main():
-    text = sys.stdin.read() if len(sys.argv) < 2 else open(sys.argv[1]).read()
-    found = sections(text)
+def report_header(text):
     header = {}
     for line in text.splitlines():
         mark = re.match(r"^(engine|odb|liberty|clock|top|cells|registers|clocks) (.*)$", line)
@@ -160,6 +158,13 @@ def main():
         mark = re.match(r"^OpenROAD (\S+)\s*$", line)
         if mark and not header.get("engine"):
             header["engine"] = mark.group(1)
+    return header
+
+
+def main():
+    text = sys.stdin.read() if len(sys.argv) < 2 else open(sys.argv[1]).read()
+    found = sections(text)
+    header = report_header(text)
 
     def slack_of(name):
         for line in found.get(name, []):

@@ -35,8 +35,11 @@ added to its two array declarations by [`gen_variant.py`](gen_variant.py):
 (* keep *) wire [WIDTH-1:0] p [0:LEVELS];
 ```
 
-Operand-to-sum depth is the number of cells on the longest path through the
-adder, buffers placed between adder cells included.
+Depth counts cells on the longest path from the 66 operand bits to any of the
+34 sum bits, including the carry out. After CTS the analyzer locates each sum
+by its mapped driver instance and output pin, then follows the flat netlist
+back to the operand buses, counting intervening buffers. The cell totals also
+include unused logic retained by `keep`.
 
 | Adder | Cells, mapped | Depth, mapped | Cells, post-CTS | Depth, post-CTS |
 |---|---:|---:|---:|---:|
@@ -76,12 +79,15 @@ in brackets; after the slash, the number of cells on the whole worst path.
 | `rtl-keep` | 588649 | +5736 | 694012 | +8961 | 33273 |
 
 `baseline` and cell-level are the committed #261 records
-([`results/summary.json`](results/summary.json)), not rerun. The input digests
-in `results/inputs.sha256` that are not variant files still match, and the klt,
-yosys, openroad, sv2v and `open_pdks` versions are those of
-`results/tool_versions.txt`. Post-CTS area includes repair buffering all over
-the SoC, which moves by several thousand µm² between netlists; the ALU column
-is the more local figure.
+([`results/summary.json`](results/summary.json)). Before printing deltas,
+`rtl_analyze.py` checks the shared input digests in `results/inputs.sha256`,
+the complete synthesis source digests, the synthesis and placement requests
+and tool versions, the Yosys build in the mapped netlist,
+and the OpenROAD engine, Liberty, clock and top in each corner's STA report.
+A mismatch stops the comparison and names the differing input or tool.
+
+Post-CTS area includes repair buffering across the SoC and varies by several
+thousand µm² between netlists. The ALU column gives the local figure.
 
 ## Equivalence
 
@@ -145,6 +151,6 @@ layout/timing/adder/rtl_run.sh    # refuses if build/timing/adder-rtl* exist
 | `rtl_synth.sh` | two syntheses through [`../synth_variant.sh`](../synth_variant.sh) |
 | `rtl_equiv.py` | the proofs and their controls |
 | `sta_corners.sh adder-rtl adder-rtl-keep` | five-corner STA |
-| `rtl_analyze.py` | depth, area and the tables |
+| `rtl_analyze.py`, `rtl_compare.py` | operand-to-sum depth, baseline checks and comparison tables |
 | `results/rtl_summary.json`, `results/rtl/`, `results/rtl-keep/` | figures, requests, responses, STA per corner |
 | `results/rtl_inputs.sha256` | digests of the adder sources |
