@@ -9,6 +9,25 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-29
+
+- **PR #271**: Check whether the prefix adder survives synthesis as portable RTL
+- **PR #269**: Measure what a shorter multiplier carry gains on the prefix adder (#267)
+- **PR #272**: chore(loom): resync installed Loom to v0.20.200
+- **PR #270**: chore(loom): resync installed Loom to v0.20.199
+- **Issue #268** (closed): Write the prefix adder as portable RTL and check that its gain survives synthesis
+- **Issue #267** (closed): Measure how much a shorter multiplier carry gains on top of the prefix adder
+
+### 2026-12-28
+
+- **PR #266**: Measure how much a shorter ALU adder improves slow-corner timing
+- **PR #264**: Add a preliminary five-corner STA run with SRAM macro paths (#263)
+- **PR #265**: Run boot, GPIO and timer firmware through the SRAM macro seam and check memory contents
+- **PR #260**: chore(loom): resync installed Loom to v0.20.196
+- **Issue #261** (closed): Measure how much a shorter ALU adder improves slow-corner timing
+- **Issue #263** (closed): Add a preliminary five-corner timing run that includes the SRAM macro paths
+- **Issue #262** (closed): Run boot, GPIO and timer firmware through the SRAM macro seam and check memory contents
+
 ### 2026-12-27
 
 - **PR #258**: chore(loom): resync installed Loom to v0.20.192
@@ -250,13 +269,4 @@ triage role. Newest first.
 ### 2026-11-01
 
 - **PR #47**: Bump Repo Skills 0.24.7 -> 0.25.1
-
-### 2026-10-29
-
-- **PR #46**: chore: remove the wrapper-only soc_sram_d synth probe
-- **Issue #45** (closed): Remove wrapper-only soc_sram_d synth probe: superseded by soc_top netlist
-
-### 2026-10-28
-
-- **PR #44**: feat: add gf180 SRAM wrappers and a reproducible gate-level netlist
 
