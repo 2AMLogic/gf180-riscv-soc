@@ -84,10 +84,13 @@ python3 -I - "$out/place_and_route.response.json" "$out/verdict.json" "$out/plac
 import json, sys
 from pathlib import Path
 
+sys.path.insert(0, "layout")
+from route_status import route_status_ok
+
 report = json.load(open(sys.argv[1]))
 request = json.load(open(sys.argv[3]))
 checks = {
-    "status_ok": report.get("status") == "ok",
+    "status_ok": route_status_ok(report),
     "route_reached": report.get("stage_reached") == "route",
     "gds_written": bool(report.get("gds_path")),
     "route_drc_clean": report.get("route_drc_violation_count") == 0,

@@ -8,7 +8,7 @@ repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
-cp "$repo/layout/check_layout.py" "$repo/layout/place_and_route.json" \
+cp "$repo/layout/check_layout.py" "$repo/layout/route_status.py" "$repo/layout/place_and_route.json" \
    "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
 cp "$repo/layout/antenna/"{evidence-files.json,router_nets.py} "$scratch/layout/antenna/"
