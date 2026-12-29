@@ -1,4 +1,5 @@
 {
+  "clock_mode": "propagated",
   "clock_roots": [
     {
       "port": "clk_i",
@@ -42,13 +43,13 @@
   "engine_version": "26Q4-1310-g98c6045c72",
   "engine_logs": [
     {
-      "invocation_id": "8c54555badef46c3b70731a29a7e1b7d",
+      "invocation_id": "6c138680fa974749a1fdba1729f9ff69",
       "script_name": "pnr_soc_top_floorplan.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_floorplan.tcl",
         "scope": "repo"
       },
-      "script_sha256": "a56938a8dfc1cc75fd954b0a9d3eb6771587093a947616a119c03e88db65a3ae",
+      "script_sha256": "2b72fbf401413e626ee88c8425768976e4a5353b14eb1d1612c39dcb7dbe95ca",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_floorplan_metrics.json",
         "scope": "repo"
@@ -64,38 +65,85 @@
         "layout/.klt/place-and-route/pnr_soc_top_floorplan.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "8c54555badef46c3b70731a29a7e1b7d",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/8c54555badef46c3b70731a29a7e1b7d/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "6c138680fa974749a1fdba1729f9ff69",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/6c138680fa974749a1fdba1729f9ff69/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8c54555badef46c3b70731a29a7e1b7d",
+        "path": "layout/.klt/place-and-route/openroad-logs/6c138680fa974749a1fdba1729f9ff69",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8c54555badef46c3b70731a29a7e1b7d/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/6c138680fa974749a1fdba1729f9ff69/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8c54555badef46c3b70731a29a7e1b7d/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/6c138680fa974749a1fdba1729f9ff69/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8c54555badef46c3b70731a29a7e1b7d/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/6c138680fa974749a1fdba1729f9ff69/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "18da87032dd34134b635cd5d50ce815d",
+      "invocation_id": "e5686a221e8d4f26820ecaed86799dc4",
+      "script_name": "pnr_soc_top_floorplan_macro_gaps.tcl",
+      "script_path": {
+        "path": "layout/.klt/place-and-route/pnr_soc_top_floorplan_macro_gaps.tcl",
+        "scope": "repo"
+      },
+      "script_sha256": "af0007c6184395ca6fac965bb863df53ce888b8f53c0f23d57a6edd0c25c7aa3",
+      "metrics_path": {
+        "path": "layout/.klt/place-and-route/pnr_soc_top_floorplan_macro_gaps.metrics.json",
+        "scope": "repo"
+      },
+      "argv": [
+        "openroad",
+        "-no_init",
+        "-exit",
+        "-threads",
+        "16",
+        "-metrics",
+        "layout/.klt/place-and-route/pnr_soc_top_floorplan_macro_gaps.metrics.json",
+        "layout/.klt/place-and-route/pnr_soc_top_floorplan_macro_gaps.tcl"
+      ],
+      "env_overrides": {
+        "KLT_OPENROAD_INVOCATION_ID": "e5686a221e8d4f26820ecaed86799dc4",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/e5686a221e8d4f26820ecaed86799dc4/container.cid"
+      },
+      "outcome": "exited",
+      "returncode": 0,
+      "container_id": null,
+      "directory": {
+        "path": "layout/.klt/place-and-route/openroad-logs/e5686a221e8d4f26820ecaed86799dc4",
+        "scope": "repo"
+      },
+      "stdout_path": {
+        "path": "layout/.klt/place-and-route/openroad-logs/e5686a221e8d4f26820ecaed86799dc4/stdout.log",
+        "scope": "repo"
+      },
+      "stderr_path": {
+        "path": "layout/.klt/place-and-route/openroad-logs/e5686a221e8d4f26820ecaed86799dc4/stderr.log",
+        "scope": "repo"
+      },
+      "metadata_path": {
+        "path": "layout/.klt/place-and-route/openroad-logs/e5686a221e8d4f26820ecaed86799dc4/invocation.json",
+        "scope": "repo"
+      },
+      "retention_errors": []
+    },
+    {
+      "invocation_id": "54114744d14d40a4a4f204784d2cf1e4",
       "script_name": "pnr_soc_top_place.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_place.tcl",
         "scope": "repo"
       },
-      "script_sha256": "1daff5559624fef19296fa41ae6006cd1ec97e183447c243a6a947ac815cfaba",
+      "script_sha256": "393d5729d3ff5f7898c1fda7926a3ddca20e57acaea2ad0f39dd6f61188b6e35",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_place_metrics.json",
         "scope": "repo"
@@ -111,38 +159,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_place.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "18da87032dd34134b635cd5d50ce815d",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/18da87032dd34134b635cd5d50ce815d/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "54114744d14d40a4a4f204784d2cf1e4",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/54114744d14d40a4a4f204784d2cf1e4/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/18da87032dd34134b635cd5d50ce815d",
+        "path": "layout/.klt/place-and-route/openroad-logs/54114744d14d40a4a4f204784d2cf1e4",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/18da87032dd34134b635cd5d50ce815d/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/54114744d14d40a4a4f204784d2cf1e4/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/18da87032dd34134b635cd5d50ce815d/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/54114744d14d40a4a4f204784d2cf1e4/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/18da87032dd34134b635cd5d50ce815d/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/54114744d14d40a4a4f204784d2cf1e4/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "5a46b6aac3294e4ab677cca5c91d8c9e",
+      "invocation_id": "b0936750be04469cb2ff6e443c842fc9",
       "script_name": "pnr_soc_top_cts.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_cts.tcl",
         "scope": "repo"
       },
-      "script_sha256": "cbf054d3e37737139d80db764f842f744eb24946e3dc158d169b6153c25e0648",
+      "script_sha256": "4bb23ad8cd1ae6c5c4d322522905e3d3b0c256ceb89e409e0beaf879575686dd",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_cts_metrics.json",
         "scope": "repo"
@@ -158,38 +206,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_cts.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "5a46b6aac3294e4ab677cca5c91d8c9e",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/5a46b6aac3294e4ab677cca5c91d8c9e/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "b0936750be04469cb2ff6e443c842fc9",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/b0936750be04469cb2ff6e443c842fc9/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5a46b6aac3294e4ab677cca5c91d8c9e",
+        "path": "layout/.klt/place-and-route/openroad-logs/b0936750be04469cb2ff6e443c842fc9",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5a46b6aac3294e4ab677cca5c91d8c9e/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/b0936750be04469cb2ff6e443c842fc9/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5a46b6aac3294e4ab677cca5c91d8c9e/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/b0936750be04469cb2ff6e443c842fc9/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5a46b6aac3294e4ab677cca5c91d8c9e/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/b0936750be04469cb2ff6e443c842fc9/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "d77b614a8e4a4d9b9d48ba5653041dea",
+      "invocation_id": "33366acfaf654ac392d9f040e3918d0e",
       "script_name": "pnr_soc_top_route.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route.tcl",
         "scope": "repo"
       },
-      "script_sha256": "de7b1905f87b3a6b2e24038799944aa0ebb66c8bd3d4765d532a6884a46435a8",
+      "script_sha256": "1b0dd076941b8d56a52971bb51490cf08e4a152cc0e1238c649c1061d71682e6",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_metrics.json",
         "scope": "repo"
@@ -205,38 +253,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "d77b614a8e4a4d9b9d48ba5653041dea",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/d77b614a8e4a4d9b9d48ba5653041dea/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "33366acfaf654ac392d9f040e3918d0e",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/33366acfaf654ac392d9f040e3918d0e/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/d77b614a8e4a4d9b9d48ba5653041dea",
+        "path": "layout/.klt/place-and-route/openroad-logs/33366acfaf654ac392d9f040e3918d0e",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/d77b614a8e4a4d9b9d48ba5653041dea/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/33366acfaf654ac392d9f040e3918d0e/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/d77b614a8e4a4d9b9d48ba5653041dea/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/33366acfaf654ac392d9f040e3918d0e/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/d77b614a8e4a4d9b9d48ba5653041dea/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/33366acfaf654ac392d9f040e3918d0e/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "a69a59a703704c5eae9e176dde87469b",
+      "invocation_id": "a5bfe41aa7484a1f8261c316d418ee3e",
       "script_name": "pnr_soc_top_route_corners.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corners.tcl",
         "scope": "repo"
       },
-      "script_sha256": "080acc11e3a5070bc757cc5fa1dc6b11eac33466cbfc9452ea3129036d95f90a",
+      "script_sha256": "8ac3dff7bf827e9b513b1f7e2805579a33b0039d8017ed7721758381bfa2477d",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corners_metrics.json",
         "scope": "repo"
@@ -252,38 +300,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corners.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "a69a59a703704c5eae9e176dde87469b",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/a69a59a703704c5eae9e176dde87469b/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "a5bfe41aa7484a1f8261c316d418ee3e",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/a5bfe41aa7484a1f8261c316d418ee3e/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/a69a59a703704c5eae9e176dde87469b",
+        "path": "layout/.klt/place-and-route/openroad-logs/a5bfe41aa7484a1f8261c316d418ee3e",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/a69a59a703704c5eae9e176dde87469b/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a5bfe41aa7484a1f8261c316d418ee3e/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/a69a59a703704c5eae9e176dde87469b/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a5bfe41aa7484a1f8261c316d418ee3e/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/a69a59a703704c5eae9e176dde87469b/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/a5bfe41aa7484a1f8261c316d418ee3e/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "8f8c40611d324c4aa9a3a0653480eb80",
+      "invocation_id": "4759c1a6cb8246a8b59a7eca5bf731b7",
       "script_name": "pnr_soc_top_route_corner_ff_125C_1v98.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_1v98.tcl",
         "scope": "repo"
       },
-      "script_sha256": "ff0b54bfdb349ec3ba345ee233bd415ce12f4a856b6943a2cadfc7e69c9cb039",
+      "script_sha256": "571103ad4de7dfc006884ee8f6b18dbd077daf2943d4efb0ab7347692264288e",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_125C_1v98_metrics.json",
         "scope": "repo"
@@ -299,38 +347,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_1v98.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "8f8c40611d324c4aa9a3a0653480eb80",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/8f8c40611d324c4aa9a3a0653480eb80/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "4759c1a6cb8246a8b59a7eca5bf731b7",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/4759c1a6cb8246a8b59a7eca5bf731b7/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8f8c40611d324c4aa9a3a0653480eb80",
+        "path": "layout/.klt/place-and-route/openroad-logs/4759c1a6cb8246a8b59a7eca5bf731b7",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8f8c40611d324c4aa9a3a0653480eb80/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/4759c1a6cb8246a8b59a7eca5bf731b7/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8f8c40611d324c4aa9a3a0653480eb80/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/4759c1a6cb8246a8b59a7eca5bf731b7/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/8f8c40611d324c4aa9a3a0653480eb80/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/4759c1a6cb8246a8b59a7eca5bf731b7/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "0e1d240499f94c07aae16ab3ff88183e",
+      "invocation_id": "1d7961cf4f1e462ca0faf25a3560ab82",
       "script_name": "pnr_soc_top_route_corner_ff_125C_3v60.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_3v60.tcl",
         "scope": "repo"
       },
-      "script_sha256": "42030eaa68624b04a16d4ca590eaca690f171cb06eb84a1ecbb20a0a77aa4d7e",
+      "script_sha256": "ce8698d1d65d441595aa8dde664389da26986bc07edb16b2ab325a27990a2441",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_125C_3v60_metrics.json",
         "scope": "repo"
@@ -346,38 +394,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_3v60.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "0e1d240499f94c07aae16ab3ff88183e",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/0e1d240499f94c07aae16ab3ff88183e/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "1d7961cf4f1e462ca0faf25a3560ab82",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/1d7961cf4f1e462ca0faf25a3560ab82/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/0e1d240499f94c07aae16ab3ff88183e",
+        "path": "layout/.klt/place-and-route/openroad-logs/1d7961cf4f1e462ca0faf25a3560ab82",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/0e1d240499f94c07aae16ab3ff88183e/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/1d7961cf4f1e462ca0faf25a3560ab82/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/0e1d240499f94c07aae16ab3ff88183e/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/1d7961cf4f1e462ca0faf25a3560ab82/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/0e1d240499f94c07aae16ab3ff88183e/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/1d7961cf4f1e462ca0faf25a3560ab82/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "7f228aff21ab4968a2d6c36d434ce677",
+      "invocation_id": "d5754eafe278414ebefaf419af413f24",
       "script_name": "pnr_soc_top_route_corner_ff_125C_5v50.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_5v50.tcl",
         "scope": "repo"
       },
-      "script_sha256": "baee1fba85f37ccb001e46ecf66cab6b2e07498ad943d5499c68eb17e2bf425b",
+      "script_sha256": "d4ddfd9ea2952b198dd3603f027e2ccd3f60a3f5822ef0892280c5ba13a3e9aa",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_125C_5v50_metrics.json",
         "scope": "repo"
@@ -393,38 +441,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_125C_5v50.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "7f228aff21ab4968a2d6c36d434ce677",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/7f228aff21ab4968a2d6c36d434ce677/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "d5754eafe278414ebefaf419af413f24",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/d5754eafe278414ebefaf419af413f24/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/7f228aff21ab4968a2d6c36d434ce677",
+        "path": "layout/.klt/place-and-route/openroad-logs/d5754eafe278414ebefaf419af413f24",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/7f228aff21ab4968a2d6c36d434ce677/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/d5754eafe278414ebefaf419af413f24/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/7f228aff21ab4968a2d6c36d434ce677/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/d5754eafe278414ebefaf419af413f24/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/7f228aff21ab4968a2d6c36d434ce677/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/d5754eafe278414ebefaf419af413f24/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "ecf33bf3d7ba4f59b0061dbdbb573059",
+      "invocation_id": "729b0b3b60214a0a908a528fb01e105d",
       "script_name": "pnr_soc_top_route_corner_ff_n40C_1v98.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_1v98.tcl",
         "scope": "repo"
       },
-      "script_sha256": "4da6fa5035bd87cba7ad0500bc88ad47de3111ace7e22531f20ec459ebf49283",
+      "script_sha256": "8c563d0830efa991eeb0efce3273001223476b22374e3b1705daaf974ee438b0",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_n40C_1v98_metrics.json",
         "scope": "repo"
@@ -440,38 +488,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_1v98.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "ecf33bf3d7ba4f59b0061dbdbb573059",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/ecf33bf3d7ba4f59b0061dbdbb573059/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "729b0b3b60214a0a908a528fb01e105d",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/729b0b3b60214a0a908a528fb01e105d/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/ecf33bf3d7ba4f59b0061dbdbb573059",
+        "path": "layout/.klt/place-and-route/openroad-logs/729b0b3b60214a0a908a528fb01e105d",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/ecf33bf3d7ba4f59b0061dbdbb573059/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/729b0b3b60214a0a908a528fb01e105d/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/ecf33bf3d7ba4f59b0061dbdbb573059/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/729b0b3b60214a0a908a528fb01e105d/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/ecf33bf3d7ba4f59b0061dbdbb573059/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/729b0b3b60214a0a908a528fb01e105d/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "bc41dab1dc4c4d4088bd0db04c545b65",
+      "invocation_id": "86c16e11fb30418ebdd0faaa619deee4",
       "script_name": "pnr_soc_top_route_corner_ff_n40C_3v60.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_3v60.tcl",
         "scope": "repo"
       },
-      "script_sha256": "124dff15cbc29e621cad117986e0e6659c15c63f7000f7075e2279e7d693acf7",
+      "script_sha256": "73b0f5d6ac93ef5a07dc7ec850efe683b0375731bcc3d510f0c04e9b91b44205",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_n40C_3v60_metrics.json",
         "scope": "repo"
@@ -487,38 +535,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_3v60.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "bc41dab1dc4c4d4088bd0db04c545b65",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/bc41dab1dc4c4d4088bd0db04c545b65/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "86c16e11fb30418ebdd0faaa619deee4",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/86c16e11fb30418ebdd0faaa619deee4/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/bc41dab1dc4c4d4088bd0db04c545b65",
+        "path": "layout/.klt/place-and-route/openroad-logs/86c16e11fb30418ebdd0faaa619deee4",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/bc41dab1dc4c4d4088bd0db04c545b65/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/86c16e11fb30418ebdd0faaa619deee4/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/bc41dab1dc4c4d4088bd0db04c545b65/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/86c16e11fb30418ebdd0faaa619deee4/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/bc41dab1dc4c4d4088bd0db04c545b65/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/86c16e11fb30418ebdd0faaa619deee4/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "c4fa543a2a0a4f559fdf9483830fd900",
+      "invocation_id": "7591d290b36a4974bb19c2e69586fbf2",
       "script_name": "pnr_soc_top_route_corner_ff_n40C_5v50.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_5v50.tcl",
         "scope": "repo"
       },
-      "script_sha256": "e6e9306037f08063533dfab616b40fa1ace031b025b58dd3c91e57e9b1fe6135",
+      "script_sha256": "3b769ccaad1cd5533dfcf3a69cab36ac04248506e2e60844710366d2a95bd517",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ff_n40C_5v50_metrics.json",
         "scope": "repo"
@@ -534,38 +582,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ff_n40C_5v50.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "c4fa543a2a0a4f559fdf9483830fd900",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/c4fa543a2a0a4f559fdf9483830fd900/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "7591d290b36a4974bb19c2e69586fbf2",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/7591d290b36a4974bb19c2e69586fbf2/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/c4fa543a2a0a4f559fdf9483830fd900",
+        "path": "layout/.klt/place-and-route/openroad-logs/7591d290b36a4974bb19c2e69586fbf2",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/c4fa543a2a0a4f559fdf9483830fd900/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/7591d290b36a4974bb19c2e69586fbf2/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/c4fa543a2a0a4f559fdf9483830fd900/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/7591d290b36a4974bb19c2e69586fbf2/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/c4fa543a2a0a4f559fdf9483830fd900/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/7591d290b36a4974bb19c2e69586fbf2/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "20bdf08ccf9541a6a2a91bc255525aec",
+      "invocation_id": "0d31b16e848544c48115fbd6c90f0250",
       "script_name": "pnr_soc_top_route_corner_ss_125C_1v62.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_1v62.tcl",
         "scope": "repo"
       },
-      "script_sha256": "73f0047e49c5f74664d4463ac070b9f994e52cd6cda69e63a385fddcb9d39a23",
+      "script_sha256": "2b667f9bf453e3fccebab99cf75cca499977e8ca314fcf7e76cc1ed0e713f13b",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_125C_1v62_metrics.json",
         "scope": "repo"
@@ -581,38 +629,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_1v62.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "20bdf08ccf9541a6a2a91bc255525aec",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/20bdf08ccf9541a6a2a91bc255525aec/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "0d31b16e848544c48115fbd6c90f0250",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/0d31b16e848544c48115fbd6c90f0250/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/20bdf08ccf9541a6a2a91bc255525aec",
+        "path": "layout/.klt/place-and-route/openroad-logs/0d31b16e848544c48115fbd6c90f0250",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/20bdf08ccf9541a6a2a91bc255525aec/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/0d31b16e848544c48115fbd6c90f0250/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/20bdf08ccf9541a6a2a91bc255525aec/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/0d31b16e848544c48115fbd6c90f0250/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/20bdf08ccf9541a6a2a91bc255525aec/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/0d31b16e848544c48115fbd6c90f0250/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "46d53171411f4e5bb04a3097f9bc106c",
+      "invocation_id": "c51d5f13bbc240cd9a3840c41ed2f3e6",
       "script_name": "pnr_soc_top_route_corner_ss_125C_3v00.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_3v00.tcl",
         "scope": "repo"
       },
-      "script_sha256": "b5f55ebfa107fb51b3cb4d837aff6e1b1c1121a3b10dc9be78a4cca9b5d5a0ad",
+      "script_sha256": "89b19e522acf8ac56e68e25507660efc26b8f338f0f6dc56585a20bb050663b7",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_125C_3v00_metrics.json",
         "scope": "repo"
@@ -628,38 +676,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_3v00.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "46d53171411f4e5bb04a3097f9bc106c",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/46d53171411f4e5bb04a3097f9bc106c/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "c51d5f13bbc240cd9a3840c41ed2f3e6",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/c51d5f13bbc240cd9a3840c41ed2f3e6/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/46d53171411f4e5bb04a3097f9bc106c",
+        "path": "layout/.klt/place-and-route/openroad-logs/c51d5f13bbc240cd9a3840c41ed2f3e6",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/46d53171411f4e5bb04a3097f9bc106c/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c51d5f13bbc240cd9a3840c41ed2f3e6/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/46d53171411f4e5bb04a3097f9bc106c/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c51d5f13bbc240cd9a3840c41ed2f3e6/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/46d53171411f4e5bb04a3097f9bc106c/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/c51d5f13bbc240cd9a3840c41ed2f3e6/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "5eb6b327c9ff4e09802d53717514f868",
+      "invocation_id": "a1370ea8f7b946a59d9a0b30afda1bec",
       "script_name": "pnr_soc_top_route_corner_ss_125C_4v50.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_4v50.tcl",
         "scope": "repo"
       },
-      "script_sha256": "7f1d782f1e4471f7ef0d1364e274d6cfba814af7e83480cd9968aa27772ccd80",
+      "script_sha256": "2b3ca80c6e416d047ac29b8bf9daa07e5e1db9cbd54856f848420e2428814092",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_125C_4v50_metrics.json",
         "scope": "repo"
@@ -675,38 +723,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_125C_4v50.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "5eb6b327c9ff4e09802d53717514f868",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/5eb6b327c9ff4e09802d53717514f868/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "a1370ea8f7b946a59d9a0b30afda1bec",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/a1370ea8f7b946a59d9a0b30afda1bec/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5eb6b327c9ff4e09802d53717514f868",
+        "path": "layout/.klt/place-and-route/openroad-logs/a1370ea8f7b946a59d9a0b30afda1bec",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5eb6b327c9ff4e09802d53717514f868/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a1370ea8f7b946a59d9a0b30afda1bec/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5eb6b327c9ff4e09802d53717514f868/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a1370ea8f7b946a59d9a0b30afda1bec/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/5eb6b327c9ff4e09802d53717514f868/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/a1370ea8f7b946a59d9a0b30afda1bec/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "6762ce85307349069a2503da8581943c",
+      "invocation_id": "c074f2177cab44438e6aba8c46e5ae6c",
       "script_name": "pnr_soc_top_route_corner_ss_n40C_1v62.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_1v62.tcl",
         "scope": "repo"
       },
-      "script_sha256": "ecd237c28ecd1dbdac3b90ebd00d55b141de512710519279fea8c1470a1ff151",
+      "script_sha256": "b9312e10da947d533d76ddac89618c0a2ae4d8ef059b24b642757fc2b6325115",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_n40C_1v62_metrics.json",
         "scope": "repo"
@@ -722,38 +770,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_1v62.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "6762ce85307349069a2503da8581943c",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/6762ce85307349069a2503da8581943c/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "c074f2177cab44438e6aba8c46e5ae6c",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/c074f2177cab44438e6aba8c46e5ae6c/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6762ce85307349069a2503da8581943c",
+        "path": "layout/.klt/place-and-route/openroad-logs/c074f2177cab44438e6aba8c46e5ae6c",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6762ce85307349069a2503da8581943c/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c074f2177cab44438e6aba8c46e5ae6c/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6762ce85307349069a2503da8581943c/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c074f2177cab44438e6aba8c46e5ae6c/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6762ce85307349069a2503da8581943c/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/c074f2177cab44438e6aba8c46e5ae6c/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "e99884564b444c9e860b829a97027637",
+      "invocation_id": "c5d12b35ad154e40906510b9e7f6a86b",
       "script_name": "pnr_soc_top_route_corner_ss_n40C_3v00.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_3v00.tcl",
         "scope": "repo"
       },
-      "script_sha256": "a36f24f5dd26499a71f592414d595b5649602e145e9fbe7462f49a436157eddb",
+      "script_sha256": "d5d29a2a046b284e82903ce5d0e8770f192d2fa87ed05af6d709b8f31f35f875",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_n40C_3v00_metrics.json",
         "scope": "repo"
@@ -769,38 +817,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_3v00.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "e99884564b444c9e860b829a97027637",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/e99884564b444c9e860b829a97027637/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "c5d12b35ad154e40906510b9e7f6a86b",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/c5d12b35ad154e40906510b9e7f6a86b/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e99884564b444c9e860b829a97027637",
+        "path": "layout/.klt/place-and-route/openroad-logs/c5d12b35ad154e40906510b9e7f6a86b",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e99884564b444c9e860b829a97027637/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c5d12b35ad154e40906510b9e7f6a86b/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e99884564b444c9e860b829a97027637/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/c5d12b35ad154e40906510b9e7f6a86b/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e99884564b444c9e860b829a97027637/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/c5d12b35ad154e40906510b9e7f6a86b/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "6c6dfaf093654fbdb6b58141f7446481",
+      "invocation_id": "31acbc079ced4ac5b87f3b5d382299f3",
       "script_name": "pnr_soc_top_route_corner_ss_n40C_4v50.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_4v50.tcl",
         "scope": "repo"
       },
-      "script_sha256": "7fd8c6146cbafe20cbb763dc6a438b25427a85a34b83660569500ba210377751",
+      "script_sha256": "1389aeea9abdf0caad623ba2c1c17c3da60033df30e155f9e75cb43840ad56da",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_ss_n40C_4v50_metrics.json",
         "scope": "repo"
@@ -816,38 +864,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_ss_n40C_4v50.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "6c6dfaf093654fbdb6b58141f7446481",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/6c6dfaf093654fbdb6b58141f7446481/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "31acbc079ced4ac5b87f3b5d382299f3",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/31acbc079ced4ac5b87f3b5d382299f3/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6c6dfaf093654fbdb6b58141f7446481",
+        "path": "layout/.klt/place-and-route/openroad-logs/31acbc079ced4ac5b87f3b5d382299f3",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6c6dfaf093654fbdb6b58141f7446481/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/31acbc079ced4ac5b87f3b5d382299f3/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6c6dfaf093654fbdb6b58141f7446481/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/31acbc079ced4ac5b87f3b5d382299f3/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/6c6dfaf093654fbdb6b58141f7446481/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/31acbc079ced4ac5b87f3b5d382299f3/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "e2f0877cde0c47d890ff689eb64d726b",
+      "invocation_id": "2ba1bf72afed4738b1326fe23e868e15",
       "script_name": "pnr_soc_top_route_corner_tt_025C_1v80.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_1v80.tcl",
         "scope": "repo"
       },
-      "script_sha256": "c8ded35ea149794624c03f23022d323828a6e17f6566e97bb5a6fe94858f1f62",
+      "script_sha256": "d9f1cdb9b9c9f15a151b9a3bdb9bf8eb8299ada94fce8641f4b198ca653e84b3",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_tt_025C_1v80_metrics.json",
         "scope": "repo"
@@ -863,38 +911,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_1v80.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "e2f0877cde0c47d890ff689eb64d726b",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/e2f0877cde0c47d890ff689eb64d726b/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "2ba1bf72afed4738b1326fe23e868e15",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/2ba1bf72afed4738b1326fe23e868e15/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e2f0877cde0c47d890ff689eb64d726b",
+        "path": "layout/.klt/place-and-route/openroad-logs/2ba1bf72afed4738b1326fe23e868e15",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e2f0877cde0c47d890ff689eb64d726b/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/2ba1bf72afed4738b1326fe23e868e15/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e2f0877cde0c47d890ff689eb64d726b/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/2ba1bf72afed4738b1326fe23e868e15/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e2f0877cde0c47d890ff689eb64d726b/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/2ba1bf72afed4738b1326fe23e868e15/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "f23b7c8ae3a04f779ce99fa6cfe63d51",
+      "invocation_id": "a6ea84fbc66a4869a626d825251e2ebc",
       "script_name": "pnr_soc_top_route_corner_tt_025C_3v30.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_3v30.tcl",
         "scope": "repo"
       },
-      "script_sha256": "00e5285d3877470baa7456220c94e0011a57976dbaf8f55e9e3cd70c736423e8",
+      "script_sha256": "005469c98831db91dd3b036d136feb3d8819c5b3212e2c1b40b510d7798fe523",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_tt_025C_3v30_metrics.json",
         "scope": "repo"
@@ -910,38 +958,38 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_3v30.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "f23b7c8ae3a04f779ce99fa6cfe63d51",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/f23b7c8ae3a04f779ce99fa6cfe63d51/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "a6ea84fbc66a4869a626d825251e2ebc",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/a6ea84fbc66a4869a626d825251e2ebc/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/f23b7c8ae3a04f779ce99fa6cfe63d51",
+        "path": "layout/.klt/place-and-route/openroad-logs/a6ea84fbc66a4869a626d825251e2ebc",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/f23b7c8ae3a04f779ce99fa6cfe63d51/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a6ea84fbc66a4869a626d825251e2ebc/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/f23b7c8ae3a04f779ce99fa6cfe63d51/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/a6ea84fbc66a4869a626d825251e2ebc/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/f23b7c8ae3a04f779ce99fa6cfe63d51/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/a6ea84fbc66a4869a626d825251e2ebc/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
     },
     {
-      "invocation_id": "e923cfb7eb894d4e8df590235a1622f0",
+      "invocation_id": "ebd005be772944bd8e6871e9997e134f",
       "script_name": "pnr_soc_top_route_corner_tt_025C_5v00.tcl",
       "script_path": {
         "path": "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_5v00.tcl",
         "scope": "repo"
       },
-      "script_sha256": "fc63da43054d3ba58711e19a17a059478b70a4d4b37a9bb1bedddbb02626c986",
+      "script_sha256": "9a61e3d41e55d3064d5554e2b54865c8b14fa0c3c4c54243b2cde981f673bdad",
       "metrics_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_corner_tt_025C_5v00_metrics.json",
         "scope": "repo"
@@ -957,26 +1005,26 @@
         "layout/.klt/place-and-route/pnr_soc_top_route_corner_tt_025C_5v00.tcl"
       ],
       "env_overrides": {
-        "KLT_OPENROAD_INVOCATION_ID": "e923cfb7eb894d4e8df590235a1622f0",
-        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/e923cfb7eb894d4e8df590235a1622f0/container.cid"
+        "KLT_OPENROAD_INVOCATION_ID": "ebd005be772944bd8e6871e9997e134f",
+        "KLT_OPENROAD_CIDFILE": "layout/.klt/place-and-route/openroad-logs/ebd005be772944bd8e6871e9997e134f/container.cid"
       },
       "outcome": "exited",
       "returncode": 0,
       "container_id": null,
       "directory": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e923cfb7eb894d4e8df590235a1622f0",
+        "path": "layout/.klt/place-and-route/openroad-logs/ebd005be772944bd8e6871e9997e134f",
         "scope": "repo"
       },
       "stdout_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e923cfb7eb894d4e8df590235a1622f0/stdout.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/ebd005be772944bd8e6871e9997e134f/stdout.log",
         "scope": "repo"
       },
       "stderr_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e923cfb7eb894d4e8df590235a1622f0/stderr.log",
+        "path": "layout/.klt/place-and-route/openroad-logs/ebd005be772944bd8e6871e9997e134f/stderr.log",
         "scope": "repo"
       },
       "metadata_path": {
-        "path": "layout/.klt/place-and-route/openroad-logs/e923cfb7eb894d4e8df590235a1622f0/invocation.json",
+        "path": "layout/.klt/place-and-route/openroad-logs/ebd005be772944bd8e6871e9997e134f/invocation.json",
         "scope": "repo"
       },
       "retention_errors": []
@@ -987,7 +1035,7 @@
     "path": "synth/soc_top_synth.v",
     "scope": "repo"
   },
-  "status": "ok",
+  "status": "ok_partial",
   "stage_reached": "route",
   "environment": {
     "threads": 16
@@ -1008,6 +1056,7 @@
     "placement_density": 0.6,
     "route_congestion_iterations": null,
     "route_allow_congestion": false,
+    "antenna_repair_ratio_margin": 85,
     "signal_layers": "Metal2-Metal5"
   },
   "coverage": {
@@ -1022,34 +1071,107 @@
       "reason": "metal density rules are not evaluated by place-and-route; a zero route_drc_violation_count does not imply density compliance"
     }
   },
+  "lef_rule_coverage": {
+    "scope": "lef_rule_skips",
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "lef_rule_skip_scan:[\"cts\"]",
+      "lef_rule_skip_scan:[\"floorplan\"]",
+      "lef_rule_skip_scan:[\"place\"]",
+      "lef_rule_skip_scan:[\"route\"]"
+    ],
+    "skipped": [
+      {
+        "id": "lef_rule:[\"Via1\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+        "reason": "engine_unsupported_rule"
+      },
+      {
+        "id": "lef_rule:[\"Via2\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+        "reason": "engine_unsupported_rule"
+      },
+      {
+        "id": "lef_rule:[\"Via3\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+        "reason": "engine_unsupported_rule"
+      },
+      {
+        "id": "lef_rule:[\"Via4\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]",
+        "reason": "engine_unsupported_rule"
+      }
+    ],
+    "inapplicable": [],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": [],
+    "skipped_rules": [
+      {
+        "layer": "Via1",
+        "property": "LEF58_EOLENCLOSURE",
+        "code": "ODB-0388",
+        "kind": "unsupported",
+        "level": "info",
+        "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via1 :\""
+      },
+      {
+        "layer": "Via2",
+        "property": "LEF58_EOLENCLOSURE",
+        "code": "ODB-0388",
+        "kind": "unsupported",
+        "level": "info",
+        "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via2 :\" EOLENCLOSURE 0.34 0.06 ; \""
+      },
+      {
+        "layer": "Via3",
+        "property": "LEF58_EOLENCLOSURE",
+        "code": "ODB-0388",
+        "kind": "unsupported",
+        "level": "info",
+        "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via3 :\" EOLENCLOSURE 0.34 0.06 ; \""
+      },
+      {
+        "layer": "Via4",
+        "property": "LEF58_EOLENCLOSURE",
+        "code": "ODB-0388",
+        "kind": "unsupported",
+        "level": "info",
+        "message": "[INFO ODB-0388] unsupported LEF58_EOLENCLOSURE property for layer Via4 :\" EOLENCLOSURE 0.34 0.06 ; \""
+      }
+    ]
+  },
   "interconnect_corner": "nom",
   "die_area_um2": 5762400.0,
   "core_area_um2": 5654210.0,
-  "utilization_pct": 72.8665,
-  "wirelength_um": 2073027,
-  "worst_slack_ns": -22.851,
-  "total_negative_slack_ns": -40445.3,
-  "fmax_mhz": 15.9107,
-  "setup_violation_count": 2544,
+  "utilization_pct": 73.088,
+  "wirelength_um": 2091865,
+  "worst_slack_ns": -21.9715,
+  "total_negative_slack_ns": -40816.1,
+  "fmax_mhz": 16.1365,
+  "setup_violation_count": 2552,
   "hold_violation_count": 0,
-  "nominal_hold_slack_ns": 1.72252,
+  "nominal_hold_slack_ns": 1.69778,
   "antenna_violation_count": 0,
+  "antenna_violations": [],
+  "antenna_violation_entry_count": 0,
+  "antenna_report_path": {
+    "path": "layout/.klt/place-and-route/soc_top_route_antenna.rpt",
+    "scope": "repo"
+  },
   "route_drc_violation_count": 0,
-  "estimated_power_mw": 21.2743,
-  "clock_skew_ns": 8.06462,
-  "worst_setup_slack_ns": -172.882,
-  "worst_hold_slack_ns": 0.33053,
+  "estimated_power_mw": 21.5758,
+  "clock_skew_ns": 8.05465,
+  "worst_setup_slack_ns": -170.173,
+  "worst_hold_slack_ns": 0.32182,
   "corners": [
     {
       "name": "ff_125C_1v98",
-      "setup_slack_ns": -11.9193,
-      "hold_slack_ns": 1.34931,
-      "total_negative_setup_slack_ns": -16056.3,
+      "setup_slack_ns": -11.02,
+      "hold_slack_ns": 1.33385,
+      "total_negative_setup_slack_ns": -16044.1,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 85,
+      "max_transition_violation_count": 97,
       "max_capacitance_violation_count": 9,
-      "max_transition_violation_count_vs_library": 85,
+      "max_transition_violation_count_vs_library": 97,
       "max_capacitance_violation_count_vs_library": 9,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
@@ -1058,8 +1180,8 @@
     },
     {
       "name": "ff_125C_3v60",
-      "setup_slack_ns": 13.5362,
-      "hold_slack_ns": 0.65926,
+      "setup_slack_ns": 13.8269,
+      "hold_slack_ns": 0.65167,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1071,8 +1193,8 @@
     },
     {
       "name": "ff_125C_5v50",
-      "setup_slack_ns": 20.7789,
-      "hold_slack_ns": 0.44589,
+      "setup_slack_ns": 20.832,
+      "hold_slack_ns": 0.44565,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1087,8 +1209,8 @@
     },
     {
       "name": "ff_n40C_1v98",
-      "setup_slack_ns": 2.15444,
-      "hold_slack_ns": 1.02648,
+      "setup_slack_ns": 2.79875,
+      "hold_slack_ns": 1.01074,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1103,8 +1225,8 @@
     },
     {
       "name": "ff_n40C_3v60",
-      "setup_slack_ns": 22.0787,
-      "hold_slack_ns": 0.46338,
+      "setup_slack_ns": 22.1728,
+      "hold_slack_ns": 0.45952,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1116,15 +1238,15 @@
     },
     {
       "name": "ff_n40C_5v50",
-      "setup_slack_ns": 26.7229,
-      "hold_slack_ns": 0.33053,
+      "setup_slack_ns": 26.6537,
+      "hold_slack_ns": 0.32182,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 36,
-      "max_capacitance_violation_count": 4,
+      "max_capacitance_violation_count": 5,
       "max_transition_violation_count_vs_library": 36,
-      "max_capacitance_violation_count_vs_library": 4,
+      "max_capacitance_violation_count_vs_library": 5,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
         "scope": "repo"
@@ -1132,14 +1254,14 @@
     },
     {
       "name": "ss_125C_1v62",
-      "setup_slack_ns": -172.882,
-      "hold_slack_ns": 5.42309,
-      "total_negative_setup_slack_ns": -389583,
+      "setup_slack_ns": -170.173,
+      "hold_slack_ns": 5.35887,
+      "total_negative_setup_slack_ns": -393563,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 306,
+      "max_transition_violation_count": 316,
       "max_capacitance_violation_count": 18,
-      "max_transition_violation_count_vs_library": 306,
+      "max_transition_violation_count_vs_library": 316,
       "max_capacitance_violation_count_vs_library": 18,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
@@ -1148,9 +1270,9 @@
     },
     {
       "name": "ss_125C_3v00",
-      "setup_slack_ns": -23.8801,
-      "hold_slack_ns": 1.72252,
-      "total_negative_setup_slack_ns": -43266.4,
+      "setup_slack_ns": -23.0524,
+      "hold_slack_ns": 1.69778,
+      "total_negative_setup_slack_ns": -43292.2,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 0,
@@ -1161,15 +1283,15 @@
     },
     {
       "name": "ss_125C_4v50",
-      "setup_slack_ns": 0.04775,
-      "hold_slack_ns": 1.03111,
+      "setup_slack_ns": 0.3453,
+      "hold_slack_ns": 1.02207,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 74,
-      "max_capacitance_violation_count": 6,
+      "max_capacitance_violation_count": 7,
       "max_transition_violation_count_vs_library": 74,
-      "max_capacitance_violation_count_vs_library": 6,
+      "max_capacitance_violation_count_vs_library": 7,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
         "scope": "repo"
@@ -1177,15 +1299,15 @@
     },
     {
       "name": "ss_n40C_1v62",
-      "setup_slack_ns": -160.236,
-      "hold_slack_ns": 5.02642,
-      "total_negative_setup_slack_ns": -358978,
+      "setup_slack_ns": -158.333,
+      "hold_slack_ns": 4.94471,
+      "total_negative_setup_slack_ns": -361962,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 414,
-      "max_capacitance_violation_count": 26,
-      "max_transition_violation_count_vs_library": 414,
-      "max_capacitance_violation_count_vs_library": 26,
+      "max_transition_violation_count": 433,
+      "max_capacitance_violation_count": 27,
+      "max_transition_violation_count_vs_library": 433,
+      "max_capacitance_violation_count_vs_library": 27,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
         "scope": "repo"
@@ -1193,9 +1315,9 @@
     },
     {
       "name": "ss_n40C_3v00",
-      "setup_slack_ns": -3.49889,
-      "hold_slack_ns": 1.21359,
-      "total_negative_setup_slack_ns": -2324.32,
+      "setup_slack_ns": -3.06506,
+      "hold_slack_ns": 1.19917,
+      "total_negative_setup_slack_ns": -2506.89,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
       "max_transition_violation_count": 0,
@@ -1206,8 +1328,8 @@
     },
     {
       "name": "ss_n40C_4v50",
-      "setup_slack_ns": 13.0946,
-      "hold_slack_ns": 0.71498,
+      "setup_slack_ns": 13.1361,
+      "hold_slack_ns": 0.70655,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1222,14 +1344,14 @@
     },
     {
       "name": "tt_025C_1v80",
-      "setup_slack_ns": -44.4667,
-      "hold_slack_ns": 2.22982,
-      "total_negative_setup_slack_ns": -88872.3,
+      "setup_slack_ns": -43.1921,
+      "hold_slack_ns": 2.1969,
+      "total_negative_setup_slack_ns": -89102.7,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
-      "max_transition_violation_count": 217,
+      "max_transition_violation_count": 226,
       "max_capacitance_violation_count": 14,
-      "max_transition_violation_count_vs_library": 217,
+      "max_transition_violation_count_vs_library": 226,
       "max_capacitance_violation_count_vs_library": 14,
       "library_limit_report_path": {
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
@@ -1238,8 +1360,8 @@
     },
     {
       "name": "tt_025C_3v30",
-      "setup_slack_ns": 8.54721,
-      "hold_slack_ns": 0.8342,
+      "setup_slack_ns": 8.92027,
+      "hold_slack_ns": 0.82364,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1251,8 +1373,8 @@
     },
     {
       "name": "tt_025C_5v00",
-      "setup_slack_ns": 18.6204,
-      "hold_slack_ns": 0.54061,
+      "setup_slack_ns": 18.7094,
+      "hold_slack_ns": 0.53152,
       "total_negative_setup_slack_ns": 0,
       "total_negative_hold_slack_ns": 0,
       "timing_status": "constrained",
@@ -1284,7 +1406,7 @@
         },
         "Metal2": {
           "resource": 825634,
-          "demand": 82597,
+          "demand": 82595,
           "usage_pct": 10.0,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
@@ -1292,7 +1414,7 @@
         },
         "Metal3": {
           "resource": 1170382,
-          "demand": 146532,
+          "demand": 146534,
           "usage_pct": 12.52,
           "max_horizontal_overflow": 0,
           "max_vertical_overflow": 0,
@@ -1322,15 +1444,13 @@
       "max_gcell_usage_pct": null
     },
     "detailed_route": {
-      "first_iteration_drc_violation_count": 19873,
-      "iteration_count": 8,
+      "first_iteration_drc_violation_count": 19771,
+      "iteration_count": 6,
       "drc_violations_per_iteration": [
-        19873,
-        7414,
-        6479,
-        221,
-        9,
-        6,
+        19771,
+        7487,
+        6510,
+        402,
         6,
         0
       ],
@@ -1339,6 +1459,8 @@
     "completeness": {
       "signal_net_count": 21608,
       "unrouted_net_count": 0,
+      "abutted_net_count": 0,
+      "abutted_nets": [],
       "partially_routed_net_count": 0,
       "pin_connectivity": {
         "status": "checked",
@@ -1361,10 +1483,10 @@
       "placement.overflowed_tile_count": "the engine did not print this figure in the stage log"
     }
   },
-  "max_transition_violation_count": 414,
-  "max_capacitance_violation_count": 26,
-  "max_transition_violation_count_vs_library": 414,
-  "max_capacitance_violation_count_vs_library": 26,
+  "max_transition_violation_count": 433,
+  "max_capacitance_violation_count": 27,
+  "max_transition_violation_count_vs_library": 433,
+  "max_capacitance_violation_count_vs_library": 27,
   "library_limit_report_path": {
     "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
     "scope": "repo"
@@ -1388,7 +1510,281 @@
         }
       ],
       "generated_clocks": [],
-      "unclocked_registers": 0
+      "unclocked_registers": 0,
+      "clock_mode": "ideal",
+      "macro_pin_tracks": {
+        "status": "measured",
+        "reason": null,
+        "off_track_pin_count": 0,
+        "off_track_macro_count": 0,
+        "macros": [
+          {
+            "instance": "u_fabric/u_dsram/u_array/g_macro\\[0\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              60.0,
+              64.0
+            ]
+          },
+          {
+            "instance": "u_fabric/u_dsram/u_array/g_macro\\[1\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              776.8,
+              64.0
+            ]
+          },
+          {
+            "instance": "u_fabric/u_dsram/u_array/g_macro\\[2\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              1493.6,
+              64.0
+            ]
+          },
+          {
+            "instance": "u_fabric/u_dsram/u_array/g_macro\\[3\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              2210.4,
+              64.0
+            ]
+          },
+          {
+            "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[0\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              60.0,
+              1280.0
+            ]
+          },
+          {
+            "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[1\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              776.8,
+              1280.0
+            ]
+          },
+          {
+            "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[2\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              1493.6,
+              1280.0
+            ]
+          },
+          {
+            "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[3\\].u_macro",
+            "cell": "sram_256x32",
+            "status": "measured",
+            "reason": null,
+            "checked_pin_count": 107,
+            "off_track_pin_count": 0,
+            "off_track_pins": [],
+            "on_track_offset_um": [
+              0.0,
+              0.0
+            ],
+            "on_track_origin_um": [
+              2210.4,
+              1280.0
+            ]
+          }
+        ]
+      },
+      "unconnected_supplies": {
+        "count": 0,
+        "sample": [],
+        "reason": null
+      },
+      "crossed_supplies": {
+        "count": 0,
+        "sample": [],
+        "reason": null
+      },
+      "macro_pin_gaps": {
+        "status": "measured",
+        "reason": null,
+        "undersized_count": 0,
+        "gaps": [
+          {
+            "kind": "macro",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_fabric/u_dsram/u_array/g_macro\\[0\\].u_macro",
+                "side": "north",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              },
+              {
+                "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[0\\].u_macro",
+                "side": "south",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              }
+            ],
+            "pin_count": 214,
+            "connected_pin_count": 214,
+            "gap_um": 604.375,
+            "gcell_count": 71,
+            "tracks": 1563,
+            "tracks_by_layer": {
+              "Metal3": 974,
+              "Metal5": 589
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_fabric/u_dsram/u_array/g_macro\\[1\\].u_macro",
+                "side": "north",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              },
+              {
+                "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[1\\].u_macro",
+                "side": "south",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              }
+            ],
+            "pin_count": 214,
+            "connected_pin_count": 214,
+            "gap_um": 604.375,
+            "gcell_count": 71,
+            "tracks": 1563,
+            "tracks_by_layer": {
+              "Metal3": 974,
+              "Metal5": 589
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_fabric/u_dsram/u_array/g_macro\\[2\\].u_macro",
+                "side": "north",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              },
+              {
+                "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[2\\].u_macro",
+                "side": "south",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              }
+            ],
+            "pin_count": 214,
+            "connected_pin_count": 214,
+            "gap_um": 604.375,
+            "gcell_count": 71,
+            "tracks": 1563,
+            "tracks_by_layer": {
+              "Metal3": 974,
+              "Metal5": 589
+            },
+            "pins_exceed_tracks": false
+          },
+          {
+            "kind": "macro",
+            "direction": "horizontal",
+            "edges": [
+              {
+                "instance": "u_fabric/u_dsram/u_array/g_macro\\[3\\].u_macro",
+                "side": "north",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              },
+              {
+                "instance": "u_fabric/g_isram_1rw.u_isram/u_array/g_macro\\[3\\].u_macro",
+                "side": "south",
+                "pin_count": 107,
+                "connected_pin_count": 107
+              }
+            ],
+            "pin_count": 214,
+            "connected_pin_count": 214,
+            "gap_um": 604.375,
+            "gcell_count": 71,
+            "tracks": 1563,
+            "tracks_by_layer": {
+              "Metal3": 974,
+              "Metal5": 589
+            },
+            "pins_exceed_tracks": false
+          }
+        ]
+      }
     },
     {
       "name": "place",
@@ -1413,7 +1809,8 @@
         }
       ],
       "generated_clocks": [],
-      "unclocked_registers": 0
+      "unclocked_registers": 0,
+      "clock_mode": "ideal"
     },
     {
       "name": "cts",
@@ -1438,37 +1835,44 @@
         }
       ],
       "generated_clocks": [],
-      "unclocked_registers": 0
+      "unclocked_registers": 0,
+      "clock_mode": "propagated"
     },
     {
       "name": "route",
       "die_area_um2": 5762400.0,
       "core_area_um2": 5654210.0,
-      "utilization_pct": 72.8665,
-      "worst_slack_ns": -22.851,
-      "total_negative_slack_ns": -40445.3,
-      "wirelength_um": 2073027,
-      "fmax_mhz": 15.9107,
-      "estimated_power_mw": 21.2743,
-      "clock_skew_ns": 8.06462,
-      "setup_violation_count": 2544,
+      "utilization_pct": 73.088,
+      "worst_slack_ns": -21.9715,
+      "total_negative_slack_ns": -40816.1,
+      "wirelength_um": 2091865,
+      "fmax_mhz": 16.1365,
+      "estimated_power_mw": 21.5758,
+      "clock_skew_ns": 8.05465,
+      "setup_violation_count": 2552,
       "hold_violation_count": 0,
-      "nominal_hold_slack_ns": 1.72252,
+      "nominal_hold_slack_ns": 1.69778,
       "antenna_violation_count": 0,
+      "antenna_violations": [],
+      "antenna_violation_entry_count": 0,
+      "antenna_report_path": {
+        "path": "layout/.klt/place-and-route/soc_top_route_antenna.rpt",
+        "scope": "repo"
+      },
       "route_drc_violation_count": 0,
-      "worst_setup_slack_ns": -172.882,
-      "worst_hold_slack_ns": 0.33053,
+      "worst_setup_slack_ns": -170.173,
+      "worst_hold_slack_ns": 0.32182,
       "corners": [
         {
           "name": "ff_125C_1v98",
-          "setup_slack_ns": -11.9193,
-          "hold_slack_ns": 1.34931,
-          "total_negative_setup_slack_ns": -16056.3,
+          "setup_slack_ns": -11.02,
+          "hold_slack_ns": 1.33385,
+          "total_negative_setup_slack_ns": -16044.1,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 85,
+          "max_transition_violation_count": 97,
           "max_capacitance_violation_count": 9,
-          "max_transition_violation_count_vs_library": 85,
+          "max_transition_violation_count_vs_library": 97,
           "max_capacitance_violation_count_vs_library": 9,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_125C_1v98.rpt",
@@ -1477,8 +1881,8 @@
         },
         {
           "name": "ff_125C_3v60",
-          "setup_slack_ns": 13.5362,
-          "hold_slack_ns": 0.65926,
+          "setup_slack_ns": 13.8269,
+          "hold_slack_ns": 0.65167,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1490,8 +1894,8 @@
         },
         {
           "name": "ff_125C_5v50",
-          "setup_slack_ns": 20.7789,
-          "hold_slack_ns": 0.44589,
+          "setup_slack_ns": 20.832,
+          "hold_slack_ns": 0.44565,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1506,8 +1910,8 @@
         },
         {
           "name": "ff_n40C_1v98",
-          "setup_slack_ns": 2.15444,
-          "hold_slack_ns": 1.02648,
+          "setup_slack_ns": 2.79875,
+          "hold_slack_ns": 1.01074,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1522,8 +1926,8 @@
         },
         {
           "name": "ff_n40C_3v60",
-          "setup_slack_ns": 22.0787,
-          "hold_slack_ns": 0.46338,
+          "setup_slack_ns": 22.1728,
+          "hold_slack_ns": 0.45952,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1535,15 +1939,15 @@
         },
         {
           "name": "ff_n40C_5v50",
-          "setup_slack_ns": 26.7229,
-          "hold_slack_ns": 0.33053,
+          "setup_slack_ns": 26.6537,
+          "hold_slack_ns": 0.32182,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 36,
-          "max_capacitance_violation_count": 4,
+          "max_capacitance_violation_count": 5,
           "max_transition_violation_count_vs_library": 36,
-          "max_capacitance_violation_count_vs_library": 4,
+          "max_capacitance_violation_count_vs_library": 5,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ff_n40C_5v50.rpt",
             "scope": "repo"
@@ -1551,14 +1955,14 @@
         },
         {
           "name": "ss_125C_1v62",
-          "setup_slack_ns": -172.882,
-          "hold_slack_ns": 5.42309,
-          "total_negative_setup_slack_ns": -389583,
+          "setup_slack_ns": -170.173,
+          "hold_slack_ns": 5.35887,
+          "total_negative_setup_slack_ns": -393563,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 306,
+          "max_transition_violation_count": 316,
           "max_capacitance_violation_count": 18,
-          "max_transition_violation_count_vs_library": 306,
+          "max_transition_violation_count_vs_library": 316,
           "max_capacitance_violation_count_vs_library": 18,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_1v62.rpt",
@@ -1567,9 +1971,9 @@
         },
         {
           "name": "ss_125C_3v00",
-          "setup_slack_ns": -23.8801,
-          "hold_slack_ns": 1.72252,
-          "total_negative_setup_slack_ns": -43266.4,
+          "setup_slack_ns": -23.0524,
+          "hold_slack_ns": 1.69778,
+          "total_negative_setup_slack_ns": -43292.2,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 0,
@@ -1580,15 +1984,15 @@
         },
         {
           "name": "ss_125C_4v50",
-          "setup_slack_ns": 0.04775,
-          "hold_slack_ns": 1.03111,
+          "setup_slack_ns": 0.3453,
+          "hold_slack_ns": 1.02207,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 74,
-          "max_capacitance_violation_count": 6,
+          "max_capacitance_violation_count": 7,
           "max_transition_violation_count_vs_library": 74,
-          "max_capacitance_violation_count_vs_library": 6,
+          "max_capacitance_violation_count_vs_library": 7,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_125C_4v50.rpt",
             "scope": "repo"
@@ -1596,15 +2000,15 @@
         },
         {
           "name": "ss_n40C_1v62",
-          "setup_slack_ns": -160.236,
-          "hold_slack_ns": 5.02642,
-          "total_negative_setup_slack_ns": -358978,
+          "setup_slack_ns": -158.333,
+          "hold_slack_ns": 4.94471,
+          "total_negative_setup_slack_ns": -361962,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 414,
-          "max_capacitance_violation_count": 26,
-          "max_transition_violation_count_vs_library": 414,
-          "max_capacitance_violation_count_vs_library": 26,
+          "max_transition_violation_count": 433,
+          "max_capacitance_violation_count": 27,
+          "max_transition_violation_count_vs_library": 433,
+          "max_capacitance_violation_count_vs_library": 27,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-ss_n40C_1v62.rpt",
             "scope": "repo"
@@ -1612,9 +2016,9 @@
         },
         {
           "name": "ss_n40C_3v00",
-          "setup_slack_ns": -3.49889,
-          "hold_slack_ns": 1.21359,
-          "total_negative_setup_slack_ns": -2324.32,
+          "setup_slack_ns": -3.06506,
+          "hold_slack_ns": 1.19917,
+          "total_negative_setup_slack_ns": -2506.89,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
           "max_transition_violation_count": 0,
@@ -1625,8 +2029,8 @@
         },
         {
           "name": "ss_n40C_4v50",
-          "setup_slack_ns": 13.0946,
-          "hold_slack_ns": 0.71498,
+          "setup_slack_ns": 13.1361,
+          "hold_slack_ns": 0.70655,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1641,14 +2045,14 @@
         },
         {
           "name": "tt_025C_1v80",
-          "setup_slack_ns": -44.4667,
-          "hold_slack_ns": 2.22982,
-          "total_negative_setup_slack_ns": -88872.3,
+          "setup_slack_ns": -43.1921,
+          "hold_slack_ns": 2.1969,
+          "total_negative_setup_slack_ns": -89102.7,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
-          "max_transition_violation_count": 217,
+          "max_transition_violation_count": 226,
           "max_capacitance_violation_count": 14,
-          "max_transition_violation_count_vs_library": 217,
+          "max_transition_violation_count_vs_library": 226,
           "max_capacitance_violation_count_vs_library": 14,
           "library_limit_report_path": {
             "path": "layout/.klt/place-and-route/soc_top_route_library_limits/corner-tt_025C_1v80.rpt",
@@ -1657,8 +2061,8 @@
         },
         {
           "name": "tt_025C_3v30",
-          "setup_slack_ns": 8.54721,
-          "hold_slack_ns": 0.8342,
+          "setup_slack_ns": 8.92027,
+          "hold_slack_ns": 0.82364,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1670,8 +2074,8 @@
         },
         {
           "name": "tt_025C_5v00",
-          "setup_slack_ns": 18.6204,
-          "hold_slack_ns": 0.54061,
+          "setup_slack_ns": 18.7094,
+          "hold_slack_ns": 0.53152,
           "total_negative_setup_slack_ns": 0,
           "total_negative_hold_slack_ns": 0,
           "timing_status": "constrained",
@@ -1689,10 +2093,10 @@
         "path": "layout/.klt/place-and-route/soc_top_route_library_limits/aggregate.rpt",
         "scope": "repo"
       },
-      "max_transition_violation_count": 414,
-      "max_capacitance_violation_count": 26,
-      "max_transition_violation_count_vs_library": 414,
-      "max_capacitance_violation_count_vs_library": 26,
+      "max_transition_violation_count": 433,
+      "max_capacitance_violation_count": 27,
+      "max_transition_violation_count_vs_library": 433,
+      "max_capacitance_violation_count_vs_library": 27,
       "congestion": {
         "global_route": {
           "total_overflow": 0,
@@ -1711,7 +2115,7 @@
             },
             "Metal2": {
               "resource": 825634,
-              "demand": 82597,
+              "demand": 82595,
               "usage_pct": 10.0,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
@@ -1719,7 +2123,7 @@
             },
             "Metal3": {
               "resource": 1170382,
-              "demand": 146532,
+              "demand": 146534,
               "usage_pct": 12.52,
               "max_horizontal_overflow": 0,
               "max_vertical_overflow": 0,
@@ -1749,15 +2153,13 @@
           "max_gcell_usage_pct": null
         },
         "detailed_route": {
-          "first_iteration_drc_violation_count": 19873,
-          "iteration_count": 8,
+          "first_iteration_drc_violation_count": 19771,
+          "iteration_count": 6,
           "drc_violations_per_iteration": [
-            19873,
-            7414,
-            6479,
-            221,
-            9,
-            6,
+            19771,
+            7487,
+            6510,
+            402,
             6,
             0
           ],
@@ -1766,6 +2168,8 @@
         "completeness": {
           "signal_net_count": 21608,
           "unrouted_net_count": 0,
+          "abutted_net_count": 0,
+          "abutted_nets": [],
           "partially_routed_net_count": 0,
           "pin_connectivity": {
             "status": "checked",
@@ -1798,7 +2202,8 @@
         }
       ],
       "generated_clocks": [],
-      "unclocked_registers": 0
+      "unclocked_registers": 0,
+      "clock_mode": "propagated"
     }
   ],
   "macros": [
@@ -2292,7 +2697,17 @@
     "status": "unchanged",
     "layers": []
   },
-  "gds_dbu_um": 0.0005,
+  "physical_only_well_overlap": {
+    "status": "clear",
+    "reason": null,
+    "layer": [
+      21,
+      0
+    ],
+    "count": 0,
+    "overlaps": []
+  },
+  "gds_dbu_um": 0.001,
   "verilog_path": {
     "path": "layout/.klt/place-and-route/soc_top.v",
     "scope": "repo"
@@ -2309,6 +2724,7 @@
     "tapless": false,
     "endcap_master": "gf180mcu_fd_sc_mcu7t5v0__endcap",
     "tapcell_distance_um": 15,
+    "row_cut_halo_um": null,
     "filler_masters": [
       "gf180mcu_fd_sc_mcu7t5v0__fill_64",
       "gf180mcu_fd_sc_mcu7t5v0__fill_32",
@@ -2321,15 +2737,30 @@
     "straps": [
       {
         "layer": "Metal1",
-        "spacing_um": null
+        "width_um": 0.6,
+        "pitch_um": 3.92,
+        "offset_um": 0.0,
+        "spacing_um": null,
+        "followpins": true,
+        "extend_to_boundary": false
       },
       {
         "layer": "Metal4",
-        "spacing_um": 0.56
+        "width_um": 4.48,
+        "pitch_um": 44.8,
+        "offset_um": 22.4,
+        "spacing_um": 0.56,
+        "followpins": false,
+        "extend_to_boundary": false
       },
       {
         "layer": "Metal5",
-        "spacing_um": null
+        "width_um": 4.48,
+        "pitch_um": 89.6,
+        "offset_um": 44.8,
+        "spacing_um": null,
+        "followpins": false,
+        "extend_to_boundary": false
       }
     ],
     "connects": [
@@ -2356,6 +2787,17 @@
         "split_cuts": null
       }
     ],
+    "global_connections": [],
+    "unconnected_supplies": {
+      "count": 0,
+      "sample": [],
+      "reason": null
+    },
+    "crossed_supplies": {
+      "count": 0,
+      "sample": [],
+      "reason": null
+    },
     "row_rail": {
       "emitted": false,
       "layer": null,
@@ -2372,10 +2814,10 @@
       "unavailable_reason": null,
       "status": "complete",
       "missing": [],
-      "components": 115136,
+      "components": 122405,
       "tapcells": 20138,
       "endcaps": 3516,
-      "fillers": 68235,
+      "fillers": 72651,
       "special_nets": [
         {
           "name": "VDD",
@@ -2407,15 +2849,27 @@
           ],
           "vias": 21494
         }
-      ]
+      ],
+      "tapcells_in_blockage": 1880,
+      "endcaps_in_blockage": 2528
     },
-    "split_cuts_drc": null
+    "split_cuts_drc": null,
+    "macro_pg_pins": {
+      "status": "unmeasured",
+      "reason": "the LEF reader resolved no pin geometry for instance u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+      "untouched": null,
+      "stubs": []
+    }
   },
-  "warnings": [],
+  "warnings": [
+    "tap cells inside the macro keep-out blockage (issue #10925): DEF 'soc_top.def' places 1880 tapcell(s) and 2528 endcap(s) inside a macros[].halo/keepout placement blockage (power.placed.tapcells_in_blockage, power.placed.endcaps_in_blockage). The blockage binds the placer only: tapcell reads neither field, so tap cells along the rows and the end caps at cut row ends can land inside it. To keep the band empty, state library.tapcell.row_cut_halo on both axes at or beyond the keep-out, which cuts every row in it -- a row cut, not a placement-only keep-out (see docs/cli/place-and-route.md, 'Macro keep-outs')",
+    "macro P/G pin (issue #11122): whether wiring touches the macro supply pins was not measured: the LEF reader resolved no pin geometry for instance u_fabric/u_dsram/u_array/g_macro[0].u_macro",
+    "OpenROAD skipped 4 technology LEF rules it does not support or could not parse (Via1 LEF58_EOLENCLOSURE [ODB-0388]; Via2 LEF58_EOLENCLOSURE [ODB-0388]; Via3 LEF58_EOLENCLOSURE [ODB-0388]; Via4 LEF58_EOLENCLOSURE [ODB-0388]). See lef_rule_coverage.skipped_rules."
+  ],
   "provenance": {
-    "klt_version": "0.10.10",
-    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
-    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
     "klayout_version": "0.30.14",
     "pdk": {
       "name": "gf180mcuD",

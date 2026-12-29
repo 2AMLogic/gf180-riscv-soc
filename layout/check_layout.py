@@ -32,6 +32,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "layout/antenna"))
 from router_nets import NET_LIST, ROUTE_METRICS, validate_record
+sys.path.insert(0, str(ROOT / "layout"))
+from route_status import route_status_ok
 
 fails = []
 stale = []
@@ -131,7 +133,7 @@ def check_routed_evidence():
 
     check(gds.stat().st_size > 0, f"{gds.name} is empty")
     report = json.loads(response.read_text())
-    check(report.get("status") == "ok" and report.get("stage_reached") == "route"
+    check(route_status_ok(report) and report.get("stage_reached") == "route"
           and report.get("hdl_toplevel") == req["hdl_toplevel"] and report.get("gds_path"),
           "committed response must report a completed soc_top route with a GDS")
     check(report.get("power", {}).get("pdn") is True, "committed response: power.pdn is not true")

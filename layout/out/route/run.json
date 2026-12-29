@@ -1,19 +1,19 @@
 {
  "kind": "repo-script",
  "repo": "2AMLogic/gf180-riscv-soc",
- "commit": "a1adbc15899e762b2209f6f51fa2ca226080c078",
+ "commit": "8259ef842149035a4da06c1ef1b04f0aab4e99f8",
  "script": "layout/fleet_route.sh",
  "shard": "s00",
  "exit_code": 0,
  "requirements_exit_code": 0,
- "started_at": "2026-12-26T14:52:34Z",
- "wall_seconds": 2121,
+ "started_at": "2026-12-29T01:45:00Z",
+ "wall_seconds": 4520,
  "instance_type": "m6i.4xlarge",
  "image_id": "ami-0acb2e711dd62cf72",
  "retry_count": 0,
  "input_sha256": {
-  "source_tarball": "249b89725d76da39fdbb93d73f9f46bb5d06daa79c0449146544a48689dd4a33",
-  "runner": "5ee4780af7ce886b1faf87b5e15d9bb95a073d186185d0f80f633e6ca84bd356"
+  "source_tarball": "6bca6db48b0e61e9c12a1a73edc2fe004a008cf0619a8829ac9f71d8a141970b",
+  "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
  },
  "yosys": {
   "requested": null,
@@ -26,8 +26,15 @@
   "found": [
    "build/fleet"
   ],
-  "missing": []
+  "missing": [],
+  "provenance": {
+   "build/fleet": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "883b9878cc078754c2cc82a27c4cdcb06a271f0ee71a40acfa0229fe0765f341"
+   }
+  }
  },
- "expected_pin_digest": "ea0a0408bfdf2caeb40a1dfce45a1029de93710f9a3ba2f3fe8752020108dd48",
+ "expected_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198",
  "image_pin_digest": "47c3d107a417beff27327346a3d85ae7d7d046ddde2a7e4672d0ab9e36259b18"
 }

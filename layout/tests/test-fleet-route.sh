@@ -7,7 +7,7 @@ trap 'rm -rf "$scratch"' EXIT
 cd "$scratch"
 run=layout/.klt/place-and-route
 mkdir -p bin .github "$run/openroad-logs"
-cp "$repo/layout/fleet_route.sh" "$repo/layout/place_and_route.json" layout/
+cp "$repo/layout/fleet_route.sh" "$repo/layout/route_status.py" "$repo/layout/place_and_route.json" layout/
 cp "$repo/.github/open-pdks-revision" .github/
 export PATH="$PWD/bin:$PATH"
 
@@ -101,6 +101,23 @@ for variant in '.effective = ["gf180mcu_fd_sc_mcu7t5v0__buf_20"]' '.validated = 
     fi
     jq -e '.checks.cell_exclusions_validated == false and .pass == false' build/fleet/verdict.json > /dev/null
     echo "ok - the shard rejected cell exclusions with $variant"
+done
+mv passing.json response.json
+
+# `ok_partial` passes only for the named skipped LEF rules.
+skip='{"known": true, "unknown": [], "nothing_checked": false,
+       "skipped": [{"id": "lef_rule:[\"Via1\",\"LEF58_EOLENCLOSURE\",\"ODB-0388\"]"}]}'
+cp response.json passing.json
+for case in "0 ." "1 .lef_rule_coverage.skipped += [{id: \"other\"}]" \
+            "1 .lef_rule_coverage.skipped = []" "1 .lef_rule_coverage.unknown = [1]" \
+            "1 .lef_rule_coverage.known = false" "1 del(.lef_rule_coverage)"; do
+    read -r expected edit <<< "$case"
+    jq --argjson skip "$skip" ".status = \"ok_partial\" | .lef_rule_coverage = \$skip | $edit" \
+        passing.json > response.json
+    result=0
+    bash layout/fleet_route.sh 16 > status.log 2>&1 || result=$?
+    [[ $result == "$expected" ]] || { echo "FAIL - ok_partial with $edit gave exit $result" >&2; exit 1; }
+    echo "ok - the shard gave exit $expected for ok_partial with $edit"
 done
 mv passing.json response.json
 
