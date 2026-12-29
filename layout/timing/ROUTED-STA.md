@@ -93,8 +93,9 @@ no crosstalk delay analysis is run. Temperature does not change the RC.
 
 No clock, SRAM-facing or limiting-path net lacks RC. OpenSTA also reports 1544
 "unannotated drivers" and no partial annotation: none drives an eligible net
-(checked with `report_parasitic_annotation -report_unannotated` at `nom`; they
-are outputs with nothing connected). Supply nets are not extracted, and IR drop
+(they are outputs with nothing connected; this was a one-off manual
+`report_parasitic_annotation -report_unannotated` check at `nom`, not part of
+the committed flow, which records only the coverage above). Supply nets are not extracted, and IR drop
 is not modelled.
 
 ## Electrical limit violations
