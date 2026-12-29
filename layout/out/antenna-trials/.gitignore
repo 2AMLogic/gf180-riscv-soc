@@ -1,0 +1,5 @@
+# The shard bundles mirror the collected layout, whose files/build/fleet/
+# component the root build/ rule would otherwise ignore (2am#6548 layout
+# of layout/submit_route.sh --out). These are collected evidence, not the
+# generated build/ the root rule is for.
+!*/s00/files/build/
