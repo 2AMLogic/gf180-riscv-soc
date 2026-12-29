@@ -6,7 +6,8 @@ unrouted design with placement-estimated parasitics, and nothing here is a
 signoff Fmax or measured. The corner is `ss_125C_3v00` throughout.
 
 A later preliminary run times the SRAM macro paths at five corners:
-[`MACRO-STA.md`](MACRO-STA.md) (#263).
+[`MACRO-STA.md`](MACRO-STA.md) (#263). The routed design is timed with extracted
+RC in [`ROUTED-STA.md`](ROUTED-STA.md) (#277).
 
 ## Finding
 
