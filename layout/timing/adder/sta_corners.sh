@@ -3,12 +3,14 @@
 # layout/timing/sta_probe.tcl (OpenSTA, placement-estimated parasitics), and a
 # flat netlist and cell list of each ODB (dump.tcl). Run pnr.sh first.
 # Writes build/timing/adder-<v>/{flat.v,cells.tsv,sta/<corner>.{txt,json}}.
+# Arguments, if given, are other probe names under build/timing/ (#267).
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 library=gf180mcu_fd_sc_mcu7t5v0
 libdir="${PDK_ROOT:-$HOME/.ciel}/gf180mcuD/libs.ref/$library/lib"
-for v in baseline prefix fulladder; do
-    dir="$PWD/build/timing/adder-$v"
+(($#)) || set -- adder-baseline adder-prefix adder-fulladder
+for name; do
+    dir="$PWD/build/timing/$name"
     mkdir -p "$dir/sta"
     export OPENROAD_DUMP_ODB="$dir/out/soc_top_cts.odb" \
         OPENROAD_DUMP_NETLIST="$dir/flat.v" OPENROAD_DUMP_CELLS="$dir/cells.tsv"

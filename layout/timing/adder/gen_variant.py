@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
 """Write one experiment copy of the converted core with another ALU adder (#261).
 
-    gen_variant.py {prefix|fulladder} SRC DST ADDER_DST
+    gen_variant.py {prefix|fulladder|rtl|rtl-keep} SRC DST ADDER_DST
 
 SRC is build/synth/cve2_top_nogate.v. DST is SRC with the ALU's inferred
 `+` (cve2_alu.sv line 106) replaced by an instance `u_adder` of the variant;
-ADDER_DST is the variant module alone, built from gf180 library cells:
+ADDER_DST is the variant module alone. Built from gf180 library cells:
 
   prefix     Kogge-Stone carry tree, alternating AOI21/OAI21 and NAND2/NOR2
   fulladder  33 addf_1 cells, carry out to carry in
 
+Plain RTL, from prefix_rtl.v (#268):
+
+  rtl        the file as it is
+  rtl-keep   the same with (* keep *) on the prefix tree's g and p wires
+
 Nothing stamped or committed is written.
 """
+import os
 import re
 import sys
 
@@ -87,6 +93,18 @@ def prefix():
     return kept[::-1]
 
 
+def rtl(keep):
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "prefix_rtl.v")) as fh:
+        text = fh.read()
+    if keep:
+        for name in ("g", "p"):
+            decl = f"\twire [WIDTH-1:0] {name} [0:LEVELS];"
+            if text.count(decl) != 1:
+                sys.exit(f"gen_variant: expected exactly one {decl.strip()!r} in prefix_rtl.v")
+            text = text.replace(decl, f"\t(* keep *) {decl.lstrip()}")
+    return text
+
+
 def render(cells):
     nets = sorted({net for _, _, pins in cells for pin, net in pins.items()
                    if pin in OUTPUT_PINS and not net.startswith("y[")})
@@ -104,7 +122,9 @@ def render(cells):
 
 def main():
     variant, src, dst, adder_dst = sys.argv[1:5]
-    adder = render({"prefix": prefix, "fulladder": fulladder}[variant]())
+    builders = {"prefix": lambda: render(prefix()), "fulladder": lambda: render(fulladder()),
+                "rtl": lambda: rtl(False), "rtl-keep": lambda: rtl(True)}
+    adder = builders[variant]()
     text = open(src).read()
     pattern = re.compile(
         r"^(\s*)assign adder_result_ext_o = \$unsigned\(adder_in_a\) \+ \$unsigned\(adder_in_b\);$",

@@ -24,6 +24,11 @@ parallel-prefix structure, through a decision record there; do not map it onto
 [What this does not establish](#what-this-does-not-establish) before writing
 that change: what was tested is a cell-level netlist, not portable RTL.
 
+**Follow-up (#268).** The same tree written as plain Verilog does not keep
+this gain through synthesis (+0.44 ns) unless its internal wires carry
+`(* keep *)` (+7.62 ns). That record, with the proposal for the origin, is
+[`RTL.md`](RTL.md).
+
 ## The three netlists
 
 Each is the complete SoC, from `synth/soc_top.request.json`. The one override
