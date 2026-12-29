@@ -11,7 +11,7 @@ same random operands; a net on the path is named when it equals, on every
 vector, a signal of the RTL expression or its complement; an unnamed net gets
 the window of final-adder bits and the carry that determine it, if a narrow one
 does. This is equality on random vectors, not a proof. Run from the repo
-root; prints JSON.
+root; prints JSON. Each multiplier stage also gets a "role" (stage_roles).
 """
 import json
 import os
@@ -27,6 +27,73 @@ import netsim  # noqa: E402
 VECTORS = 1 << 14
 MULTDIV = "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/"
 STATES = ("ALBL", "AHBL", "ALBH", "AHBH")  # Yosys' one-hot recoding, bit 0 first
+
+
+class Signals:
+    """The label of each simulated value, and whether it is an addend-class one.
+
+    Several signals can hold the same value (where the carry and one addend bit
+    are zero, the sum bit is the other addend bit). The first label registered
+    is the one shown; membership of the addend class is kept from every
+    registration, so it does not depend on that order."""
+
+    def __init__(self, mask):
+        self.mask, self.labels, self.addends = mask, {}, set()
+
+    def add(self, value, label, addend=False):
+        if value in (0, self.mask):
+            return
+        self.labels.setdefault(value, label)
+        self.labels.setdefault(value ^ self.mask, "~" + label)
+        if addend:
+            self.addends.update((value, value ^ self.mask))
+
+    def label(self, value):
+        return self.labels.get(value)
+
+    def is_addend(self, value):
+        return value in self.addends
+
+
+def stage_roles(entries):
+    """Set "role" on every multiplier stage (the entries with a "signal" key),
+    in path order:
+
+    operand select       the net is a multiplier operand
+    carry-save tree      a tree node or an addend bit of the final adder
+    final adder propagate  A[i]^B[i]
+    final adder carry    a carry, group generate/propagate, or a net of the
+                         carry chain below the result bit; also a net with no
+                         name and no narrow window that div_sel_i cannot change
+    final adder sum      the sum bit, or a net that needs the adder bit of the
+                         result bit itself (the path ends at one bit, so nothing
+                         there is a carry any more)
+    result selection     a net div_sel_i changes, and all that follows it or
+                         follows the sum bit"""
+    multiplier = [e for e in entries if "signal" in e]
+    result = [int(m.group(1)) for e in multiplier
+              if (m := re.fullmatch(r"~?multdiv_result_o\[(\d+)\]", e["signal"] or ""))]
+    top = result[-1] if result else None
+    selecting = False
+    for entry in multiplier:
+        label = (entry["signal"] or "").lstrip("~")
+        window = entry.get("carry_window")
+        if selecting or entry["selects_result"]:
+            role, selecting = "result selection", True
+        elif label.startswith("mult_op_"):
+            role = "operand select"
+        elif "^" in label:
+            role = "final adder propagate"
+        elif label.startswith(("tree node", "A[", "B[", "accum[", "sign_")):
+            role = "carry-save tree"
+        elif label.startswith(("mac_res[", "multdiv_result_o[")):
+            role, selecting = "final adder sum", True
+        elif window and window[1] == top:
+            role = "final adder sum"
+        else:
+            role = "final adder carry"
+        entry["role"] = role
+    return entries
 
 
 class Trace:
@@ -102,19 +169,15 @@ class Trace:
             acc -= (acc >> 33) << 34
             assert word(mac_res, k) == (a * b + acc) % (1 << 35), "operand model and tree differ"
 
-        signals = {}
-
-        def add(value, label):
-            if value not in (0, mask):
-                signals.setdefault(value, label)
-                signals.setdefault(value ^ mask, "~" + label)
+        signals = Signals(mask)
+        add = signals.add
 
         for i in range(35):
             carry = mac_res[i] ^ add_a[i] ^ add_b[i]
             add(mac_res[i], f"mac_res[{i}]")
             add(carry, f"carry into bit {i}")
-            add(add_a[i], f"A[{i}]")
-            add(add_b[i], f"B[{i}]")
+            add(add_a[i], f"A[{i}]", addend=True)
+            add(add_b[i], f"B[{i}]", addend=True)
             add(add_a[i] ^ add_b[i], f"A[{i}]^B[{i}]")
         # Group generate and propagate of the final adder over bits lo..hi.
         for lo in range(35):
@@ -126,28 +189,35 @@ class Trace:
                     add(g, f"group generate of bits {hi}:{lo}")
                     add(p, f"group propagate of bits {hi}:{lo}")
         for i in range(16):
-            add(op_a[i], f"mult_op_a[{i}]")
-            add(op_b[i], f"mult_op_b[{i}]")
+            add(op_a[i], f"mult_op_a[{i}]", addend=True)
+            add(op_b[i], f"mult_op_b[{i}]", addend=True)
         for i in range(34):
-            add(accum[i], f"accum[{i}]")
-        add(sign_a, "sign_a")
-        add(sign_b, "sign_b")
+            add(accum[i], f"accum[{i}]", addend=True)
+        add(sign_a, "sign_a", addend=True)
+        add(sign_b, "sign_b", addend=True)
         for net, info in tree["netnames"].items():
             if info["hide_name"] or net == "y" or net.startswith("_0000_"):
                 continue  # auto names, the sum, and the insides of the tree's own adder
             for i, bit in enumerate(info["bits"]):
                 if bit in gold.driver:  # unused bits of the tree have no driver
-                    add(gold.net(bit), f"tree node {net}[{i}]")
+                    add(gold.net(bit), f"tree node {net}[{i}]", addend=True)
         for port, p in md["ports"].items():
             for i, bit in enumerate(p["bits"]):
                 if p["direction"] == "output":
                     add(sim.net(bit), f"{port}[{i}]")
 
+        # The same inputs and state with only the result select flipped: a net
+        # that changes belongs to result selection, not to the multiplier's sum.
+        flipped = netsim.Sim(md, cells, VECTORS)
+        flipped.value.update((b, v) for b, v in sim.value.items() if b not in sim.driver)
+        for bit in md["ports"]["div_sel_i"]["bits"]:
+            flipped.value[bit] = sim.value[bit] ^ mask
+
         # Instance names as place-and-route flattens them: a module boundary
         # becomes "/", the generate scope keeps its ".".
         self.cells = {n.replace("u_mac.", "u_mac/").replace("_0000_.", "_0000_/"): c
                       for n, c in md["cells"].items() if c["connections"]}
-        self.sim, self.md, self.signals = sim, md, signals
+        self.sim, self.flipped, self.md, self.signals = sim, flipped, md, signals
         self.state, self.carry = state, [mac_res[i] ^ add_a[i] ^ add_b[i] for i in range(35)]
         self.add_a, self.add_b = add_a, add_b
         self.mask = mask
@@ -159,15 +229,18 @@ class Trace:
 
     def signal(self, instance):
         """The RTL signal the instance's output equals, or None."""
-        return self.signals.get(self.sim.net(self.output(instance)))
+        return self.signals.label(self.sim.net(self.output(instance)))
 
     def is_addend(self, instance):
         """Whether the output is an operand, a tree node or an addend bit."""
         if "__dff" in self.cells[instance]["type"]:
             return False
-        label = (self.signal(instance) or "").lstrip("~")
-        return label.startswith(("A[", "B[", "tree node", "mult_op_", "accum[", "sign_")) \
-            and "^" not in label
+        return self.signals.is_addend(self.sim.net(self.output(instance)))
+
+    def selects_result(self, instance):
+        """Whether flipping div_sel_i alone changes the output."""
+        bit = self.output(instance)
+        return self.sim.net(bit) != self.flipped.net(bit)
 
     def carry_window(self, instance, widest=7):
         """[k, m] if the output is, on every vector, a function of the carry into
@@ -197,8 +270,9 @@ class Trace:
                 entry["signal"] = self.signal(inst[len(MULTDIV):])
                 if entry["signal"] is None:
                     entry["carry_window"] = self.carry_window(inst[len(MULTDIV):])
+                entry["selects_result"] = self.selects_result(inst[len(MULTDIV):])
             out.append(entry)
-        return out
+        return stage_roles(out)
 
 
 def main():

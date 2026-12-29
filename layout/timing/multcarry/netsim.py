@@ -20,9 +20,67 @@ GATES = {
 }
 
 
+TOKEN = re.compile(r"\s*(?:([A-Za-z_]\w*)|([01!&|^()]))")
+BINARY = (("|", lambda a, b: a | b), ("&", lambda a, b: a & b), ("^", lambda a, b: a ^ b))
+
+
+def boolean(expression):
+    """A Liberty Boolean function as f(values, mask): pin name -> vector.
+
+    The operators of the pinned library only: `!`, `^`, `&`, `|` (tightest
+    first), parentheses and the constants 0 and 1, which fill every lane.
+    Anything else raises ValueError."""
+    text = expression.strip()
+    tokens, at = [], 0
+    while at < len(text):
+        token = TOKEN.match(text, at)
+        if not token:
+            raise ValueError(f"unsupported Liberty function {expression!r}")
+        tokens.append(token.group(1) or token.group(2))
+        at = token.end()
+    tokens.reverse()
+
+    def fail():
+        raise ValueError(f"unsupported Liberty function {expression!r}")
+
+    def binary(level):
+        if level == len(BINARY):
+            return unary()
+        symbol, apply = BINARY[level]
+        left = binary(level + 1)
+        while tokens and tokens[-1] == symbol:
+            tokens.pop()
+            left = (lambda a, b: lambda v, m: apply(a(v, m), b(v, m)))(left, binary(level + 1))
+        return left
+
+    def unary():
+        token = tokens.pop() if tokens else fail()
+        if token == "!":
+            operand = unary()
+            return lambda v, m: m ^ operand(v, m)
+        if token == "(":
+            inner = binary(0)
+            if not tokens or tokens.pop() != ")":
+                fail()
+            return inner
+        if token == "0":
+            return lambda v, m: 0
+        if token == "1":
+            return lambda v, m: m
+        if token[0].isalpha() or token[0] == "_":
+            return lambda v, m: v[token]
+        fail()
+
+    result = binary(0)
+    if tokens:
+        fail()
+    return result
+
+
 def functions(liberty):
-    """{cell: {output pin: compiled expression of the input pins and M}}."""
-    text = open(liberty).read()
+    """{cell: {output pin: boolean() of its Liberty function}}."""
+    with open(liberty) as fh:
+        text = fh.read()
     marks = list(re.finditer(r'^\s*cell\s*\(\s*"?(\w+)"?\s*\)', text, re.M))
     cells = {}
     for mark, after in zip(marks, marks[1:] + [None]):
@@ -33,8 +91,7 @@ def functions(liberty):
             body = block[pin.end():nxt.start() if nxt else len(block)]
             function = re.search(r'\bfunction\s*:\s*"([^"]*)"', body)
             if function:
-                expr = function.group(1).replace("!", "~").replace("*", "&").replace("+", "|")
-                out[pin.group(1)] = compile(expr, mark.group(1), "eval")
+                out[pin.group(1)] = boolean(function.group(1))
         cells[mark.group(1)] = out
     return cells
 
@@ -92,7 +149,7 @@ class Sim:
             if cell["type"] in GATES:
                 result = GATES[cell["type"]](values, self.mask)
             else:
-                result = eval(self.cells[cell["type"]][out], {}, values)
+                result = self.cells[cell["type"]][out](values, self.mask)
             self.value[top] = result & self.mask
             stack.pop()
         return self.value[bit]

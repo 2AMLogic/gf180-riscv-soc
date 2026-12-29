@@ -21,7 +21,7 @@ stamped file changes.
   (+25038 µm² after clock-tree synthesis). 3299 µm² of the mapped figure comes
   from the module boundary alone, see the `boundary` control.
 - The shorter structure survives: the multiplier's carry depth goes from
-  **27 to 13 cells**, the same in the mapped and the post-CTS netlist.
+  **27 to 12 cells** in the mapped netlist and to **13** post-CTS.
 - The limiting path still goes through the multiplier. Its largest part is now
   the carry-save reduction of the partial products, not the final adder.
 
@@ -50,18 +50,28 @@ The path is 46 cells and 56.09 ns of data delay. In the multiplier:
 
 | Stage | Cells | Delay (ns) | What the nets are |
 |---|---:|---:|---|
-| operand select | 2 | 2.47 | `mult_op_a[7]` |
-| carry-save tree | 8 | 18.38 | tree nodes of column 8, ending at `A[8]` and `A[8]^B[8]` |
-| **final adder carry** | **22** | **20.17** | carry into bits 9 to 18, 26 and 28, then `multdiv_result_o[31]` |
+| operand select | 2 | 2.47 | `mult_op_a[7]`, with one buffer |
+| carry-save tree | 7 | 16.99 | tree nodes of column 8, ending at `A[8]` |
+| final adder propagate | 1 | 1.40 | `A[8]^B[8]` |
+| **final adder carry** | **19** | **17.49** | carry into bits 9 to 18, 26 and 28, and the carry chain up to bit 31 |
+| final adder sum | 1 | 0.78 | a term of sum bit 31 |
+| result selection (mixed) | 2 | 1.89 | last two cells, ending at `multdiv_result_o[31]`; they also depend on `div_sel_i` |
 | ALU-block result mux | 1 | 1.33 | |
 
-So the carry propagates from bit 8 to bit 31 through 22 cells: 36 % of the
-data path, 48 % of the 42.35 ns spent in the multiplier and its result mux.
-Of the 22, nine are not equal to a single named signal. For five of them the
-JSON gives the adder bits and incoming carry that determine the net
-(`carry_window`). The other four have no window of seven bits or fewer: three
-between the carries into bits 18 and 22, and one just before
-`multdiv_result_o[31]`.
+So the carry propagates from bit 8 to bit 31 through 19 cells: 31 % of the
+data path, 41 % of the 42.35 ns spent in the multiplier and its result mux.
+
+The `role` of each stage in the JSON comes from `stage_roles` in
+[`trace.py`](trace.py). A cell is result selection if flipping `div_sel_i`
+alone, with every other input and the state fixed, changes its output on some
+vector, or if it follows such a cell or the sum bit. Before that point, a net
+that needs the adder bits of the result bit itself (31 here) is sum logic, and
+the rest of the chain is carry. Of the 19 carry cells, seven are not equal to
+a single named signal. For four the JSON gives the adder bits and incoming
+carry that determine the net (`carry_window`). The other three, between the
+carries into bits 18 and 22, have no window of seven bits or fewer; they are
+counted as carry because of where they sit and because `div_sel_i` does not
+change them.
 
 ## The designs
 
@@ -103,12 +113,14 @@ corner, is timed at every corner.
 One rule for every netlist ([`analyze.py`](analyze.py)): standard cells on the
 longest path inside `cve2_multdiv_fast` from an operand, tree node or addend
 bit to a driver of `multdiv_result_o` or `imd_val_d_o[0]`, buffers included.
+A net is such a bit if it equals one on every vector, even where the same value
+is also a sum bit and the path JSON shows that name.
 It covers the final adder and the result muxing after it, over all bits, so it
 is not the cell count of the one path above.
 
 | | baseline | prefix | boundary | both |
 |---|---:|---:|---:|---:|
-| Mapped | 27 | 27 | 30 | **13** |
+| Mapped | 27 | 27 | 30 | **12** |
 | Post-CTS | 27 | 27 | 31 | **13** |
 
 Inside `both`, the added adder is 484 cells as synthesized and 489 after CTS
@@ -193,7 +205,8 @@ layout/timing/multcarry/run.sh        # refuses if build/timing/mult-* exist
 | `synth.sh`, `pnr.sh` | four syntheses and four place-and-routes to CTS |
 | [`../adder/sta_corners.sh`](../adder/sta_corners.sh) | five-corner STA |
 | `equiv.py` | the proofs and negative controls |
-| `trace.py`, `netsim.py` | naming the nets of a multiplier path |
+| `trace.py`, `netsim.py` | naming the nets of a multiplier path and their roles |
+| [`test_multcarry_netsim.py`](../../../verification/tools/tests/test_multcarry_netsim.py) | regression tests of the two, run by `scripts/check.sh` |
 | `analyze.py` | results, carry depths, post-CTS proofs, tables |
 | `results/summary.json` | the timing, area and depth figures |
 | `results/<netlist>/` | requests, responses, CTS metrics, STA per corner, worst path at the limiting corner |
