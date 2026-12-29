@@ -115,10 +115,12 @@ and the committed verdict of record is
 CI fails if the record no longer reproduces. The `klayout-tools` version is
 pinned in [`.github/klt-version`](.github/klt-version). The committed record
 grades 11 T1 items. It marks items 1 (design sources), 2 (layout), 4 (LVS
-clean), 9 (testbenches shipped), 10 (repo hygiene) and 11 (power delivery)
+clean), 9 (testbenches shipped) and 10 (repo hygiene)
 `met`, item 6 (statistical claims carry Monte Carlo evidence)
-`not_applicable`, and the remaining 4 `unmet`: 3 (DRC clean), 5 (full corner
-verification), 7 (post-layout verification) and 8 (characterization report).
+`not_applicable`, and the remaining 5 `unmet`: 3 (DRC clean), 5 (full corner
+verification), 7 (post-layout verification), 8 (characterization report) and
+11 (power delivery: its supply ERC and LVS are clean, but the route response is
+`ok_partial`, see [`layout/README.md`](layout/README.md)).
 The tier is `null`. To regenerate the record (exit 3 is expected while items are unmet):
 
 ```
@@ -141,13 +143,9 @@ Item 2 (Layout) is attested from the committed routed stream,
 ([`manifests/item2.attest.json`](manifests/item2.attest.json)), which binds
 the stream's own sha256 and records that regenerating it produced the same
 bytes: two shards of the flow at the `gf180-sram` pin `78d1e25`, on
-independent Spot instances, wrote the same GDS (#218; #221 routed it again
-with eight antenna repair passes, first at `eafc1c9` and then at this pin,
-past the pin antenna data; [`layout/README.md`](layout/README.md)). The
-envelope's generator string, `layout/submit_route.sh --lvs-repair`, is the
-form the command took then; #222 has since put the cell exclusion in
-`layout/place_and_route.json` and removed the flag, so
-`layout/submit_route.sh` is the replay today. The stream is the route of the
+independent Spot instances, wrote the same GDS (#218; #221 routed it again,
+most recently with `antenna_repair_ratio_margin: 85`;
+[`layout/README.md`](layout/README.md)). The stream is the route of the
 committed netlist: the response's `provenance.input.content_hash` is the
 sha256 of `synth/soc_top_synth.v`.
 Before #218 the evidence was withdrawn (#215): that stream was routed from

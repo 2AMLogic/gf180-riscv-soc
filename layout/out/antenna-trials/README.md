@@ -4,10 +4,9 @@ The three `antenna_repair_ratio_margin` trials of #221 ran on the Spot batch
 fleet on 2026-12-28 and were never collected: the session that submitted them
 had no `batch-runner-submit` profile. #273 collected them from the job bucket
 unchanged and publishes each shard's complete `build/fleet/` bundle and job
-metadata here. **Nothing in this directory is graded or adopted.** Antenna
-grading against the PDK deck and `klt erc`, and any route adoption, belong to
-#221; the committed stream is still `layout/out/soc_top.gds`
-(`5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c`).
+metadata here. #221 then graded them ([below](#grading-221)) and adopted the
+margin-85 route: the committed stream is now `layout/out/soc_top.gds`
+(`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
 
 Every trial routes the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -167,20 +166,90 @@ placed at those three paths in a scratch checkout first, and the committed
 files put back afterwards. It also checks the repair passes and the final
 check of the log against the metrics, so the three must come from one shard.
 
+## Grading (#221)
+
+Each margin's stream was restored with `klt artifact get` and its GDS and
+request digests matched the tables above (both margin-85 shards, whose router
+net lists are also equal). Each was graded with its own route log, metrics and
+post-route Verilog in an isolated copy of the tree (its own git root, so that
+`klt` records repository-relative paths), with `klt` 0.10.14, KLayout 0.30.12
+and the deck of open_pdks `f6eeac7`, at the deck's and `klt erc`'s unchanged
+limits. The reports are under [`grades/`](grades/). The four controls gave
+their expected outcomes in each of the three trial runs.
+
+The baseline is the previous committed stream (`5f311273…`, routed on klt
+0.10.10), regraded here on 0.10.14: its deck groups and `klt erc` gates are
+identical to the 0.10.10 record at commit `bfeba46`, so the grading version
+accounts for none of the difference. The *route* versions differ too (0.10.10
+baseline, 0.10.14 trials), so the margin is isolated only among the three
+trials.
+
+| Column | Stream sha256 |
+|---|---|
+| baseline | `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c` |
+| margin 60 | `70d74ec6b86992b21fe21ff6362f7f43bad5e66704e8f43e981ab2a94ef20f40` |
+| margin 75 | `b9be5a9ccd978643c582cb0234fb1685402b69584df6fed1e3a4599aa38fdee6` |
+| margin 85 | `dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38` |
+
+|  | baseline | margin 60 | margin 75 | margin 85 |
+|---|---:|---:|---:|---:|
+| Router nets, first route | 56 | 54 | 54 | 54 |
+| Router pins, first route | 58 | 55 | 55 | 55 |
+| Router nets, final | 0 | 0 | 0 | 0 |
+| Router pins, final | 0 | 0 | 0 | 0 |
+| Diodes | 72 | 361 | 966 | 2925 |
+| Deck markers | 479 | 389 | 349 | 121 |
+| Deck groups | 79 | 61 | 51 | 17 |
+| Thin-gate markers | 472 | 382 | 342 | 114 |
+| Thin-gate groups | 76 | 58 | 48 | 14 |
+| `klt erc` violating gates | 125 | 122 | 120 | 120 |
+
+| Rule and layer (markers / groups) | baseline | margin 60 | margin 75 | margin 85 |
+|---|---:|---:|---:|---:|
+| `ANT.16_i_ANT.4` Metal3 | 262 / 39 | 281 / 40 | 246 / 37 | 114 / 14 |
+| `ANT.16_i_ANT.6` Metal5 | 210 / 37 | 101 / 18 | 96 / 11 | 0 / 0 |
+| `ANT.16_ii_ANT.3` Metal2 | 7 / 3 | 7 / 3 | 7 / 3 | 7 / 3 |
+
+| `klt erc` violating levels | baseline | margin 60 | margin 75 | margin 85 |
+|---|---:|---:|---:|---:|
+| Metal2 | 8 | 8 | 8 | 8 |
+| Metal3 | 79 | 92 | 91 | 101 |
+| Metal4 | 83 | 97 | 98 | 103 |
+| Metal5 | 125 | 122 | 120 | 120 |
+
+| Deck nets against the first column | baseline | margin 60 | margin 75 | margin 85 |
+|---|---:|---:|---:|---:|
+| Candidate nets | 79 | 58 | 49 | 15 |
+| Candidate nets cleared | 0 | 25 | 35 | 66 |
+| Candidate nets new | 0 | 4 | 5 | 2 |
+| Thin-gate candidate nets | 78 | 57 | 48 | 14 |
+| Thin-gate candidate nets cleared | 0 | 25 | 35 | 66 |
+| Thin-gate candidate nets new | 0 | 4 | 5 | 2 |
+
+Net names are the deck candidates, supported or provisional. Reproduce the
+tables with
+`python3 -I layout/antenna/compare_trials.py LABEL=<classification.json> ...`.
+
+**Decision.** Margin 85 is adopted: it has the fewest deck markers and groups,
+the router is clean, and its two shards wrote the same GDS. No trial clears the
+antenna checks. The residual findings are in the
+[antenna record](../antenna/README.md#router-repair). The committed shard is
+`rs-20261229T012839Z-8259ef84-s00`, whose gate accepts `ok_partial` for the
+four via rules ([`layout/route_status.py`](../../route_status.py)); the
+`41c23a7b` shard is its byte-identical regeneration.
+
+**Costs of adoption.** `klt signoff` 0.10.14 grades T1 item 11 `unmet`
+(`check_failed`) for any `ok_partial` route, so item 11 is no longer met. The
+stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
+`sram_256x32` cell's geometry is identical on every layer (empty XOR).
+
 ## What is not established
 
-- **No antenna grading was done here.** Whether a margin reduces the PDK
-  deck's 479 markers in 79 groups or `klt erc`'s 125 gates on the committed
-  stream is for #221 to measure on these bundles. The router's own count is 0
-  violating nets and pins on every shard, as it was on the committed route,
-  and that model is the one #221 found too optimistic.
-- **No LVS, supply ERC or DRC was run on a trial stream.** `route_drc_violation_count: 0`
-  is TritonRoute's own check, not the foundry deck's.
+- **No LVS, supply ERC or DRC was run on the margin-60 or margin-75 streams.**
+  LVS and supply ERC of the adopted stream are in [`../lvs/`](../lvs/README.md)
+  and [`../erc/`](../erc/README.md). No DRC was run on any of them;
+  `route_drc_violation_count: 0` is TritonRoute's own check.
 - **A different library, engine, image or thread count may route differently.**
-  All four shards share klt 0.10.14, the image, the engine and 16 threads, so
-  the margin is the only variable among them, but none ran on the klt 0.10.10
-  of the committed route: the committed 72-diode route and the margin-60
-  361-diode route differ in the klt pin as well as the margin.
+  All four shards share klt 0.10.14, the image, the engine and 16 threads.
 - **The never-launched shard's fate is inferred from the bucket**, not from a
-  status record: it has none. Whether its launch was refused for the missing
-  profile, as the #221 Builder reported of that attempt, is not recorded here.
+  status record: it has none.

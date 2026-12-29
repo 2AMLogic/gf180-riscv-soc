@@ -6,15 +6,15 @@
    "repair_pass": 1,
    "of": 8,
    "nets": {
-    "u_core/u_cve2_core/alu_operand_a_ex[9]": [
+    "clk_i": [
      {
-      "pin": "u_core/u_cve2_core/ex_block_i/alu_i/_0854_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "pin": "delaybuf_31_clk_i/I",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__buf_4",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 403.41,
+        "ratio": 712.3,
         "limit": 400.0
        }
       ]
@@ -42,21 +42,49 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 425.82,
+        "ratio": 417.74,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_core/u_cve2_core/cs_registers_i/_0941_": [
+    "u_core/u_cve2_core/cs_registers_i/net2054": [
      {
-      "pin": "u_core/u_cve2_core/cs_registers_i/_2646_/A3",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__and4_1",
+      "pin": "u_core/u_cve2_core/cs_registers_i/_2484_/A3",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__and3_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 456.18,
+        "ratio": 505.76,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_core/u_cve2_core/cs_registers_i/csr_wdata_int[23]": [
+     {
+      "pin": "u_core/u_cve2_core/cs_registers_i/_3450_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 733.29,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_core/u_cve2_core/cs_registers_i/mtval_d[11]": [
+     {
+      "pin": "u_core/u_cve2_core/cs_registers_i/u_mtval_csr/_056_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 475.45,
         "limit": 400.0
        }
       ]
@@ -70,7 +98,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 490.26,
+        "ratio": 491.62,
         "limit": 400.0
        }
       ]
@@ -84,35 +112,21 @@
        {
         "layer": "Metal2",
         "model": "Side area",
-        "ratio": 1102.38,
+        "ratio": 1102.99,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_core/u_cve2_core/ex_block_i/multdiv_result[14]": [
+    "u_core/u_cve2_core/ex_block_i/multdiv_result[17]": [
      {
-      "pin": "u_core/u_cve2_core/ex_block_i/_035_/I1",
+      "pin": "u_core/u_cve2_core/ex_block_i/_031_/I1",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 471.57,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_core/u_cve2_core/ex_block_i/multdiv_result[3]": [
-     {
-      "pin": "u_core/u_cve2_core/ex_block_i/_047_/I1",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 432.6,
+        "ratio": 436.37,
         "limit": 400.0
        }
       ]
@@ -126,75 +140,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 662.15,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_core/u_cve2_core/cs_registers_i/net1966": [
-     {
-      "pin": "u_core/u_cve2_core/cs_registers_i/_3336_/I1",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal2",
-        "model": "Side area",
-        "ratio": 429.4,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_core/u_cve2_core/net2038": [
-     {
-      "pin": "u_core/u_cve2_core/cs_registers_i/_1849_/A1",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__nand2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 441.68,
-        "limit": 400.0
-       }
-      ]
-     },
-     {
-      "pin": "u_core/u_cve2_core/id_stage_i/_0430_/I1",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 441.68,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_core/u_cve2_core/net1834": [
-     {
-      "pin": "u_core/u_cve2_core/load_store_unit_i/_821_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 452.55,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_core/u_cve2_core/cs_registers_i/net1964": [
-     {
-      "pin": "u_core/u_cve2_core/cs_registers_i/_3355_/I1",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 574.27,
+        "ratio": 665.02,
         "limit": 400.0
        }
       ]
@@ -208,7 +154,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 546.27,
+        "ratio": 539.88,
         "limit": 400.0
        }
       ]
@@ -222,7 +168,21 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1100.89,
+        "ratio": 952.98,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/timer_rdata[5]": [
+     {
+      "pin": "u_fabric/_065_/A1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__or3_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 545.05,
         "limit": 400.0
        }
       ]
@@ -236,7 +196,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 836.42,
+        "ratio": 843.11,
         "limit": 400.0
        }
       ]
@@ -250,7 +210,21 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 653.86,
+        "ratio": 652.65,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][6]": [
+     {
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_50_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 1141.29,
         "limit": 400.0
        }
       ]
@@ -298,20 +272,6 @@
       ]
      }
     ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[2\\][17]": [
-     {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_37_/I2",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 451.47,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
     "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[2\\][22]": [
      {
       "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_30_/I2",
@@ -326,6 +286,20 @@
       ]
      }
     ],
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[2\\][29]": [
+     {
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_23_/I2",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 416.49,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
     "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[2\\][30]": [
      {
       "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_22_/I2",
@@ -334,7 +308,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 823.34,
+        "ratio": 661.52,
         "limit": 400.0
        }
       ]
@@ -362,7 +336,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1860.06,
+        "ratio": 1862.47,
         "limit": 400.0
        }
       ]
@@ -376,7 +350,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1532.03,
+        "ratio": 1532.14,
         "limit": 400.0
        }
       ]
@@ -404,35 +378,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 760.85,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[3\\][4]": [
-     {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_52_/I3",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 770.71,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[3\\][8]": [
-     {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_48_/I3",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 906.55,
+        "ratio": 705.26,
         "limit": 400.0
        }
       ]
@@ -460,21 +406,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 890.45,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_fabric/u_dsram/u_array/macro_q\\[0\\][19]": [
-     {
-      "pin": "u_fabric/u_dsram/u_array/_35_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 1051.83,
+        "ratio": 533.47,
         "limit": 400.0
        }
       ]
@@ -488,7 +420,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 757.57,
+        "ratio": 693.87,
         "limit": 400.0
        }
       ]
@@ -522,6 +454,20 @@
       ]
      }
     ],
+    "u_fabric/u_dsram/u_array/macro_q\\[0\\][31]": [
+     {
+      "pin": "u_fabric/u_dsram/u_array/_57_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 1525.44,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
     "u_fabric/u_dsram/u_array/macro_q\\[0\\][6]": [
      {
       "pin": "u_fabric/u_dsram/u_array/_50_/I0",
@@ -544,7 +490,21 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1255.86,
+        "ratio": 1258.27,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/u_dsram/u_array/macro_q\\[1\\][7]": [
+     {
+      "pin": "u_fabric/u_dsram/u_array/_49_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 1476.55,
         "limit": 400.0
        }
       ]
@@ -592,20 +552,6 @@
       ]
      }
     ],
-    "u_fabric/u_dsram/u_array/macro_q\\[2\\][18]": [
-     {
-      "pin": "u_fabric/u_dsram/u_array/_36_/I2",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 688.06,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
     "u_fabric/u_dsram/u_array/macro_q\\[2\\][24]": [
      {
       "pin": "u_fabric/u_dsram/u_array/_28_/I2",
@@ -614,7 +560,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1313.96,
+        "ratio": 746.93,
         "limit": 400.0
        }
       ]
@@ -670,7 +616,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 662.51,
+        "ratio": 660.1,
         "limit": 400.0
        }
       ]
@@ -684,7 +630,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 502.55,
+        "ratio": 501.13,
         "limit": 400.0
        }
       ]
@@ -712,7 +658,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 472.27,
+        "ratio": 471.3,
         "limit": 400.0
        }
       ]
@@ -732,57 +678,71 @@
       ]
      }
     ],
-    "u_fabric/net2109": [
+    "u_fabric/u_gpio/net1704": [
      {
-      "pin": "u_fabric/u_timer/_0649_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "pin": "u_fabric/u_gpio/_232_/D",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1",
       "violated_levels": [
        {
         "layer": "Metal2",
         "model": "Side area",
-        "ratio": 431.13,
+        "ratio": 629.32,
         "limit": 400.0
        }
       ]
      }
     ],
-    "net2148": [
+    "u_fabric/u_gpio/net1705": [
      {
-      "pin": "u_core/u_cve2_core/load_store_unit_i/_839_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "pin": "u_fabric/u_gpio/_233_/D",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__dffrnq_1",
       "violated_levels": [
        {
-        "layer": "Metal3",
+        "layer": "Metal2",
         "model": "Side area",
-        "ratio": 528.18,
+        "ratio": 924.74,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/u_timer/net1782": [
+    "u_core/u_cve2_core/cs_registers_i/net1776": [
      {
-      "pin": "u_fabric/u_timer/_0896_/A1",
+      "pin": "u_core/u_cve2_core/cs_registers_i/_3603_/A2",
       "master": "gf180mcu_fd_sc_mcu7t5v0__and2_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 524.89,
+        "ratio": 568.13,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_core/u_cve2_core/net2495": [
+    "u_core/u_cve2_core/cs_registers_i/net2048": [
      {
-      "pin": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4301_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_2",
+      "pin": "u_core/u_cve2_core/cs_registers_i/_2870_/A2",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__and4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 483.45,
+        "ratio": 517.54,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_core/u_cve2_core/cs_registers_i/net2132": [
+     {
+      "pin": "u_core/u_cve2_core/cs_registers_i/_2367_/A4",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__nor4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 503.89,
         "limit": 400.0
        }
       ]
@@ -808,57 +768,85 @@
        {
         "layer": "Metal2",
         "model": "Side area",
-        "ratio": 686.79,
+        "ratio": 558.63,
         "limit": 400.0
        }
       ]
      }
     ]
    },
-   "net_violations": 56,
-   "pin_violations": 58
+   "net_violations": 54,
+   "pin_violations": 55
   },
   {
    "repair_pass": 2,
    "of": 8,
    "nets": {
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][11]": [
+    "u_core/u_cve2_core/alu_operand_a_ex[9]": [
      {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_45_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "pin": "u_core/u_cve2_core/ex_block_i/alu_i/_0854_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 588.73,
+        "ratio": 433.65,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][21]": [
+    "u_core/u_cve2_core/cs_registers_i/mtval_d[8]": [
      {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_33_/I0",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "pin": "u_core/u_cve2_core/cs_registers_i/u_mtval_csr/_060_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 438.2,
+        "ratio": 450.98,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][6]": [
+    "net2992": [
      {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_50_/I0",
+      "pin": "u_core/u_cve2_core/register_file_i/_5936_/A1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__or2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 531.62,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "net2045": [
+     {
+      "pin": "u_core/u_cve2_core/load_store_unit_i/_833_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 512.0,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][29]": [
+     {
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_23_/I0",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 896.91,
+        "ratio": 659.2,
         "limit": 400.0
        }
       ]
@@ -872,7 +860,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 585.12,
+        "ratio": 1086.68,
         "limit": 400.0
        }
       ]
@@ -886,21 +874,7 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1144.69,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[3\\][13]": [
-     {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_41_/I3",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal3",
-        "model": "Side area",
-        "ratio": 891.31,
+        "ratio": 510.35,
         "limit": 400.0
        }
       ]
@@ -914,21 +888,35 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1061.91,
+        "ratio": 583.91,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/u_dsram/u_array/macro_q\\[2\\][26]": [
+    "u_fabric/u_dsram/u_array/macro_q\\[2\\][17]": [
      {
-      "pin": "u_fabric/u_dsram/u_array/_26_/I2",
+      "pin": "u_fabric/u_dsram/u_array/_37_/I2",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 499.92,
+        "ratio": 449.27,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/u_dsram/u_array/macro_q\\[2\\][20]": [
+     {
+      "pin": "u_fabric/u_dsram/u_array/_34_/I2",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 939.89,
         "limit": 400.0
        }
       ]
@@ -942,57 +930,181 @@
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 708.34,
+        "ratio": 719.41,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/u_dsram/u_array/macro_q\\[3\\][22]": [
+    "u_fabric/u_dsram/u_array/macro_q\\[2\\][29]": [
      {
-      "pin": "u_fabric/u_dsram/u_array/_30_/I3",
+      "pin": "u_fabric/u_dsram/u_array/_23_/I2",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1685.49,
+        "ratio": 415.29,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_core/u_cve2_core/cs_registers_i/net1975": [
+     {
+      "pin": "u_core/u_cve2_core/cs_registers_i/u_dscratch1_csr/_048_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 469.09,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/net2135": [
+     {
+      "pin": "u_fabric/u_uart/_680_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 980.11,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/net2103": [
+     {
+      "pin": "u_fabric/u_uart/_383_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal2",
+        "model": "Side area",
+        "ratio": 453.08,
+        "limit": 400.0
+       }
+      ]
+     },
+     {
+      "pin": "u_fabric/u_uart/_659_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal2",
+        "model": "Side area",
+        "ratio": 437.71,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/net2108": [
+     {
+      "pin": "u_fabric/u_uart/_655_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 606.95,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "net2147": [
+     {
+      "pin": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6038_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal2",
+        "model": "Side area",
+        "ratio": 449.62,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_core/u_cve2_core/net2561": [
+     {
+      "pin": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3313_/I",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__clkinv_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 550.46,
         "limit": 400.0
        }
       ]
      }
     ]
    },
-   "net_violations": 10,
-   "pin_violations": 10
+   "net_violations": 18,
+   "pin_violations": 19
   },
   {
    "repair_pass": 3,
    "of": 8,
    "nets": {
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[1\\][11]": [
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][19]": [
      {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_45_/I1",
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_35_/I0",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 700.89,
+        "ratio": 1256.18,
         "limit": 400.0
        }
       ]
      }
     ],
-    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[2\\][18]": [
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[0\\][25]": [
      {
-      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_36_/I2",
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_27_/I0",
       "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
       "violated_levels": [
        {
         "layer": "Metal3",
         "model": "Side area",
-        "ratio": 1075.95,
+        "ratio": 464.73,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[1\\][15]": [
+     {
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_39_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 693.87,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "u_fabric/g_isram_1rw.u_isram/u_array/macro_q\\[1\\][4]": [
+     {
+      "pin": "u_fabric/g_isram_1rw.u_isram/u_array/_52_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 718.21,
         "limit": 400.0
        }
       ]
@@ -1006,36 +1118,51 @@
        {
         "layer": "Metal2",
         "model": "Side area",
-        "ratio": 429.54,
-        "limit": 400.0
-       }
-      ]
-     }
-    ],
-    "u_fabric/u_dsram/u_array/macro_q\\[3\\][22]": [
-     {
-      "pin": "u_fabric/u_dsram/u_array/_30_/I3",
-      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
-      "violated_levels": [
-       {
-        "layer": "Metal2",
-        "model": "Side area",
-        "ratio": 420.0,
+        "ratio": 426.53,
         "limit": 400.0
        }
       ]
      }
     ]
    },
-   "net_violations": 4,
-   "pin_violations": 4
+   "net_violations": 5,
+   "pin_violations": 5
   },
   {
    "repair_pass": 4,
    "of": 8,
-   "nets": {},
-   "net_violations": 0,
-   "pin_violations": 0
+   "nets": {
+    "u_fabric/u_dsram/u_array/macro_q\\[0\\][17]": [
+     {
+      "pin": "u_fabric/u_dsram/u_array/_37_/I0",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal2",
+        "model": "Side area",
+        "ratio": 425.93,
+        "limit": 400.0
+       }
+      ]
+     }
+    ],
+    "net2128": [
+     {
+      "pin": "u_fabric/u_gpio/_095_/A4",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__nor4_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 436.72,
+        "limit": 400.0
+       }
+      ]
+     }
+    ]
+   },
+   "net_violations": 2,
+   "pin_violations": 2
   },
   {
    "repair_pass": 5,
@@ -1047,9 +1174,24 @@
   {
    "repair_pass": 6,
    "of": 8,
-   "nets": {},
-   "net_violations": 0,
-   "pin_violations": 0
+   "nets": {
+    "u_core/u_cve2_core/net2560": [
+     {
+      "pin": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3452_/I1",
+      "master": "gf180mcu_fd_sc_mcu7t5v0__mux2_1",
+      "violated_levels": [
+       {
+        "layer": "Metal3",
+        "model": "Side area",
+        "ratio": 873.7,
+        "limit": 400.0
+       }
+      ]
+     }
+    ]
+   },
+   "net_violations": 1,
+   "pin_violations": 1
   },
   {
    "repair_pass": 7,

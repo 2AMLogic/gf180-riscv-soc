@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "file": {
-    "path": null,
-    "scope": "external"
+    "path": "build/antenna/.grading.k564oT/controls/.controls.H9mKNl/antenna_ctrl_thin.gds",
+    "scope": "repo"
   },
   "top": "antenna_ctrl",
   "spec": "layout/erc-supply-spec.json",
@@ -10,11 +10,23 @@
   "findings_only": false,
   "gate_role": "Poly2",
   "gate_count": 1,
+  "gate_population": {
+    "unit": "extracted_net",
+    "membership": "positive_gate_active_overlap_area",
+    "gate_layer": "30/0",
+    "active_layer": "22/0"
+  },
   "antenna_tables_omitted": false,
   "gates": [
     {
       "gate_id": "gate0",
       "net": "I",
+      "bbox": {
+        "left": 620,
+        "bottom": 120,
+        "right": 1220,
+        "top": 3800
+      },
       "gate_area_um2": 1.102,
       "antenna_verdict": "pass",
       "levels": [
@@ -103,6 +115,7 @@
       "unlabelled_allowed_islands": null
     }
   ],
+  "same_net_groups": [],
   "erc_findings": [],
   "erc_finding_count": 0,
   "erc_status": "clean",
@@ -164,9 +177,9 @@
   },
   "ties_disclosure": null,
   "provenance": {
-    "klt_version": "0.10.10",
-    "klt_git_commit": "a798840becfaaf58afc60767ee10e6721539611d",
-    "klt_reinstall_spec": "klayout-tools==0.10.10",
+    "klt_version": "0.10.14",
+    "klt_git_commit": "06e558f074904665748c3c4c62f544a0a5dba083",
+    "klt_reinstall_spec": "klayout-tools==0.10.14",
     "klayout_version": "0.30.14",
     "pdk": {
       "name": "gf180mcu",
@@ -175,11 +188,11 @@
     },
     "deck": {
       "name": "gf180mcu",
-      "content_hash": "sha256:7c0dac6079468624089ff27ed55de0b45b9718653d7798c26fff1833df1f848c",
+      "content_hash": "sha256:0cfbff588151af5c5a11070418b5debef03c4b2ba72261c1d4ae0d7564c0b29d",
       "released": true
     },
     "input": {
-      "content_hash": "sha256:f967f26dbe3aa3a2a6bbb88ba1aa3f519149463be43c87cf7efc423e1985e64b",
+      "content_hash": "sha256:00a985e466d38f3c4f080ab70069fce8f9aea98bbdd1deddf1522e4135de7192",
       "role": "layout"
     },
     "spec": {
