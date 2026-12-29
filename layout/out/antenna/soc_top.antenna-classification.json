@@ -14,25 +14,24 @@
   },
   "deck_associations": {
    "supported": {
-    "groups": 5,
-    "items": 44
+    "groups": 17,
+    "items": 121
    },
    "provisional": {
-    "groups": 10,
-    "items": 73
+    "groups": 0,
+    "items": 0
    },
    "unresolved": {
-    "groups": 2,
-    "items": 4
+    "groups": 0,
+    "items": 0
    }
   },
-  "deck_supported_nets": 5,
+  "deck_supported_nets": 17,
   "klt_violating_gates": 120,
   "klt_gate_associations": {
-   "supported": 5,
-   "unresolved": 115
+   "supported": 120
   },
-  "confirmed_overlapping_klt_gates": 0,
+  "confirmed_overlapping_klt_gates": 14,
   "router": {
    "route_pass:0__antenna__violating__nets": 54,
    "route_pass:0__antenna__violating__pins": 55,
@@ -161,16 +160,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[3]"
      ],
-     "marker_count": 4,
      "perimeter_um": 2758.3,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 4,
+     "perimeter_um_at_layer": 2721.14,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120116"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -245,16 +248,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[8]"
      ],
-     "marker_count": 2,
      "perimeter_um": 2893.82,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 2,
+     "perimeter_um_at_layer": 2596.42,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120171"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -342,16 +349,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro.Q[29]"
      ],
-     "marker_count": 5,
      "perimeter_um": 2783.74,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 5,
+     "perimeter_um_at_layer": 2533.18,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120687"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -429,16 +440,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[26]"
      ],
-     "marker_count": 4,
      "perimeter_um": 2330.74,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 4,
+     "perimeter_um_at_layer": 2329.14,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate121233"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -526,16 +541,20 @@
      "sram_pins": [
       "u_fabric/u_dsram/u_array/g_macro[3].u_macro.Q[16]"
      ],
-     "marker_count": 5,
      "perimeter_um": 2821.2,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 5,
+     "perimeter_um_at_layer": 2319.36,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate70534"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -617,16 +636,20 @@
      "sram_pins": [
       "u_fabric/u_dsram/u_array/g_macro[3].u_macro.Q[14]"
      ],
-     "marker_count": 4,
      "perimeter_um": 2007.9,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 4,
+     "perimeter_um_at_layer": 1968.5,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate70487"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -701,16 +724,20 @@
      "sram_pins": [
       "u_fabric/u_dsram/u_array/g_macro[0].u_macro.Q[8]"
      ],
-     "marker_count": 2,
      "perimeter_um": 2874.26,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 2,
+     "perimeter_um_at_layer": 1956.9,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate67795"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -797,16 +824,22 @@
      "sram_pins": [
       "u_fabric/u_dsram/u_array/g_macro[0].u_macro.Q[9]"
      ],
-     "marker_count": 3,
      "perimeter_um": 2517.1,
+     "marker_count": 3,
+     "perimeter_um_at_layer": 2517.1,
      "geometry_matches": true,
+     "antenna_cells_at_layer": [
+      "ANTENNA_1187"
+     ],
      "association": "supported"
     }
    ],
    "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate67797"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -887,16 +920,22 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[9]"
      ],
-     "marker_count": 2,
      "perimeter_um": 2514.66,
+     "marker_count": 2,
+     "perimeter_um_at_layer": 2514.66,
      "geometry_matches": true,
+     "antenna_cells_at_layer": [
+      "ANTENNA_1049"
+     ],
      "association": "supported"
     }
    ],
    "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate121854"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -983,16 +1022,22 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[11]"
      ],
-     "marker_count": 3,
      "perimeter_um": 2490.22,
+     "marker_count": 3,
+     "perimeter_um_at_layer": 2490.22,
      "geometry_matches": true,
+     "antenna_cells_at_layer": [
+      "ANTENNA_1012"
+     ],
      "association": "supported"
     }
    ],
    "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120691"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -1073,16 +1118,22 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[10]"
      ],
-     "marker_count": 2,
      "perimeter_um": 2484.16,
+     "marker_count": 3,
+     "perimeter_um_at_layer": 2484.16,
      "geometry_matches": true,
+     "antenna_cells_at_layer": [
+      "ANTENNA_1011"
+     ],
      "association": "supported"
     }
    ],
    "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate121422"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -1175,16 +1226,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[3].u_macro.Q[23]"
      ],
-     "marker_count": 5,
      "perimeter_um": 2864.78,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 5,
+     "perimeter_um_at_layer": 1866.78,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate121061"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -1264,16 +1319,20 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[7]"
      ],
-     "marker_count": 3,
      "perimeter_um": 2880.18,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 3,
+     "perimeter_um_at_layer": 1856.3,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120917"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_i_ANT.4",
@@ -1367,16 +1426,23 @@
      "sram_pins": [
       "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro.Q[6]"
      ],
-     "marker_count": 3,
      "perimeter_um": 3066.1,
+     "marker_count": 4,
+     "perimeter_um_at_layer": 3066.1,
      "geometry_matches": true,
+     "antenna_cells_at_layer": [
+      "ANTENNA_1034",
+      "ANTENNA_1035"
+     ],
      "association": "supported"
     }
    ],
    "association": "supported",
    "class": "open_defect",
-   "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlapping_gate_ids": [
+    "gate120705"
+   ],
+   "klt_overlap": "observed"
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1403,8 +1469,30 @@
      1483.3
     ]
    ],
-   "candidates": [],
-   "association": "unresolved",
+   "candidates": [
+    {
+     "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[2][4]",
+     "net_candidates": [
+      "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[2][4]"
+     ],
+     "top_labels": [],
+     "gds_labels": [
+      "I2",
+      "Q[4]"
+     ],
+     "antenna_cells": [],
+     "sram_pins": [
+      "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[2].u_macro.Q[4]"
+     ],
+     "perimeter_um": 496.76,
+     "marker_count": 1,
+     "perimeter_um_at_layer": 447.16,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
+    }
+   ],
+   "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
    "klt_overlap": "unknown"
@@ -1455,13 +1543,15 @@
      "sram_pins": [
       "u_fabric/u_dsram/u_array/g_macro[1].u_macro.Q[18]"
      ],
-     "marker_count": 1,
      "perimeter_um": 493.78,
-     "geometry_matches": false,
-     "association": "provisional"
+     "marker_count": 1,
+     "perimeter_um_at_layer": 444.18,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
     }
    ],
-   "association": "provisional",
+   "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
    "klt_overlap": "unknown"
@@ -1491,8 +1581,30 @@
      693.06
     ]
    ],
-   "candidates": [],
-   "association": "unresolved",
+   "candidates": [
+    {
+     "net": "u_fabric/u_dsram/u_array/macro_q[2][7]",
+     "net_candidates": [
+      "u_fabric/u_dsram/u_array/macro_q[2][7]"
+     ],
+     "top_labels": [],
+     "gds_labels": [
+      "I2",
+      "Q[7]"
+     ],
+     "antenna_cells": [],
+     "sram_pins": [
+      "u_fabric/u_dsram/u_array/g_macro[2].u_macro.Q[7]"
+     ],
+     "perimeter_um": 493.02,
+     "marker_count": 1,
+     "perimeter_um_at_layer": 443.42,
+     "geometry_matches": true,
+     "antenna_cells_at_layer": [],
+     "association": "supported"
+    }
+   ],
+   "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
    "klt_overlap": "unknown"
@@ -1521,8 +1633,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2105",
    "deck_overlap": "unknown"
   },
   {
@@ -1568,8 +1680,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][18]",
    "deck_overlap": "unknown"
   },
   {
@@ -1594,8 +1706,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][20]",
    "deck_overlap": "unknown"
   },
   {
@@ -1620,8 +1732,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][27]",
    "deck_overlap": "unknown"
   },
   {
@@ -1646,8 +1758,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][30]",
    "deck_overlap": "unknown"
   },
   {
@@ -1672,8 +1784,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][20]",
    "deck_overlap": "unknown"
   },
   {
@@ -1698,8 +1810,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][21]",
    "deck_overlap": "unknown"
   },
   {
@@ -1724,8 +1836,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][23]",
    "deck_overlap": "unknown"
   },
   {
@@ -1750,8 +1862,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][0]",
    "deck_overlap": "unknown"
   },
   {
@@ -1776,8 +1888,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][1]",
    "deck_overlap": "unknown"
   },
   {
@@ -1802,8 +1914,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][2]",
    "deck_overlap": "unknown"
   },
   {
@@ -1828,8 +1940,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][3]",
    "deck_overlap": "unknown"
   },
   {
@@ -1854,8 +1966,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][4]",
    "deck_overlap": "unknown"
   },
   {
@@ -1880,8 +1992,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][5]",
    "deck_overlap": "unknown"
   },
   {
@@ -1906,8 +2018,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][6]",
    "deck_overlap": "unknown"
   },
   {
@@ -1932,8 +2044,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][7]",
    "deck_overlap": "unknown"
   },
   {
@@ -1958,9 +2070,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][8]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate67797",
@@ -1984,9 +2096,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][9]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate67799",
@@ -2010,8 +2122,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][10]",
    "deck_overlap": "unknown"
   },
   {
@@ -2036,8 +2148,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][11]",
    "deck_overlap": "unknown"
   },
   {
@@ -2062,8 +2174,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][12]",
    "deck_overlap": "unknown"
   },
   {
@@ -2088,8 +2200,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][14]",
    "deck_overlap": "unknown"
   },
   {
@@ -2114,8 +2226,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[0][15]",
    "deck_overlap": "unknown"
   },
   {
@@ -2140,8 +2252,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2107",
    "deck_overlap": "unknown"
   },
   {
@@ -2171,8 +2283,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2117",
    "deck_overlap": "unknown"
   },
   {
@@ -2202,8 +2314,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2123",
    "deck_overlap": "unknown"
   },
   {
@@ -2233,8 +2345,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2068",
    "deck_overlap": "unknown"
   },
   {
@@ -2264,8 +2376,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2083",
    "deck_overlap": "unknown"
   },
   {
@@ -2280,8 +2392,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[1][1]",
    "deck_overlap": "unknown"
   },
   {
@@ -2311,8 +2423,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2121",
    "deck_overlap": "unknown"
   },
   {
@@ -2342,8 +2454,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2135",
    "deck_overlap": "unknown"
   },
   {
@@ -2368,8 +2480,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[2][17]",
    "deck_overlap": "unknown"
   },
   {
@@ -2394,8 +2506,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][10]",
    "deck_overlap": "unknown"
   },
   {
@@ -2410,8 +2522,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/delaynet_14_clk_i",
    "deck_overlap": "unknown"
   },
   {
@@ -2436,8 +2548,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][28]",
    "deck_overlap": "unknown"
   },
   {
@@ -2462,8 +2574,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][15]",
    "deck_overlap": "unknown"
   },
   {
@@ -2488,9 +2600,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][14]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate70504",
@@ -2504,8 +2616,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/_003_",
    "deck_overlap": "unknown"
   },
   {
@@ -2535,8 +2647,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2125",
    "deck_overlap": "unknown"
   },
   {
@@ -2561,9 +2673,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][16]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate70536",
@@ -2587,8 +2699,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][24]",
    "deck_overlap": "unknown"
   },
   {
@@ -2613,8 +2725,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][17]",
    "deck_overlap": "unknown"
   },
   {
@@ -2639,8 +2751,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][22]",
    "deck_overlap": "unknown"
   },
   {
@@ -2665,8 +2777,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][18]",
    "deck_overlap": "unknown"
   },
   {
@@ -2691,8 +2803,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][25]",
    "deck_overlap": "unknown"
   },
   {
@@ -2717,8 +2829,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][26]",
    "deck_overlap": "unknown"
   },
   {
@@ -2743,8 +2855,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][13]",
    "deck_overlap": "unknown"
   },
   {
@@ -2769,8 +2881,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][29]",
    "deck_overlap": "unknown"
   },
   {
@@ -2795,8 +2907,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][27]",
    "deck_overlap": "unknown"
   },
   {
@@ -2821,8 +2933,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][19]",
    "deck_overlap": "unknown"
   },
   {
@@ -2837,8 +2949,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][7]",
    "deck_overlap": "unknown"
   },
   {
@@ -2853,8 +2965,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][5]",
    "deck_overlap": "unknown"
   },
   {
@@ -2879,8 +2991,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][30]",
    "deck_overlap": "unknown"
   },
   {
@@ -2905,8 +3017,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/macro_q[3][31]",
    "deck_overlap": "unknown"
   },
   {
@@ -3030,8 +3142,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2100",
    "deck_overlap": "unknown"
   },
   {
@@ -3046,8 +3158,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2114",
    "deck_overlap": "unknown"
   },
   {
@@ -3072,8 +3184,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2084",
    "deck_overlap": "unknown"
   },
   {
@@ -3098,8 +3210,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2110",
    "deck_overlap": "unknown"
   },
   {
@@ -3124,8 +3236,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2109",
    "deck_overlap": "unknown"
   },
   {
@@ -3150,8 +3262,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2089",
    "deck_overlap": "unknown"
   },
   {
@@ -3176,8 +3288,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2112",
    "deck_overlap": "unknown"
   },
   {
@@ -3192,8 +3304,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2118",
    "deck_overlap": "unknown"
   },
   {
@@ -3208,8 +3320,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2122",
    "deck_overlap": "unknown"
   },
   {
@@ -3224,8 +3336,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2124",
    "deck_overlap": "unknown"
   },
   {
@@ -3240,8 +3352,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2126",
    "deck_overlap": "unknown"
   },
   {
@@ -3256,8 +3368,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2136",
    "deck_overlap": "unknown"
   },
   {
@@ -3282,8 +3394,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2067",
    "deck_overlap": "unknown"
   },
   {
@@ -3308,8 +3420,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2069",
    "deck_overlap": "unknown"
   },
   {
@@ -3334,8 +3446,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2098",
    "deck_overlap": "unknown"
   },
   {
@@ -3350,8 +3462,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2080",
    "deck_overlap": "unknown"
   },
   {
@@ -3366,8 +3478,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2095",
    "deck_overlap": "unknown"
   },
   {
@@ -3382,8 +3494,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2094",
    "deck_overlap": "unknown"
   },
   {
@@ -3398,8 +3510,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2092",
    "deck_overlap": "unknown"
   },
   {
@@ -3424,8 +3536,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2137",
    "deck_overlap": "unknown"
   },
   {
@@ -3450,8 +3562,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2082",
    "deck_overlap": "unknown"
   },
   {
@@ -3476,8 +3588,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2075",
    "deck_overlap": "unknown"
   },
   {
@@ -3502,8 +3614,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2078",
    "deck_overlap": "unknown"
   },
   {
@@ -3528,8 +3640,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2088",
    "deck_overlap": "unknown"
   },
   {
@@ -3554,8 +3666,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/net2072",
    "deck_overlap": "unknown"
   },
   {
@@ -3580,9 +3692,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120147",
@@ -3606,8 +3718,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]",
    "deck_overlap": "unknown"
   },
   {
@@ -3632,8 +3744,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]",
    "deck_overlap": "unknown"
   },
   {
@@ -3658,8 +3770,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]",
    "deck_overlap": "unknown"
   },
   {
@@ -3684,8 +3796,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][15]",
    "deck_overlap": "unknown"
   },
   {
@@ -3710,9 +3822,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120302",
@@ -3736,8 +3848,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]",
    "deck_overlap": "unknown"
   },
   {
@@ -3762,8 +3874,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]",
    "deck_overlap": "unknown"
   },
   {
@@ -3778,8 +3890,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][26]",
    "deck_overlap": "unknown"
   },
   {
@@ -3804,8 +3916,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]",
    "deck_overlap": "unknown"
   },
   {
@@ -3830,8 +3942,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]",
    "deck_overlap": "unknown"
   },
   {
@@ -3856,8 +3968,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]",
    "deck_overlap": "unknown"
   },
   {
@@ -3882,8 +3994,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]",
    "deck_overlap": "unknown"
   },
   {
@@ -3908,9 +4020,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][29]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120691",
@@ -3934,9 +4046,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120705",
@@ -3960,9 +4072,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120917",
@@ -3986,9 +4098,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate120948",
@@ -4012,8 +4124,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]",
    "deck_overlap": "unknown"
   },
   {
@@ -4038,8 +4150,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]",
    "deck_overlap": "unknown"
   },
   {
@@ -4064,8 +4176,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]",
    "deck_overlap": "unknown"
   },
   {
@@ -4090,9 +4202,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate121115",
@@ -4116,8 +4228,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]",
    "deck_overlap": "unknown"
   },
   {
@@ -4137,8 +4249,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]",
    "deck_overlap": "unknown"
   },
   {
@@ -4163,8 +4275,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]",
    "deck_overlap": "unknown"
   },
   {
@@ -4189,9 +4301,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate121246",
@@ -4215,8 +4327,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]",
    "deck_overlap": "unknown"
   },
   {
@@ -4241,8 +4353,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]",
    "deck_overlap": "unknown"
   },
   {
@@ -4267,8 +4379,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]",
    "deck_overlap": "unknown"
   },
   {
@@ -4293,9 +4405,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]",
+   "deck_overlap": "observed"
   },
   {
    "gate_id": "gate121442",
@@ -4319,8 +4431,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]",
    "deck_overlap": "unknown"
   },
   {
@@ -4345,8 +4457,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]",
    "deck_overlap": "unknown"
   },
   {
@@ -4371,8 +4483,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]",
    "deck_overlap": "unknown"
   },
   {
@@ -4397,8 +4509,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]",
    "deck_overlap": "unknown"
   },
   {
@@ -4423,8 +4535,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]",
    "deck_overlap": "unknown"
   },
   {
@@ -4449,8 +4561,8 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]",
    "deck_overlap": "unknown"
   },
   {
@@ -4475,9 +4587,9 @@
      "limit": 400.0
     }
    ],
-   "match_count": 0,
-   "net": null,
-   "deck_overlap": "unknown"
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]",
+   "deck_overlap": "observed"
   }
  ]
 }

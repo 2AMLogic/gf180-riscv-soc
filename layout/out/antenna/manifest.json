@@ -30,25 +30,24 @@
   },
   "deck_associations": {
    "supported": {
-    "groups": 5,
-    "items": 44
+    "groups": 17,
+    "items": 121
    },
    "provisional": {
-    "groups": 10,
-    "items": 73
+    "groups": 0,
+    "items": 0
    },
    "unresolved": {
-    "groups": 2,
-    "items": 4
+    "groups": 0,
+    "items": 0
    }
   },
-  "deck_supported_nets": 5,
+  "deck_supported_nets": 17,
   "klt_violating_gates": 120,
   "klt_gate_associations": {
-   "supported": 5,
-   "unresolved": 115
+   "supported": 120
   },
-  "confirmed_overlapping_klt_gates": 0,
+  "confirmed_overlapping_klt_gates": 14,
   "router": {
    "route_pass:0__antenna__violating__nets": 54,
    "route_pass:0__antenna__violating__pins": 55,
@@ -106,12 +105,12 @@
    "bytes": 28445
   },
   "soc_top.antenna-classification.json": {
-   "sha256": "685f40f72e5c2d607c41a41810104ff9a91e0b7b4da460c77005a14edd17aca9",
-   "bytes": 79817
+   "sha256": "ef12e2e09694a877caa9e839d4b812f6661acbf503411ba046ae28ecdacd7156",
+   "bytes": 86260
   },
   "soc_top.antenna-nets.json": {
-   "sha256": "1f6f670196ba7a0dad23929aa39fcca1b71d3f7c131c12ad277eb9e859cdcf7e",
-   "bytes": 71953
+   "sha256": "c09918f63b1649cddc69321aee341fa14e725e279bdae3e2d5fe9d7dc3f461ca",
+   "bytes": 78072
   },
   "soc_top.klt-erc-antenna.manifest.json": {
    "sha256": "2f4c1344ec555968c8034eee77a5262f2b60c8cdeb4ecc880e3ad58d82d27997",

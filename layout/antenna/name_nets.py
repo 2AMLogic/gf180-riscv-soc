@@ -4,11 +4,9 @@
     python name_nets.py <gds> <deck items.json> <klt manifest.json> <route.v> <out.json>
 
 KLayout flattens the stream so touching route segments and via stacks join
-across cell boundaries. The PDK evaluates connectivity up to each rule's
-layer, while this extraction includes the full stack. A deck candidate needs
-a marker on the flagged conductor and matching perimeter before its pin name
-can support an association. klt candidates must match the gate area, label
-set and every reported conductor area.
+across cell boundaries. Match deck metal components through the rule's layer,
+then follow the full stack to routed pins. Match klt candidates against the
+reported conductor areas, gate area, label layers and gate box when available.
 """
 import json
 import math
@@ -156,12 +154,143 @@ def candidate_nets_by_area(extraction, conductor, areas, dbu):
     return {polygon.property("cid") for polygon in matches.each()}
 
 
+def net_texts(extraction, net, label_layers):
+    for layer in label_layers:
+        index = extraction.layer_index(layer + "_label")
+        for text in extraction.texts_of_net(net, index).each():
+            yield position_key(layer, text)
+
+
+def reported_label_layers(manifest):
+    # Older manifests may lack label provenance. Keep their full-label check.
+    specs = manifest.get("provenance", {}).get("label_layers")
+    if specs is None:
+        return set(LABELS)
+    declared = {name: f"{layer}/{datatype}" for name, (layer, datatype) in LABELS.items()}
+    names = set()
+    for spec in specs:
+        name = spec["name"]
+        if name not in declared or spec["label_layer"] != declared[name]:
+            raise ValueError(f"unsupported klt label layer: {spec}")
+        names.add(name)
+    return names
+
+
+def marked_components(cell, layer_index, stage, stage_metal, markers, expected_perimeter):
+    """Probe a group's markers and measure each distinct metal component they touch."""
+    dbu = cell.layout().dbu
+    marked = db.Region()
+    marker_counts = Counter()
+    points = {}
+    contained = set()
+    for polygons, multiplicity in markers:
+        hits = set()
+        for polygon in polygons:
+            marker = db.Region(polygon)
+            marked.insert(polygon)
+            # A deck marker can include gate or diffusion geometry extending
+            # outside the metal. Probe each actual metal overlap separately.
+            nearby = db.Region(cell.begin_shapes_rec_overlapping(layer_index, polygon.bbox()))
+            overlap = nearby & marker
+            components = set()
+            for piece in overlap.each_merged():
+                point = interior_point(piece)
+                net = stage.probe_net(stage_metal, point) if point is not None else None
+                if net is not None:
+                    components.add(net.cluster_id)
+                    points[net.cluster_id] = point
+            if len(components) == 1 and (marker - overlap).is_empty():
+                contained.update(components)
+            hits.update(components)
+        for cid in hits:
+            marker_counts[cid] += multiplicity
+
+    circuit = stage.netlist().circuit_by_name(cell.name)
+    for cid, count in marker_counts.items():
+        net = circuit.net_by_cluster_id(cid)
+        metal = stage.shapes_of_net(net, stage_metal).merged()
+        perimeter = metal.perimeter() * dbu
+        # 1 nm covers rounding in the report's printed measurement.
+        matches = (
+            expected_perimeter is not None
+            and math.isclose(perimeter, expected_perimeter, rel_tol=1e-9, abs_tol=0.001)
+            and (metal - marked).is_empty()
+        )
+        if not matches and cid not in contained:
+            continue  # Incidental partial overlap cannot supply a name.
+        yield net, points[cid], {
+            "marker_count": count, "perimeter_um_at_layer": round(perimeter, 6), "geometry_matches": matches,
+        }
+
+
+def associate_deck(items, top_name, cell, layers, label_layers, pins, routed_identity):
+    dbu = cell.layout().dbu
+    deck = {}
+    group_markers = defaultdict(lambda: defaultdict(list))
+    for index, item in enumerate(items):
+        rule = item["category"]
+        metal_rule = re.fullmatch(r"ANT\.16_(i|ii)_ANT\.([2-6])", rule)
+        ratio = item.get("RATIO")
+        perimeter_area = item.get("ANT_PERIMETER")
+        # Rules without a measured signature remain separate so their items cannot disappear.
+        signature = (rule, ratio, perimeter_area, item.get("ANT_AREA"), item.get("GATE_AREA"),
+                     item.get("DIODES_AREA"), index if ratio is None else None)
+        layer, thickness = METALS[int(metal_rule[2])] if metal_rule else (None, None)
+        entry = deck.setdefault(signature, {
+            "rule": rule, "layer": layer, "gate_oxide": ("thin" if metal_rule[1] == "i" else "thick")
+            if metal_rule else None,
+            "ratio": ratio, "limit": 400.0 if metal_rule else {"ANT.1": 200.0, "ANT.8": 10.0}.get(rule),
+            "gate_area_um2": item.get("GATE_AREA"), "diode_area_um2": item.get("DIODES_AREA"),
+            "perimeter_um": perimeter_area / thickness if thickness and perimeter_area is not None else None,
+            "antenna_area_um2": item.get("ANT_AREA"),
+            "items": 0, "item_boxes_um": [], "candidates": [],
+        })
+        entry["items"] += item["multiplicity"]
+        polygons = [marker_polygon(rings, dbu) for rings in item["shapes"]]
+        for polygon in polygons:
+            box = polygon.bbox()
+            entry["item_boxes_um"].append([round(v * dbu, 6) for v in (box.left, box.bottom, box.right, box.top)])
+        if item["cell"] == top_name and layer in layers and polygons:
+            group_markers[layer][signature].append((polygons, item["multiplicity"]))
+
+    for layer, groups in group_markers.items():
+        # Only lower vias and conductors exist when this metal is patterned.
+        stack = list(LAYERS)
+        stack = stack[:stack.index(layer) + 1]
+        stage_layers = {name: layers[name] for name in stack if name in layers}
+        stage_labels = {name: label_layers[name] for name in stack if name in label_layers}
+        stage, metals = extract_connectivity(cell.layout(), cell, stage_layers, stage_labels)
+        for signature, markers in groups.items():
+            entry = deck[signature]
+            for net, point, measurements in marked_components(
+                    cell, layers[layer], stage, metals[layer], markers, entry["perimeter_um"]):
+                identity = routed_identity(layer, point)
+                if identity is None:
+                    continue
+                cells = {p.instance for key in net_texts(stage, net, stage_labels)
+                         for p in pins.get(key, ()) if p.cell.endswith("__antenna")}
+                entry["candidates"].append({**identity, **measurements, "antenna_cells_at_layer": sorted(cells)})
+            entry["candidates"].sort(key=lambda row: (
+                row["net_candidates"], row["perimeter_um"], row["marker_count"], row["sram_pins"],
+                row["gds_labels"], row["antenna_cells_at_layer"], row["perimeter_um_at_layer"],
+            ))
+        del stage, metals
+
+    deck_rows = list(deck.values())
+    for entry in deck_rows:
+        entry["item_boxes_um"].sort()
+    deck_rows.sort(key=lambda row: (row["rule"], -(row["ratio"] or 0), row["item_boxes_um"]))
+    return deck_rows
+
+
 def main():
     if len(sys.argv) != 6:
         sys.exit(__doc__.strip().splitlines()[0])
     gds, items_path, klt_path, verilog, out = sys.argv[1:]
     items = json.loads(Path(items_path).read_text())
-    klt = json.loads(Path(klt_path).read_text())["violating_gates"]
+    manifest = json.loads(Path(klt_path).read_text())
+    klt = manifest["violating_gates"]
+    erc_labels = reported_label_layers(manifest)
     instance_nets = verilog_nets(Path(verilog).read_text())
 
     layout = db.Layout()
@@ -199,18 +328,15 @@ def main():
         return extraction.shapes_of_net(circuit.net_by_cluster_id(cid), conductors[layer]).merged()
 
     @lru_cache(maxsize=512)
+    def texts(cid):
+        return list(net_texts(extraction, circuit.net_by_cluster_id(cid), label_layers))
+
+    @lru_cache(maxsize=512)
     def describe(cid):
-        net = circuit.net_by_cluster_id(cid)
-        net_pins, top_labels, raw_labels = set(), set(), set()
-        for layer in label_layers:
-            # The extractor assigns its own layer indices.
-            index = extraction.layer_index(layer + "_label")
-            for text in extraction.texts_of_net(net, index).each():
-                key = position_key(layer, text)
-                raw_labels.add(text.string)
-                net_pins.update(pins.get(key, ()))
-                if key in ports:
-                    top_labels.add(text.string)
+        keys = texts(cid)
+        net_pins = {pin for key in keys for pin in pins.get(key, ())}
+        top_labels = {key[3] for key in keys if key in ports}
+        raw_labels = {key[3] for key in keys}
         names = {name for p in net_pins
                  if (name := pin_net(instance_nets.get(p.instance, {}), p.cell, p.label))}
         names.update(top_labels)
@@ -224,60 +350,14 @@ def main():
                                 and pin_net(instance_nets.get(p.instance, {}), p.cell, p.label)),
         }
 
-    deck = {}
-    for index, item in enumerate(items):
-        rule = item["category"]
-        metal_rule = re.fullmatch(r"ANT\.16_(i|ii)_ANT\.([2-6])", rule)
-        ratio = item.get("RATIO")
-        perimeter_area = item.get("ANT_PERIMETER")
-        # Rules without a measured signature remain separate so their items cannot disappear.
-        signature = (rule, ratio, perimeter_area, item.get("ANT_AREA"), item.get("GATE_AREA"),
-                     item.get("DIODES_AREA"), index if ratio is None else None)
-        layer, thickness = METALS[int(metal_rule[2])] if metal_rule else (None, None)
-        entry = deck.setdefault(signature, {
-            "rule": rule, "layer": layer, "gate_oxide": ("thin" if metal_rule[1] == "i" else "thick")
-            if metal_rule else None,
-            "ratio": ratio, "limit": 400.0 if metal_rule else {"ANT.1": 200.0, "ANT.8": 10.0}.get(rule),
-            "gate_area_um2": item.get("GATE_AREA"), "diode_area_um2": item.get("DIODES_AREA"),
-            "perimeter_um": perimeter_area / thickness if thickness and perimeter_area is not None else None,
-            "antenna_area_um2": item.get("ANT_AREA"),
-            "items": 0, "item_boxes_um": [], "marker_nets": Counter(),
-        })
-        entry["items"] += item["multiplicity"]
-        hits = set()
-        for rings in item["shapes"]:
-            marker = marker_polygon(rings, dbu)
-            box = marker.bbox()
-            entry["item_boxes_um"].append([round(v * dbu, 6) for v in (box.left, box.bottom, box.right, box.top)])
-            if item["cell"] != top.name or layer not in conductors:
-                continue
-            point = interior_point(marker)
-            net = extraction.probe_net(conductors[layer], point) if point is not None else None
-            if net is not None and (db.Region(marker) - shapes(net.cluster_id, layer)).is_empty():
-                hits.add(net.cluster_id)
-        for cid in hits:
-            entry["marker_nets"][cid] += item["multiplicity"]
+    def routed_identity(layer, point):
+        net = extraction.probe_net(conductors[layer], point)
+        if net is None:
+            return None
+        perimeter = shapes(net.cluster_id, layer).perimeter() * dbu
+        return {**describe(net.cluster_id), "perimeter_um": round(perimeter, 6)}
 
-    deck_rows = []
-    for entry in deck.values():
-        hits = entry.pop("marker_nets")
-        entry["candidates"] = []
-        for cid, marker_count in hits.items():
-            identity = describe(cid)
-            perimeter = shapes(cid, entry["layer"]).perimeter() * dbu
-            # 1 nm covers rounding in the report's printed floating-point value.
-            geometry_matches = entry["perimeter_um"] is not None and math.isclose(
-                perimeter, entry["perimeter_um"], rel_tol=1e-9, abs_tol=0.001)
-            entry["candidates"].append({
-                **identity, "marker_count": marker_count, "perimeter_um": round(perimeter, 6),
-                "geometry_matches": geometry_matches,
-            })
-        entry["candidates"].sort(key=lambda row: (
-            row["net_candidates"], row["perimeter_um"], row["marker_count"], row["sram_pins"], row["gds_labels"],
-        ))
-        entry["item_boxes_um"].sort()
-        deck_rows.append(entry)
-    deck_rows.sort(key=lambda row: (row["rule"], -(row["ratio"] or 0), row["item_boxes_um"]))
+    deck_rows = associate_deck(items, top.name, cell, layers, label_layers, pins, routed_identity)
     progress(f"associated the markers of {len(deck_rows)} deck groups")
 
     # The largest reported step area of each gate is a selective first
@@ -309,14 +389,19 @@ def main():
                                                 level["step_area_um2"], rel_tol=0,
                                                 abs_tol=KLT_AREA_TOLERANCE_UM2) for level in gate["levels"]):
                             continue
-                        identity = describe(cid)
-                        if not gate.get("net") or identity["gds_labels"] != sorted(set(gate["net"].split(","))):
+                        labels = {label for layer, _, _, label in texts(cid) if layer in erc_labels}
+                        expected_labels = set(gate["net"].split(",")) if gate.get("net") else set()
+                        if labels != expected_labels or (not labels and not gate.get("bbox")):
                             continue
                         poly = shapes(cid, "Poly2")
+                        box = poly.bbox()
+                        if "bbox" in gate and gate["bbox"] != {
+                                "left": box.left, "bottom": box.bottom, "right": box.right, "top": box.top}:
+                            continue
                         diffusion = db.Region(top.begin_shapes_rec_overlapping(comp, poly.bbox()))
                         gate_area = (poly & diffusion).area() * dbu**2
                         if round(gate_area, 4) == round(gate["gate_area_um2"], 4):
-                            matches[gate["gate_id"]].append(identity)
+                            matches[gate["gate_id"]].append(describe(cid))
 
     klt_rows = []
     for gate in klt:
