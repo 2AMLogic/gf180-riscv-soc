@@ -1,0 +1,349 @@
+[
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/place2779",
+  "cell": "clkbuf_12",
+  "delay_ns": 0.9889
+ },
+ {
+  "instance": "rebuffer3087",
+  "cell": "buf_12",
+  "delay_ns": 0.589
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/place2778",
+  "cell": "buf_16",
+  "delay_ns": 0.7448
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6260_",
+  "cell": "mux4_2",
+  "delay_ns": 1.8998
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6261_",
+  "cell": "and2_2",
+  "delay_ns": 0.9937
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6266_",
+  "cell": "oai31_4",
+  "delay_ns": 1.2076
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6267_",
+  "cell": "oai31_2",
+  "delay_ns": 0.5874
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6279_",
+  "cell": "mux2_2",
+  "delay_ns": 1.7195
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3777_",
+  "cell": "mux2_4",
+  "delay_ns": 1.7856,
+  "signal": "mult_op_a[7]",
+  "selects_result": false,
+  "role": "operand select"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/rebuffer2916",
+  "cell": "buf_8",
+  "delay_ns": 0.6844
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4788_",
+  "cell": "nand2_4",
+  "delay_ns": 0.3709,
+  "signal": "~tree node n26_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4796_",
+  "cell": "xnor3_1",
+  "delay_ns": 3.3782,
+  "signal": "tree node n30_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4797_",
+  "cell": "xor2_2",
+  "delay_ns": 1.5601,
+  "signal": "tree node n5_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4798_",
+  "cell": "xor2_2",
+  "delay_ns": 1.5541,
+  "signal": "tree node n4_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4800_",
+  "cell": "xor3_2",
+  "delay_ns": 3.4136,
+  "signal": "tree node n100_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4817_",
+  "cell": "xor3_2",
+  "delay_ns": 3.3074,
+  "signal": "~tree node n83_[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4821_",
+  "cell": "xor3_2",
+  "delay_ns": 3.401,
+  "signal": "~A[8]",
+  "selects_result": false,
+  "role": "carry-save tree"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4823_",
+  "cell": "xnor2_1",
+  "delay_ns": 1.3989,
+  "signal": "~A[8]^B[8]",
+  "selects_result": false,
+  "role": "final adder propagate"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4826_",
+  "cell": "oai21_2",
+  "delay_ns": 1.4668,
+  "signal": "carry into bit 9",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4880_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.545,
+  "signal": "~carry into bit 10",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4937_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9393,
+  "signal": "carry into bit 11",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4999_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5053,
+  "signal": "~carry into bit 12",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5068_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9266,
+  "signal": "carry into bit 13",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5142_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.502,
+  "signal": "~carry into bit 14",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5209_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9805,
+  "signal": "carry into bit 15",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5251_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5152,
+  "signal": "~carry into bit 16",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5280_",
+  "cell": "oai21_4",
+  "delay_ns": 0.981,
+  "signal": "carry into bit 17",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5296_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5038,
+  "signal": "~carry into bit 18",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5305_",
+  "cell": "oai211_4",
+  "delay_ns": 0.9424,
+  "signal": null,
+  "carry_window": null,
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5306_",
+  "cell": "nand3_4",
+  "delay_ns": 0.596,
+  "signal": null,
+  "carry_window": null,
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5309_",
+  "cell": "aoi21_4",
+  "delay_ns": 1.0007,
+  "signal": null,
+  "carry_window": null,
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5337_",
+  "cell": "oai211_4",
+  "delay_ns": 0.6433,
+  "signal": null,
+  "carry_window": [
+   22,
+   23
+  ],
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5341_",
+  "cell": "aoi21_4",
+  "delay_ns": 1.0786,
+  "signal": null,
+  "carry_window": [
+   24,
+   24
+  ],
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5344_",
+  "cell": "oai31_4",
+  "delay_ns": 0.6845,
+  "signal": "~carry into bit 26",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5358_",
+  "cell": "oai32_4",
+  "delay_ns": 2.4068,
+  "signal": "carry into bit 28",
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5368_",
+  "cell": "aoi211_4",
+  "delay_ns": 0.5659,
+  "signal": null,
+  "carry_window": [
+   29,
+   29
+  ],
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5369_",
+  "cell": "or3_4",
+  "delay_ns": 1.7089,
+  "signal": null,
+  "carry_window": [
+   30,
+   30
+  ],
+  "selects_result": false,
+  "role": "final adder carry"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5672_",
+  "cell": "and3_4",
+  "delay_ns": 0.7781,
+  "signal": null,
+  "carry_window": [
+   31,
+   31
+  ],
+  "selects_result": false,
+  "role": "final adder sum"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5674_",
+  "cell": "oai31_4",
+  "delay_ns": 1.2182,
+  "signal": null,
+  "carry_window": null,
+  "selects_result": true,
+  "role": "result selection"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6184_",
+  "cell": "oai21_1",
+  "delay_ns": 0.6759,
+  "signal": "multdiv_result_o[31]",
+  "selects_result": true,
+  "role": "result selection"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/_126_",
+  "cell": "mux2_2",
+  "delay_ns": 1.3266
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/_0731_",
+  "cell": "mux2_2",
+  "delay_ns": 1.395
+ },
+ {
+  "instance": "u_core/u_cve2_core/wb_i/_108_",
+  "cell": "aoi22_4",
+  "delay_ns": 1.0011
+ },
+ {
+  "instance": "u_core/u_cve2_core/wb_i/_109_",
+  "cell": "inv_2",
+  "delay_ns": 0.4056
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/place1396",
+  "cell": "buf_8",
+  "delay_ns": 0.8608
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_4866_",
+  "cell": "mux2_1",
+  "delay_ns": 1.3529
+ }
+]
