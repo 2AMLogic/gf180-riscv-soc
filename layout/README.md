@@ -33,7 +33,8 @@ Their runs stay in [`out/stage-evidence.json`](out/stage-evidence.json).
 `Via1`–`Via4` (`ODB-0388`), so the router's DRC does not cover those four via
 enclosure rules. [`route_status.py`](route_status.py) accepts exactly those
 four by name and no other partial result. `klt signoff` 0.10.14 does not: T1
-item 11 is `unmet` (`check_failed`) on this route.
+item 11 is `unmet` (`check_failed`) on this route
+([klayout-tools#11758](https://github.com/2AMLogic/klayout-tools/issues/11758)).
 
 | File | What |
 |---|---|

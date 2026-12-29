@@ -18,7 +18,8 @@ It is cited for item 11 under `evidence."11"` of
 `klt place-and-route` response of the same stream. **Item 11 is `unmet`
 (`check_failed`)** although this report is clean: the response is
 `ok_partial` (four via LEF rules skipped), which `klt signoff` 0.10.14 does
-not accept.
+not accept
+([klayout-tools#11758](https://github.com/2AMLogic/klayout-tools/issues/11758)).
 
 | | |
 |---|---|
