@@ -24,6 +24,11 @@ parallel-prefix structure, through a decision record there; do not map it onto
 [What this does not establish](#what-this-does-not-establish) before writing
 that change: what was tested is a cell-level netlist, not portable RTL.
 
+**Follow-up (#268).** The same tree written as plain Verilog does not keep
+this gain through synthesis (+0.44 ns) unless its internal wires carry
+`(* keep *)` (+7.62 ns). That record, with the proposal for the origin, is
+[`RTL.md`](RTL.md).
+
 ## The three netlists
 
 Each is the complete SoC, from `synth/soc_top.request.json`. The one override
@@ -120,7 +125,8 @@ The stages are in
 [`results/prefix/worst_path_ss_125C_3v00.json`](results/prefix/worst_path_ss_125C_3v00.json).
 Inside `multdiv_i` the path is `xor3`/`xnor3` reduction followed by a long
 `aoi21`/`oai21` chain, which looks like the carry of the multiply-accumulate;
-it was not traced to source lines. That is the next thing to shorten.
+it was not traced to source lines. [The multiplier carry study](../multcarry/README.md)
+(#267) traces and shortens it.
 
 The `baseline` worst path, for comparison, runs IF/ID → `id_stage_i` (16
 cells, 17.1 ns) → ALU (34 cells, 36.7 ns) → `cs_registers_i` (8 cells,

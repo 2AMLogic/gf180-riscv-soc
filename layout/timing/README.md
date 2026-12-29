@@ -227,6 +227,8 @@ and it would still leave the path about 40 levels deep, with the 11 cells of
 
 **Follow-up (#261).** A prefix adder and an `addf_*` ripple adder were then
 synthesized and timed at all five corners: [`adder/`](adder/README.md).
+The prefix adder was then written as portable RTL:
+[`adder/RTL.md`](adder/RTL.md) (#268).
 
 ## What is not established
 

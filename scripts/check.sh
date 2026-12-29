@@ -81,6 +81,8 @@ harness() {
     "$PY" -I verification/tools/tests/test_fetch_arch_test.py
     "$PY" -I verification/tools/tests/test_fetch_import.py
     "$PY" -I verification/tools/tests/test_setup_env_check.py
+    step multcarry-netsim-tests
+    "$PY" -I verification/tools/tests/test_multcarry_netsim.py
     step runner-layer-tests
     "$PY" -I verification/tools/tests/test_runner_layer.py
     step gate-boot-tests
@@ -99,6 +101,8 @@ harness() {
     "$PY" -I layout/tests/test-antenna.py
     step layout-macro-sta
     "$PY" -I layout/tests/test-macro-sta.py
+    step layout-rtl-adder
+    "$PY" -I layout/tests/test-rtl-adder.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route

@@ -1,0 +1,40 @@
+{
+ "boundary": {
+  "equivalent": true,
+  "cec": "Networks are equivalent.",
+  "negative_control": {
+   "corrupted_bit": 17,
+   "rejected": true,
+   "cec": "Networks are NOT EQUIVALENT. Output 0 trivially differs (different phase).",
+   "counterexample": {
+    "sign_b": "0x0",
+    "sign_a": "0x0",
+    "mult_op_b": "0x128",
+    "mult_op_a": "0x7b",
+    "accum": "0x1",
+    "expected_sum": "0x8e39",
+    "corrupted_sum": "0x28e39"
+   }
+  },
+  "cells": 2210
+ },
+ "both": {
+  "equivalent": true,
+  "cec": "Networks are equivalent.",
+  "negative_control": {
+   "corrupted_bit": 17,
+   "rejected": true,
+   "cec": "Networks are NOT EQUIVALENT. Output 0 trivially differs (different phase).",
+   "counterexample": {
+    "sign_b": "0x1",
+    "sign_a": "0x0",
+    "mult_op_b": "0xe13d",
+    "mult_op_a": "0x6061",
+    "accum": "0xe0c811f",
+    "expected_sum": "0x277b93c",
+    "corrupted_sum": "0x275b93c"
+   }
+  },
+  "cells": 2529
+ }
+}

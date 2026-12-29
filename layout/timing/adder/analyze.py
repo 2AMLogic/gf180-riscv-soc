@@ -45,7 +45,11 @@ def family(master):
 
 def parse_netlist(path):
     """{instance: (master, {pin: net})} and the assign aliases of a flat netlist."""
-    text = open(path).read()
+    with open(path) as fh:
+        return parse_cells(fh.read())
+
+
+def parse_cells(text):
     token = r"(?:\\\S+ (?:\[\d+\])?|[A-Za-z_][\w$]*(?:\[\d+\])?|1'b[01])"
     cells = {}
     for mark in re.finditer(rf"^\s*({LIB}\w+)\s+({token})\s*\((.*?)\);", text, re.S | re.M):
@@ -206,61 +210,65 @@ def area(path):
             "post_cts_adder_um2": round(adder, 1) if adder else None}
 
 
+def collect(v, build, synth, out):
+    """Copy one run's records to `out` and summarise it (also used by #267)."""
+    os.makedirs(os.path.join(out, "sta"), exist_ok=True)
+    for src, dst in ((f"{synth}/soc_top.request.json", "synth.request.json"),
+                     (f"{build}/request.json", "pnr.request.json"),
+                     (f"{build}/out/soc_top_cts_metrics.json", "soc_top_cts_metrics.json"),
+                     (f"{synth}/response.json", "synth.response.json"),
+                     (f"{build}/response.json", "pnr.response.json")):
+        shutil.copyfile(src, os.path.join(out, dst))
+    synthesis = json.load(open(f"{synth}/response.json"))
+    pnr = json.load(open(f"{build}/response.json"))
+    if pnr["status"] != "ok":
+        sys.exit(f"analyze: {v}: place-and-route status {pnr['status']}")
+    entry = {
+        "netlist_sha256": synthesis["netlist_sha256"],
+        "synth_area_um2": synthesis["area_um2"],
+        **area(f"{build}/cells.tsv"),
+        "klt_in_flow": {k: pnr[k] for k in (
+            "worst_slack_ns", "total_negative_slack_ns", "setup_violation_count",
+            "nominal_hold_slack_ns")},
+        "corners": {},
+    }
+    for corner in CORNERS:
+        sta = json.load(open(f"{build}/sta/{corner}.json"))
+        sta["header"]["odb"] = f"{build}/out/soc_top_cts.odb (not committed)"
+        sta["header"]["liberty"] = f"$PDK_ROOT/gf180mcuD/libs.ref/{LIB[:-2]}/lib/{LIB}{corner}.lib"
+        with open(os.path.join(out, "sta", f"{corner}.json"), "w") as fh:
+            json.dump(sta, fh, indent=1)
+            fh.write("\n")
+        path = sta["paths"][0]
+        stages = worst_path(f"{build}/sta/{corner}.txt")
+        if len(stages) != path["logic_depth"]:
+            sys.exit(f"analyze: {v} {corner}: {len(stages)} stages, depth {path['logic_depth']}")
+        blocks = {}
+        for stage in stages:
+            b = blocks.setdefault(stage["block"], {"cells": 0, "delay_ns": 0.0})
+            b["cells"] += 1
+            b["delay_ns"] = round(b["delay_ns"] + stage["delay_ns"], 4)
+        entry["corners"][corner] = {
+            "worst_setup_slack_ns": sta["propagated"]["worst_setup_slack_ns"],
+            "ideal_clock_slack_ns": sta["ideal"]["worst_setup_slack_ns"],
+            "setup_violating_endpoints": sta["setup_violating_endpoints"],
+            "startpoint": path["startpoint"], "endpoint": path["endpoint"],
+            "logic_depth": path["logic_depth"], "blocks": blocks,
+        }
+    worst = min(entry["corners"], key=lambda c: entry["corners"][c]["worst_setup_slack_ns"])
+    entry["limiting_corner"] = worst
+    with open(os.path.join(out, f"worst_path_{worst}.json"), "w") as fh:
+        json.dump(worst_path(f"{build}/sta/{worst}.txt"), fh, indent=1)
+        fh.write("\n")
+    return entry
+
+
 def main():
     results = os.path.join(HERE, "results")
     summary = {}
     for v in VARIANTS:
-        build = f"build/timing/adder-{v}"
-        out = os.path.join(results, v)
-        os.makedirs(os.path.join(out, "sta"), exist_ok=True)
-        synth = f"build/timing/synth-adder-{v}"
-        for src, dst in ((f"{synth}/soc_top.request.json", "synth.request.json"),
-                         (f"{build}/request.json", "pnr.request.json"),
-                         (f"{build}/out/soc_top_cts_metrics.json", "soc_top_cts_metrics.json"),
-                         (f"{synth}/response.json", "synth.response.json"),
-                         (f"{build}/response.json", "pnr.response.json")):
-            shutil.copyfile(src, os.path.join(out, dst))
-        synthesis = json.load(open(f"{synth}/response.json"))
-        pnr = json.load(open(f"{build}/response.json"))
-        if pnr["status"] != "ok":
-            sys.exit(f"analyze: {v}: place-and-route status {pnr['status']}")
-        entry = {
-            "netlist_sha256": synthesis["netlist_sha256"],
-            "synth_area_um2": synthesis["area_um2"],
-            **area(f"{build}/cells.tsv"),
-            "klt_in_flow": {k: pnr[k] for k in (
-                "worst_slack_ns", "total_negative_slack_ns", "setup_violation_count",
-                "nominal_hold_slack_ns")},
-            "corners": {},
-        }
-        for corner in CORNERS:
-            sta = json.load(open(f"{build}/sta/{corner}.json"))
-            sta["header"]["odb"] = f"build/timing/adder-{v}/out/soc_top_cts.odb (not committed)"
-            sta["header"]["liberty"] = f"$PDK_ROOT/gf180mcuD/libs.ref/{LIB[:-2]}/lib/{LIB}{corner}.lib"
-            with open(os.path.join(out, "sta", f"{corner}.json"), "w") as fh:
-                json.dump(sta, fh, indent=1)
-                fh.write("\n")
-            path = sta["paths"][0]
-            stages = worst_path(f"{build}/sta/{corner}.txt")
-            if len(stages) != path["logic_depth"]:
-                sys.exit(f"analyze: {v} {corner}: {len(stages)} stages, depth {path['logic_depth']}")
-            blocks = {}
-            for stage in stages:
-                b = blocks.setdefault(stage["block"], {"cells": 0, "delay_ns": 0.0})
-                b["cells"] += 1
-                b["delay_ns"] = round(b["delay_ns"] + stage["delay_ns"], 4)
-            entry["corners"][corner] = {
-                "worst_setup_slack_ns": sta["propagated"]["worst_setup_slack_ns"],
-                "ideal_clock_slack_ns": sta["ideal"]["worst_setup_slack_ns"],
-                "setup_violating_endpoints": sta["setup_violating_endpoints"],
-                "startpoint": path["startpoint"], "endpoint": path["endpoint"],
-                "logic_depth": path["logic_depth"], "blocks": blocks,
-            }
-        worst = min(entry["corners"], key=lambda c: entry["corners"][c]["worst_setup_slack_ns"])
-        entry["limiting_corner"] = worst
-        with open(os.path.join(out, f"worst_path_{worst}.json"), "w") as fh:
-            json.dump(worst_path(f"{build}/sta/{worst}.txt"), fh, indent=1)
-            fh.write("\n")
+        build, out = f"build/timing/adder-{v}", os.path.join(results, v)
+        entry = collect(v, build, f"build/timing/synth-adder-{v}", out)
         if v != "baseline":
             entry["adder_cone"] = cone(v, f"{build}/flat.v")
         summary[v] = entry

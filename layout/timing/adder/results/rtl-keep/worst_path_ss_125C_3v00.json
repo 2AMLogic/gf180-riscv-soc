@@ -1,0 +1,272 @@
+[
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_179_",
+  "cell": "nand2_1",
+  "delay_ns": 1.0631,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_180_",
+  "cell": "nor4_4",
+  "delay_ns": 2.0299,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_195_",
+  "cell": "and3_1",
+  "delay_ns": 1.4814,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_198_",
+  "cell": "nand4_1",
+  "delay_ns": 1.2673,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/decoder_i/_200_",
+  "cell": "aoi211_1",
+  "delay_ns": 2.0969,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_3388_",
+  "cell": "or2_2",
+  "delay_ns": 1.2606,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4509_",
+  "cell": "oai211_1",
+  "delay_ns": 1.1953,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/place2557",
+  "cell": "buf_8",
+  "delay_ns": 0.9914,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4795_",
+  "cell": "aoi22_1",
+  "delay_ns": 1.7758,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4796_",
+  "cell": "xnor3_1",
+  "delay_ns": 1.4499,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4797_",
+  "cell": "xor2_2",
+  "delay_ns": 1.6356,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4798_",
+  "cell": "xor2_2",
+  "delay_ns": 1.5371,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4800_",
+  "cell": "xor3_2",
+  "delay_ns": 3.4102,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4817_",
+  "cell": "xor3_2",
+  "delay_ns": 3.4611,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4821_",
+  "cell": "xor3_2",
+  "delay_ns": 3.429,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4823_",
+  "cell": "xnor2_2",
+  "delay_ns": 1.3669,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4826_",
+  "cell": "oai21_4",
+  "delay_ns": 1.0498,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4880_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.4711,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4937_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9488,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_4999_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.4991,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5068_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9353,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5142_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5049,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5209_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9868,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5251_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5034,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5280_",
+  "cell": "oai21_4",
+  "delay_ns": 0.9893,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5296_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.5422,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5305_",
+  "cell": "oai211_4",
+  "delay_ns": 0.8999,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5306_",
+  "cell": "nand3_4",
+  "delay_ns": 0.601,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5309_",
+  "cell": "aoi21_4",
+  "delay_ns": 0.9117,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5337_",
+  "cell": "oai211_4",
+  "delay_ns": 0.6347,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5341_",
+  "cell": "aoi21_4",
+  "delay_ns": 1.1667,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5344_",
+  "cell": "oai31_4",
+  "delay_ns": 0.7429,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5358_",
+  "cell": "oai32_4",
+  "delay_ns": 2.0037,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/rebuffer3442",
+  "cell": "buf_8",
+  "delay_ns": 0.7044,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5368_",
+  "cell": "aoi211_4",
+  "delay_ns": 0.4036,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5369_",
+  "cell": "or3_4",
+  "delay_ns": 1.5548,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5672_",
+  "cell": "and3_4",
+  "delay_ns": 0.7788,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_5674_",
+  "cell": "oai31_4",
+  "delay_ns": 0.8938,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/_6184_",
+  "cell": "oai21_1",
+  "delay_ns": 0.5431,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/ex_block_i/_126_",
+  "cell": "mux2_1",
+  "delay_ns": 1.4169,
+  "block": "multiplier/divider"
+ },
+ {
+  "instance": "u_core/u_cve2_core/id_stage_i/_0724_",
+  "cell": "mux2_2",
+  "delay_ns": 1.354,
+  "block": "id_stage_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/wb_i/_108_",
+  "cell": "aoi22_2",
+  "delay_ns": 0.8386,
+  "block": "wb_i"
+ },
+ {
+  "instance": "u_core/u_cve2_core/wb_i/_109_",
+  "cell": "clkinv_3",
+  "delay_ns": 0.726,
+  "block": "wb_i"
+ },
+ {
+  "instance": "clone3250",
+  "cell": "buf_2",
+  "delay_ns": 1.021,
+  "block": "buffers inserted by place-and-route"
+ },
+ {
+  "instance": "u_core/u_cve2_core/register_file_i/_6229_",
+  "cell": "mux2_1",
+  "delay_ns": 1.3751,
+  "block": "register_file_i"
+ }
+]
