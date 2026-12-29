@@ -243,6 +243,30 @@ four via rules ([`layout/route_status.py`](../../route_status.py)); the
 stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
 `sram_256x32` cell's geometry is identical on every layer (empty XOR).
 
+## Margins above 85: submitted, not graded
+
+Margins 90, 95 and 99 were submitted on 2026-12-29 to reduce the 17 groups left
+at 85. None has been graded, so the baseline `dbbd6465…` is unchanged and
+nothing here says what a higher margin does. Each request differs from the
+committed one only in `antenna_repair_ratio_margin`; `.github/klt-version` is
+0.10.14 as before.
+
+| Margin | Source commit | Request sha256 | Job group | Outcome at the time of writing |
+|---|---|---|---|---|
+| 90 | `a27fd9d90dc668fb904315efec101099412f6bf1` | `a7f8577748008158b203ec110d04bb99a3ff580fc70f41cdd4f920c66ff226ba` | `rs-20261229T171016Z-a27fd9d9`, `rs-20261229T172153Z-a27fd9d9` | Not launched: first attempt waited 600 s for the shared vCPU budget; second was refused by the full heavy slice (`BATCH_HEAVY_MAX_VCPU=64`), which is not waited out |
+| 95 | `483338435ad470e73d1cc2f54aab18e5a88c6633` | `b5c40b530340a2e63464da3dca17ecf6f6f2d239739ec444fb96aaa0d67bc7fe` | `rs-20261229T172246Z-48333843` | Not launched: waited 2400 s for capacity |
+| 99 | `8d9feab951258d55becb1429dddf2152f629d748` | `b6818613538cfc64a886087d632613301531d609b7d2b9aa59e8616fb5f8057b` | `rs-20261229T172337Z-8d9feab9` | Launched at about 18:04 UTC, still running at 19:35 UTC |
+
+To collect the margin-99 shard without routing it again:
+
+```sh
+python3 <2am checkout>/infra/aws/repo-script-submit.py \
+    --collect rs-20261229T172337Z-8d9feab9 --out build/fleet-run-m99
+```
+
+Then grade it as under [Grading](#grading-221), against the margin-85
+classification in `grades/m85/`.
+
 ## What is not established
 
 - **No LVS, supply ERC or DRC was run on the margin-60 or margin-75 streams.**
