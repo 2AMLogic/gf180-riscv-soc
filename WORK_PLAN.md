@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-27T23:08:52Z (snapshot; compare against live labels)_
+_Generated: 2026-12-29T07:51:23Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -44,13 +44,13 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-_None._
+- **#273**: Recover the fleet shards for the antenna repair margin trials
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-_None._
+- **#274**: layout: recover the antenna repair margin trial shards from the fleet (#273)
 
 ## Approved (Awaiting Merge)
 
@@ -65,6 +65,7 @@ Issues carrying `loom:curated`.
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
 - **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)* *(held)*
+- **#273**: Recover the fleet shards for the antenna repair margin trials *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -82,11 +83,11 @@ _None._
 | Very important | 0 |
 | Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 0 |
+| In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 3 |
-| PRs awaiting review | 0 |
+| PRs awaiting review | 1 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 3 |
+| Curated | 4 |
 | Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

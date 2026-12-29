@@ -2,6 +2,15 @@
 
 Sections moved byte-for-byte from [WORK_LOG.md](../WORK_LOG.md) by `loom-daemon work-docs archive`.
 
+### 2026-10-29
+
+- **PR #46**: chore: remove the wrapper-only soc_sram_d synth probe
+- **Issue #45** (closed): Remove wrapper-only soc_sram_d synth probe: superseded by soc_top netlist
+
+### 2026-10-28
+
+- **PR #44**: feat: add gf180 SRAM wrappers and a reproducible gate-level netlist
+
 ### 2026-10-27
 
 - **PR #42**: refactor: share one stamped-hash check script across gate, CI and inventory
