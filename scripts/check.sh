@@ -101,6 +101,8 @@ harness() {
     "$PY" -I layout/tests/test-antenna.py
     step layout-macro-sta
     "$PY" -I layout/tests/test-macro-sta.py
+    step layout-rtl-adder
+    "$PY" -I layout/tests/test-rtl-adder.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
     step layout-submit-route

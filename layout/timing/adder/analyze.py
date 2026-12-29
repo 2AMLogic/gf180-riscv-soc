@@ -45,7 +45,11 @@ def family(master):
 
 def parse_netlist(path):
     """{instance: (master, {pin: net})} and the assign aliases of a flat netlist."""
-    text = open(path).read()
+    with open(path) as fh:
+        return parse_cells(fh.read())
+
+
+def parse_cells(text):
     token = r"(?:\\\S+ (?:\[\d+\])?|[A-Za-z_][\w$]*(?:\[\d+\])?|1'b[01])"
     cells = {}
     for mark in re.finditer(rf"^\s*({LIB}\w+)\s+({token})\s*\((.*?)\);", text, re.S | re.M):
