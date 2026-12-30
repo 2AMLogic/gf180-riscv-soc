@@ -9,7 +9,10 @@ margin-85 route (`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a
 The committed stream is now the later
 [margin-92 route](#margin-92-adopted-221). The next
 [paired SRAM read mux trial](paired-read/README.md) shortened the placed
-pin spans on all six residual deck nets. Fleet routing and grading are pending.
+pin spans on all six residual deck nets. Two shards were submitted for that
+trial. A [pin-load experiment](paired-read/pin-loads/README.md) reproduced
+the three Metal2 ratios and cleared them in the test layout by increasing
+the receiving mux gate area. Full-SoC grades for both variants are pending.
 
 The margin trials route the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
