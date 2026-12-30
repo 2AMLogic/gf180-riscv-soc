@@ -1,0 +1,7 @@
+# Run after prepare.ys. Both arrays share this mapped module.
+read_verilog synth/soc_top_paired_read.v
+select -set receivers *soc_sram_d*/c:*.low_pair *soc_sram_d*/c:*.high_pair
+select -assert-count 64 @receivers t:gf180mcu_fd_sc_mcu7t5v0__mux2_1 %i
+select -assert-count 64 @receivers
+chtype -set gf180mcu_fd_sc_mcu7t5v0__mux2_2 @receivers
+write_verilog -noattr synth/soc_top_sized_read.v
