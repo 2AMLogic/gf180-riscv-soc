@@ -1,4 +1,4 @@
-# Margin-92 candidate
+# Margin-92 grade
 
 The first shard of commit `7524153984ee70d10586af9eb1be9e69ab68dc35`
 produced GDS `6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326`.
@@ -92,18 +92,7 @@ outside this trial.
 
 ## Reproducibility and adoption
 
-Margin 88 (`dd75f661…`) is the adopted route. Collection of the repeat
-stopped before listing the shards because this session lacked the
-`batch-runner-submit` profile. Its terminal status and output digests are
-unverified. The fleet collector accepts the existing group ID.
-
-```sh
-repo-script-submit.py --collect rs-20261230T182325Z-75241539-d9fa0fd69658bc121b7f0d0332c00687 \
-    --profile batch-runner-submit --out build/m92-repeat
-```
-
-Verify the archived request and compare the actual repeat GDS, DEF and
-post-route Verilog with the first shard. The
-[shard table](../../README.md#margin-88-graded-and-adopted-221) records all
-three digests. A match supplies the regeneration evidence for item 2 when
-adopting the candidate.
+Margin 92 is the adopted route, replacing margin 88 (`dd75f661…`). The repeat
+shard `rs-20261230T182325Z-75241539-d9fa0fd69658bc121b7f0d0332c00687-s00`
+wrote the same GDS, DEF and post-route Verilog from the same archived request.
+The [trial record](../../README.md#margin-92-adopted-221) has the details.

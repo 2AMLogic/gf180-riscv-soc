@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "root": "/opt/pdk",
+  "variant": "gf180mcuD",
+  "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "layout": "open_pdks",
+  "commit": null,
+  "resolved_via": "PDK_ROOT environment variable",
+  "install": null,
+  "store_layout": "flat",
+  "assets": {
+    "ngspice": "/opt/pdk/gf180mcuD/libs.tech/ngspice",
+    "xschem": "/opt/pdk/gf180mcuD/libs.tech/xschem",
+    "klayout": "/opt/pdk/gf180mcuD/libs.tech/klayout",
+    "magic": "/opt/pdk/gf180mcuD/libs.tech/magic",
+    "netgen": "/opt/pdk/gf180mcuD/libs.tech/netgen",
+    "libs_ref": "/opt/pdk/gf180mcuD/libs.ref"
+  },
+  "broken_symlinks": [],
+  "has_pcell_library": true,
+  "pcell_shim": "not_required",
+  "ambiguous_roots": [],
+  "alternative_variants": [],
+  "compatibility": {
+    "status": "match",
+    "package": "open_pdks-gf180mcu",
+    "variant": "gf180mcuD",
+    "expected": {
+      "namespace": "open_pdks-sources",
+      "value": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "installed": {
+      "namespace": "open_pdks-sources",
+      "value": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "source": "docker/eda-sim/pdk-versions.json pdks.families.gf180mcu.open_pdks_commit",
+    "installed_source": "SOURCES"
+  },
+  "version_expectation": {
+    "status": "match",
+    "expected": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+    "installed": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+  }
+}

@@ -1,18 +1,18 @@
 {
  "kind": "repo-script",
  "repo": "2AMLogic/gf180-riscv-soc",
- "commit": "48a7950fe28d3c35e4eebee25c843939b02f337a",
+ "commit": "7524153984ee70d10586af9eb1be9e69ab68dc35",
  "script": "layout/fleet_route.sh",
  "shard": "s00",
  "exit_code": 0,
  "requirements_exit_code": 0,
  "started_at": "2026-12-30T16:30:06Z",
- "wall_seconds": 3824,
+ "wall_seconds": 5794,
  "instance_type": "m6i.8xlarge",
  "image_id": "ami-0b9d55da80622d603",
  "retry_count": 0,
  "input_sha256": {
-  "source_tarball": "afb610fd0efbc6659c8a9f137119c36de746a597553236fcc0dd476f4baabdd4",
+  "source_tarball": "c59c4591f20ec239fc5fb76a75a6ad8628bb1dbb28e1adac060cd932af8de9dc",
   "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
  },
  "yosys": {
@@ -31,7 +31,7 @@
    "build/fleet": {
     "status": "new",
     "input_sha256": null,
-    "sha256": "09b119241b717a4a4f178989743783fd0b91ee848753647146cbb60cc852e0b1"
+    "sha256": "bdb21ff7c0631ac2efae7b7a4f195268787bd94b3d02adc20f9eb312b554a153"
    }
   }
  },
