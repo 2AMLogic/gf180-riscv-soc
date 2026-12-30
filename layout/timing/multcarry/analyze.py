@@ -37,7 +37,6 @@ def load(name, path):
 
 
 sys.path.insert(0, HERE)
-import netsim  # noqa: E402,F401
 import trace as mult_trace  # noqa: E402
 
 mac_equiv = load("mac_equiv", os.path.join(HERE, "equiv.py"))
