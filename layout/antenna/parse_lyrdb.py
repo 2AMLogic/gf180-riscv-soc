@@ -1,13 +1,6 @@
-#!/usr/bin/env python3
-"""Read an antenna report as JSON, preserving each marker and its measurements.
-
-    python3 -I layout/antenna/parse_lyrdb.py <report.lyrdb> <items.json>
-"""
-import json
+"""Read a KLayout antenna report, preserving each marker and its measurements."""
 import re
-import sys
 import xml.etree.ElementTree as ET
-from collections import Counter
 
 
 def read_items(path):
@@ -34,21 +27,3 @@ def read_items(path):
                     for ring in rings
                 ])
         yield record
-
-
-def main():
-    if len(sys.argv) != 3:
-        sys.exit(__doc__.strip().splitlines()[0])
-    items = list(read_items(sys.argv[1]))
-    with open(sys.argv[2], "w") as stream:
-        json.dump(items, stream)
-        stream.write("\n")
-    counts = Counter()
-    for item in items:
-        counts[item["category"]] += item["multiplicity"]
-    print(f"parse_lyrdb: {sum(counts.values())} item(s): " +
-          ", ".join(f"{rule} {n}" for rule, n in sorted(counts.items())))
-
-
-if __name__ == "__main__":
-    main()

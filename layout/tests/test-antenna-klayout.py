@@ -22,17 +22,32 @@ from name_nets import (
 from parse_lyrdb import read_items
 
 
+def write_deck(path, items):
+    """Write (rule, multiplicity, um polygon points, measurements) as the deck writes its report."""
+    rows = []
+    for rule, multiplicity, points, measurements in items:
+        values = [f"polygon: ({';'.join(f'{x},{y}' for x, y in points)})"] if points else []
+        values += [f"[#{name}] float: {value}" for name, value in measurements.items()]
+        rows.append(
+            f"<item><category>'{rule}'</category><cell>top</cell>"
+            f"<multiplicity>{multiplicity}</multiplicity><values>"
+            + "".join(f"<value>{value}</value>" for value in values)
+            + "</values></item>"
+        )
+    path.write_text(f"<report-database><items>{''.join(rows)}</items></report-database>\n")
+
+
 def name_fixture(layout, items, manifest, netlist):
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        gds, markers, klt, verilog, out = [work / name for name in (
-            "route.gds", "markers.json", "klt.json", "route.v", "nets.json",
+        gds, deck, klt, verilog, out = [work / name for name in (
+            "route.gds", "deck.lyrdb", "klt.json", "route.v", "nets.json",
         )]
         layout.write(str(gds))
-        markers.write_text(json.dumps(items))
+        write_deck(deck, items)
         klt.write_text(json.dumps(manifest))
         verilog.write_text(netlist)
-        subprocess.run([sys.executable, str(ANTENNA / "name_nets.py"), gds, markers, klt, verilog, out],
+        subprocess.run([sys.executable, str(ANTENNA / "name_nets.py"), gds, deck, klt, verilog, out],
                        check=True, capture_output=True)
         return json.loads(out.read_text())
 
@@ -97,11 +112,11 @@ class ConnectivityTest(unittest.TestCase):
         sram.shapes(layout.layer(36, 10)).insert(db.Text("Q[7]", db.Trans(25, 5)))
         instance = top.insert(db.CellInstArray(sram.cell_index(), db.Trans(500, 500)))
         instance.set_property(1, "mem_0")
-        items = [{
-            "category": "ANT.16_i_ANT.3", "cell": "top", "multiplicity": 1,
-            "shapes": [[[[0.5, 0.5], [0.6, 0.5], [0.6, 0.52], [0.5, 0.52]]]],
-            "RATIO": 450.0, "ANT_PERIMETER": 0.24 * 0.54,
-        }, {"category": "ANT.8", "cell": "top", "multiplicity": 2, "shapes": []}]
+        items = [
+            ("ANT.16_i_ANT.3", 1, [(0.5, 0.5), (0.6, 0.5), (0.6, 0.52), (0.5, 0.52)],
+             {"RATIO": 450.0, "ANT_PERIMETER": 0.24 * 0.54}),
+            ("ANT.8", 2, [], {}),
+        ]
         bus = ", ".join(f"q{bit}" for bit in reversed(range(32)))
         result = name_fixture(layout, items, {"violating_gates": []}, f"sram_256x32 mem_0 (.Q({{{bus}}}));\n")
         self.assertEqual(result["deck_items"], 3)
@@ -130,11 +145,8 @@ class ConnectivityTest(unittest.TestCase):
         # A second net intersects the marker but extends beyond it.
         top.shapes(metal2).insert(db.Box(950, 240, 1950, 440))
         top.shapes(layout.layer(36, 10)).insert(db.Text("other", db.Trans(1200, 300)))
-        items = [{
-            "category": "ANT.16_i_ANT.3", "cell": "top", "multiplicity": 2,
-            "shapes": [[[[0, 0], [1, 0], [1, 0.25], [0, 0.25]]]],
-            "RATIO": 450, "ANT_PERIMETER": 2.4 * 0.54,
-        }]
+        items = [("ANT.16_i_ANT.3", 2, [(0, 0), (1, 0), (1, 0.25), (0, 0.25)],
+                  {"RATIO": 450.0, "ANT_PERIMETER": 2.4 * 0.54})]
         result = name_fixture(layout, items, {"violating_gates": []}, "lib__antenna fix (.D(data));\n")
         group, = result["deck"]
         candidate, = group["candidates"]

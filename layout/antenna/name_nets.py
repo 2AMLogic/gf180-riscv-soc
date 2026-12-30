@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Associate antenna findings with nets in the route's GDS and Verilog.
 
-    python name_nets.py <gds> <deck items.json> <klt manifest.json> <route.v> <out.json>
+    python name_nets.py <gds> <deck.lyrdb> <klt manifest.json> <route.v> <out.json>
 
 KLayout flattens the stream so touching route segments and via stacks join
 across cell boundaries. Match deck metal components through the rule's layer,
@@ -18,6 +18,8 @@ from functools import lru_cache
 from pathlib import Path
 
 from klayout import db
+
+from parse_lyrdb import read_items
 
 LAYERS = {
     "Poly2": (30, 0), "Contact": (33, 0), "Metal1": (34, 0), "Via1": (35, 0),
@@ -286,8 +288,13 @@ def associate_deck(items, top_name, cell, layers, label_layers, pins, routed_ide
 def main():
     if len(sys.argv) != 6:
         sys.exit(__doc__.strip().splitlines()[0])
-    gds, items_path, klt_path, verilog, out = sys.argv[1:]
-    items = json.loads(Path(items_path).read_text())
+    gds, deck_path, klt_path, verilog, out = sys.argv[1:]
+    items = list(read_items(deck_path))
+    counts = Counter()
+    for item in items:
+        counts[item["category"]] += item["multiplicity"]
+    progress(f"{sum(counts.values())} deck item(s): " +
+             ", ".join(f"{rule} {n}" for rule, n in sorted(counts.items())))
     manifest = json.loads(Path(klt_path).read_text())
     klt = manifest["violating_gates"]
     erc_labels = reported_label_layers(manifest)
@@ -416,7 +423,7 @@ def main():
             "match_count": len(candidates), "net": identity["net"] if identity else None,
         })
 
-    result = {"gds": gds, "deck_items": sum(item["multiplicity"] for item in items),
+    result = {"gds": gds, "deck_items": sum(counts.values()),
               "deck": deck_rows, "klt": klt_rows}
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     progress(f"{len(deck_rows)} deck groups, {len(klt_rows)} violating klt gates, "

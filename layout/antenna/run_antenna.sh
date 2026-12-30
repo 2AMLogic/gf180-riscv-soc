@@ -45,10 +45,9 @@ python3 -I layout/antenna/klt_manifest.py "$report" "$klt_status" "$klt_manifest
 echo "== the PDK's own antenna deck"
 items="$(run_pdk_deck "$gds" soc_top "$deck" "$scratch/soc_top.pdk-antenna.klayout.txt" deep 2)"
 echo "PDK deck: $items item(s)"
-python3 -I layout/antenna/parse_lyrdb.py "$deck" "$scratch/pdk_items.json"
 
 echo "== names and classes"
-"${klayout_python[@]}" layout/antenna/name_nets.py "$gds" "$scratch/pdk_items.json" "$klt_manifest" \
+"${klayout_python[@]}" layout/antenna/name_nets.py "$gds" "$deck" "$klt_manifest" \
     layout/out/route/soc_top.v "$nets"
 python3 -I layout/antenna/classify.py "$nets" "$metrics" "$scratch/soc_top.antenna-classification.json"
 
