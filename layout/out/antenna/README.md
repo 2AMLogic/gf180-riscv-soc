@@ -73,6 +73,12 @@ Supported candidates name 8 distinct routed nets. klt reports 122 violating gate
 
 The router's own check flagged 54 nets and 55 pins after route pass 0, 11 nets and 11 pins after route pass 1, 3 nets and 3 pins after route pass 2, 5 nets and 6 pins after route pass 3, 1 nets and 1 pins after route pass 4, 0 nets and 0 pins after route pass 5 to 6, 1 nets and 1 pins after route pass 7 (pass 0 is the first route, before any repair; pass k is the reroute after repair pass k), and 0 nets and 0 pins on the final route, with 4623 diodes inserted in all. The [router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the layer, the router's side-area ratio and the limit it exceeded.
 
+| Before repair pass | Supported deck net | Router pin | Router layer | Router ratio | Limit |
+|---:|---|---|---|---:|---:|
+| 1 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | `u_fabric/g_isram_1rw.u_isram/u_array/_50_/I0` | Metal3 | 1141.29 | 400 |
+| 1 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | `u_fabric/g_isram_1rw.u_isram/u_array/_49_/I0` | Metal3 | 515.17 | 400 |
+| 2 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | `u_fabric/g_isram_1rw.u_isram/u_array/_53_/I0` | Metal3 | 875.97 | 400 |
+
 klt erc reports **122 violating gates**. Each is an open defect under its model, which gives diffusion no credit. A gate whose net identity is not established is `unresolved`.
 
 | Gate | Net | Pin labels | Gate (µm²) | Contacted diffusion | Layer | Ratio | Limit |
@@ -431,21 +437,30 @@ how the router weights diffusion (`ANTENNAGATEPLUSDIFF 15` in the tech LEF,
 against the deck's 2 for thin oxide).
 
 **Where the remaining components connect.** All 8 groups have supported names
-on SRAM `macro_q` nets. The router flagged none of the eight in any pass.
+on SRAM `macro_q` nets. Before repair pass 1, the router flagged I-SRAM
+`macro_q[0][6]` and `macro_q[0][7]` on Metal3. Before pass 2 it flagged
+`macro_q[0][3]` on the same layer. OpenROAD escapes the first index's brackets
+(for example, `macro_q\[0\][6]`). The I0 connections on muxes `_50_`, `_49_`
+and `_53_` in the [routed Verilog](../route/soc_top.v) confirm the three
+matches. The final router check after pass 8 was clean.
 
 - **Five Metal3 thin-gate groups** (ratios 412.82 to 549.72, limit 400) are
   credited 1.035 µm² of diffusion, the SRAM output pin alone. None reaches an
   antenna cell through Metal3. Four of the completed nets carry 1 to 7 cells,
   connected only through higher metal; I-SRAM `macro_q[0][26]` carries none.
 - **Three Metal2 thick-gate groups** (ratios 477.46 to 481.49) have no antenna
-  cell anywhere on the net and receive zero diffusion credit. They account for
-  seven markers in every graded stream.
+  cell anywhere on the net and receive zero diffusion credit. These same three
+  nets account for seven Metal2 markers at margins 85, 88, 90 and 92 with
+  seed 1. At margin 90 with seed 2, the deck reports 16 Metal2 markers in
+  seven groups, all on different nets from the seed-1 Metal2 groups.
 
 **Comparison with the margin-90 route.** The Metal3 thin-gate findings fell
 from 6 groups and 65 markers to 5 and 37. Four deck nets are common to both
 streams (I-SRAM `macro_q[0][7]` and the three Metal2), 5 are cleared and 4 are
 new: D-SRAM `macro_q[0][1]`, and I-SRAM `macro_q[0][3]`, `macro_q[0][6]` and
-`macro_q[0][26]`. All four exceed the deck limit on Metal3. In `klt erc`, 6
+`macro_q[0][26]`. All four exceed the deck limit on Metal3. Of the four
+retained nets, I-SRAM `macro_q[0][7]` rose from 449.484 to 549.720 on Metal3,
+and D-SRAM `macro_q[2][7]` rose from 476.255 to 477.461 on Metal2. In `klt erc`, 6
 gate nets are cleared and 7 are new (121 to 122 gates). Its violating levels
 moved from 98 to 93 on Metal3, from 106 to 100 on Metal4 and from 121 to 122
 on Metal5.

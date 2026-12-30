@@ -68,7 +68,8 @@ def update_docs(out, manifest, classification):
     text = readme.read_text()
     before, remainder = text.split(README_START, 1)
     _, after = remainder.split(README_END, 1)
-    readme.write_text(f"{before}{README_START}\n\n{markdown(classification)}\n\n{README_END}{after}")
+    tables = markdown(classification, read_json(out / NET_LIST)["passes"])
+    readme.write_text(f"{before}{README_START}\n\n{tables}\n\n{README_END}{after}")
     stage_path = STREAM.with_name("stage-evidence.json")
     stage = read_json(stage_path)
     evidence = stage["antenna"]

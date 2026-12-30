@@ -555,15 +555,23 @@ their expected outcomes in each run. Reports: [margin 88](grades/m88/),
 each stream is listed, with rule, layer, ratio, limit and routed name, in its
 `soc_top.antenna-classification.json`; all names are supported.
 
-Against the margin-90 baseline (`8679da7c…`), from the repository root:
+Run the comparisons against the margin-90 predecessor (`8679da7c…`) and the
+regraded margin-85 reference (`dbbd6465…`) from the repository root. The
+ratio tables compare the worst ratio for each supported net under the same
+deck rule and layer.
+Each row has an increase in at least one trial. A dash means that stream has
+no group for the net under that rule. All listed limits are 400.
 
 ```sh
 mkdir -p build/antenna
 c=soc_top.antenna-classification.json
 g=layout/out/antenna-trials/grades
 git show dd19a20:layout/out/antenna/$c > build/antenna/m90.json
-python3 -I layout/antenna/compare_trials.py m90=build/antenna/m90.json \
-    m88=$g/m88/$c m92=$g/m92/$c m90s2=$g/m90-seed2/$c
+git show 65d2188:layout/out/antenna/$c > build/antenna/m85-regraded.json
+for ref in m90=build/antenna/m90.json m85=build/antenna/m85-regraded.json; do
+    python3 -I layout/antenna/compare_trials.py "$ref" \
+        "m88=$g/m88/$c" "m92=$g/m92/$c" "m90s2=$g/m90-seed2/$c"
+done
 ```
 
 |  | m90 | m88 | m92 | m90s2 |
@@ -605,6 +613,11 @@ python3 -I layout/antenna/compare_trials.py m90=build/antenna/m90.json \
 | Supported nets | 121 | 122 | 124 | 113 |
 | Supported nets cleared | 0 | 6 | 4 | 35 |
 | Supported nets new | 0 | 7 | 7 | 27 |
+
+| Retained deck nets with a higher ratio than the first column | m90 | m88 | m92 | m90s2 |
+|---|---:|---:|---:|---:|
+| `ANT.16_i_ANT.4` Metal3 `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | 449.484 | 549.720 | — | — |
+| `ANT.16_ii_ANT.3` Metal2 `u_fabric/u_dsram/u_array/macro_q[2][7]` | 476.255 | 477.461 | 479.550 | — |
 
 Against margin 85 (`dbbd6465…`, the regraded classification at `65d2188`):
 
@@ -648,23 +661,35 @@ Against margin 85 (`dbbd6465…`, the regraded classification at `65d2188`):
 | Supported nets cleared | 0 | 3 | 4 | 33 |
 | Supported nets new | 0 | 5 | 8 | 26 |
 
+| Retained deck nets with a higher ratio than the first column | m85 | m88 | m92 | m90s2 |
+|---|---:|---:|---:|---:|
+| `ANT.16_i_ANT.4` Metal3 `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | 400.739 | 412.816 | — | — |
+| `ANT.16_i_ANT.4` Metal3 `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | 402.571 | 549.720 | — | — |
+| `ANT.16_i_ANT.4` Metal3 `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | 404.844 | — | 519.202 | — |
+| `ANT.16_ii_ANT.3` Metal2 `u_fabric/u_dsram/u_array/macro_q[2][7]` | 477.461 | 477.461 | 479.550 | — |
+
 **Decision.** Margin 88 replaces margin 90: 44 deck markers in 8 groups
 against 72 in 9, router clean. Its LVS is `match` with 0 errors and matching
 power, its supply ERC is `clean`, and a repeat shard
-(`rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00`, same commit and request) wrote the same GDS, DEF and post-route Verilog. **Regressions:**
-`klt erc` violating gates rose from 121 to 122 (6 nets cleared, 7 new), Metal5
-levels rose from 121 to 122, and 4 deck nets are new. It does not clear the
-antenna checks.
+(`rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00`, same commit and request) wrote the same GDS, DEF and post-route Verilog.
+
+**Regressions at margin 88.** Against margin 90, five deck nets cleared and four
+are new. Two retained nets worsened. I-SRAM `macro_q[0][7]` rose from 449.484
+to 549.720 on Metal3, and D-SRAM `macro_q[2][7]` rose from 476.255 to 477.461
+on Metal2. `klt erc` rose from 121 violating gates to 122 (six cleared, seven
+new), and its Metal5 count also rose from 121 to 122.
 
 **Margin 92 grades better and is not adopted yet.** It has 28 markers in 6
-groups with the router clean, with `klt erc` up to 124 gates. Its repeat shard,
+groups with the router clean, with `klt erc` up to 124 gates. The Metal2 ratio
+on D-SRAM `macro_q[2][7]` reached 479.550, above both references. The margin-92 repeat shard,
 `rs-20261230T182325Z-75241539-d9fa0fd69658bc121b7f0d0332c00687`, was launched
 about 2026-12-30T18:25Z and had not been collected when this was written. No
 LVS, supply ERC or DRC was run on it. Collect that shard, do not submit margin
 92 again.
 
 **Seed 2 does not qualify.** It leaves 2 violating nets in the router's own
-check and has 11 deck groups.
+check and has 11 deck groups. The deck ratios fell on both nets retained from
+margin 90 and on the one retained from margin 85.
 
 The bundles are in git and in the store as above; fetch one with
 `klt artifact get --all --prefix <group>/ layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run`.

@@ -73,7 +73,7 @@ copy of the GDS. `layout/out/` holds what that job wrote, and
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
 | Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 73.22 % at route |
 | Routing | 2 101 601 µm of wire and 197 757 vias; route DRC 0 (four via LEF rules skipped, above); no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | The router's own check reports 0 violating nets and 0 pins (4 623 diodes added). On this stream the PDK deck reports 44 markers in 8 open groups and `klt erc` 122 violating gates ([`out/antenna/`](out/antenna/README.md)); the previous stream (margin 85) had 121 in 17 and 120 |
+| Antenna | The final router check reports 0 violating nets and 0 pins with 4 623 diodes added. The PDK deck reports 44 markers in 8 groups at margin 88, down from 72 in 9 on its immediate predecessor, margin 90. `klt erc` rose from 121 violating gates to 122. [Antenna record](out/antenna/README.md) |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
 | GDS | `out/soc_top.gds`, 53 112 892 bytes, sha256 `dd75f661496c5334…`; database unit 0.001 µm (0.0005 µm on klt 0.10.10's streams; the `sram_256x32` cell's geometry is identical on every layer) |
 
