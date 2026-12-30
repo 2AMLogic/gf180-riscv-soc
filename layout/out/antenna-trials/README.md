@@ -5,8 +5,9 @@ fleet on 2026-12-28 and were never collected: the session that submitted them
 had no `batch-runner-submit` profile. #273 collected them from the job bucket
 unchanged and publishes each shard's complete `build/fleet/` bundle and job
 metadata here. #221 then graded them ([below](#grading-221)) and adopted the
-margin-85 route: the committed stream is now `layout/out/soc_top.gds`
-(`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
+margin-85 route (`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
+The committed stream is now the later
+[margin-90 route](#margin-90-graded-and-adopted-221).
 
 Every trial routes the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -259,10 +260,13 @@ The margin-99 result comes from the collection recorded in [issue #221](https://
 A later margin-90 submission used the same committed request at `a27fd9d9`.
 The submitter assigned group `rs-20261229T205317Z-a27fd9d9`, then the first
 shard upload failed because the worker had no `batch-runner-submit` profile.
-No shard launched. The margin-85 stream (`dbbd6465…`) remains the baseline
-for grading the margin-90 route. Use `layout/out/antenna/soc_top.antenna-classification.json`
-as the first input to `compare_trials.py` for that comparison. The `grades/`
-directories preserve the classifications used for the historical tables above.
+No shard launched. The margin-90 route collected [below](#margin-90-collected-283)
+was graded against the margin-85 stream (`dbbd6465…`), using its regraded
+classification
+[at commit `65d2188`](https://github.com/2AMLogic/gf180-riscv-soc/blob/65d2188/layout/out/antenna/soc_top.antenna-classification.json)
+([comparison and command](#margin-90-graded-and-adopted-221)).
+The `grades/` directories preserve the classifications used for the historical
+tables above.
 [Current net associations](../antenna/README.md#findings)
 
 ### Margin 90, collected (#283)
@@ -286,15 +290,15 @@ The shard ran once on a Spot `m7i.4xlarge` in `us-east-1c`: state `done`, exit
 | Routed DEF sha256 | `fd16fbc2a493a8927bd44a8ab643860845b3b888b9459a5713de7cc503aea36c` |
 | Post-route Verilog sha256 | `04755b21e990b112dfe57b8831dba5a9785f464998f261b71e64d312e3658faf` |
 | Flagged nets/pins after the first route | 54 / 55 |
-| After each repair pass | 11/11, 7/7, 2/2, 1/1, 0/0, 0/0, 0/0 |
+| After repair passes 1–7; final, after pass 8 | 11/11, 7/7, 2/2, 1/1, 0/0, 0/0, 0/0; 0/0 |
 | Diodes | 6213 |
 | Utilization | 73.34 % |
 | Wire (µm) | 2 109 515 |
 | Route log invocation | `90b5c5c8a11142488ae928281e749bb1` |
 
-The antenna figures are the router's own, not the PDK deck's verdict. **This
-stream has not been graded, and no LVS, ERC or DRC has been run on it**; #221
-owns that and the baseline choice.
+The antenna figures are the router's own, not the PDK deck's verdict. #283 ran
+no grading, LVS, ERC or DRC on this stream; #221 then
+[graded and adopted it](#margin-90-graded-and-adopted-221).
 
 The bundle is in git and in the store like the shards above (107 stored files,
 30 zero-byte files in `empty-files.json`):
@@ -303,6 +307,70 @@ The bundle is in git and in the store like the shards above (107 stored files,
 klt artifact get --all --prefix rs-20261229T234558Z-a27fd9d9/ \
     layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
 ```
+
+## Margin 90, graded and adopted (#221)
+
+The collected margin-90 stream was restored with `klt artifact get` (107 files,
+none failed; GDS and Verilog digests as above) and graded in an isolated copy
+of the tree with its own route log, metrics and post-route Verilog: klt
+0.10.14, KLayout 0.30.12, the deck of open_pdks `f6eeac7`, unchanged limits.
+The four controls gave their expected outcomes. Its record is the committed
+[antenna record](../antenna/README.md). The margin-85 record it is compared
+with is the regraded classification
+[at commit `65d2188`](https://github.com/2AMLogic/gf180-riscv-soc/blob/65d2188/layout/out/antenna/soc_top.antenna-classification.json),
+not the one under [`grades/m85/`](grades/m85/): that older file leaves two
+Metal2 groups unresolved, so comparing against it reports 6 new nets, not 4.
+From the repository root:
+
+```sh
+git show 65d2188:layout/out/antenna/soc_top.antenna-classification.json > /tmp/m85-regraded.json
+python3 -I layout/antenna/compare_trials.py \
+    m85=/tmp/m85-regraded.json \
+    m90=layout/out/antenna/soc_top.antenna-classification.json
+```
+
+|  | margin 85 | margin 90 |
+|---|---:|---:|
+| Stream sha256 | `dbbd6465…` | `8679da7c…` |
+| Router nets / pins, first route | 54 / 55 | 54 / 55 |
+| Router nets / pins, final | 0 / 0 | 0 / 0 |
+| Diodes | 2925 | 6213 |
+| Deck markers | 121 | 72 |
+| Deck groups | 17 | 9 |
+| Thin-gate markers | 114 | 65 |
+| Thin-gate groups | 14 | 6 |
+| `klt erc` violating gates | 120 | 121 |
+
+| Rule and layer (markers / groups) | margin 85 | margin 90 |
+|---|---:|---:|
+| `ANT.16_i_ANT.4` Metal3 | 114 / 14 | 65 / 6 |
+| `ANT.16_ii_ANT.3` Metal2 | 7 / 3 | 7 / 3 |
+
+| `klt erc` violating levels | margin 85 | margin 90 |
+|---|---:|---:|
+| Metal2 | 8 | 8 |
+| Metal3 | 101 | 98 |
+| Metal4 | 103 | 106 |
+| Metal5 | 120 | 121 |
+
+| Deck nets against margin 85 | margin 85 | margin 90 |
+|---|---:|---:|
+| Candidate nets (all / thin-gate) | 17 / 14 | 9 / 6 |
+| Cleared (all / thin-gate) | | 12 / 12 |
+| New (all / thin-gate) | | 4 / 4 |
+
+A repeat shard, `rs-20261230T053858Z-a27fd9d9-s00` (same commit and request,
+`m6i.4xlarge`, `us-east-1d`, state `done`, gate `pass: true`), wrote the same
+GDS byte for byte. The DEF and post-route Verilog were recorded as identical
+too, but the shard publishes only its GDS checksum, so that cannot be checked
+from the tree. Its metadata is in the tree; its large files are not stored
+again.
+
+**Decision.** Margin 90 replaces margin 85: fewer deck markers and groups with
+the router clean. **Regressions:** `klt erc` violating gates rose by one (6
+gate nets cleared, 7 new), its Metal4 and Metal5 levels rose, and 4 deck nets
+are new. It does not clear the antenna checks. Margin 95 has still not
+launched and no margin above 90 has been graded.
 
 ## What is not established
 

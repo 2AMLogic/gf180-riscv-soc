@@ -16,7 +16,7 @@ is cell delay on the core's one-cycle execute path, not clock skew.
 
 **The committed layout is the route of the committed netlist, at the
 `gf180-sram` pin past the pin antenna data, with eight antenna repair passes
-and `antenna_repair_ratio_margin: 85` (#221).** Everything under
+and `antenna_repair_ratio_margin: 90` (#221).** Everything under
 [`out/`](out/) was made from `synth/soc_top_synth.v` as committed (sha256
 `362202fb9731…`) on klt 0.10.14, with the 8 macros of the pin `78d1e25`
 ([`macro-views.lock.json`](macro-views.lock.json),
@@ -38,7 +38,7 @@ item 11 is `unmet` (`check_failed`) on this route
 
 | File | What |
 |---|---|
-| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`, `max_antenna_repair_iterations: 8`, `antenna_repair_ratio_margin: 85`, and `library.dont_use` excluding the nine masters wider than the 28.00 µm tap gap); the committed route ran it on klt 0.10.14, the pin, and `out/route/place_and_route.request.json` is this file byte for byte |
+| `place_and_route.json` | the `klt place-and-route` request (`gf180mcuD`, `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`, `target_stage: route`, `max_antenna_repair_iterations: 8`, `antenna_repair_ratio_margin: 90`, and `library.dont_use` excluding the nine masters wider than the 28.00 µm tap gap); the committed route ran it on klt 0.10.14, the pin, and `out/route/place_and_route.request.json` is this file byte for byte |
 | `run_pnr.sh` | the flow: fetches the macro views, checks the request, runs klt, then checks the SRAM supply grids on the floorplan checkpoint. `LAYOUT_TARGET_STAGE=cts` or `floorplan` stops early |
 | `fleet_route.sh`, `submit_route.sh` | the route on the Spot batch fleet: the job the fleet runs, and the submitter that carries a PDK deck and collects the result. There is one route path: both read `place_and_route.json` as committed, exclusion included |
 | `fetch-sram-views.sh`, `macro-views.lock.json` | the macro LEF and GDS at the `gf180-sram` commit pinned in `reuse.lock.json` (`78d1e25`, 676.53 × 611.625 µm), hash-checked into `build/sram/` by the stamped `scripts/fetch-import.sh`; only those files are replaced |
@@ -51,40 +51,40 @@ item 11 is `unmet` (`check_failed`) on this route
 | `out/route/` | that run's archived request (identical to `place_and_route.json`), stage metrics, its nine empty route DRC reports (one per detailed route pass), the shard's gate (`verdict.json`), the batch job's `run.json` and the flow's stderr (`run_pnr.stderr.txt`: the supply-grid check) |
 | `erc-supply-spec.json`, `out/erc/` | the `klt erc` supply spec for `VDD` and `VSS`, and its report on the committed GDS with the negative controls and limits |
 | `antenna/`, `out/antenna/` | the antenna grading of the committed GDS (#221): both checks' reports, supported and provisional net associations, open defects, the router's own flagged nets per repair pass, and the negative controls; `layout/antenna/run_antenna.sh` regenerates the record |
-| `out/antenna-trials/` | the recovered fleet shards of the #221 `antenna_repair_ratio_margin` trials (60, 75, 85, and the margin-85 fallback under the gate that accepts the four skipped Via `LEF58_EOLENCLOSURE` rules), each with its job metadata, request, response, gate and route metrics in the tree, and its complete bundle (GDS, DEF, netlist, OpenROAD logs) in the fleet artifact store behind `artifacts.manifest.json`; recovered by #273; graded by #221, which adopted margin 85 (the reports are under `grades/`) |
-| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the margin-85 route of #221 and its regeneration last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
+| `out/antenna-trials/` | the recovered fleet shards of the #221 `antenna_repair_ratio_margin` trials (60, 75, 85, and the margin-85 fallback under the gate that accepts the four skipped Via `LEF58_EOLENCLOSURE` rules), each with its job metadata, request, response, gate and route metrics in the tree, and its complete bundle (GDS, DEF, netlist, OpenROAD logs) in the fleet artifact store behind `artifacts.manifest.json`; recovered by #273; graded by #221, which adopted margin 85 (the reports are under `grades/`), and the later margin-90 shards, which #221 adopted in its place |
+| `out/stage-evidence.json` | what every run reported (append-only evidence): the earlier pre-#178 stages and each fleet route, the margin-90 route of #221 and its repeat last; and `netlist_staleness`, `resolved` by #218 (its `previous` block is the #215 record that the committed route was of the previous netlist) |
 
 ## The committed route
 
-`layout/submit_route.sh` produced it at commit `8259ef8`, job
-`rs-20261229T012839Z-8259ef84-s00` (`m6i.4xlarge` Spot, `us-east-1d`,
-4520 s): `layout/place_and_route.json` through
+`layout/submit_route.sh` produced it at commit `a27fd9d`, job
+`rs-20261229T234558Z-a27fd9d9-s00` (`m7i.4xlarge` Spot, `us-east-1c`,
+4329 s): `layout/place_and_route.json` through
 `LAYOUT_THREADS=16 layout/run_pnr.sh`, then the shard's gate and an unchanged
 copy of the GDS. `layout/out/` holds what that job wrote, and
 `out/route/place_and_route.request.json` is the request it ran, byte for byte.
 
 | | |
 |---|---|
-| Toolchain | klt 0.10.14 (`.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0acb2e711dd62cf72` |
+| Toolchain | klt 0.10.14 (`.github/klt-version`), KLayout 0.30.14, OpenROAD `26Q4-1310-g98c6045c72`, heavy image `ami-0b9d55da80622d603` |
 | Macro | `gf180-sram` `78d1e25`, 676.53 × 611.625 µm ([`spec/sram-macro-pin-antenna-decision.md`](../spec/sram-macro-pin-antenna-decision.md)), its LEF carrying `ANTENNAGATEAREA` and `ANTENNADIFFAREA` on the signal pins |
 | Library, corner, supply | `gf180mcu_fd_sc_mcu7t5v0` at `ss_125C_3v00`; logic and SRAMs on one 3.3 V rail ([`spec/cell-library-decision.md`](../spec/cell-library-decision.md), [`spec/supply-plan-decision.md`](../spec/supply-plan-decision.md)); no macro Liberty is read |
 | Excluded cells | `library.dont_use` of the request: the nine masters wider than the 28.00 µm tap gap; none is in the netlist. Without the exclusion the repair buffers overlapped tap cells and shorted signals to the supplies ([LVS](out/lvs/README.md)), which is why no route path can omit it |
 | Netlist | `synth/soc_top_synth.v` as committed, sha256 `362202fb9731…`, the response's `provenance.input.content_hash` |
-| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 73.09 % at route |
-| Routing | 2 091 865 µm of wire and 193 747 vias; route DRC 0 (four via LEF rules skipped, above); no unresolved legalization violation at placement, CTS or final routing |
-| Antenna | The router's own check reports 0 violating nets and 0 pins (2 925 diodes added). On this stream the PDK deck reports 121 markers in 17 open groups and `klt erc` 120 violating gates ([`out/antenna/`](out/antenna/README.md)); the previous stream had 479 in 79 and 125 |
+| Die | 2940 × 1960 µm, core 2920 × 1940 µm; utilization 73.34 % at route |
+| Routing | 2 109 515 µm of wire and 200 892 vias; route DRC 0 (four via LEF rules skipped, above); no unresolved legalization violation at placement, CTS or final routing |
+| Antenna | The router's own check reports 0 violating nets and 0 pins (6 213 diodes added). On this stream the PDK deck reports 72 markers in 9 open groups and `klt erc` 121 violating gates ([`out/antenna/`](out/antenna/README.md)); the previous stream (margin 85) had 121 in 17 and 120 |
 | Power | `power.pdn: true`; `power.placed.status` `complete` |
-| GDS | `out/soc_top.gds`, 52 050 314 bytes, sha256 `dbbd6465755c1a43…`; database unit 0.001 µm (0.0005 µm on klt 0.10.10's streams; the `sram_256x32` cell's geometry is identical on every layer) |
+| GDS | `out/soc_top.gds`, 53 988 938 bytes, sha256 `8679da7c80d6ca56…`; database unit 0.001 µm (0.0005 µm on klt 0.10.10's streams; the `sram_256x32` cell's geometry is identical on every layer) |
 
 The first route converged 19 771, 7 487, 6 510, 402, 6, 0, and the router's
-antenna check then flagged 54 nets and 55 pins. The eight repair passes left
-18/19, 5/5, 2/2, 0/0, 1/1, 0/0, 0/0 and 0/0 violating nets/pins, and inserted
-1 592, 598, 296, 190, 103, 75, 41 and 30 diodes; with a margin, a pass inserts
+antenna check then flagged 54 nets and 55 pins. Repair passes 1–7 left
+11/11, 7/7, 2/2, 1/1, 0/0, 0/0 and 0/0 violating nets/pins, and the final
+result after pass 8 is 0/0, with 6 213 diodes in all; with a margin, a pass inserts
 cells even when the check flags nothing. The route metrics scope each pass as
 `route_pass:<i>__`, and the antenna record lists the flagged nets per pass.
 
-The placed power grid, measured from the routed DEF by klt: 122 405
-components, of which 20 138 are tapcells, 3 516 endcaps and 72 651 fillers.
+The placed power grid, measured from the routed DEF by klt: 127 176
+components, of which 20 138 are tapcells, 3 516 endcaps and 74 134 fillers.
 VDD carries 875 follow-pin rail segments, 21 344 strap segments and 21 258 PDN
 vias; VSS carries 876, 21 581 and 21 494. `run_pnr.sh` also runs OpenROAD's
 `check_power_grid -floorplanning` on both nets at the floorplan checkpoint,
@@ -96,14 +96,15 @@ This run used the image's own deck, which carries all 15 Liberty corners of
 the library. At `ss_125C_3v00`, klt's in-flow estimate on the routed layout,
 macro paths unconstrained (no macro Liberty is read; see
 [`spec/macro-layout-views-decision.md`](../spec/macro-layout-views-decision.md)):
-worst setup slack -23.1 ns at a 40 ns period (-23.9 ns on the previous
-stream), worst hold slack +1.70 ns. Over all 15 corners the response reports
-2 552 setup-violating endpoints, a worst hold slack of +0.32 ns and a clock
-skew of 8.1 ns. The in-flow figure is 16.1 MHz. That is **below the 25 MHz
+worst setup slack -21.9 ns at a 40 ns period (-22.0 ns on the margin-85
+stream), worst hold slack +1.69 ns, 2 551 setup-violating endpoints (a
+nominal-corner count) and a clock skew of 8.1 ns. Over all 15 corners the
+response reports a worst setup slack of -170.1 ns and a worst hold slack of
++0.32 ns. The in-flow figure is 16.2 MHz. That is **below the 25 MHz
 target** of `spec/soc.md` and above its 12.5 MHz fallback, and it is **not a
 signoff Fmax and not measured**: it is an estimate on logic paths only.
 Post-route STA with the macro Liberty is item 5. The [timing study](timing/README.md)
-was made on an earlier stream.
+and the [routed STA](timing/ROUTED-STA.md) were made on earlier streams.
 
 No metal density fill is inserted and no density rule is evaluated (the
 response's `coverage` block). `route_drc_violation_count: 0` is TritonRoute's
@@ -112,11 +113,11 @@ own check, not the foundry deck's.
 ## Reproduce the layout
 
 The detailed route took 56 to 75 minutes per shard with eight repair
-passes at margin 85 (37 without the margin), so it goes to the Spot batch fleet's heavy image, from a
+passes at margin 85 and 72 to 87 minutes at margin 90 (37 without the margin), so it goes to the Spot batch fleet's heavy image, from a
 dispatch worker with the 2am checkout:
 
 ```sh
-layout/submit_route.sh                  # the committed route: eight antenna repair passes at margin 85, the nine too-wide masters excluded
+layout/submit_route.sh                  # the committed route: eight antenna repair passes at margin 90, the nine too-wide masters excluded
 layout/submit_route.sh --threads 2      # the thread count run_pnr.sh defaults to
 layout/submit_route.sh --repeat 2       # identical shards, to compare their GDS hashes
 ```
@@ -147,26 +148,30 @@ KLayout tech files. They total 22 MB unpacked. The job checks the same pin
 and uses the carried deck when the image has no matching install. With the
 bundled deck, the response lists one Liberty corner, `ss_125C_3v00`. An image
 deck at the pinned revision takes precedence and brings all of its corners, as
-in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
+in the committed route: `ami-0b9d55da80622d603` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
 **The GDS reproduces byte for byte.** Two shards on independent Spot
 instances wrote the same `soc_top.gds`, sha256
-`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`:
+`8679da7c80d6ca5676f8dace2cd2604481b86812b10d44eab8bf25d196e83af1`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |
 |---|---|---|---|---|
-| `rs-20261229T012839Z-8259ef84-s00` | `8259ef8` | `us-east-1d` | 4520 | yes, committed |
-| `rs-20261228T215210Z-41c23a7b-s00` | `41c23a7` | `us-east-1c` | 3371 | yes, the cited regeneration |
+| `rs-20261229T234558Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1c` | 4329 | yes, committed |
+| `rs-20261230T053858Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1d` | 5207 | yes, the cited regeneration |
 
-The two commits differ only in the shard gate; the request is byte-identical,
-and so are the routed DEF and the post-route Verilog. The `41c23a7` gate
-failed on `status_ok` alone. The second shard is the regeneration that
+Both ran the same commit and request. The build also recorded the same routed
+DEF and post-route Verilog, but the repeat shard publishes only its GDS
+checksum, so that part cannot be checked from the tree. The second shard is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
 file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
+
+The margin-85 stream (`dbbd6465…`) reproduced the same way in
+`rs-20261229T012839Z-8259ef84-s00` and `rs-20261228T215210Z-41c23a7b-s00`;
+margin 90 replaced it (#221).
 
 The stream `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c`
 (the same netlist and pin without the margin, on klt 0.10.10) reproduced the
@@ -220,7 +225,7 @@ The runs and their stage entries are recorded in
 
 **What is not established.** Both committed-route runs used klt 0.10.14,
 OpenROAD `26Q4-1310-g98c6045c72`, the heavy image's engine, at 16 threads, on
-the image `ami-0acb2e711dd62cf72`. A different klt,
+the image `ami-0b9d55da80622d603`. A different klt,
 engine, image or thread count may route differently. A two-thread shard of the unexcluded flow
 (`layout/fleet_route.sh 2`, job `rs-20261210T210600Z-6482baf5-s00`) had
 written no GDS when its 7200 s job cap was reached, so whether
