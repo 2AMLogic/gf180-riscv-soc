@@ -36,19 +36,32 @@ req=layout/place_and_route.json
 if [[ -n "${LAYOUT_TARGET_STAGE:-}" ]]; then
     mkdir -p build/layout
     python3 -I - "$req" "$LAYOUT_TARGET_STAGE" build/layout/place_and_route.json <<'PY'
-import json, os, sys
+import json
+import os
+import sys
+from pathlib import Path
+
 base, stage, out = sys.argv[1:4]
-r = json.load(open(base)); r["target_stage"] = stage
-# relative paths resolve against the request's directory
-root = os.path.relpath(".", os.path.dirname(out))
+source_dir = Path(base).parent.resolve()
+out_dir = Path(out).parent.resolve()
+
 def rebase(path):
-    return os.path.join(root, os.path.normpath(os.path.join(os.path.dirname(base), path)))
+    # Fold only leading '..' components. A later '..' may follow a symlink.
+    anchor = source_dir
+    tail = Path(path)
+    while tail.is_relative_to(".."):
+        anchor = anchor.parent
+        tail = tail.relative_to("..")
+    return str(Path(os.path.relpath(anchor, out_dir)) / tail)
+
+r = json.loads(Path(base).read_text())
+r["target_stage"] = stage
 r["netlist"] = rebase(r["netlist"])
 for macro in r["macros"]:
     for key in ("lef", "gds"):
         if key in macro:
             macro[key] = rebase(macro[key])
-json.dump(r, open(out, "w"), indent=2)
+Path(out).write_text(json.dumps(r, indent=2))
 PY
     req=build/layout/place_and_route.json
 fi

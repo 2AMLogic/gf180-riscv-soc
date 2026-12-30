@@ -107,6 +107,8 @@ harness() {
     "$PY" -I layout/tests/test-rtl-adder.py
     step layout-fetch-sram-views
     layout/tests/test-fetch-sram-views.sh
+    step layout-run-pnr
+    bash layout/tests/test-run-pnr.sh
     step layout-submit-route
     bash layout/tests/test-submit-route.sh
     step layout-fleet-route
