@@ -18,6 +18,7 @@ STUB_MAKE = """#!/bin/sh
 env | LC_ALL=C sort | grep -E '^(COMPILE_ARGS|FABRIC_ISRAM_1RW|FABRIC_SRAM_AW|SOC_GATE)=' | sed 's/^/ENV /' || true
 echo "STUB-ARGS $*"
 """
+STUB_ARGS = re.compile(r"^STUB-ARGS (.*)$", re.MULTILINE)
 STUB_MODEL_OK = '#!/bin/sh\necho "stub: model check args $*"\n'
 STUB_MODEL_MISSING = '#!/bin/sh\necho "stub: model missing" >&2\nexit 1\n'
 
@@ -56,7 +57,7 @@ class LayerTree(unittest.TestCase):
         return subprocess.run(cmd + list(args), capture_output=True, text=True, check=False)
 
     def sub_make(self, out):
-        match = re.search(r"^STUB-ARGS (.*)$", out, re.MULTILINE)
+        match = STUB_ARGS.search(out)
         self.assertIsNotNone(match, f"the cocotb sub-make was not reached:\n{out}")
         return match.group(1)
 
@@ -227,14 +228,11 @@ class SeamFirmware(LayerTree):
     HEX = {"boot": "firmware/boot/boot_rom.hex", "gpio": "firmware/soc/gpio.hex",
            "timer": "firmware/soc/timer.hex", "bytes": "firmware/seam/bytes.hex"}
 
-    def runs(self, out):
-        return re.findall(r"^STUB-ARGS (.*)$", out, re.MULTILINE)
-
     def test_each_firmware_runs_on_both_models_and_compares_them(self):
         for name, image in self.HEX.items():
             with self.subTest(name=name):
                 out = self.make(f"seam-fw-{name}").stdout
-                behavioural, seam = self.runs(out)
+                behavioural, seam = STUB_ARGS.findall(out)
                 for run in (behavioural, seam):
                     self.assertIn(f"MODULE=test_seam_{name} ", run)
                     self.assertIn(f"PLUSARGS=+rom_hex={self.root}/{image} ", run)
