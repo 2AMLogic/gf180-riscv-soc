@@ -26,7 +26,6 @@ import netsim  # noqa: E402
 
 VECTORS = 1 << 14
 MULTDIV = "u_core/u_cve2_core/ex_block_i/genblk2.gen_multdiv_fast.multdiv_i/"
-STATES = ("ALBL", "AHBL", "ALBH", "AHBH")  # Yosys' one-hot recoding, bit 0 first
 
 
 class Signals:
@@ -119,7 +118,8 @@ class Trace:
         mask = (1 << VECTORS) - 1
         ports = {n: [rng.getrandbits(VECTORS) for _ in p["bits"]]
                  for n, p in md["ports"].items() if p["direction"] == "input"}
-        # A quarter of the vectors in each state of the multiplier FSM.
+        # A quarter of the vectors in each state of the multiplier FSM. Yosys'
+        # one-hot recoding, bit 0 first: ALBL, AHBL, ALBH, AHBH.
         state = [sum(1 << k for k in range(VECTORS) if k % 4 == s) for s in range(4)]
         sim = netsim.Sim(md, cells, VECTORS)
         for port, p in md["ports"].items():
