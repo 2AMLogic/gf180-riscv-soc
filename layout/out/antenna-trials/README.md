@@ -346,6 +346,11 @@ with is at commit `65d2188` (and under [`grades/m85/`](grades/m85/)).
 | Cleared (all / thin-gate) | | 12 / 12 |
 | New (all / thin-gate) | | 4 / 4 |
 
+A repeat shard, `rs-20261230T053858Z-a27fd9d9-s00` (same commit and request,
+`m6i.4xlarge`, `us-east-1d`, state `done`, gate `pass: true`), wrote the same
+GDS, DEF and post-route Verilog byte for byte. Its metadata is in the tree; its
+large files are not stored again.
+
 **Decision.** Margin 90 replaces margin 85: fewer deck markers and groups with
 the router clean. **Regressions:** `klt erc` violating gates rose by one (6
 gate nets cleared, 7 new), its Metal4 and Metal5 levels rose, and 4 deck nets

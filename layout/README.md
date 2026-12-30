@@ -112,7 +112,7 @@ own check, not the foundry deck's.
 ## Reproduce the layout
 
 The detailed route took 56 to 75 minutes per shard with eight repair
-passes at margin 85 and 72 minutes at margin 90 (37 without the margin), so it goes to the Spot batch fleet's heavy image, from a
+passes at margin 85 and 72 to 87 minutes at margin 90 (37 without the margin), so it goes to the Spot batch fleet's heavy image, from a
 dispatch worker with the 2am checkout:
 
 ```sh
@@ -153,20 +153,23 @@ under `/opt/pdk`. Commit the flow changes before submitting so that
 
 **The GDS reproduces byte for byte.** Two shards on independent Spot
 instances wrote the same `soc_top.gds`, sha256
-`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`:
+`8679da7c80d6ca5676f8dace2cd2604481b86812b10d44eab8bf25d196e83af1`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |
 |---|---|---|---|---|
-| `rs-20261229T012839Z-8259ef84-s00` | `8259ef8` | `us-east-1d` | 4520 | yes, committed |
-| `rs-20261228T215210Z-41c23a7b-s00` | `41c23a7` | `us-east-1c` | 3371 | yes, the cited regeneration |
+| `rs-20261229T234558Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1c` | 4329 | yes, committed |
+| `rs-20261230T053858Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1d` | 5207 | yes, the cited regeneration |
 
-The two commits differ only in the shard gate; the request is byte-identical,
-and so are the routed DEF and the post-route Verilog. The `41c23a7` gate
-failed on `status_ok` alone. The second shard is the regeneration that
+Both ran the same commit and request, and also wrote the same routed DEF and
+post-route Verilog. The second shard is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
 file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
 `--regenerated-hash` in the [item 2 recipe](../README.md#reproduce).
+
+The margin-85 stream (`dbbd6465…`) reproduced the same way in
+`rs-20261229T012839Z-8259ef84-s00` and `rs-20261228T215210Z-41c23a7b-s00`;
+margin 90 replaced it (#221).
 
 The stream `5f3112739b55d84eaf1148afb0c521d5fc36628106a5da71562e1beaa08feb6c`
 (the same netlist and pin without the margin, on klt 0.10.10) reproduced the

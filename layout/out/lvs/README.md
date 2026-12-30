@@ -37,7 +37,9 @@ Verilog, not a commercial-tool LVS.
 ## How the layout and its reference were produced
 
 `layout/submit_route.sh` produced both on the Spot batch fleet's heavy image,
-job `rs-20261229T234558Z-a27fd9d9-s00` at commit `a27fd9d`. The request is `layout/place_and_route.json`, archived at
+job `rs-20261229T234558Z-a27fd9d9-s00` at commit `a27fd9d`; a second shard
+(`rs-20261230T053858Z-a27fd9d9-s00`) wrote the same GDS, DEF and post-route
+Verilog. The request is `layout/place_and_route.json`, archived at
 [`out/route/place_and_route.request.json`](../route/place_and_route.request.json),
 with the nine masters wider than the 28.00 µm gap between tap cells in
 `library.dont_use`; those are where the baseline's repair buffers overlapped
