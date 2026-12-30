@@ -246,7 +246,8 @@ stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
 ## Margins above 85
 
 The higher-margin requests differ from the adopted request only in
-`antenna_repair_ratio_margin`. All use klt 0.10.14. None produced a GDS.
+`antenna_repair_ratio_margin`. All use klt 0.10.14. Only the margin-90
+submission of #283 ([below](#margin-90-collected-283)) produced a GDS.
 The margin-99 result comes from the collection recorded in [issue #221](https://github.com/2AMLogic/gf180-riscv-soc/issues/221).
 
 | Margin | Source commit | Request sha256 | Job group | Outcome |
@@ -259,10 +260,49 @@ A later margin-90 submission used the same committed request at `a27fd9d9`.
 The submitter assigned group `rs-20261229T205317Z-a27fd9d9`, then the first
 shard upload failed because the worker had no `batch-runner-submit` profile.
 No shard launched. The margin-85 stream (`dbbd6465…`) remains the baseline
-for the next route. Use `layout/out/antenna/soc_top.antenna-classification.json`
+for grading the margin-90 route. Use `layout/out/antenna/soc_top.antenna-classification.json`
 as the first input to `compare_trials.py` for that comparison. The `grades/`
 directories preserve the classifications used for the historical tables above.
 [Current net associations](../antenna/README.md#findings)
+
+### Margin 90, collected (#283)
+
+Group `rs-20261229T234558Z-a27fd9d9`, shard `s00`, source commit
+`a27fd9d90dc668fb904315efec101099412f6bf1`, request sha256
+`a7f8577748008158b203ec110d04bb99a3ff580fc70f41cdd4f920c66ff226ba`. Two
+earlier submissions the same day were refused for capacity and did not launch
+(`rs-20261229T224228Z-a27fd9d9`, `rs-20261229T230031Z-a27fd9d9`).
+
+The shard ran once on a Spot `m7i.4xlarge` in `us-east-1c`: state `done`, exit
+0, 4329 s, `verdict.json` `pass: true` on all nine checks. The response is
+`status: ok_partial` for the four via rules above, with
+`route_drc_violation_count: 0` and `power.pdn: true`. klt 0.10.14, OpenROAD
+`26Q4-1310-g98c6045c72`, 16 threads.
+
+| Item | Value |
+|---|---|
+| GDS sha256 | `8679da7c80d6ca5676f8dace2cd2604481b86812b10d44eab8bf25d196e83af1` |
+| GDS bytes | 53 988 938 |
+| Routed DEF sha256 | `fd16fbc2a493a8927bd44a8ab643860845b3b888b9459a5713de7cc503aea36c` |
+| Post-route Verilog sha256 | `04755b21e990b112dfe57b8831dba5a9785f464998f261b71e64d312e3658faf` |
+| Flagged nets/pins after the first route | 54 / 55 |
+| After each repair pass | 11/11, 7/7, 2/2, 1/1, 0/0, 0/0, 0/0 |
+| Diodes | 6213 |
+| Utilization | 73.34 % |
+| Wire (µm) | 2 109 515 |
+| Route log invocation | `90b5c5c8a11142488ae928281e749bb1` |
+
+The antenna figures are the router's own, not the PDK deck's verdict. **This
+stream has not been graded, and no LVS, ERC or DRC has been run on it**; #221
+owns that and the baseline choice.
+
+The bundle is in git and in the store like the shards above (107 stored files,
+30 zero-byte files in `empty-files.json`):
+
+```sh
+klt artifact get --all --prefix rs-20261229T234558Z-a27fd9d9/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+```
 
 ## What is not established
 
