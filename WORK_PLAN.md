@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T11:43:54Z (snapshot; compare against live labels)_
+_Generated: 2026-12-30T13:43:00Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -74,6 +74,7 @@ Issues carrying `loom:curated`.
 - **#284**: Rebase early-stage route input paths before writing the request *(hermit)*
 - **#285**: Collect candidate net sets directly in the antenna trial comparison *(hermit)*
 - **#289**: Load the pinned cell library once when building antenna controls *(hermit)*
+- **#292**: Avoid rebuilding the antenna evidence allowlist for every layout check *(hermit)*
 
 ## Epics
 
@@ -92,6 +93,6 @@ _None._
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 3 |
-| Architect / Hermit proposals | 5 |
+| Architect / Hermit proposals | 6 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
