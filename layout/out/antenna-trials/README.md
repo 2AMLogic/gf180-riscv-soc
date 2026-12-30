@@ -7,7 +7,7 @@ unchanged and publishes each shard's complete `build/fleet/` bundle and job
 metadata here. #221 then graded them ([below](#grading-221)) and adopted the
 margin-85 route (`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
 The committed stream is now the later
-[margin-88 route](#margin-88-graded-and-adopted-221).
+[margin-92 route](#margin-92-adopted-221).
 
 Every trial routes the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -679,12 +679,7 @@ to 549.720 on Metal3, and D-SRAM `macro_q[2][7]` rose from 476.255 to 477.461
 on Metal2. `klt erc` rose from 121 violating gates to 122 (six cleared, seven
 new), and its Metal5 count also rose from 121 to 122.
 
-**Margin 92 is the candidate for adoption.** It has 28 deck markers in 6
-groups, a clean router check and 124 violating gates in `klt erc`. Its first
-shard passes LVS, power connectivity and supply ERC. The remaining adoption
-step is to verify the output of the existing repeat shard. The
-[margin-92 record](grades/m92/README.md) lists the residual groups, the
-regressions against margin 88, the checked reports and the repeat group ID.
+Margin 92 was [adopted later](#margin-92-adopted-221).
 
 **Seed 2 does not qualify.** It leaves 2 violating nets in the router's own
 check and has 11 deck groups. The deck ratios fell on both nets retained from
@@ -693,6 +688,23 @@ margin 90 and on the one retained from margin 85.
 The bundles are in git and in the store as above; fetch one with
 `klt artifact get --all --prefix <group>/ layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run`.
 The repeat shard's large files are not stored again.
+
+## Margin 92, adopted (#221)
+
+Margin 92 replaces margin 88: 28 deck markers in 6 groups against 44 in 8,
+router clean (0 violating nets and pins after 9,405 diodes). The repeat shard
+`rs-20261230T182325Z-75241539-d9fa0fd69658bc121b7f0d0332c00687-s00` (same commit and request,
+`us-east-1b`, 5334 s, `done`, `verdict.json` `pass: true`) has the same
+request as the first shard and wrote the same GDS (`6749021d…`), routed DEF
+(`d824fad1…`) and post-route Verilog (`cd0e9c59…`). Its small files are in
+the tree; its large files are not stored again. The LVS and supply ERC reports
+of the first shard are now the committed ones ([`../lvs/`](../lvs/README.md),
+[`../erc/`](../erc/README.md)), and the antenna record was regenerated on the
+committed stream ([`../antenna/`](../antenna/README.md)). The regressions
+against margin 88 are in the [margin-92 record](grades/m92/README.md): two new
+deck nets, two retained nets with higher ratios, and `klt erc` up from 122
+violating gates to 124. Six deck groups remain open, so the antenna checks
+do not pass.
 
 ## What is not established
 

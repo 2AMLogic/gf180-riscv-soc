@@ -14,7 +14,7 @@ committed layout is the route of that netlist, placed and routed with the 8
 `gf180-sram` macros at the pin past the sense-latch fix
 ([`spec/sram-macro-pin-decision.md`](spec/sram-macro-pin-decision.md)) and a
 power grid; it reproduces byte for byte. The in-flow timing estimate at the
-slow corner is 16.2 MHz against the 25 MHz target. It is not a signoff Fmax,
+slow corner is 16.1 MHz against the 25 MHz target. It is not a signoff Fmax,
 and nothing is measured.
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -87,7 +87,7 @@ multi-corner STA closed → shuttle seat → measured silicon (bench Fmax).
 an interim gate-level netlist; that netlist is placed and routed with the
 `gf180-sram` macros and a power grid, clean by the router's own DRC check
 and matching its as-built netlist in LVS, with the foundry DRC deck not yet
-run; the in-flow timing estimate is 16.2 MHz, below the 25 MHz target and not
+run; the in-flow timing estimate is 16.1 MHz, below the 25 MHz target and not
 a signoff Fmax.** The origin's
 integration RTL is stamped under `rtl/common/`, with local `soc_sram_i` /
 `soc_sram_d` wrappers over the `gf180-sram` macro, and `soc_top` is synthesized
@@ -144,7 +144,7 @@ Item 2 (Layout) is attested from the committed routed stream,
 the stream's own sha256 and records that regenerating it produced the same
 bytes: two shards of the flow at the `gf180-sram` pin `78d1e25`, on
 independent Spot instances, wrote the same GDS (#218; #221 routed it again,
-most recently with `antenna_repair_ratio_margin: 88`;
+most recently with `antenna_repair_ratio_margin: 92`;
 [`layout/README.md`](layout/README.md)). The stream is the route of the
 committed netlist: the response's `provenance.input.content_hash` is the
 sha256 of `synth/soc_top_synth.v`.
