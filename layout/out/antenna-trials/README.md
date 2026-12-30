@@ -679,13 +679,12 @@ to 549.720 on Metal3, and D-SRAM `macro_q[2][7]` rose from 476.255 to 477.461
 on Metal2. `klt erc` rose from 121 violating gates to 122 (six cleared, seven
 new), and its Metal5 count also rose from 121 to 122.
 
-**Margin 92 grades better and is not adopted yet.** It has 28 markers in 6
-groups with the router clean, with `klt erc` up to 124 gates. The Metal2 ratio
-on D-SRAM `macro_q[2][7]` reached 479.550, above both references. The margin-92 repeat shard,
-`rs-20261230T182325Z-75241539-d9fa0fd69658bc121b7f0d0332c00687`, was launched
-about 2026-12-30T18:25Z and had not been collected when this was written. No
-LVS, supply ERC or DRC was run on it. Collect that shard, do not submit margin
-92 again.
+**Margin 92 is the candidate for adoption.** It has 28 deck markers in 6
+groups, a clean router check and 124 violating gates in `klt erc`. Its first
+shard passes LVS, power connectivity and supply ERC. The remaining adoption
+step is to verify the output of the existing repeat shard. The
+[margin-92 record](grades/m92/README.md) lists the residual groups, the
+regressions against margin 88, the checked reports and the repeat group ID.
 
 **Seed 2 does not qualify.** It leaves 2 violating nets in the router's own
 check and has 11 deck groups. The deck ratios fell on both nets retained from
