@@ -21,15 +21,20 @@ THIN = "ANT.16_i_"
 def figures(classification):
     deck = classification["deck"]
     rules = Counter()
-    nets = {}
+    nets = set()
+    thin_nets = set()
     ratios = {}
     for group in deck:
         key = (group["rule"], group["layer"] or "-")
         rules[(*key, "groups")] += 1
         rules[(*key, "markers")] += group["items"]
         ratio = group["ratio"]
+        is_thin = group["rule"].startswith(THIN)
         for candidate in group["candidates"]:
-            nets.setdefault(key, set()).update(candidate["net_candidates"])
+            names = candidate["net_candidates"]
+            nets.update(names)
+            if is_thin:
+                thin_nets.update(names)
             if candidate["association"] == "supported" and ratio is not None:
                 net_key = (*key, candidate["net"])
                 ratios[net_key] = max(ratio, ratios.get(net_key, ratio))
@@ -46,13 +51,9 @@ def figures(classification):
         "rules": rules,
         "levels": levels,
         "nets": nets,
+        "thin_nets": thin_nets,
         "ratios": ratios,
     }
-
-
-def all_nets(data, thin_only=False):
-    return {name for (rule, _), names in data["nets"].items() if not thin_only or rule.startswith(THIN)
-            for name in names}
 
 
 def table(header, rows):
@@ -95,8 +96,8 @@ def report(named):
                      [[layer, *(d["levels"][layer] for d in data)] for layer in layers]))
 
     rows = []
-    for title, thin_only in (("Candidate nets", False), ("Thin-gate candidate nets", True)):
-        rows.extend(net_rows(title, [all_nets(d, thin_only) for d in data]))
+    for title, key in (("Candidate nets", "nets"), ("Thin-gate candidate nets", "thin_nets")):
+        rows.extend(net_rows(title, [d[key] for d in data]))
     out.append(table(["Deck nets against the first column", *labels], rows))
     out.append(table(["`klt erc` nets against the first column", *labels],
                      net_rows("Supported nets", [d["klt_nets"] for d in data])))
