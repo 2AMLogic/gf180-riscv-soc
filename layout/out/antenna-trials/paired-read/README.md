@@ -90,12 +90,14 @@ for trial in mux4 paired; do
     esac
     mkdir "$runs/$trial"
     git archive "$commit" | tar -x -C "$runs/$trial"
+    # The Docker openroad wrapper mounts the working directory, not $repo.
+    cp layout/antenna/paired-read/spans.tcl "$runs/$trial/spans.tcl"
     (
         cd "$runs/$trial"
         LAYOUT_THREADS=2 LAYOUT_TARGET_STAGE=place layout/run_pnr.sh > place.json
         OPENROAD_ANTENNA_ODB=build/layout/.klt/place-and-route/soc_top_place.odb \
             OPENROAD_ANTENNA_SPANS=spans.tsv openroad -no_init -exit -threads 1 \
-            "$repo/layout/antenna/paired-read/spans.tcl"
+            ./spans.tcl
         cmp spans.tsv "$repo/layout/out/antenna-trials/paired-read/$trial.tsv"
     )
 done
