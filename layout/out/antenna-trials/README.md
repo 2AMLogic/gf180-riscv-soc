@@ -249,7 +249,9 @@ stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
 The higher-margin requests differ from the adopted request only in
 `antenna_repair_ratio_margin`. All use klt 0.10.14. Only the margin-90
 submission of #283 ([below](#margin-90-collected-283)) produced a GDS.
-Margin 95 has since run and [timed out](#margin-95-timed-out-at-the-7200-s-cap-221).
+Margin 95 has since run and [timed out](#margin-95-timed-out-at-the-7200-s-cap-221),
+and margins [93 and 97](#margins-93-and-97-no-stream-221) launched without
+producing a stream.
 The margin-99 result comes from the collection recorded in [issue #221](https://github.com/2AMLogic/gf180-riscv-soc/issues/221).
 
 | Margin | Source commit | Request sha256 | Job group | Outcome |
@@ -402,6 +404,25 @@ submitting margin 95 again:
 repo-script-submit.py --collect rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e \
     --profile batch-runner-submit --out build/fleet-run
 ```
+
+## Margins 93 and 97, no stream (#221)
+
+These two were launched on 2026-12-29 and not recorded then. Their state was
+read from the job bucket on 2026-12-30. Each request differs from the margin-95
+request only in `antenna_repair_ratio_margin`, on klt 0.10.14, the heavy image,
+`m6i.4xlarge` and the 7200 s cap.
+
+| Margin | Source commit | Request sha256 | Job group (shard `s00`) | Outcome |
+|---|---|---|---|---|
+| 93 | `8233127ec5d6b18855ae6eb070fc4d8f26dca5c0` | `f0267636c99601779849df061f01c285a7a9e4c978077a8fc2b3fd5eee0426a1` | `rs-20261229T135233Z-8233127e` | `timeout`, exit 124, at the 7200 s cap. Empty route response, no GDS |
+| 97 | `2e2ad4742069947d431d9f01de552f93e7745362` | `6ecba38c70252e07c295734b81ecfec9a2380d2dc77bd6a5d695a8a46d6aa209` | `rs-20261229T143413Z-2e2ad474` | `interrupted` (Spot) on both attempts: 3641 s on 2026-12-29, then a relaunch at 4184 s on 2026-12-30. Empty route response, no GDS |
+
+The job record allows three launch attempts for the margin-97 group, so it may
+run again. Check its `status.json` before submitting margin 97.
+
+Margin 93 was resubmitted from the same source commit on 2026-12-30 at 13:19 UTC
+with the longer cap (`heavylong`, `--timeout 21600`): group
+`rs-20261230T131833Z-8233127e-9a929ac98caeea4182b5c1dd60c1d60d`.
 
 ## What is not established
 
