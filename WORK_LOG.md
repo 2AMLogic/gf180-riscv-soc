@@ -9,8 +9,22 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-30
+
+- **PR #287**: layout: adopt the margin-90 antenna route (deck 121 → 72 markers) (#221)
+- **PR #286**: layout: collect the margin-90 antenna route shard (#283)
+- **Issue #283** (closed): Run and collect the committed margin-90 antenna route on a batch-capable worker
+
 ### 2026-12-29
 
+- **PR #282**: fix(layout): trace antenna violations to routed nets
+- **PR #281**: layout: record the antenna margin 90/95/99 trial submissions (#221)
+- **PR #279**: layout: time the adopted routed SoC with extracted RC and SRAM views at 40 and 80 ns (#277)
+- **PR #278**: chore(loom): resync installed Loom to v0.20.203
+- **PR #276**: layout: adopt the margin-85 antenna route (479 to 121 deck markers; T1 item 11 goes unmet)
+- **PR #274**: layout: recover the antenna repair margin trial shards from the fleet (#273)
+- **Issue #277** (closed): Time the adopted routed SoC at five corners with the SRAM views, at 25 and 12.5 MHz
+- **Issue #273** (closed): Recover the fleet shards for the antenna repair margin trials
 - **PR #271**: Check whether the prefix adder survives synthesis as portable RTL
 - **PR #269**: Measure what a shorter multiplier carry gains on the prefix adder (#267)
 - **PR #272**: chore(loom): resync installed Loom to v0.20.200
