@@ -442,7 +442,13 @@ change how the router weights diffusion (`ANTENNAGATEPLUSDIFF 15` in the tech
 LEF, against the deck's 2 for thin oxide).
 
 **Where the remaining components connect.** All 9 groups have supported names
-on SRAM `macro_q` nets, and the router flagged none of those nets in any pass.
+on SRAM `macro_q` nets. The router flagged one of the nine, I-SRAM
+`macro_q[0][7]`, once: before repair pass 1, at mux pin `_49_/I0`, with a
+Metal3 ratio of 515.17 against its limit of 400 ([router net
+list](soc_top.router-antenna.json)). No later pass lists it, but the deck still
+reports 19 markers on it at 449.48; its nine antenna cells are on the completed
+net and none is connected through Metal3. The router flagged none of the other
+eight in any pass.
 
 - **Six Metal3 thin-gate groups** (ratios 415.89 to 575.71, limit 400) are
   credited 1.035 µm² of diffusion, the SRAM output pin alone. None reaches an

@@ -261,8 +261,10 @@ A later margin-90 submission used the same committed request at `a27fd9d9`.
 The submitter assigned group `rs-20261229T205317Z-a27fd9d9`, then the first
 shard upload failed because the worker had no `batch-runner-submit` profile.
 No shard launched. The margin-90 route collected [below](#margin-90-collected-283)
-was graded against the margin-85 stream (`dbbd6465…`), whose classification is
-[`grades/m85/soc_top.antenna-classification.json`](grades/m85/soc_top.antenna-classification.json).
+was graded against the margin-85 stream (`dbbd6465…`), using its regraded
+classification
+[at commit `65d2188`](https://github.com/2AMLogic/gf180-riscv-soc/blob/65d2188/layout/out/antenna/soc_top.antenna-classification.json)
+([comparison and command](#margin-90-graded-and-adopted-221)).
 The `grades/` directories preserve the classifications used for the historical
 tables above.
 [Current net associations](../antenna/README.md#findings)
@@ -288,7 +290,7 @@ The shard ran once on a Spot `m7i.4xlarge` in `us-east-1c`: state `done`, exit
 | Routed DEF sha256 | `fd16fbc2a493a8927bd44a8ab643860845b3b888b9459a5713de7cc503aea36c` |
 | Post-route Verilog sha256 | `04755b21e990b112dfe57b8831dba5a9785f464998f261b71e64d312e3658faf` |
 | Flagged nets/pins after the first route | 54 / 55 |
-| After each repair pass | 11/11, 7/7, 2/2, 1/1, 0/0, 0/0, 0/0 |
+| After repair passes 1–7; final, after pass 8 | 11/11, 7/7, 2/2, 1/1, 0/0, 0/0, 0/0; 0/0 |
 | Diodes | 6213 |
 | Utilization | 73.34 % |
 | Wire (µm) | 2 109 515 |

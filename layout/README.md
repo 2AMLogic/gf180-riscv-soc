@@ -77,9 +77,9 @@ copy of the GDS. `layout/out/` holds what that job wrote, and
 | GDS | `out/soc_top.gds`, 53 988 938 bytes, sha256 `8679da7c80d6ca56…`; database unit 0.001 µm (0.0005 µm on klt 0.10.10's streams; the `sram_256x32` cell's geometry is identical on every layer) |
 
 The first route converged 19 771, 7 487, 6 510, 402, 6, 0, and the router's
-antenna check then flagged 54 nets and 55 pins. The eight repair passes left
-11/11, 7/7, 2/2, 1/1, 0/0, 0/0 and 0/0 violating nets/pins, and 6 213 diodes
-in all; with a margin, a pass inserts
+antenna check then flagged 54 nets and 55 pins. Repair passes 1–7 left
+11/11, 7/7, 2/2, 1/1, 0/0, 0/0 and 0/0 violating nets/pins, and the final
+result after pass 8 is 0/0, with 6 213 diodes in all; with a margin, a pass inserts
 cells even when the check flags nothing. The route metrics scope each pass as
 `route_pass:<i>__`, and the antenna record lists the flagged nets per pass.
 
