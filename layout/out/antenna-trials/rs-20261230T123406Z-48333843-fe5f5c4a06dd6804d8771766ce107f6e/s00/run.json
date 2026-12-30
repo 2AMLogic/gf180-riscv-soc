@@ -1,0 +1,40 @@
+{
+ "kind": "repo-script",
+ "repo": "2AMLogic/gf180-riscv-soc",
+ "commit": "483338435ad470e73d1cc2f54aab18e5a88c6633",
+ "script": "layout/fleet_route.sh",
+ "shard": "s00",
+ "exit_code": 0,
+ "requirements_exit_code": 0,
+ "started_at": "2026-12-30T12:37:21Z",
+ "wall_seconds": 9264,
+ "instance_type": "m6i.8xlarge",
+ "image_id": "ami-0b9d55da80622d603",
+ "retry_count": 0,
+ "input_sha256": {
+  "source_tarball": "5d8c33a451d57ad617bdd819e8b22f13ddd6c2f7a4b390641690cc8b7dff44fb",
+  "runner": "7027b3e7a749a0696d93af678f4cc78adaf5d430e6a8f7e4fcd203b95367694b"
+ },
+ "yosys": {
+  "requested": null,
+  "version": "Yosys 0.68+ (git sha1 a5af9d690, Release, GNU /usr/bin/c++ 13.3.0) [github.com/The-OpenROAD-Project/yosys at HEAD]",
+  "path": "/usr/local/bin/yosys",
+  "abc_path": "/usr/local/bin/yosys-abc",
+  "match": null
+ },
+ "outputs": {
+  "found": [
+   "build/fleet"
+  ],
+  "missing": [],
+  "provenance": {
+   "build/fleet": {
+    "status": "new",
+    "input_sha256": null,
+    "sha256": "0522ea725cb756774e93ee051ad3ec212f7c0f9bf69ac4647fa68b505610c1f2"
+   }
+  }
+ },
+ "expected_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198",
+ "image_pin_digest": "a73cbede0577cca195e7d053467893d886e2bb1876d92d15bb1c612436f7f198"
+}

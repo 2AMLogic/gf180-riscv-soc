@@ -249,9 +249,9 @@ stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
 The higher-margin requests differ from the adopted request only in
 `antenna_repair_ratio_margin`. All use klt 0.10.14. Only the margin-90
 submission of #283 ([below](#margin-90-collected-283)) produced a GDS.
-Margin 95 has since run and [timed out](#margin-95-timed-out-at-the-7200-s-cap-221),
-and margins [93 and 97](#margins-93-and-97-no-stream-221) launched without
-producing a stream.
+Margins 93 and 95 first ran into the 7200 s cap. Both finished with a longer
+cap and were [graded](#margins-93-and-95-graded-not-adopted-221). Margin
+[97 has no stream](#margins-93-and-97-first-launches-221).
 The margin-99 result comes from the collection recorded in [issue #221](https://github.com/2AMLogic/gf180-riscv-soc/issues/221).
 
 | Margin | Source commit | Request sha256 | Job group | Outcome |
@@ -372,8 +372,8 @@ again.
 **Decision.** Margin 90 replaces margin 85: fewer deck markers and groups with
 the router clean. **Regressions:** `klt erc` violating gates rose by one (6
 gate nets cleared, 7 new), its Metal4 and Metal5 levels rose, and 4 deck nets
-are new. It does not clear the antenna checks. No margin above 90 has
-produced a stream or been graded.
+are new. It does not clear the antenna checks. Margins 93 and 95 were graded
+later and [did not replace it](#margins-93-and-95-graded-not-adopted-221).
 
 ## Margin 95, timed out at the 7200 s cap (#221)
 
@@ -388,24 +388,14 @@ klt 0.10.14 and 16 threads.
 | `rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940` | `m7i.4xlarge`, `us-east-1c` | 2026-12-30 10:28 | `timeout`, exit 124, 7212 s. Empty route response, no GDS |
 | `rs-20261230T105011Z-48333843-abb15abf5d73ed8251df880203e43f75` | `m6i.4xlarge`, `us-east-1d` | 2026-12-30 10:51 | `interrupted` (Spot) at 6953 s. Empty route response |
 
-There is no stream to grade, so the margin-90 baseline stands. The collected
+Neither shard produced a stream. The collected
 files of the first shard are under
 [its group directory](rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940/s00/);
 it wrote no route log or metrics, so how far the route got is not established.
+The same request then ran to completion with a longer cap
+([below](#margins-93-and-95-graded-not-adopted-221)).
 
-**Pending: the same request with a longer cap.** Group
-`rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e`, shard `s00`,
-was launched at 2026-12-30 12:36 UTC on the `heavylong` profile
-(`m6i.8xlarge`, `us-east-1f`, `--timeout 21600`, 16 threads). It had not
-finished when this was written, and its outcome is unknown. Collect it before
-submitting margin 95 again:
-
-```sh
-repo-script-submit.py --collect rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e \
-    --profile batch-runner-submit --out build/fleet-run
-```
-
-## Margins 93 and 97, no stream (#221)
+## Margins 93 and 97, first launches (#221)
 
 These two were launched on 2026-12-29 and not recorded then. Their state was
 read from the job bucket on 2026-12-30. Each request differs from the margin-95
@@ -420,9 +410,88 @@ request only in `antenna_repair_ratio_margin`, on klt 0.10.14, the heavy image,
 The job record allows three launch attempts for the margin-97 group, so it may
 run again. Check its `status.json` before submitting margin 97.
 
-Margin 93 was resubmitted from the same source commit on 2026-12-30 at 13:19 UTC
-with the longer cap (`heavylong`, `--timeout 21600`): group
-`rs-20261230T131833Z-8233127e-9a929ac98caeea4182b5c1dd60c1d60d`.
+## Margins 93 and 95, graded, not adopted (#221)
+
+Both ran on the `heavylong` profile (`m6i.8xlarge`, `--timeout 21600`, klt
+0.10.14, 16 threads), from the source commits and requests listed above. Both
+ended `done` on the first attempt with `verdict.json` `pass: true`, response
+`status: ok_partial` for the four via rules.
+
+| | margin 93 | margin 95 |
+|---|---|---|
+| Job group (shard `s00`) | `rs-20261230T131833Z-8233127e-9a929ac98caeea4182b5c1dd60c1d60d` | `rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e` |
+| Zone, wall (s) | `us-east-1b`, 5662 | `us-east-1f`, 9264 |
+| GDS sha256 | `f544531f1ae7a42dfc6cbf092e4b105ac3c8d0c81cd8cd2f6b1755d3ab9055a6` | `0daacefa3368333c0627359640c6296d782ab93432021228736082c91051fa21` |
+| GDS bytes | 57 336 464 | 63 048 026 |
+| Routed DEF sha256 | `2926dcdddfb8654f13b95d70463f7a68ec58ebd5a07f11887bff14f1b29d1b20` | `9e36fd49b6c21b0522127a96e77a33e4aa9e9cb894af1756c85d481ee3417b95` |
+| Post-route Verilog sha256 | `d9afcd6904838c2d3604db37c35554f3dbc8373ed283d1269efd768f500290d0` | `599f55ff7ef635363b2fda79d9ffa718fd5cfa7c82c024fc4630582f3aca16f3` |
+
+Each was graded in an isolated copy of the tree with its own route log, metrics
+and post-route Verilog: klt 0.10.14, KLayout 0.30.12, the deck of open_pdks
+`f6eeac7`, unchanged limits. The four controls gave their expected outcomes in
+both runs. The reports are under [`grades/m93/`](grades/m93/) and
+[`grades/m95/`](grades/m95/). The margin-90 column is the committed
+[antenna record](../antenna/README.md).
+
+```sh
+python3 -I layout/antenna/compare_trials.py \
+    m90=layout/out/antenna/soc_top.antenna-classification.json \
+    m93=layout/out/antenna-trials/grades/m93/soc_top.antenna-classification.json \
+    m95=layout/out/antenna-trials/grades/m95/soc_top.antenna-classification.json
+```
+
+|  | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|
+| Router nets, first route | 54 | 54 | 54 |
+| Router pins, first route | 55 | 55 | 55 |
+| Router nets, final | 0 | 0 | 0 |
+| Router pins, final | 0 | 0 | 0 |
+| Diodes | 6213 | 11623 | 20741 |
+| Deck markers | 72 | 80 | 108 |
+| Deck groups | 9 | 12 | 15 |
+| Thin-gate markers | 65 | 73 | 101 |
+| Thin-gate groups | 6 | 9 | 12 |
+| `klt erc` violating gates | 121 | 119 | 121 |
+
+| Rule and layer (markers / groups) | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|
+| `ANT.16_i_ANT.4` Metal3 | 65 / 6 | 73 / 9 | 101 / 12 |
+| `ANT.16_ii_ANT.3` Metal2 | 7 / 3 | 7 / 3 | 7 / 3 |
+
+| `klt erc` violating levels | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|
+| Metal2 | 8 | 8 | 8 |
+| Metal3 | 98 | 99 | 98 |
+| Metal4 | 106 | 105 | 104 |
+| Metal5 | 121 | 119 | 121 |
+
+| Deck nets against the first column | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|
+| Candidate nets | 9 | 12 | 15 |
+| Candidate nets cleared | 0 | 6 | 4 |
+| Candidate nets new | 0 | 9 | 10 |
+| Thin-gate candidate nets | 6 | 9 | 12 |
+| Thin-gate candidate nets cleared | 0 | 6 | 4 |
+| Thin-gate candidate nets new | 0 | 9 | 10 |
+
+**Decision.** The margin-90 baseline (`8679da7c…`) stays. Margins 93 and 95
+have more deck markers and groups than it, with the router just as clean. The
+extra findings are Metal3 thin-gate; the three Metal2 thick-gate groups are
+unchanged. `klt erc` violating gates are 119 at margin 93 and 121 at margin 95,
+against 121 on the baseline. Each stream also has deck nets the baseline does not (9 at margin
+93, 10 at margin 95). More diodes did not mean fewer deck findings here: the
+counts rose from margin 90 to 95. Neither shard was repeated, and no LVS,
+supply ERC or DRC was run on either stream.
+
+The bundles are in git and in the store like the shards above (103 stored files
+and 30 zero-byte files each):
+
+```sh
+klt artifact get --all --prefix rs-20261230T131833Z-8233127e-9a929ac98caeea4182b5c1dd60c1d60d/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+klt artifact get --all --prefix rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+```
 
 ## What is not established
 
