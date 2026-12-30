@@ -11,6 +11,7 @@ triage role. Newest first.
 
 ### 2026-12-30
 
+- **PR #291**: layout: record the margin-95 antenna route timeout (#221)
 - **PR #287**: layout: adopt the margin-90 antenna route (deck 121 → 72 markers) (#221)
 - **PR #286**: layout: collect the margin-90 antenna route shard (#283)
 - **Issue #283** (closed): Run and collect the committed margin-90 antenna route on a batch-capable worker
