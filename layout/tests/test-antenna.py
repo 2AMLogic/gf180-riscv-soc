@@ -14,6 +14,7 @@ ANTENNA = LAYOUT / "antenna"
 sys.path.insert(0, str(ANTENNA))
 
 from classify import classify, collapse_passes
+from compare_trials import figures, report
 from klt_manifest import validate_report
 from parse_lyrdb import read_items
 from router_nets import NET_LIST, ROUTE_METRICS, logical_lines, parse, router_passes, validate_passes, validate_record
@@ -179,6 +180,36 @@ class RecordTest(unittest.TestCase):
 
     def test_published_router_net_list_matches_the_route_metrics(self):
         validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
+
+    def test_published_trial_evidence(self):
+        required = json.loads((ANTENNA / "evidence-files.json").read_text())
+        grades = ROUTE_OUT / "antenna-trials/grades"
+        # These historical snapshots published only the SoC reports.
+        historical = {"base", "m60", "m75", "m85"}
+        for grade in sorted(grades.iterdir()):
+            if not grade.is_dir() or grade.name in historical:
+                continue
+            files = json.loads((grade / "manifest.json").read_text())["files"]
+            self.assertEqual(set(files), set(required), grade.name)
+            for name in required:
+                with self.subTest(grade=grade.name, file=name):
+                    data = (grade / name).read_bytes()
+                    self.assertEqual(len(data), files[name]["bytes"])
+                    self.assertEqual(hashlib.sha256(data).hexdigest(), files[name]["sha256"])
+                    if name.startswith("controls/") and name.endswith(".erc.json"):
+                        source = name.removesuffix(".erc.json") + ".gds"
+                        self.assertEqual(json.loads(data)["provenance"]["input"]["content_hash"],
+                                         "sha256:" + files[source]["sha256"])
+
+    def test_klt_net_comparison_uses_distinct_supported_names(self):
+        def trial(names):
+            gates = [{"net": name, "violating_levels": []} for name in names]
+            return figures({"deck": [], "klt": gates, "summary": {"router": {}}})
+
+        comparison = report({"reference": trial(["a", "b", "c", None]), "trial": trial(["c", "d", "d"])})
+        self.assertIn("| Supported nets | 3 | 2 |", comparison)
+        self.assertIn("| Supported nets cleared | 0 | 2 |", comparison)
+        self.assertIn("| Supported nets new | 0 | 1 |", comparison)
 
     def test_manifest_publishes_final_counts_without_pin_details(self):
         with tempfile.TemporaryDirectory() as tmp:

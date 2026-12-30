@@ -1,0 +1,34 @@
+ok    fetched 2 gf180-sram macro view files @ 78d1e25515620c9ecfd3c37fdf2df8c3eff56c40 into /tmp/sram-views.Fyk9QG/fetched
+fetch-sram-views: macro views at 78d1e25515620c9ecfd3c37fdf2df8c3eff56c40 verified into /var/tmp/eda-job-rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e-s00/src/build/sram
+check_layout: ok (8 macros, macro-level LEF, pinned views)
+klt place-and-route post-route: def_read started (0s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+Warning: No mapping for purpose 'BLOCKAGE' - layer is ignored (line=147445, cell=, file=soc_top.def)
+klt place-and-route post-route: def_read finished in 4.3s (4s total)
+klt place-and-route post-route: library_merge started (4s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: library_merge finished in 0.7s (5s total)
+klt place-and-route post-route: single_pin_nets started (5s total)
+klt place-and-route post-route: single_pin_nets finished in 14.7s (20s total)
+klt place-and-route post-route: merge_checks started (20s total)
+klt place-and-route post-route: merge_checks finished in 0.1s (20s total)
+klt place-and-route post-route: min_area_repair started (20s total)
+klt place-and-route post-route: min_area_repair finished in 0.0s (20s total)
+klt place-and-route post-route: power_stack_repair started (20s total)
+klt place-and-route post-route: power_stack_repair finished in 0.0s (20s total)
+klt place-and-route post-route: m4_grid_repair started (20s total)
+klt place-and-route post-route: m4_grid_repair finished in 0.0s (20s total)
+klt place-and-route post-route: via_pad_trim started (20s total)
+klt place-and-route post-route: via_pad_trim finished in 0.0s (20s total)
+klt place-and-route post-route: dbu_refine started (20s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: dbu_refine finished in 2.5s (22s total)
+klt place-and-route post-route: gds_write started (22s total) -- the heartbeat may stay silent until it returns: KLayout calls hold the interpreter lock
+klt place-and-route post-route: gds_write finished in 2.9s (25s total)
+klt place-and-route: warning: tap cells inside the macro keep-out blockage (issue #10925): DEF 'soc_top.def' places 1880 tapcell(s) and 2528 endcap(s) inside a macros[].halo/keepout placement blockage (power.placed.tapcells_in_blockage, power.placed.endcaps_in_blockage). The blockage binds the placer only: tapcell reads neither field, so tap cells along the rows and the end caps at cut row ends can land inside it. To keep the band empty, state library.tapcell.row_cut_halo on both axes at or beyond the keep-out, which cuts every row in it -- a row cut, not a placement-only keep-out (see docs/cli/place-and-route.md, 'Macro keep-outs')
+klt place-and-route: warning: macro P/G pin (issue #11122): whether wiring touches the macro supply pins was not measured: the LEF reader resolved no pin geometry for instance u_fabric/u_dsram/u_array/g_macro[0].u_macro
+klt place-and-route: warning: OpenROAD skipped 4 technology LEF rules it does not support or could not parse (Via1 LEF58_EOLENCLOSURE [ODB-0388]; Via2 LEF58_EOLENCLOSURE [ODB-0388]; Via3 LEF58_EOLENCLOSURE [ODB-0388]; Via4 LEF58_EOLENCLOSURE [ODB-0388]). See lef_rule_coverage.skipped_rules.
+OpenROAD 26Q4-1310-g98c6045c72 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 16 thread(s).
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
