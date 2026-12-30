@@ -163,7 +163,7 @@ def check_antenna_record(out, gds_sha):
 
     required = json.loads((ROOT / "layout/antenna/evidence-files.json").read_text())
     entries = manifest.get("files", {})
-    for name in sorted(set(entries) - set(required)):
+    for name in sorted(set(entries).difference(required)):
         fails.append(f"antenna record: {name} is outside the published evidence set")
     for name in required:
         path = record / name

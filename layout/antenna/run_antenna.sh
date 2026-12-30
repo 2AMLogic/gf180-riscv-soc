@@ -54,7 +54,8 @@ python3 -I layout/antenna/classify.py "$nets" "$metrics" "$scratch/soc_top.anten
 echo "== negative controls"
 layout/antenna/run_controls.sh "$scratch/controls"
 python3 layout/antenna/record_manifest.py "$scratch"
-# Publish the fixed evidence set. Keep full reports and intermediates out of it.
+# Publish the files this run's manifest records, then the manifest. Full reports
+# and intermediates stay out of it.
 mkdir -p "$out/controls"
 python3 -I - "$scratch" "$out" <<'PY'
 import json
@@ -63,7 +64,7 @@ import sys
 from pathlib import Path
 
 source, out = map(Path, sys.argv[1:])
-files = json.loads(Path("layout/antenna/evidence-files.json").read_text())
+files = json.loads((source / "manifest.json").read_text())["files"]
 for name in [*files, "manifest.json"]:
     shutil.copyfile(source / name, out / name)
 PY
