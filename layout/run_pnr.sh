@@ -36,12 +36,33 @@ req=layout/place_and_route.json
 if [[ -n "${LAYOUT_TARGET_STAGE:-}" ]]; then
     mkdir -p build/layout
     python3 -I - "$req" "$LAYOUT_TARGET_STAGE" build/layout/place_and_route.json <<'PY'
-import json, sys
-r = json.load(open(sys.argv[1])); r["target_stage"] = sys.argv[2]
-json.dump(r, open(sys.argv[3], "w"), indent=2)
+import json
+import os
+import sys
+from pathlib import Path
+
+base, stage, out = sys.argv[1:4]
+source_dir = Path(base).parent.resolve()
+out_dir = Path(out).parent.resolve()
+
+def rebase(path):
+    # Fold only leading '..' components. A later '..' may follow a symlink.
+    anchor = source_dir
+    tail = Path(path)
+    while tail.is_relative_to(".."):
+        anchor = anchor.parent
+        tail = tail.relative_to("..")
+    return str(Path(os.path.relpath(anchor, out_dir)) / tail)
+
+r = json.loads(Path(base).read_text())
+r["target_stage"] = stage
+r["netlist"] = rebase(r["netlist"])
+for macro in r["macros"]:
+    for key in ("lef", "gds"):
+        if key in macro:
+            macro[key] = rebase(macro[key])
+Path(out).write_text(json.dumps(r, indent=2))
 PY
-    # relative paths resolve against the request's directory
-    sed -i 's#"\.\./build/#"../../build/#g; s#"\.\./synth/#"../../synth/#g' build/layout/place_and_route.json
     req=build/layout/place_and_route.json
 fi
 
