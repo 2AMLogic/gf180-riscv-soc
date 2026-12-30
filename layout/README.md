@@ -16,7 +16,7 @@ is cell delay on the core's one-cycle execute path, not clock skew.
 
 **The committed layout is the route of the committed netlist, at the
 `gf180-sram` pin past the pin antenna data, with eight antenna repair passes
-and `antenna_repair_ratio_margin: 85` (#221).** Everything under
+and `antenna_repair_ratio_margin: 90` (#221).** Everything under
 [`out/`](out/) was made from `synth/soc_top_synth.v` as committed (sha256
 `362202fb9731…`) on klt 0.10.14, with the 8 macros of the pin `78d1e25`
 ([`macro-views.lock.json`](macro-views.lock.json),
@@ -96,10 +96,11 @@ This run used the image's own deck, which carries all 15 Liberty corners of
 the library. At `ss_125C_3v00`, klt's in-flow estimate on the routed layout,
 macro paths unconstrained (no macro Liberty is read; see
 [`spec/macro-layout-views-decision.md`](../spec/macro-layout-views-decision.md)):
-worst setup slack -23.1 ns at a 40 ns period (the same on the margin-85
-stream), worst hold slack +1.69 ns. Over all 15 corners the response reports
-2 551 setup-violating endpoints, a worst hold slack of +0.32 ns and a clock
-skew of 8.1 ns. The in-flow figure is 16.2 MHz. That is **below the 25 MHz
+worst setup slack -21.9 ns at a 40 ns period (-22.0 ns on the margin-85
+stream), worst hold slack +1.69 ns, 2 551 setup-violating endpoints (a
+nominal-corner count) and a clock skew of 8.1 ns. Over all 15 corners the
+response reports a worst setup slack of -170.1 ns and a worst hold slack of
++0.32 ns. The in-flow figure is 16.2 MHz. That is **below the 25 MHz
 target** of `spec/soc.md` and above its 12.5 MHz fallback, and it is **not a
 signoff Fmax and not measured**: it is an estimate on logic paths only.
 Post-route STA with the macro Liberty is item 5. The [timing study](timing/README.md)
@@ -147,7 +148,7 @@ KLayout tech files. They total 22 MB unpacked. The job checks the same pin
 and uses the carried deck when the image has no matching install. With the
 bundled deck, the response lists one Liberty corner, `ss_125C_3v00`. An image
 deck at the pinned revision takes precedence and brings all of its corners, as
-in the committed route: `ami-0acb2e711dd62cf72` ships `gf180mcuD` at `f6eeac7`
+in the committed route: `ami-0b9d55da80622d603` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
@@ -160,8 +161,9 @@ instances wrote the same `soc_top.gds`, sha256
 | `rs-20261229T234558Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1c` | 4329 | yes, committed |
 | `rs-20261230T053858Z-a27fd9d9-s00` | `a27fd9d` | `us-east-1d` | 5207 | yes, the cited regeneration |
 
-Both ran the same commit and request, and also wrote the same routed DEF and
-post-route Verilog. The second shard is the regeneration that
+Both ran the same commit and request. The build also recorded the same routed
+DEF and post-route Verilog, but the repeat shard publishes only its GDS
+checksum, so that part cannot be checked from the tree. The second shard is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
 file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
@@ -223,7 +225,7 @@ The runs and their stage entries are recorded in
 
 **What is not established.** Both committed-route runs used klt 0.10.14,
 OpenROAD `26Q4-1310-g98c6045c72`, the heavy image's engine, at 16 threads, on
-the image `ami-0acb2e711dd62cf72`. A different klt,
+the image `ami-0b9d55da80622d603`. A different klt,
 engine, image or thread count may route differently. A two-thread shard of the unexcluded flow
 (`layout/fleet_route.sh 2`, job `rs-20261210T210600Z-6482baf5-s00`) had
 written no GDS when its 7200 s job cap was reached, so whether

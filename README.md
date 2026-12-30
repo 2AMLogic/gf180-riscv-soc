@@ -144,7 +144,7 @@ Item 2 (Layout) is attested from the committed routed stream,
 the stream's own sha256 and records that regenerating it produced the same
 bytes: two shards of the flow at the `gf180-sram` pin `78d1e25`, on
 independent Spot instances, wrote the same GDS (#218; #221 routed it again,
-most recently with `antenna_repair_ratio_margin: 85`;
+most recently with `antenna_repair_ratio_margin: 90`;
 [`layout/README.md`](layout/README.md)). The stream is the route of the
 committed netlist: the response's `provenance.input.content_hash` is the
 sha256 of `synth/soc_top_synth.v`.

@@ -313,8 +313,19 @@ none failed; GDS and Verilog digests as above) and graded in an isolated copy
 of the tree with its own route log, metrics and post-route Verilog: klt
 0.10.14, KLayout 0.30.12, the deck of open_pdks `f6eeac7`, unchanged limits.
 The four controls gave their expected outcomes. Its record is the committed
-[antenna record](../antenna/README.md); the margin-85 record it is compared
-with is at commit `65d2188` (and under [`grades/m85/`](grades/m85/)).
+[antenna record](../antenna/README.md). The margin-85 record it is compared
+with is the regraded classification
+[at commit `65d2188`](https://github.com/2AMLogic/gf180-riscv-soc/blob/65d2188/layout/out/antenna/soc_top.antenna-classification.json),
+not the one under [`grades/m85/`](grades/m85/): that older file leaves two
+Metal2 groups unresolved, so comparing against it reports 6 new nets, not 4.
+From the repository root:
+
+```sh
+git show 65d2188:layout/out/antenna/soc_top.antenna-classification.json > /tmp/m85-regraded.json
+python3 -I layout/antenna/compare_trials.py \
+    m85=/tmp/m85-regraded.json \
+    m90=layout/out/antenna/soc_top.antenna-classification.json
+```
 
 |  | margin 85 | margin 90 |
 |---|---:|---:|
@@ -348,8 +359,10 @@ with is at commit `65d2188` (and under [`grades/m85/`](grades/m85/)).
 
 A repeat shard, `rs-20261230T053858Z-a27fd9d9-s00` (same commit and request,
 `m6i.4xlarge`, `us-east-1d`, state `done`, gate `pass: true`), wrote the same
-GDS, DEF and post-route Verilog byte for byte. Its metadata is in the tree; its
-large files are not stored again.
+GDS byte for byte. The DEF and post-route Verilog were recorded as identical
+too, but the shard publishes only its GDS checksum, so that cannot be checked
+from the tree. Its metadata is in the tree; its large files are not stored
+again.
 
 **Decision.** Margin 90 replaces margin 85: fewer deck markers and groups with
 the router clean. **Regressions:** `klt erc` violating gates rose by one (6
