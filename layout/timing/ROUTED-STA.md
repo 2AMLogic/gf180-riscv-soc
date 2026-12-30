@@ -7,7 +7,7 @@ the SRAM model has the [limits below](#limits-of-the-result), and no functional
 verification is part of it. Nothing here is a signoff Fmax or measured. #27 owns
 signoff STA. A later route (#221) is not covered: this record is tied to the
 digests under [Inputs](#inputs). **The committed stream is no longer the one
-timed here:** #221 replaced it with the margin-90 route (`8679da7c…`), which
+timed here:** #221 replaced it with later routes, now the margin-88 one (`dd75f661…`), which
 has not had this analysis. `routed_sta.py` checks the committed Verilog and GDS
 against the digests below, so it does not rerun at this commit; use `65d2188`.
 

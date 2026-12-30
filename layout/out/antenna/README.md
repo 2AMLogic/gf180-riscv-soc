@@ -1,22 +1,22 @@
 # Antenna grading of the committed SoC route (#221)
 
 Both antenna checks report violations on `layout/out/soc_top.gds`, SHA-256
-`8679da7c80d6ca5676f8dace2cd2604481b86812b10d44eab8bf25d196e83af1`, the route
-with eight antenna repair passes and `antenna_repair_ratio_margin: 90` on klt
+`dd75f661496c5334a7e0a1e2f791704424d414273da8f4ab198335053ee1257d`, the route
+with eight antenna repair passes and `antenna_repair_ratio_margin: 88` on klt
 0.10.14 (#221). The router's own check is clean on this stream; the deck's and
 `klt erc`'s findings below are the open defects. The
 [manifest](manifest.json) binds the reports, classification, the router's
 flagged nets and four controls to this stream. The LVS and supply ERC records
 cover the same GDS.
 
-Raising the margin from 85 took the deck from 121 markers in 17 groups on the
-previous stream (`dbbd6465…`, 2,925 diodes; its record is at commit `65d2188`)
-to 72 in 9, while `klt erc` rose from 120 violating gates to 121. The
-comparison is in the
-[trial record](../antenna-trials/README.md#margin-90-graded-and-adopted-221).
-Earlier streams: `5f311273…` (479 markers in 79 groups, record at commit
-`bfeba46`), `36e46918…` (286 in 41, at commit `a037b3f`) and `7da170b8…`
-(320 in 48, at commit `8b0b08f`).
+Moving the margin from 90 to 88 took the deck from 72 markers in 9 groups on
+the previous stream (`8679da7c…`, 6,213 diodes; its record is at commit
+`dd19a20`) to 44 in 8, while `klt erc` rose from 121 violating gates to 122.
+The comparison is in the
+[trial record](../antenna-trials/README.md#margin-88-graded-and-adopted-221).
+Earlier streams: `dbbd6465…` (121 markers in 17 groups, record at commit
+`65d2188`), `5f311273…` (479 in 79, at commit `bfeba46`), `36e46918…` (286 in
+41, at commit `a037b3f`) and `7da170b8…` (320 in 48, at commit `8b0b08f`).
 
 | Tool | Model | Evidence |
 |---|---|---|
@@ -45,385 +45,374 @@ their multiplicities. The deck supplies the credited diffusion area. [Net extrac
 
 <!-- BEGIN GENERATED ANTENNA GROUPS -->
 
-The PDK deck reports **72 markers in 9 groups**.
+The PDK deck reports **44 markers in 8 groups**.
 
 | Association | Groups | Markers |
 |---|---:|---:|
-| Supported | 9 | 72 |
+| Supported | 8 | 44 |
 | Provisional | 0 | 0 |
 | Unresolved | 0 | 0 |
 
-Supported candidates name 9 distinct routed nets. klt reports 121 violating gates, of which 121 have supported net names. Observed overlap covers 6 klt gates. Overlap is unknown where no common identity is established.
+Supported candidates name 8 distinct routed nets. klt reports 122 violating gates, of which 122 have supported net names. Observed overlap covers 5 klt gates. Overlap is unknown where no common identity is established.
 
 | Rule | Groups | Markers |
 |---|---:|---:|
-| `ANT.16_i_ANT.4` | 6 | 65 |
+| `ANT.16_i_ANT.4` | 5 | 37 |
 | `ANT.16_ii_ANT.3` | 3 | 7 |
 
 | Rule | Layer | Ratio | Limit | Gate (µm²) | Credited diffusion (µm²) | Perimeter (µm) | Markers | Candidate names | klt overlap |
 |---|---|---:|---:|---:|---:|---:|---:|---|---|
-| `ANT.16_i_ANT.4` | Metal3 | 575.71 | 400 | 0.420 | 1.035 | 2654.66 | 6 | `u_fabric/u_dsram/u_array/macro_q[0][5]` (supported) | observed |
-| `ANT.16_i_ANT.4` | Metal3 | 555.78 | 400 | 0.420 | 1.035 | 2562.78 | 17 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` (supported) | observed |
-| `ANT.16_i_ANT.4` | Metal3 | 532.76 | 400 | 0.420 | 1.035 | 2456.62 | 7 | `u_fabric/u_dsram/u_array/macro_q[3][17]` (supported) | observed |
-| `ANT.16_i_ANT.4` | Metal3 | 484.31 | 400 | 0.420 | 1.035 | 2233.22 | 10 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` (supported) | observed |
-| `ANT.16_i_ANT.4` | Metal3 | 449.48 | 400 | 0.420 | 1.035 | 2072.62 | 19 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` (supported) | observed |
-| `ANT.16_i_ANT.4` | Metal3 | 415.89 | 400 | 0.420 | 1.035 | 1917.70 | 6 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` (supported) | observed |
+| `ANT.16_i_ANT.4` | Metal3 | 549.72 | 400 | 0.420 | 1.035 | 2534.82 | 6 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` (supported) | observed |
+| `ANT.16_i_ANT.4` | Metal3 | 504.63 | 400 | 0.420 | 1.035 | 2326.90 | 8 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` (supported) | observed |
+| `ANT.16_i_ANT.4` | Metal3 | 479.52 | 400 | 0.420 | 1.035 | 2211.14 | 6 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` (supported) | observed |
+| `ANT.16_i_ANT.4` | Metal3 | 456.34 | 400 | 0.420 | 1.035 | 2104.22 | 9 | `u_fabric/u_dsram/u_array/macro_q[0][1]` (supported) | observed |
+| `ANT.16_i_ANT.4` | Metal3 | 412.82 | 400 | 0.420 | 1.035 | 1903.54 | 8 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` (supported) | observed |
 | `ANT.16_ii_ANT.3` | Metal2 | 481.49 | 400 | 0.501 | 0.000 | 447.16 | 2 | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[2][4]` (supported) | unknown |
 | `ANT.16_ii_ANT.3` | Metal2 | 478.28 | 400 | 0.501 | 0.000 | 444.18 | 3 | `u_fabric/u_dsram/u_array/macro_q[1][18]` (supported) | unknown |
-| `ANT.16_ii_ANT.3` | Metal2 | 476.26 | 400 | 0.501 | 0.000 | 442.30 | 2 | `u_fabric/u_dsram/u_array/macro_q[2][7]` (supported) | unknown |
+| `ANT.16_ii_ANT.3` | Metal2 | 477.46 | 400 | 0.501 | 0.000 | 443.42 | 2 | `u_fabric/u_dsram/u_array/macro_q[2][7]` (supported) | unknown |
 
-The router's own check flagged 54 nets and 55 pins after route pass 0, 11 nets and 11 pins after route pass 1, 7 nets and 7 pins after route pass 2, 2 nets and 2 pins after route pass 3, 1 nets and 1 pins after route pass 4, 0 nets and 0 pins after route pass 5 to 7 (pass 0 is the first route, before any repair; pass k is the reroute after repair pass k), and 0 nets and 0 pins on the final route, with 6213 diodes inserted in all. The [router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the layer, the router's side-area ratio and the limit it exceeded.
+The router's own check flagged 54 nets and 55 pins after route pass 0, 11 nets and 11 pins after route pass 1, 3 nets and 3 pins after route pass 2, 5 nets and 6 pins after route pass 3, 1 nets and 1 pins after route pass 4, 0 nets and 0 pins after route pass 5 to 6, 1 nets and 1 pins after route pass 7 (pass 0 is the first route, before any repair; pass k is the reroute after repair pass k), and 0 nets and 0 pins on the final route, with 4623 diodes inserted in all. The [router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the layer, the router's side-area ratio and the limit it exceeded.
 
-klt erc reports **121 violating gates**. Each is an open defect under its model, which gives diffusion no credit. A gate whose net identity is not established is `unresolved`.
+klt erc reports **122 violating gates**. Each is an open defect under its model, which gives diffusion no credit. A gate whose net identity is not established is `unresolved`.
 
 | Gate | Net | Pin labels | Gate (µm²) | Contacted diffusion | Layer | Ratio | Limit |
 |---|---|---|---:|---|---|---:|---:|
-| `gate140` | `u_fabric/net2105` | I,I0,I1,Z | 5.0860 | yes | Metal3 | 400.44 | 400 |
-| `gate140` | `u_fabric/net2105` | I,I0,I1,Z | 5.0860 | yes | Metal4 | 417.80 | 400 |
-| `gate140` | `u_fabric/net2105` | I,I0,I1,Z | 5.0860 | yes | Metal5 | 481.52 | 400 |
-| `gate176` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal2 | 498.11 | 400 |
-| `gate176` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal3 | 513.72 | 400 |
-| `gate176` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal4 | 516.29 | 400 |
-| `gate176` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal5 | 516.29 | 400 |
-| `gate67305` | `u_fabric/u_dsram/u_array/macro_q[0][20]` | I,I0 | 0.9215 | yes | Metal3 | 401.25 | 400 |
-| `gate67305` | `u_fabric/u_dsram/u_array/macro_q[0][20]` | I,I0 | 0.9215 | yes | Metal4 | 401.25 | 400 |
-| `gate67305` | `u_fabric/u_dsram/u_array/macro_q[0][20]` | I,I0 | 0.9215 | yes | Metal5 | 401.25 | 400 |
-| `gate67335` | `u_fabric/u_dsram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal3 | 418.82 | 400 |
-| `gate67335` | `u_fabric/u_dsram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal4 | 418.82 | 400 |
-| `gate67335` | `u_fabric/u_dsram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal5 | 418.82 | 400 |
-| `gate67350` | `u_fabric/u_dsram/u_array/macro_q[0][29]` | I,I0 | 0.9215 | yes | Metal3 | 411.08 | 400 |
-| `gate67350` | `u_fabric/u_dsram/u_array/macro_q[0][29]` | I,I0 | 0.9215 | yes | Metal4 | 411.08 | 400 |
-| `gate67350` | `u_fabric/u_dsram/u_array/macro_q[0][29]` | I,I0 | 0.9215 | yes | Metal5 | 411.08 | 400 |
-| `gate67355` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal3 | 411.40 | 400 |
-| `gate67355` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal4 | 411.85 | 400 |
-| `gate67355` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal5 | 411.85 | 400 |
-| `gate67582` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal3 | 418.34 | 400 |
-| `gate67582` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal4 | 418.34 | 400 |
-| `gate67582` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal5 | 418.34 | 400 |
-| `gate67725` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal3 | 604.76 | 400 |
-| `gate67725` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal4 | 606.70 | 400 |
-| `gate67725` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal5 | 606.70 | 400 |
-| `gate67738` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal3 | 527.35 | 400 |
-| `gate67738` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal4 | 527.35 | 400 |
-| `gate67738` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal5 | 527.35 | 400 |
-| `gate67747` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal3 | 593.67 | 400 |
-| `gate67747` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal4 | 593.67 | 400 |
-| `gate67747` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal5 | 593.67 | 400 |
-| `gate67784` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal3 | 573.11 | 400 |
-| `gate67784` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal4 | 573.11 | 400 |
-| `gate67784` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal5 | 573.11 | 400 |
-| `gate67787` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal3 | 564.18 | 400 |
-| `gate67787` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal4 | 570.05 | 400 |
-| `gate67787` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal5 | 570.05 | 400 |
-| `gate67789` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal3 | 519.99 | 400 |
-| `gate67789` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal4 | 519.99 | 400 |
-| `gate67789` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal5 | 519.99 | 400 |
-| `gate67791` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal3 | 514.56 | 400 |
-| `gate67791` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal4 | 514.56 | 400 |
-| `gate67791` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal5 | 514.56 | 400 |
-| `gate67793` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal3 | 507.82 | 400 |
-| `gate67793` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal4 | 507.82 | 400 |
-| `gate67793` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal5 | 507.82 | 400 |
-| `gate67795` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal3 | 516.15 | 400 |
-| `gate67795` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal4 | 528.69 | 400 |
-| `gate67795` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal5 | 528.69 | 400 |
-| `gate67797` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal3 | 566.62 | 400 |
-| `gate67797` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal4 | 566.62 | 400 |
-| `gate67797` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal5 | 566.62 | 400 |
-| `gate67799` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal3 | 593.22 | 400 |
-| `gate67799` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal4 | 593.22 | 400 |
-| `gate67799` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal5 | 593.22 | 400 |
-| `gate67801` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal3 | 598.46 | 400 |
-| `gate67801` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal4 | 598.46 | 400 |
-| `gate67801` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal5 | 598.46 | 400 |
-| `gate67803` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal3 | 479.65 | 400 |
-| `gate67803` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal4 | 479.65 | 400 |
-| `gate67803` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal5 | 479.65 | 400 |
-| `gate67805` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal3 | 528.80 | 400 |
-| `gate67805` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal4 | 528.80 | 400 |
-| `gate67805` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal5 | 528.80 | 400 |
-| `gate67807` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal3 | 468.32 | 400 |
-| `gate67807` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal4 | 468.32 | 400 |
-| `gate67807` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal5 | 468.32 | 400 |
-| `gate67809` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal3 | 463.26 | 400 |
-| `gate67809` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal4 | 463.26 | 400 |
-| `gate67809` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal5 | 463.26 | 400 |
-| `gate67813` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal3 | 461.79 | 400 |
-| `gate67813` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal4 | 461.79 | 400 |
-| `gate67813` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal5 | 461.79 | 400 |
-| `gate67815` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal3 | 455.09 | 400 |
-| `gate67815` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal4 | 455.09 | 400 |
-| `gate67815` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal5 | 455.09 | 400 |
-| `gate69150` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal3 | 532.84 | 400 |
-| `gate69150` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal4 | 567.69 | 400 |
-| `gate69150` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 707.96 | 400 |
-| `gate69155` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal2 | 843.77 | 400 |
-| `gate69155` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal3 | 1645.58 | 400 |
-| `gate69155` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal4 | 1734.21 | 400 |
-| `gate69155` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal5 | 2337.05 | 400 |
-| `gate69158` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal2 | 883.44 | 400 |
-| `gate69158` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal3 | 2043.22 | 400 |
-| `gate69158` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal4 | 2086.07 | 400 |
-| `gate69158` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal5 | 2086.07 | 400 |
-| `gate69284` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal2 | 918.10 | 400 |
-| `gate69284` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal3 | 2055.43 | 400 |
-| `gate69284` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal4 | 2124.04 | 400 |
-| `gate69284` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal5 | 2166.30 | 400 |
-| `gate69808` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal2 | 727.14 | 400 |
-| `gate69808` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal3 | 1476.43 | 400 |
-| `gate69808` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal4 | 1602.97 | 400 |
-| `gate69808` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal5 | 2279.51 | 400 |
-| `gate69809` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal2 | 894.26 | 400 |
-| `gate69809` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal3 | 2066.81 | 400 |
-| `gate69809` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal4 | 2155.08 | 400 |
-| `gate69809` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal5 | 2155.08 | 400 |
-| `gate69814` | `u_fabric/net2068` | I,I0,Z | 0.5235 | yes | Metal2 | 696.43 | 400 |
-| `gate69814` | `u_fabric/net2068` | I,I0,Z | 0.5235 | yes | Metal3 | 1449.73 | 400 |
-| `gate69814` | `u_fabric/net2068` | I,I0,Z | 0.5235 | yes | Metal4 | 1579.96 | 400 |
-| `gate69814` | `u_fabric/net2068` | I,I0,Z | 0.5235 | yes | Metal5 | 2220.35 | 400 |
-| `gate69829` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal3 | 669.40 | 400 |
-| `gate69829` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal4 | 673.85 | 400 |
-| `gate69829` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal5 | 940.86 | 400 |
-| `gate69854` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal2 | 884.01 | 400 |
-| `gate69854` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal3 | 1690.07 | 400 |
-| `gate69854` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal4 | 1765.21 | 400 |
-| `gate69854` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal5 | 2410.68 | 400 |
-| `gate70133` | `u_fabric/delaynet_14_clk_i` | I,Z | 1.6800 | yes | Metal5 | 511.05 | 400 |
-| `gate70141` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal3 | 484.24 | 400 |
-| `gate70141` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal4 | 484.24 | 400 |
-| `gate70141` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal5 | 484.24 | 400 |
-| `gate70205` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal3 | 513.25 | 400 |
-| `gate70205` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal4 | 513.25 | 400 |
-| `gate70205` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal5 | 513.25 | 400 |
-| `gate70451` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal3 | 410.04 | 400 |
-| `gate70451` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal4 | 412.69 | 400 |
-| `gate70451` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal5 | 412.69 | 400 |
-| `gate70499` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal3 | 406.73 | 400 |
-| `gate70499` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal4 | 406.73 | 400 |
-| `gate70499` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal5 | 406.73 | 400 |
-| `gate70559` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal3 | 553.96 | 400 |
-| `gate70559` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal4 | 556.59 | 400 |
-| `gate70559` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal5 | 556.59 | 400 |
-| `gate70709` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal3 | 582.25 | 400 |
-| `gate70709` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal4 | 582.25 | 400 |
-| `gate70709` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal5 | 582.25 | 400 |
-| `gate70722` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal3 | 531.29 | 400 |
-| `gate70722` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal4 | 534.66 | 400 |
-| `gate70722` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal5 | 539.95 | 400 |
-| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal3 | 472.99 | 400 |
-| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal4 | 478.03 | 400 |
-| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal5 | 551.33 | 400 |
-| `gate70808` | `u_fabric/u_dsram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal3 | 499.43 | 400 |
-| `gate70808` | `u_fabric/u_dsram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal4 | 513.17 | 400 |
-| `gate70808` | `u_fabric/u_dsram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal5 | 541.45 | 400 |
-| `gate70915` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal3 | 456.14 | 400 |
-| `gate70915` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal4 | 467.39 | 400 |
-| `gate70915` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal5 | 520.49 | 400 |
-| `gate71052` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal3 | 565.66 | 400 |
-| `gate71052` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal4 | 565.66 | 400 |
-| `gate71052` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal5 | 565.66 | 400 |
-| `gate71053` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal3 | 594.32 | 400 |
-| `gate71053` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal4 | 594.32 | 400 |
-| `gate71053` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal5 | 594.32 | 400 |
-| `gate71058` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal3 | 513.63 | 400 |
-| `gate71058` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal4 | 519.72 | 400 |
-| `gate71058` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal5 | 558.65 | 400 |
-| `gate71060` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal3 | 518.50 | 400 |
-| `gate71060` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal4 | 522.27 | 400 |
-| `gate71060` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal5 | 522.27 | 400 |
-| `gate71392` | `u_fabric/u_dsram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal3 | 478.58 | 400 |
-| `gate71392` | `u_fabric/u_dsram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal4 | 483.03 | 400 |
-| `gate71392` | `u_fabric/u_dsram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal5 | 503.83 | 400 |
-| `gate71604` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal3 | 528.84 | 400 |
-| `gate71604` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal4 | 530.72 | 400 |
-| `gate71604` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal5 | 557.94 | 400 |
-| `gate75597` | `u_fabric/timer_rdata[3]` | A1,I,Q | 0.5200 | yes | Metal4 | 473.30 | 400 |
-| `gate75597` | `u_fabric/timer_rdata[3]` | A1,I,Q | 0.5200 | yes | Metal5 | 473.30 | 400 |
-| `gate75598` | `u_fabric/timer_rdata[6]` | A1,I,Q | 0.5200 | yes | Metal4 | 425.85 | 400 |
-| `gate75598` | `u_fabric/timer_rdata[6]` | A1,I,Q | 0.5200 | yes | Metal5 | 453.23 | 400 |
-| `gate76173` | `u_fabric/timer_rdata[7]` | A1,I,Q | 0.5200 | yes | Metal4 | 460.60 | 400 |
-| `gate76173` | `u_fabric/timer_rdata[7]` | A1,I,Q | 0.5200 | yes | Metal5 | 473.30 | 400 |
-| `gate76280` | `u_fabric/timer_rdata[4]` | A1,I,Q | 0.5200 | yes | Metal4 | 487.16 | 400 |
-| `gate76280` | `u_fabric/timer_rdata[4]` | A1,I,Q | 0.5200 | yes | Metal5 | 487.16 | 400 |
-| `gate102814` | `u_fabric/net2084` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 491.82 | 400 |
-| `gate104062` | `u_fabric/net2126` | I,I0,Z | 1.9450 | yes | Metal5 | 698.08 | 400 |
-| `gate105176` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal3 | 481.40 | 400 |
-| `gate105176` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal4 | 488.70 | 400 |
-| `gate105176` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal5 | 528.92 | 400 |
-| `gate105177` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal3 | 499.85 | 400 |
-| `gate105177` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal4 | 508.59 | 400 |
-| `gate105177` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal5 | 512.57 | 400 |
-| `gate106495` | `u_fabric/net2112` | I,I0,Z | 2.0940 | yes | Metal4 | 411.99 | 400 |
-| `gate106495` | `u_fabric/net2112` | I,I0,Z | 2.0940 | yes | Metal5 | 566.22 | 400 |
-| `gate107602` | `u_fabric/net2122` | I,I0,Z | 2.0940 | yes | Metal5 | 627.79 | 400 |
-| `gate107763` | `u_fabric/net2114` | A1,I,I0,Z | 2.5195 | yes | Metal4 | 418.52 | 400 |
-| `gate107763` | `u_fabric/net2114` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 433.83 | 400 |
-| `gate108943` | `u_fabric/net2118` | I,I0,Z | 2.0940 | yes | Metal5 | 637.33 | 400 |
-| `gate111498` | `u_fabric/net2124` | I,I0,Z | 2.0940 | yes | Metal5 | 634.51 | 400 |
-| `gate112852` | `u_fabric/net2082` | I,I0,Z | 2.0940 | yes | Metal3 | 452.60 | 400 |
-| `gate112852` | `u_fabric/net2082` | I,I0,Z | 2.0940 | yes | Metal4 | 459.52 | 400 |
-| `gate112852` | `u_fabric/net2082` | I,I0,Z | 2.0940 | yes | Metal5 | 540.71 | 400 |
-| `gate113663` | `u_fabric/net2136` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 507.72 | 400 |
-| `gate113667` | `u_fabric/net2067` | I,I0,Z | 2.0940 | yes | Metal5 | 587.32 | 400 |
-| `gate114035` | `u_fabric/net2080` | I,I0,Z | 2.0940 | yes | Metal5 | 581.95 | 400 |
-| `gate114257` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal3 | 497.09 | 400 |
-| `gate114257` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal4 | 505.01 | 400 |
-| `gate114257` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal5 | 505.01 | 400 |
-| `gate114264` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal3 | 474.50 | 400 |
-| `gate114264` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal4 | 482.77 | 400 |
-| `gate114264` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal5 | 487.68 | 400 |
-| `gate114787` | `u_fabric/net2100` | I,I0,Z | 2.0940 | yes | Metal3 | 454.90 | 400 |
-| `gate114787` | `u_fabric/net2100` | I,I0,Z | 2.0940 | yes | Metal4 | 463.67 | 400 |
-| `gate114787` | `u_fabric/net2100` | I,I0,Z | 2.0940 | yes | Metal5 | 535.25 | 400 |
-| `gate115032` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal3 | 455.50 | 400 |
-| `gate115032` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal4 | 465.27 | 400 |
-| `gate115032` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal5 | 539.80 | 400 |
-| `gate115681` | `u_fabric/net2095` | I,I0,Z | 2.0940 | yes | Metal3 | 461.48 | 400 |
-| `gate115681` | `u_fabric/net2095` | I,I0,Z | 2.0940 | yes | Metal4 | 467.75 | 400 |
-| `gate115681` | `u_fabric/net2095` | I,I0,Z | 2.0940 | yes | Metal5 | 489.77 | 400 |
-| `gate115687` | `u_fabric/net2089` | I,I0,Z | 2.0940 | yes | Metal4 | 406.26 | 400 |
-| `gate115687` | `u_fabric/net2089` | I,I0,Z | 2.0940 | yes | Metal5 | 554.94 | 400 |
-| `gate116235` | `u_fabric/net2092` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 446.98 | 400 |
-| `gate116526` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal3 | 404.79 | 400 |
-| `gate116526` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal4 | 416.50 | 400 |
-| `gate116526` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal5 | 537.28 | 400 |
-| `gate117265` | `u_fabric/net2075` | I,I0,Z | 2.0940 | yes | Metal5 | 547.46 | 400 |
-| `gate117709` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal3 | 473.78 | 400 |
-| `gate117709` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal4 | 480.35 | 400 |
-| `gate117709` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal5 | 502.89 | 400 |
-| `gate117854` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal3 | 475.61 | 400 |
-| `gate117854` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal4 | 488.65 | 400 |
-| `gate117854` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal5 | 488.65 | 400 |
-| `gate118161` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal3 | 467.38 | 400 |
-| `gate118161` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal4 | 467.38 | 400 |
-| `gate118161` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I,I0 | 0.9215 | yes | Metal5 | 467.38 | 400 |
-| `gate118371` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal3 | 487.05 | 400 |
-| `gate118371` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal4 | 488.12 | 400 |
-| `gate118371` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal5 | 488.12 | 400 |
-| `gate118398` | `u_fabric/net2086` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 408.88 | 400 |
-| `gate120077` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][8]` | I,I3 | 0.9215 | yes | Metal5 | 407.45 | 400 |
-| `gate120101` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal3 | 403.15 | 400 |
-| `gate120101` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal4 | 413.37 | 400 |
-| `gate120101` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal5 | 438.12 | 400 |
-| `gate120165` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal3 | 512.73 | 400 |
-| `gate120165` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal4 | 519.23 | 400 |
-| `gate120165` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal5 | 569.38 | 400 |
-| `gate120168` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal3 | 468.46 | 400 |
-| `gate120168` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal4 | 477.76 | 400 |
-| `gate120168` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal5 | 596.08 | 400 |
-| `gate120283` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal3 | 528.85 | 400 |
-| `gate120283` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal4 | 531.85 | 400 |
-| `gate120283` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal5 | 560.88 | 400 |
-| `gate120401` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal3 | 612.28 | 400 |
-| `gate120401` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal4 | 618.96 | 400 |
-| `gate120401` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal5 | 618.96 | 400 |
-| `gate120406` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal3 | 464.95 | 400 |
-| `gate120406` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal4 | 471.61 | 400 |
-| `gate120406` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal5 | 486.21 | 400 |
-| `gate120407` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal3 | 458.49 | 400 |
-| `gate120407` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal4 | 474.44 | 400 |
-| `gate120407` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal5 | 601.79 | 400 |
-| `gate120413` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal3 | 529.14 | 400 |
-| `gate120413` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal4 | 536.92 | 400 |
-| `gate120413` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal5 | 536.92 | 400 |
-| `gate120598` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal3 | 403.58 | 400 |
-| `gate120598` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal4 | 403.58 | 400 |
-| `gate120598` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal5 | 403.58 | 400 |
-| `gate120606` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal3 | 548.42 | 400 |
-| `gate120606` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal4 | 548.87 | 400 |
-| `gate120606` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal5 | 548.87 | 400 |
-| `gate120621` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal3 | 415.35 | 400 |
-| `gate120621` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal4 | 426.24 | 400 |
-| `gate120621` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal5 | 592.22 | 400 |
-| `gate120649` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][11]` | I,I3 | 0.9215 | yes | Metal4 | 400.99 | 400 |
-| `gate120649` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][11]` | I,I3 | 0.9215 | yes | Metal5 | 400.99 | 400 |
-| `gate120650` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal3 | 546.67 | 400 |
-| `gate120650` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal4 | 550.23 | 400 |
-| `gate120650` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal5 | 550.23 | 400 |
-| `gate120652` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal3 | 482.52 | 400 |
-| `gate120652` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal4 | 482.52 | 400 |
-| `gate120652` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal5 | 482.52 | 400 |
-| `gate120653` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal3 | 576.61 | 400 |
-| `gate120653` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal4 | 576.61 | 400 |
-| `gate120653` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal5 | 576.61 | 400 |
-| `gate120763` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal3 | 447.33 | 400 |
-| `gate120763` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal4 | 447.33 | 400 |
-| `gate120763` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal5 | 447.33 | 400 |
-| `gate120764` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal5 | 480.92 | 400 |
-| `gate120781` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal3 | 572.82 | 400 |
-| `gate120781` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal4 | 574.29 | 400 |
-| `gate120781` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal5 | 574.29 | 400 |
-| `gate120954` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal3 | 587.32 | 400 |
-| `gate120954` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal4 | 593.48 | 400 |
-| `gate120954` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal5 | 593.48 | 400 |
-| `gate120960` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal3 | 548.76 | 400 |
-| `gate120960` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal4 | 548.76 | 400 |
-| `gate120960` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal5 | 548.76 | 400 |
-| `gate121062` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal3 | 556.80 | 400 |
-| `gate121062` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal4 | 556.80 | 400 |
-| `gate121062` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal5 | 556.80 | 400 |
-| `gate121092` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal3 | 563.83 | 400 |
-| `gate121092` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal4 | 568.27 | 400 |
-| `gate121092` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal5 | 568.27 | 400 |
-| `gate121096` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[1][6]` | I,I1 | 0.9215 | yes | Metal5 | 401.08 | 400 |
-| `gate121121` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][12]` | I,I3 | 0.9215 | yes | Metal3 | 407.04 | 400 |
-| `gate121121` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][12]` | I,I3 | 0.9215 | yes | Metal4 | 412.57 | 400 |
-| `gate121121` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][12]` | I,I3 | 0.9215 | yes | Metal5 | 412.57 | 400 |
-| `gate121128` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal3 | 477.45 | 400 |
-| `gate121128` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal4 | 477.91 | 400 |
-| `gate121128` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal5 | 477.91 | 400 |
-| `gate121130` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal3 | 409.14 | 400 |
-| `gate121130` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal4 | 414.09 | 400 |
-| `gate121130` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal5 | 414.09 | 400 |
-| `gate121145` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal3 | 447.85 | 400 |
-| `gate121145` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal4 | 448.57 | 400 |
-| `gate121145` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal5 | 457.33 | 400 |
-| `gate121246` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal3 | 508.70 | 400 |
-| `gate121246` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal4 | 508.70 | 400 |
-| `gate121246` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal5 | 508.70 | 400 |
-| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal3 | 489.73 | 400 |
-| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal4 | 489.73 | 400 |
-| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal5 | 489.73 | 400 |
-| `gate121424` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal3 | 524.61 | 400 |
-| `gate121424` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal4 | 524.61 | 400 |
-| `gate121424` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal5 | 524.61 | 400 |
-| `gate121426` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal3 | 475.33 | 400 |
-| `gate121426` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal4 | 475.33 | 400 |
-| `gate121426` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal5 | 475.33 | 400 |
-| `gate121442` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal3 | 547.83 | 400 |
-| `gate121442` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal4 | 547.83 | 400 |
-| `gate121442` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal5 | 547.83 | 400 |
-| `gate121458` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal3 | 468.17 | 400 |
-| `gate121458` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal4 | 468.17 | 400 |
-| `gate121458` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal5 | 468.17 | 400 |
-| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal3 | 530.05 | 400 |
-| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal4 | 530.05 | 400 |
-| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal5 | 530.05 | 400 |
-| `gate121484` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal3 | 518.83 | 400 |
-| `gate121484` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal4 | 518.83 | 400 |
-| `gate121484` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal5 | 518.83 | 400 |
-| `gate121522` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal3 | 502.23 | 400 |
-| `gate121522` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal4 | 502.23 | 400 |
-| `gate121522` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal5 | 502.23 | 400 |
-| `gate121722` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal3 | 513.50 | 400 |
-| `gate121722` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal4 | 513.50 | 400 |
-| `gate121722` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal5 | 513.50 | 400 |
-| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal3 | 481.96 | 400 |
-| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal4 | 481.96 | 400 |
-| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal5 | 481.96 | 400 |
+| `gate138` | `u_fabric/net2105` | I,I0,I1,Z | 5.0860 | yes | Metal4 | 416.17 | 400 |
+| `gate138` | `u_fabric/net2105` | I,I0,I1,Z | 5.0860 | yes | Metal5 | 522.36 | 400 |
+| `gate177` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal2 | 433.43 | 400 |
+| `gate177` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal3 | 446.04 | 400 |
+| `gate177` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal4 | 446.04 | 400 |
+| `gate177` | `u_fabric/u_uart/rxs_q[0]` | D,I,Q | 0.4685 | yes | Metal5 | 446.04 | 400 |
+| `gate67296` | `u_fabric/u_dsram/u_array/macro_q[0][18]` | I,I0 | 0.9215 | yes | Metal5 | 405.35 | 400 |
+| `gate67341` | `u_fabric/u_dsram/u_array/macro_q[0][27]` | I,I0 | 0.9215 | yes | Metal3 | 404.63 | 400 |
+| `gate67341` | `u_fabric/u_dsram/u_array/macro_q[0][27]` | I,I0 | 0.9215 | yes | Metal4 | 404.63 | 400 |
+| `gate67341` | `u_fabric/u_dsram/u_array/macro_q[0][27]` | I,I0 | 0.9215 | yes | Metal5 | 404.63 | 400 |
+| `gate67356` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal3 | 430.90 | 400 |
+| `gate67356` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal4 | 430.90 | 400 |
+| `gate67356` | `u_fabric/u_dsram/u_array/macro_q[0][30]` | I,I0 | 0.9215 | yes | Metal5 | 430.90 | 400 |
+| `gate67583` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal3 | 420.54 | 400 |
+| `gate67583` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal4 | 420.54 | 400 |
+| `gate67583` | `u_fabric/u_dsram/u_array/macro_q[2][17]` | I,I2 | 0.9215 | yes | Metal5 | 420.54 | 400 |
+| `gate67718` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal3 | 551.15 | 400 |
+| `gate67718` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal4 | 557.64 | 400 |
+| `gate67718` | `u_fabric/u_dsram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal5 | 590.83 | 400 |
+| `gate67727` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal3 | 520.02 | 400 |
+| `gate67727` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal4 | 526.74 | 400 |
+| `gate67727` | `u_fabric/u_dsram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal5 | 586.08 | 400 |
+| `gate67732` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal3 | 581.79 | 400 |
+| `gate67732` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal4 | 582.77 | 400 |
+| `gate67732` | `u_fabric/u_dsram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal5 | 582.77 | 400 |
+| `gate67761` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal3 | 458.77 | 400 |
+| `gate67761` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal4 | 469.10 | 400 |
+| `gate67761` | `u_fabric/u_dsram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal5 | 525.41 | 400 |
+| `gate67782` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal3 | 572.09 | 400 |
+| `gate67782` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal4 | 572.09 | 400 |
+| `gate67782` | `u_fabric/u_dsram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal5 | 572.09 | 400 |
+| `gate67786` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal3 | 555.11 | 400 |
+| `gate67786` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal4 | 555.11 | 400 |
+| `gate67786` | `u_fabric/u_dsram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal5 | 555.11 | 400 |
+| `gate67788` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal3 | 514.34 | 400 |
+| `gate67788` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal4 | 514.34 | 400 |
+| `gate67788` | `u_fabric/u_dsram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal5 | 514.34 | 400 |
+| `gate67790` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal3 | 506.86 | 400 |
+| `gate67790` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal4 | 506.86 | 400 |
+| `gate67790` | `u_fabric/u_dsram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal5 | 506.86 | 400 |
+| `gate67792` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal3 | 535.65 | 400 |
+| `gate67792` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal4 | 535.65 | 400 |
+| `gate67792` | `u_fabric/u_dsram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal5 | 535.65 | 400 |
+| `gate67794` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal3 | 574.32 | 400 |
+| `gate67794` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal4 | 574.32 | 400 |
+| `gate67794` | `u_fabric/u_dsram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal5 | 574.32 | 400 |
+| `gate67796` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal3 | 582.18 | 400 |
+| `gate67796` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal4 | 582.18 | 400 |
+| `gate67796` | `u_fabric/u_dsram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal5 | 582.18 | 400 |
+| `gate67798` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal3 | 593.50 | 400 |
+| `gate67798` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal4 | 593.50 | 400 |
+| `gate67798` | `u_fabric/u_dsram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal5 | 593.50 | 400 |
+| `gate67800` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal3 | 479.93 | 400 |
+| `gate67800` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal4 | 479.93 | 400 |
+| `gate67800` | `u_fabric/u_dsram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal5 | 479.93 | 400 |
+| `gate67802` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal3 | 525.40 | 400 |
+| `gate67802` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal4 | 525.40 | 400 |
+| `gate67802` | `u_fabric/u_dsram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal5 | 525.40 | 400 |
+| `gate67804` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal3 | 467.34 | 400 |
+| `gate67804` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal4 | 467.34 | 400 |
+| `gate67804` | `u_fabric/u_dsram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal5 | 467.34 | 400 |
+| `gate67806` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal3 | 463.51 | 400 |
+| `gate67806` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal4 | 463.51 | 400 |
+| `gate67806` | `u_fabric/u_dsram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal5 | 463.51 | 400 |
+| `gate67808` | `u_fabric/u_dsram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal4 | 428.18 | 400 |
+| `gate67808` | `u_fabric/u_dsram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal5 | 428.18 | 400 |
+| `gate67810` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal3 | 459.86 | 400 |
+| `gate67810` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal4 | 459.86 | 400 |
+| `gate67810` | `u_fabric/u_dsram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal5 | 459.86 | 400 |
+| `gate67812` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal3 | 449.61 | 400 |
+| `gate67812` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal4 | 449.61 | 400 |
+| `gate67812` | `u_fabric/u_dsram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal5 | 449.61 | 400 |
+| `gate67946` | `u_fabric/u_dsram/u_array/macro_q[3][7]` | I,I3 | 0.9215 | yes | Metal5 | 403.43 | 400 |
+| `gate69142` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal3 | 458.04 | 400 |
+| `gate69142` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal4 | 500.03 | 400 |
+| `gate69142` | `u_fabric/net2107` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 737.30 | 400 |
+| `gate69147` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal2 | 835.37 | 400 |
+| `gate69147` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal3 | 2020.37 | 400 |
+| `gate69147` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal4 | 2109.34 | 400 |
+| `gate69147` | `u_fabric/net2117` | I,I0,Z | 0.5235 | yes | Metal5 | 2109.34 | 400 |
+| `gate69150` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal2 | 837.13 | 400 |
+| `gate69150` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal3 | 1612.75 | 400 |
+| `gate69150` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal4 | 1749.94 | 400 |
+| `gate69150` | `u_fabric/net2123` | I,I0,Z | 0.5235 | yes | Metal5 | 2391.27 | 400 |
+| `gate69151` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal2 | 817.85 | 400 |
+| `gate69151` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal3 | 1957.73 | 400 |
+| `gate69151` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal4 | 2079.35 | 400 |
+| `gate69151` | `u_fabric/net2125` | I,I0,Z | 0.5235 | yes | Metal5 | 2110.31 | 400 |
+| `gate69153` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal2 | 937.19 | 400 |
+| `gate69153` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal3 | 2057.65 | 400 |
+| `gate69153` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal4 | 2163.39 | 400 |
+| `gate69153` | `u_fabric/net2083` | I,I0,Z | 0.5235 | yes | Metal5 | 2229.55 | 400 |
+| `gate69212` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal2 | 856.38 | 400 |
+| `gate69212` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal3 | 1687.96 | 400 |
+| `gate69212` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal4 | 1789.88 | 400 |
+| `gate69212` | `u_fabric/net2121` | I,I0,Z | 0.5235 | yes | Metal5 | 2374.26 | 400 |
+| `gate69284` | `u_fabric/net2068` | I0,Z | 0.5235 | yes | Metal2 | 751.29 | 400 |
+| `gate69284` | `u_fabric/net2068` | I0,Z | 0.5235 | yes | Metal3 | 1910.73 | 400 |
+| `gate69284` | `u_fabric/net2068` | I0,Z | 0.5235 | yes | Metal4 | 1995.68 | 400 |
+| `gate69284` | `u_fabric/net2068` | I0,Z | 0.5235 | yes | Metal5 | 1995.68 | 400 |
+| `gate69809` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal2 | 897.02 | 400 |
+| `gate69809` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal3 | 2070.71 | 400 |
+| `gate69809` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal4 | 2138.59 | 400 |
+| `gate69809` | `u_fabric/net2135` | I,I0,Z | 0.5235 | yes | Metal5 | 2149.79 | 400 |
+| `gate69828` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal3 | 666.51 | 400 |
+| `gate69828` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal4 | 671.05 | 400 |
+| `gate69828` | `u_fabric/_003_` | A2,ZN | 1.0570 | yes | Metal5 | 939.55 | 400 |
+| `gate70127` | `u_fabric/delaynet_14_clk_i` | I,Z | 1.6800 | yes | Metal5 | 505.78 | 400 |
+| `gate70139` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal3 | 485.06 | 400 |
+| `gate70139` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal4 | 485.06 | 400 |
+| `gate70139` | `u_fabric/u_dsram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal5 | 485.06 | 400 |
+| `gate70202` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal3 | 511.90 | 400 |
+| `gate70202` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal4 | 511.90 | 400 |
+| `gate70202` | `u_fabric/u_dsram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal5 | 511.90 | 400 |
+| `gate70414` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal3 | 409.10 | 400 |
+| `gate70414` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal4 | 409.87 | 400 |
+| `gate70414` | `u_fabric/u_dsram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal5 | 413.55 | 400 |
+| `gate70493` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal3 | 404.81 | 400 |
+| `gate70493` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal4 | 404.81 | 400 |
+| `gate70493` | `u_fabric/u_dsram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal5 | 404.81 | 400 |
+| `gate70537` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal3 | 544.75 | 400 |
+| `gate70537` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal4 | 551.58 | 400 |
+| `gate70537` | `u_fabric/u_dsram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal5 | 576.01 | 400 |
+| `gate70546` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal3 | 612.00 | 400 |
+| `gate70546` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal4 | 616.34 | 400 |
+| `gate70546` | `u_fabric/u_dsram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal5 | 616.34 | 400 |
+| `gate70549` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal3 | 535.61 | 400 |
+| `gate70549` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal4 | 541.73 | 400 |
+| `gate70549` | `u_fabric/u_dsram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal5 | 559.80 | 400 |
+| `gate70557` | `u_fabric/u_dsram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal4 | 403.51 | 400 |
+| `gate70557` | `u_fabric/u_dsram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal5 | 631.04 | 400 |
+| `gate70802` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal3 | 494.51 | 400 |
+| `gate70802` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal4 | 508.16 | 400 |
+| `gate70802` | `u_fabric/u_dsram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal5 | 572.64 | 400 |
+| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal3 | 513.55 | 400 |
+| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal4 | 524.73 | 400 |
+| `gate70805` | `u_fabric/u_dsram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal5 | 582.85 | 400 |
+| `gate70806` | `u_fabric/u_dsram/u_array/macro_q[3][6]` | I,I3 | 0.9215 | yes | Metal5 | 406.09 | 400 |
+| `gate71037` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal3 | 486.51 | 400 |
+| `gate71037` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal4 | 494.19 | 400 |
+| `gate71037` | `u_fabric/u_dsram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal5 | 538.73 | 400 |
+| `gate71049` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal3 | 570.15 | 400 |
+| `gate71049` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal4 | 570.15 | 400 |
+| `gate71049` | `u_fabric/u_dsram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal5 | 570.15 | 400 |
+| `gate71055` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal3 | 417.78 | 400 |
+| `gate71055` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal4 | 424.84 | 400 |
+| `gate71055` | `u_fabric/u_dsram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal5 | 585.33 | 400 |
+| `gate71071` | `u_fabric/u_dsram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal5 | 565.77 | 400 |
+| `gate71178` | `u_fabric/u_dsram/u_array/macro_q[3][5]` | I,I3 | 0.9215 | yes | Metal5 | 462.14 | 400 |
+| `gate71766` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal3 | 520.85 | 400 |
+| `gate71766` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal4 | 523.19 | 400 |
+| `gate71766` | `u_fabric/u_dsram/u_array/macro_q[3][31]` | I,I3 | 0.9215 | yes | Metal5 | 550.94 | 400 |
+| `gate72061` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal3 | 562.59 | 400 |
+| `gate72061` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal4 | 566.17 | 400 |
+| `gate72061` | `u_fabric/u_dsram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal5 | 566.17 | 400 |
+| `gate75594` | `u_fabric/timer_rdata[6]` | A1,I,Q | 0.5200 | yes | Metal4 | 445.31 | 400 |
+| `gate75594` | `u_fabric/timer_rdata[6]` | A1,I,Q | 0.5200 | yes | Metal5 | 445.31 | 400 |
+| `gate75595` | `u_fabric/timer_rdata[3]` | A1,I,Q | 0.5200 | yes | Metal4 | 431.50 | 400 |
+| `gate75595` | `u_fabric/timer_rdata[3]` | A1,I,Q | 0.5200 | yes | Metal5 | 477.84 | 400 |
+| `gate76165` | `u_fabric/timer_rdata[7]` | A1,I,Q | 0.5200 | yes | Metal4 | 469.44 | 400 |
+| `gate76165` | `u_fabric/timer_rdata[7]` | A1,I,Q | 0.5200 | yes | Metal5 | 469.44 | 400 |
+| `gate76264` | `u_fabric/timer_rdata[4]` | A1,I,Q | 0.5200 | yes | Metal4 | 474.40 | 400 |
+| `gate76264` | `u_fabric/timer_rdata[4]` | A1,I,Q | 0.5200 | yes | Metal5 | 498.94 | 400 |
+| `gate102494` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal3 | 488.62 | 400 |
+| `gate102494` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal4 | 505.25 | 400 |
+| `gate102494` | `u_fabric/net2069` | I0,Z | 2.0940 | yes | Metal5 | 505.25 | 400 |
+| `gate105172` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal3 | 496.99 | 400 |
+| `gate105172` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal4 | 513.37 | 400 |
+| `gate105172` | `u_fabric/net2110` | I,I0,Z | 2.0940 | yes | Metal5 | 513.37 | 400 |
+| `gate105173` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal3 | 479.10 | 400 |
+| `gate105173` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal4 | 485.88 | 400 |
+| `gate105173` | `u_fabric/net2109` | I0,Z | 2.0940 | yes | Metal5 | 528.92 | 400 |
+| `gate106255` | `u_fabric/net2089` | I0,Z | 2.0940 | yes | Metal3 | 489.33 | 400 |
+| `gate106255` | `u_fabric/net2089` | I0,Z | 2.0940 | yes | Metal4 | 490.72 | 400 |
+| `gate106255` | `u_fabric/net2089` | I0,Z | 2.0940 | yes | Metal5 | 490.72 | 400 |
+| `gate106492` | `u_fabric/net2112` | I0,Z | 2.0940 | yes | Metal3 | 469.98 | 400 |
+| `gate106492` | `u_fabric/net2112` | I0,Z | 2.0940 | yes | Metal4 | 502.09 | 400 |
+| `gate106492` | `u_fabric/net2112` | I0,Z | 2.0940 | yes | Metal5 | 502.09 | 400 |
+| `gate108913` | `u_fabric/net2118` | I,I0,Z | 2.0940 | yes | Metal5 | 656.60 | 400 |
+| `gate111049` | `u_fabric/net2122` | I,I0,Z | 2.0940 | yes | Metal5 | 612.59 | 400 |
+| `gate111354` | `u_fabric/net2124` | I,I0,Z | 2.0940 | yes | Metal5 | 642.39 | 400 |
+| `gate111956` | `u_fabric/net2126` | I,I0,Z | 1.9450 | yes | Metal5 | 662.18 | 400 |
+| `gate112930` | `u_fabric/net2084` | A1,I,I0,Z | 2.5195 | yes | Metal3 | 413.83 | 400 |
+| `gate112930` | `u_fabric/net2084` | A1,I,I0,Z | 2.5195 | yes | Metal4 | 421.06 | 400 |
+| `gate112930` | `u_fabric/net2084` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 421.06 | 400 |
+| `gate113676` | `u_fabric/net2136` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 507.71 | 400 |
+| `gate113680` | `u_fabric/net2067` | I0,Z | 2.0940 | yes | Metal3 | 495.75 | 400 |
+| `gate113680` | `u_fabric/net2067` | I0,Z | 2.0940 | yes | Metal4 | 500.43 | 400 |
+| `gate113680` | `u_fabric/net2067` | I0,Z | 2.0940 | yes | Metal5 | 500.43 | 400 |
+| `gate114257` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal3 | 466.45 | 400 |
+| `gate114257` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal4 | 482.71 | 400 |
+| `gate114257` | `u_fabric/net2098` | I0,Z | 2.0940 | yes | Metal5 | 487.62 | 400 |
+| `gate114933` | `u_fabric/net2100` | I0,Z | 2.0940 | yes | Metal3 | 465.61 | 400 |
+| `gate114933` | `u_fabric/net2100` | I0,Z | 2.0940 | yes | Metal4 | 496.57 | 400 |
+| `gate114933` | `u_fabric/net2100` | I0,Z | 2.0940 | yes | Metal5 | 496.57 | 400 |
+| `gate115372` | `u_fabric/net2080` | I,I0,Z | 2.0940 | yes | Metal5 | 573.38 | 400 |
+| `gate115958` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal3 | 462.07 | 400 |
+| `gate115958` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal4 | 464.74 | 400 |
+| `gate115958` | `u_fabric/net2094` | I,I0,Z | 2.0940 | yes | Metal5 | 525.88 | 400 |
+| `gate116092` | `u_fabric/net2092` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 443.78 | 400 |
+| `gate116534` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal3 | 431.29 | 400 |
+| `gate116534` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal4 | 453.93 | 400 |
+| `gate116534` | `u_fabric/net2137` | I,I0,Z | 2.0940 | yes | Metal5 | 513.93 | 400 |
+| `gate117032` | `u_fabric/net2082` | I,I0,Z | 2.0940 | yes | Metal5 | 596.75 | 400 |
+| `gate117182` | `u_fabric/net2075` | I,I0,Z | 2.0940 | yes | Metal5 | 542.35 | 400 |
+| `gate117517` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal3 | 404.98 | 400 |
+| `gate117517` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal4 | 411.96 | 400 |
+| `gate117517` | `u_fabric/net2088` | I,I0,Z | 2.0940 | yes | Metal5 | 542.42 | 400 |
+| `gate117969` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal3 | 474.43 | 400 |
+| `gate117969` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal4 | 487.04 | 400 |
+| `gate117969` | `u_fabric/net2078` | I0,Z | 2.0940 | yes | Metal5 | 487.04 | 400 |
+| `gate118370` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal3 | 487.14 | 400 |
+| `gate118370` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal4 | 488.22 | 400 |
+| `gate118370` | `u_fabric/net2072` | I0,Z | 2.0940 | yes | Metal5 | 488.22 | 400 |
+| `gate120053` | `u_fabric/net2095` | I,I0,Z | 2.0940 | yes | Metal5 | 542.87 | 400 |
+| `gate120116` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal3 | 514.91 | 400 |
+| `gate120116` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal4 | 539.03 | 400 |
+| `gate120116` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][22]` | I,I3 | 0.9215 | yes | Metal5 | 698.95 | 400 |
+| `gate120140` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal3 | 568.23 | 400 |
+| `gate120140` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal4 | 570.66 | 400 |
+| `gate120140` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][6]` | I,I0 | 0.9215 | yes | Metal5 | 589.58 | 400 |
+| `gate120196` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][26]` | I,I3 | 0.9215 | yes | Metal5 | 451.35 | 400 |
+| `gate120202` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal3 | 407.00 | 400 |
+| `gate120202` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal4 | 423.64 | 400 |
+| `gate120202` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][25]` | I,I3 | 0.9215 | yes | Metal5 | 633.79 | 400 |
+| `gate120302` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal3 | 523.44 | 400 |
+| `gate120302` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal4 | 531.25 | 400 |
+| `gate120302` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][30]` | I,I3 | 0.9215 | yes | Metal5 | 568.57 | 400 |
+| `gate120394` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal3 | 455.11 | 400 |
+| `gate120394` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal4 | 469.71 | 400 |
+| `gate120394` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][21]` | I,I3 | 0.9215 | yes | Metal5 | 605.68 | 400 |
+| `gate120402` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[1][6]` | I,I1 | 0.9215 | yes | Metal5 | 422.01 | 400 |
+| `gate120529` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal3 | 400.90 | 400 |
+| `gate120529` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal4 | 400.90 | 400 |
+| `gate120529` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][13]` | I,I0 | 0.9215 | yes | Metal5 | 400.90 | 400 |
+| `gate120542` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal3 | 511.95 | 400 |
+| `gate120542` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal4 | 512.40 | 400 |
+| `gate120542` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][18]` | I,I3 | 0.9215 | yes | Metal5 | 512.40 | 400 |
+| `gate120592` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal3 | 537.13 | 400 |
+| `gate120592` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal4 | 539.70 | 400 |
+| `gate120592` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][3]` | I,I0 | 0.9215 | yes | Metal5 | 539.70 | 400 |
+| `gate120593` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal3 | 549.16 | 400 |
+| `gate120593` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal4 | 556.40 | 400 |
+| `gate120593` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][16]` | I,I3 | 0.9215 | yes | Metal5 | 556.40 | 400 |
+| `gate120604` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal3 | 545.38 | 400 |
+| `gate120604` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal4 | 546.51 | 400 |
+| `gate120604` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][4]` | I,I0 | 0.9215 | yes | Metal5 | 546.51 | 400 |
+| `gate120666` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal3 | 406.00 | 400 |
+| `gate120666` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal4 | 411.98 | 400 |
+| `gate120666` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][15]` | I,I3 | 0.9215 | yes | Metal5 | 472.08 | 400 |
+| `gate120803` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal3 | 445.39 | 400 |
+| `gate120803` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal4 | 445.39 | 400 |
+| `gate120803` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][15]` | I,I0 | 0.9215 | yes | Metal5 | 445.39 | 400 |
+| `gate120807` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][29]` | I,I3 | 0.9215 | yes | Metal5 | 626.72 | 400 |
+| `gate120814` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal3 | 485.95 | 400 |
+| `gate120814` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal4 | 485.95 | 400 |
+| `gate120814` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][11]` | I,I0 | 0.9215 | yes | Metal5 | 485.95 | 400 |
+| `gate120827` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal3 | 554.54 | 400 |
+| `gate120827` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal4 | 554.54 | 400 |
+| `gate120827` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][8]` | I,I0 | 0.9215 | yes | Metal5 | 554.54 | 400 |
+| `gate120915` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal3 | 530.64 | 400 |
+| `gate120915` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal4 | 533.78 | 400 |
+| `gate120915` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][23]` | I,I3 | 0.9215 | yes | Metal5 | 563.24 | 400 |
+| `gate120956` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal3 | 554.45 | 400 |
+| `gate120956` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal4 | 559.85 | 400 |
+| `gate120956` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][19]` | I,I3 | 0.9215 | yes | Metal5 | 559.85 | 400 |
+| `gate120961` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][12]` | I,I3 | 0.9215 | yes | Metal5 | 405.66 | 400 |
+| `gate121031` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal3 | 544.03 | 400 |
+| `gate121031` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal4 | 544.67 | 400 |
+| `gate121031` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][7]` | I,I0 | 0.9215 | yes | Metal5 | 544.67 | 400 |
+| `gate121034` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal3 | 580.55 | 400 |
+| `gate121034` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal4 | 580.55 | 400 |
+| `gate121034` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][17]` | I,I3 | 0.9215 | yes | Metal5 | 580.55 | 400 |
+| `gate121108` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][18]` | I,I0 | 0.9215 | yes | Metal5 | 407.52 | 400 |
+| `gate121114` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal3 | 474.23 | 400 |
+| `gate121114` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal4 | 474.23 | 400 |
+| `gate121114` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][12]` | I,I0 | 0.9215 | yes | Metal5 | 474.23 | 400 |
+| `gate121119` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal3 | 467.22 | 400 |
+| `gate121119` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal4 | 473.43 | 400 |
+| `gate121119` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][13]` | I,I3 | 0.9215 | yes | Metal5 | 473.43 | 400 |
+| `gate121127` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal3 | 400.56 | 400 |
+| `gate121127` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal4 | 401.68 | 400 |
+| `gate121127` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][14]` | I,I3 | 0.9215 | yes | Metal5 | 412.05 | 400 |
+| `gate121131` | `u_fabric/net2114` | A1,I,I0,Z | 2.5195 | yes | Metal5 | 463.47 | 400 |
+| `gate121151` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal3 | 456.85 | 400 |
+| `gate121151` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal4 | 456.85 | 400 |
+| `gate121151` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][14]` | I,I0 | 0.9215 | yes | Metal5 | 456.85 | 400 |
+| `gate121152` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I0 | 0.9215 | yes | Metal3 | 449.68 | 400 |
+| `gate121152` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I0 | 0.9215 | yes | Metal4 | 458.47 | 400 |
+| `gate121152` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][26]` | I0 | 0.9215 | yes | Metal5 | 458.47 | 400 |
+| `gate121241` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal3 | 507.95 | 400 |
+| `gate121241` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal4 | 507.95 | 400 |
+| `gate121241` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][27]` | I,I3 | 0.9215 | yes | Metal5 | 507.95 | 400 |
+| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal3 | 489.85 | 400 |
+| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal4 | 489.85 | 400 |
+| `gate121405` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][24]` | I,I3 | 0.9215 | yes | Metal5 | 489.85 | 400 |
+| `gate121420` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal3 | 523.08 | 400 |
+| `gate121420` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal4 | 523.08 | 400 |
+| `gate121420` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][1]` | I,I0 | 0.9215 | yes | Metal5 | 523.08 | 400 |
+| `gate121439` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal3 | 474.13 | 400 |
+| `gate121439` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal4 | 474.13 | 400 |
+| `gate121439` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][10]` | I,I0 | 0.9215 | yes | Metal5 | 474.13 | 400 |
+| `gate121440` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal3 | 545.04 | 400 |
+| `gate121440` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal4 | 545.04 | 400 |
+| `gate121440` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][31]` | I,I0 | 0.9215 | yes | Metal5 | 545.04 | 400 |
+| `gate121454` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal3 | 467.29 | 400 |
+| `gate121454` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal4 | 467.29 | 400 |
+| `gate121454` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][20]` | I,I3 | 0.9215 | yes | Metal5 | 467.29 | 400 |
+| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal3 | 529.06 | 400 |
+| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal4 | 529.06 | 400 |
+| `gate121472` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][0]` | I,I0 | 0.9215 | yes | Metal5 | 529.06 | 400 |
+| `gate121482` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal3 | 523.03 | 400 |
+| `gate121482` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal4 | 523.49 | 400 |
+| `gate121482` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][2]` | I,I0 | 0.9215 | yes | Metal5 | 523.49 | 400 |
+| `gate121544` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal3 | 501.17 | 400 |
+| `gate121544` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal4 | 501.17 | 400 |
+| `gate121544` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][5]` | I,I0 | 0.9215 | yes | Metal5 | 501.17 | 400 |
+| `gate121720` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal3 | 510.85 | 400 |
+| `gate121720` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal4 | 510.85 | 400 |
+| `gate121720` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[3][28]` | I,I3 | 0.9215 | yes | Metal5 | 510.85 | 400 |
+| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal3 | 480.99 | 400 |
+| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal4 | 480.99 | 400 |
+| `gate121854` | `u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0][9]` | I,I0 | 0.9215 | yes | Metal5 | 480.99 | 400 |
 
 <!-- END GENERATED ANTENNA GROUPS -->
 
 Klt 0.10.14 reports each violating gate's Poly2 bounding box in raw GDS
-database units. Each of the 121 entries matches one extracted net on all
+database units. Each of the 122 entries matches one extracted net on all
 reported layer areas, gate area, box and label set. Klt reads labels on
 Metal1, Metal3 and Metal5 in this run. Metal2 SRAM pin labels help name the
 routed net but fall outside that label-set comparison. The routed names now
 allow comparison across streams. Gate IDs belong to individual runs.
 [Klt gate manifest](soc_top.klt-erc-antenna.manifest.json)
 
-All 121 violating gates reach contacted diffusion and exceed the limit on
-Metal5. Of these, 106 also exceed a lower-layer limit. Each of the 6 Metal3
+All 122 violating gates reach contacted diffusion and exceed the limit on
+Metal5. Of these, 100 also exceed a lower-layer limit. Each of the 5 Metal3
 deck groups has a `klt erc` violation on the same routed net. No `klt erc` row
 names one of the three Metal2 deck nets. The ratios in the two reports use the
 different models listed above.
@@ -431,42 +420,39 @@ different models listed above.
 ## Router repair
 
 The route is `layout/place_and_route.json` with
-`max_antenna_repair_iterations: 8` and `antenna_repair_ratio_margin: 90`
+`max_antenna_repair_iterations: 8` and `antenna_repair_ratio_margin: 88`
 (#221). The [router metrics](../route/soc_top_route_metrics.json) report 54
-violating nets and 55 pins after the first detailed route, then 11, 7, 2, 1, 0,
-0 and 0 violating nets (and as many pins) after the repair passes, with 6,213
-diodes in all (2,925 at margin 85) and 0 violating nets and pins at the end.
-The [router net list](soc_top.router-antenna.json) names every flagged net and
-pin per pass. The margin lowers the limit the repair works to; it does not
-change how the router weights diffusion (`ANTENNAGATEPLUSDIFF 15` in the tech
-LEF, against the deck's 2 for thin oxide).
+violating nets and 55 pins after the first detailed route, then 11, 3, 5, 1, 0,
+0, 1 and 0 violating nets after the eight repair passes, with 4,623 diodes in
+all (6,213 at margin 90) and 0 violating nets and pins at the end. The
+[router net list](soc_top.router-antenna.json) names every flagged net and pin
+per pass. The margin lowers the limit the repair works to; it does not change
+how the router weights diffusion (`ANTENNAGATEPLUSDIFF 15` in the tech LEF,
+against the deck's 2 for thin oxide).
 
-**Where the remaining components connect.** All 9 groups have supported names
-on SRAM `macro_q` nets. The router flagged one of the nine, I-SRAM
-`macro_q[0][7]`, once: before repair pass 1, at mux pin `_49_/I0`, with a
-Metal3 ratio of 515.17 against its limit of 400 ([router net
-list](soc_top.router-antenna.json)). No later pass lists it, but the deck still
-reports 19 markers on it at 449.48; its nine antenna cells are on the completed
-net and none is connected through Metal3. The router flagged none of the other
-eight in any pass.
+**Where the remaining components connect.** All 8 groups have supported names
+on SRAM `macro_q` nets. The router flagged none of the eight in any pass.
 
-- **Six Metal3 thin-gate groups** (ratios 415.89 to 575.71, limit 400) are
+- **Five Metal3 thin-gate groups** (ratios 412.82 to 549.72, limit 400) are
   credited 1.035 µm² of diffusion, the SRAM output pin alone. None reaches an
-  antenna cell through Metal3. Each completed net does carry 3 to 11 cells,
-  connected only through higher metal. More diodes on these nets would not
-  change the Metal3 verdict unless they connect at or below Metal3.
-- **Three Metal2 thick-gate groups** (ratios 476.26 to 481.49) have no antenna
+  antenna cell through Metal3. Four of the completed nets carry 1 to 7 cells,
+  connected only through higher metal; I-SRAM `macro_q[0][26]` carries none.
+- **Three Metal2 thick-gate groups** (ratios 477.46 to 481.49) have no antenna
   cell anywhere on the net and receive zero diffusion credit. They account for
   seven markers in every graded stream.
 
-**Comparison with the margin-85 route.** The Metal3 thin-gate findings fell
-from 14 groups and 114 markers to 6 and 65. Five deck nets are common to both
-streams (two Metal3, the three Metal2), 12 are cleared and 4 are new: D-SRAM
-`macro_q[0][5]` and `macro_q[3][17]`, and I-SRAM `macro_q[0][4]` and
-`macro_q[0][12]`. All four exceed the deck limit on Metal3. In `klt erc`, 6
-gate nets are cleared and 7 are new (120 to 121 gates). Its violating levels
-moved from 101 to 98 on Metal3, from 103 to 106 on Metal4 and from 120 to 121
+**Comparison with the margin-90 route.** The Metal3 thin-gate findings fell
+from 6 groups and 65 markers to 5 and 37. Four deck nets are common to both
+streams (I-SRAM `macro_q[0][7]` and the three Metal2), 5 are cleared and 4 are
+new: D-SRAM `macro_q[0][1]`, and I-SRAM `macro_q[0][3]`, `macro_q[0][6]` and
+`macro_q[0][26]`. All four exceed the deck limit on Metal3. In `klt erc`, 6
+gate nets are cleared and 7 are new (121 to 122 gates). Its violating levels
+moved from 98 to 93 on Metal3, from 106 to 100 on Metal4 and from 121 to 122
 on Metal5.
+
+**The margin is not a monotonic control.** Across the graded streams the deck
+counts do not fall steadily with the margin, and each route has cleared some
+nets and added others. See the [trial record](../antenna-trials/README.md).
 
 ## Negative controls
 
