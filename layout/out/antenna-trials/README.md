@@ -249,6 +249,7 @@ stream's database unit is 0.001 µm, where the previous one was 0.0005 µm; the
 The higher-margin requests differ from the adopted request only in
 `antenna_repair_ratio_margin`. All use klt 0.10.14. Only the margin-90
 submission of #283 ([below](#margin-90-collected-283)) produced a GDS.
+Margin 95 has since run and [timed out](#margin-95-timed-out-at-the-7200-s-cap-221).
 The margin-99 result comes from the collection recorded in [issue #221](https://github.com/2AMLogic/gf180-riscv-soc/issues/221).
 
 | Margin | Source commit | Request sha256 | Job group | Outcome |
@@ -369,8 +370,38 @@ again.
 **Decision.** Margin 90 replaces margin 85: fewer deck markers and groups with
 the router clean. **Regressions:** `klt erc` violating gates rose by one (6
 gate nets cleared, 7 new), its Metal4 and Metal5 levels rose, and 4 deck nets
-are new. It does not clear the antenna checks. Margin 95 has still not
-launched and no margin above 90 has been graded.
+are new. It does not clear the antenna checks. No margin above 90 has
+produced a stream or been graded.
+
+## Margin 95, timed out at the 7200 s cap (#221)
+
+Both shards used the committed request at
+`483338435ad470e73d1cc2f54aab18e5a88c6633` (sha256
+`b5c40b530340a2e63464da3dca17ecf6f6f2d239739ec444fb96aaa0d67bc7fe`), which
+differs from the margin-90 request only in the margin, on the heavy image with
+klt 0.10.14 and 16 threads.
+
+| Job group (shard `s00`) | Instance, zone | Launched (UTC) | Outcome |
+|---|---|---|---|
+| `rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940` | `m7i.4xlarge`, `us-east-1c` | 2026-12-30 10:28 | `timeout`, exit 124, 7212 s. Empty route response, no GDS |
+| `rs-20261230T105011Z-48333843-abb15abf5d73ed8251df880203e43f75` | `m6i.4xlarge`, `us-east-1d` | 2026-12-30 10:51 | `interrupted` (Spot) at 6953 s. Empty route response |
+
+There is no stream to grade, so the margin-90 baseline stands. The collected
+files of the first shard are under
+[its group directory](rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940/s00/);
+it wrote no route log or metrics, so how far the route got is not established.
+
+**Pending: the same request with a longer cap.** Group
+`rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e`, shard `s00`,
+was launched at 2026-12-30 12:36 UTC on the `heavylong` profile
+(`m6i.8xlarge`, `us-east-1f`, `--timeout 21600`, 16 threads). It had not
+finished when this was written, and its outcome is unknown. Collect it before
+submitting margin 95 again:
+
+```sh
+repo-script-submit.py --collect rs-20261230T123406Z-48333843-fe5f5c4a06dd6804d8771766ce107f6e \
+    --profile batch-runner-submit --out build/fleet-run
+```
 
 ## What is not established
 

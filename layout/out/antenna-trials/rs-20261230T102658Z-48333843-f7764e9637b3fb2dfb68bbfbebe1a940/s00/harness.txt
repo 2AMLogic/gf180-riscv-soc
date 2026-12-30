@@ -1,0 +1,15 @@
+[harness 2026-12-30T10:29:25Z] watchdog armed: unconditional poweroff in 90m
+[harness 2026-12-30T10:29:26Z] instance=i-07a2af58950f30113 type=m7i.4xlarge az=us-east-1c ami=ami-0b9d55da80622d603 lifecycle=spot
+[harness 2026-12-30T10:29:26Z] job=rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940-s00 bucket=2am-batch-jobs-221082181346 prefix=jobs
+[harness 2026-12-30T10:29:26Z] watchdog armed: unconditional poweroff in 126m
+[harness 2026-12-30T10:29:26Z] profile=heavy
+[harness 2026-12-30T10:29:26Z] aws CLI already on the image
+[harness 2026-12-30T10:29:26Z] cpu: vcpus=16 physical_cores=8
+[harness 2026-12-30T10:29:34Z] concurrency: 8 (cores_per_job=1, physical_cores=8, vcpus=16)
+[harness 2026-12-30T10:29:35Z] status=running (fetching inputs)
+[harness 2026-12-30T10:29:36Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2026-12-30T10:29:36Z] status=running (executing)
+[harness 2026-12-30T10:29:36Z] running (timeout 7200s): RS_SRC_SHA256=121959a681dd26407a0d890078288d8697e208eb7848d6a0e5ac9f45c9dab798 bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2026-12-30T10:29:54Z] running layout/fleet_route.sh (1 args)
+[repo-script-run 2026-12-30T12:29:36Z] received SIGTERM; forwarding to child and syncing partial outputs
+/var/tmp/eda-job-rs-20261230T102658Z-48333843-f7764e9637b3fb2dfb68bbfbebe1a940-s00/inputs/repo-script-run.sh: line 433:  1504 Killed                  coproc SYNC_WORKER { set +m; sync_group=$BASHPID; ( trap '' TERM INT HUP; IFS= read -r; kill -KILL -- "-$sync_group" 2> /dev/null || true ) 0<&0 8>&- 9>&- & flock 9 && periodic_sync_loop < /dev/null; } 9>> "$WORK/.sync-lock" 1>&2
