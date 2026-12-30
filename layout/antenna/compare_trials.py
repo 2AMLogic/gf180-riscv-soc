@@ -4,8 +4,8 @@
     python3 -I layout/antenna/compare_trials.py LABEL=classification.json ...
 
 Markers and groups are the PDK deck's, by rule and layer. Gates and levels are
-klt erc's. A net is a candidate name of a deck group, supported or provisional;
-a group with no candidate name takes no part in the net comparison.
+klt erc's. Deck nets use supported and provisional candidate names. The klt
+net comparison uses supported routed names of violating gates.
 """
 import json
 import sys
@@ -36,6 +36,7 @@ def figures(classification):
         "thin_groups": len(thin),
         "thin_markers": sum(group["items"] for group in thin),
         "gates": len(classification["klt"]),
+        "klt_nets": {gate["net"] for gate in classification["klt"] if gate["net"]},
         "rules": rules,
         "levels": levels,
         "nets": nets,
@@ -51,6 +52,15 @@ def table(header, rows):
     lines = ["| " + " | ".join(header) + " |", "|---|" + "---:|" * (len(header) - 1)]
     lines += ["| " + " | ".join(str(cell) for cell in row) + " |" for row in rows]
     return "\n".join(lines)
+
+
+def net_rows(title, net_sets):
+    reference = net_sets[0]
+    return [
+        [title, *(len(nets) for nets in net_sets)],
+        [f"{title} cleared", *(len(reference - nets) for nets in net_sets)],
+        [f"{title} new", *(len(nets - reference) for nets in net_sets)],
+    ]
 
 
 def report(named):
@@ -77,14 +87,12 @@ def report(named):
     out.append(table(["`klt erc` violating levels", *labels],
                      [[layer, *(d["levels"][layer] for d in data)] for layer in layers]))
 
-    reference = data[0]
     rows = []
     for title, thin_only in (("Candidate nets", False), ("Thin-gate candidate nets", True)):
-        before = all_nets(reference, thin_only)
-        rows.append([title, *(len(all_nets(d, thin_only)) for d in data)])
-        rows.append([f"{title} cleared", *(len(before - all_nets(d, thin_only)) for d in data)])
-        rows.append([f"{title} new", *(len(all_nets(d, thin_only) - before) for d in data)])
+        rows.extend(net_rows(title, [all_nets(d, thin_only) for d in data]))
     out.append(table(["Deck nets against the first column", *labels], rows))
+    out.append(table(["`klt erc` nets against the first column", *labels],
+                     net_rows("Supported nets", [d["klt_nets"] for d in data])))
     return "\n\n".join(out)
 
 

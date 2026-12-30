@@ -426,62 +426,96 @@ ended `done` on the first attempt with `verdict.json` `pass: true`, response
 | Routed DEF sha256 | `2926dcdddfb8654f13b95d70463f7a68ec58ebd5a07f11887bff14f1b29d1b20` | `9e36fd49b6c21b0522127a96e77a33e4aa9e9cb894af1756c85d481ee3417b95` |
 | Post-route Verilog sha256 | `d9afcd6904838c2d3604db37c35554f3dbc8373ed283d1269efd768f500290d0` | `599f55ff7ef635363b2fda79d9ffa718fd5cfa7c82c024fc4630582f3aca16f3` |
 
-Each was graded in an isolated copy of the tree with its own route log, metrics
-and post-route Verilog: klt 0.10.14, KLayout 0.30.12, the deck of open_pdks
-`f6eeac7`, unchanged limits. The four controls gave their expected outcomes in
-both runs. The reports are under [`grades/m93/`](grades/m93/) and
-[`grades/m95/`](grades/m95/). The margin-90 column is the committed
-[antenna record](../antenna/README.md).
+**Decision.** Keep the margin-90 route (`8679da7c…`). With zero final router
+violations on all three streams, the PDK deck found 72 markers in 9 groups at
+margin 90, 80 in 12 at margin 93 and 108 in 15 at margin 95. All additional
+groups were on Metal3. Each grade covers one completed route. LVS, supply ERC
+and full-chip DRC remain unmeasured for both trials.
+
+Each trial was graded in an isolated copy of the tree with its own route log,
+metrics and post-route Verilog, using klt 0.10.14, KLayout 0.30.12 and the
+open_pdks `f6eeac7` deck. The original manifests at `c1c4f2e5` recorded the
+four controls' digests, but the control files were missing. The counts below
+for the routed streams come from those original grades.
+
+For publication, `layout/antenna/run_controls.sh` was rerun separately for
+each grade with the same tools and limits. Each manifest binds the 16 control
+files from its rerun and six original SoC reports by byte count and SHA-256.
+The two runs gave the same outcomes. See the [margin-93 grade](grades/m93/)
+and [margin-95 grade](grades/m95/).
+
+| Control | `klt erc` violating gates | PDK deck markers |
+|---|---:|---:|
+| Unprotected | 1 | 3 |
+| Diode | 1 | 0 |
+| Thin | 0 | 3 |
+| No wire | 0 | 0 |
+
+Verify all 22 entries in each published grade and each ERC report's input
+GDS digest from the checkout.
 
 ```sh
-python3 -I layout/antenna/compare_trials.py \
-    m90=layout/out/antenna/soc_top.antenna-classification.json \
-    m93=layout/out/antenna-trials/grades/m93/soc_top.antenna-classification.json \
-    m95=layout/out/antenna-trials/grades/m95/soc_top.antenna-classification.json
+python3 -I layout/tests/test-antenna.py RecordTest.test_published_trial_evidence
 ```
 
-|  | margin 90 | margin 93 | margin 95 |
-|---|---:|---:|---:|
-| Router nets, first route | 54 | 54 | 54 |
-| Router pins, first route | 55 | 55 | 55 |
-| Router nets, final | 0 | 0 | 0 |
-| Router pins, final | 0 | 0 | 0 |
-| Diodes | 6213 | 11623 | 20741 |
-| Deck markers | 72 | 80 | 108 |
-| Deck groups | 9 | 12 | 15 |
-| Thin-gate markers | 65 | 73 | 101 |
-| Thin-gate groups | 6 | 9 | 12 |
-| `klt erc` violating gates | 121 | 119 | 121 |
+The issue's margin-85 reference is the regraded stream (`dbbd6465…`) at
+`65d2188`. The [margin-90 antenna record](../antenna/README.md) is the
+adoption baseline. Run both comparisons from the repository root.
 
-| Rule and layer (markers / groups) | margin 90 | margin 93 | margin 95 |
-|---|---:|---:|---:|
-| `ANT.16_i_ANT.4` Metal3 | 65 / 6 | 73 / 9 | 101 / 12 |
-| `ANT.16_ii_ANT.3` Metal2 | 7 / 3 | 7 / 3 | 7 / 3 |
+```sh
+classification=soc_top.antenna-classification.json
+grades=layout/out/antenna-trials/grades
+mkdir -p build/antenna
+git show "65d2188:layout/out/antenna/$classification" > build/antenna/m85-regraded.json
+for reference in m85=build/antenna/m85-regraded.json "m90=layout/out/antenna/$classification"; do
+    python3 -I layout/antenna/compare_trials.py "$reference" \
+        "m93=$grades/m93/$classification" "m95=$grades/m95/$classification"
+done
+```
 
-| `klt erc` violating levels | margin 90 | margin 93 | margin 95 |
-|---|---:|---:|---:|
-| Metal2 | 8 | 8 | 8 |
-| Metal3 | 98 | 99 | 98 |
-| Metal4 | 106 | 105 | 104 |
-| Metal5 | 121 | 119 | 121 |
+|  | margin 85 | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|---:|
+| Router nets / pins, first route | 54 / 55 | 54 / 55 | 54 / 55 | 54 / 55 |
+| Router nets / pins, final | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Diodes | 2925 | 6213 | 11623 | 20741 |
+| Deck markers / groups | 121 / 17 | 72 / 9 | 80 / 12 | 108 / 15 |
+| `ANT.16_i_ANT.4` Metal3 thin-gate markers / groups | 114 / 14 | 65 / 6 | 73 / 9 | 101 / 12 |
+| `ANT.16_ii_ANT.3` Metal2 thick-gate markers / groups | 7 / 3 | 7 / 3 | 7 / 3 | 7 / 3 |
+| `klt erc` violating gates | 120 | 121 | 119 | 121 |
 
-| Deck nets against the first column | margin 90 | margin 93 | margin 95 |
-|---|---:|---:|---:|
-| Candidate nets | 9 | 12 | 15 |
-| Candidate nets cleared | 0 | 6 | 4 |
-| Candidate nets new | 0 | 9 | 10 |
-| Thin-gate candidate nets | 6 | 9 | 12 |
-| Thin-gate candidate nets cleared | 0 | 6 | 4 |
-| Thin-gate candidate nets new | 0 | 9 | 10 |
+| `klt erc` violating levels | margin 85 | margin 90 | margin 93 | margin 95 |
+|---|---:|---:|---:|---:|
+| Metal2 | 8 | 8 | 8 | 8 |
+| Metal3 | 101 | 98 | 99 | 98 |
+| Metal4 | 103 | 106 | 105 | 104 |
+| Metal5 | 120 | 121 | 119 | 121 |
 
-**Decision.** The margin-90 baseline (`8679da7c…`) stays. Margins 93 and 95
-have more deck markers and groups than it, with the router just as clean. The
-extra findings are Metal3 thin-gate; the three Metal2 thick-gate groups are
-unchanged. `klt erc` violating gates are 119 at margin 93 and 121 at margin 95,
-against 121 on the baseline. Each stream also has deck nets the baseline does not (9 at margin
-93, 10 at margin 95). More diodes did not mean fewer deck findings here: the
-counts rose from margin 90 to 95. Neither shard was repeated, and no LVS,
-supply ERC or DRC was run on either stream.
+| Reference | Violating routed nets (new / cleared) | margin 93 | margin 95 |
+|---|---|---:|---:|
+| Margin 85 | Deck | 6 / 11 | 9 / 11 |
+| Margin 85 | `klt erc` | 3 / 4 | 5 / 4 |
+| Margin 90 | Deck | 9 / 6 | 10 / 4 |
+| Margin 90 | `klt erc` | 2 / 4 | 3 / 3 |
+
+All these classifications have supported net names. Against margin 90,
+`klt erc` newly flags D-SRAM `macro_q[3][5]` and `macro_q[3][10]` in both
+trials, plus D-SRAM `macro_q[0][13]` at margin 95. I-SRAM `macro_q[1][6]`,
+`macro_q[3][8]` and `macro_q[3][11]` clear in both. D-SRAM `macro_q[0][29]`
+also clears at margin 93.
+
+The same three Metal2 nets account for seven markers across all four streams,
+but the ratio on D-SRAM `macro_q[2][7]` rose in both trials. The table lists
+each retained deck net whose ratio worsened against either reference. All
+limits are 400. A dash means the deck reported no group for that net on that
+layer in that stream.
+
+| Layer | Routed net | margin 85 | margin 90 | margin 93 | margin 95 |
+|---|---|---:|---:|---:|---:|
+| Metal2 | D-SRAM `macro_q[2][7]` | 477.461 | 476.255 | 479.442 | 478.560 |
+| Metal3 | I-SRAM `macro_q[0][4]` | — | 415.887 | — | 585.312 |
+| Metal3 | I-SRAM `macro_q[0][6]` | 400.739 | — | — | 540.776 |
+| Metal3 | I-SRAM `macro_q[3][23]` | 404.844 | — | — | 606.001 |
+| Metal3 | I-SRAM `macro_q[3][29]` | 549.364 | — | 588.669 | — |
 
 The bundles are in git and in the store like the shards above (103 stored files
 and 30 zero-byte files each):
