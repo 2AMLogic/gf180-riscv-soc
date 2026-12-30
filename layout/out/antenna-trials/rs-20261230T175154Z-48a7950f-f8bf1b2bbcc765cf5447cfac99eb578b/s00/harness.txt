@@ -1,0 +1,15 @@
+[harness 2026-12-30T17:54:28Z] watchdog armed: unconditional poweroff in 90m
+[harness 2026-12-30T17:54:28Z] instance=i-0df9e16ebcff99dc9 type=m6i.8xlarge az=us-east-1d ami=ami-0b9d55da80622d603 lifecycle=spot
+[harness 2026-12-30T17:54:28Z] job=rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00 bucket=2am-batch-jobs-221082181346 prefix=jobs
+[harness 2026-12-30T17:54:28Z] watchdog armed: unconditional poweroff in 486m
+[harness 2026-12-30T17:54:28Z] profile=heavylong
+[harness 2026-12-30T17:54:28Z] aws CLI already on the image
+[harness 2026-12-30T17:54:28Z] cpu: vcpus=32 physical_cores=16
+[harness 2026-12-30T17:54:32Z] concurrency: 16 (cores_per_job=1, physical_cores=16, vcpus=32)
+[harness 2026-12-30T17:54:32Z] status=running (fetching inputs)
+[harness 2026-12-30T17:54:33Z] inputs: 3 listed object(s) present (aws s3 cp exit 0)
+[harness 2026-12-30T17:54:36Z] status=running (executing)
+[harness 2026-12-30T17:54:36Z] running (timeout 21600s): RS_SRC_SHA256=465d564a1b257bccfc4927bd7f008535ae281df9dd977cd9df20cc44b4680c26 bash "$EDA_INPUT_DIR/repo-script-run.sh"
+[repo-script-run 2026-12-30T17:54:49Z] running layout/fleet_route.sh (1 args)
+fleet_route: status_ok=ok, route_reached=ok, gds_written=ok, route_drc_clean=ok, power_pdn=ok, cell_exclusions_validated=ok, place_legalized=ok, cts_legalized=ok, route_legalized=ok
+[repo-script-run 2026-12-30T18:54:34Z] complete: all 1 declared output(s) present

@@ -651,7 +651,7 @@ Against margin 85 (`dbbd6465…`, the regraded classification at `65d2188`):
 **Decision.** Margin 88 replaces margin 90: 44 deck markers in 8 groups
 against 72 in 9, router clean. Its LVS is `match` with 0 errors and matching
 power, its supply ERC is `clean`, and a repeat shard
-(`rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00`, same commit and request) wrote the same GDS. **Regressions:**
+(`rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00`, same commit and request) wrote the same GDS, DEF and post-route Verilog. **Regressions:**
 `klt erc` violating gates rose from 121 to 122 (6 nets cleared, 7 new), Metal5
 levels rose from 121 to 122, and 4 deck nets are new. It does not clear the
 antenna checks.

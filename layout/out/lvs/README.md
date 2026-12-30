@@ -39,7 +39,7 @@ Verilog, not a commercial-tool LVS.
 `layout/submit_route.sh` produced both on the Spot batch fleet's heavy image,
 job `rs-20261230T162714Z-48a7950f-54b765b28d5ffee3ae005c4642253a17-s00`
 at commit `48a7950`; a second shard (`rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00`) wrote the
-same GDS. The request is `layout/place_and_route.json`, archived at
+same GDS, DEF and post-route Verilog. The request is `layout/place_and_route.json`, archived at
 [`out/route/place_and_route.request.json`](../route/place_and_route.request.json),
 with the nine masters wider than the 28.00 µm gap between tap cells in
 `library.dont_use`; those are where the baseline's repair buffers overlapped

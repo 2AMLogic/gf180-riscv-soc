@@ -160,9 +160,10 @@ instances wrote the same `soc_top.gds`, sha256
 | Job | Commit | Zone | Wall (s) | Same GDS |
 |---|---|---|---|---|
 | `rs-20261230T162714Z-48a7950f-54b765b28d5ffee3ae005c4642253a17-s00` | `48a7950` | `us-east-1c` | 3824 | yes, committed |
-| `rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00` | `48a7950` | REPEAT_ZONE | REPEAT_WALL | yes, the cited regeneration |
+| `rs-20261230T175154Z-48a7950f-f8bf1b2bbcc765cf5447cfac99eb578b-s00` | `48a7950` | `us-east-1d` | 3585 | yes, the cited regeneration |
 
-Both ran the same commit and request. The second shard is the regeneration that
+Both ran the same commit and request, and wrote the same routed DEF (sha256
+`6b3db566…`) and post-route Verilog (`1800823d…`). The second shard is the regeneration that
 `manifests/item2.attest.json` cites. For a new attestation, hash the collected
 file `build/fleet-run/s00/files/build/fleet/soc_top.gds`, compare it with
 `layout/out/soc_top.gds`, and use the collected file's digest as
