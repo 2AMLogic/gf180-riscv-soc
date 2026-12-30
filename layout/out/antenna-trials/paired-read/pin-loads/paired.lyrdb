@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<report-database>
+ <description/>
+ <original-file/>
+ <generator>drc: script='[PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc'</generator>
+ <top-cell>pin_load</top-cell>
+ <tags>
+  <tag>
+   <name>GATE_AREA</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>DIODES_AREA</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>ANT_PERIMETER</name>
+   <description/>
+  </tag>
+  <tag>
+   <name>RATIO</name>
+   <description/>
+  </tag>
+ </tags>
+ <categories>
+  <category>
+   <name>ANT.8</name>
+   <description>ANT.8: Maximum ratio of contact area to related gate oxide area: 10</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.2</name>
+   <description>ANT.16_i_ANT.2: Maximum ratio of Metal1 perimeter area to related thin gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.2</name>
+   <description>ANT.16_ii_ANT.2: Maximum ratio of Metal1 perimeter area to related thick gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.3</name>
+   <description>ANT.16_i_ANT.3: Maximum ratio of Metal2 perimeter area to related gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.3</name>
+   <description>ANT.16_ii_ANT.3: Maximum ratio of Metal2 perimeter area to related gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.4</name>
+   <description>ANT.16_i_ANT.4: Maximum ratio of Metal3 perimeter area to related thin gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.4</name>
+   <description>ANT.16_ii_ANT.4: Maximum ratio of Metal3 perimeter area to related thick gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.5</name>
+   <description>ANT.16_i_ANT.5: Maximum ratio of Metal4 perimeter area to related gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.5</name>
+   <description>ANT.16_ii_ANT.5: Maximum ratio of Metal4 perimeter area to related gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_iii_ANT.14_M4_MIMB</name>
+   <description>ANT.16_iii_ANT.14_M4_MIMB: Maximum ratio of Metal4 perimeter area to related MIM area is 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.6</name>
+   <description>ANT.16_i_ANT.6: Maximum ratio of Metal5 perimeter area to related thin gate oxide area: 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.6</name>
+   <description>ANT.16_ii_ANT.6: Maximum ratio of Metal5 perimeter area to related thick gate oxide area 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_iii_ANT.14_M5_MIMB</name>
+   <description>ANT.16_iii_ANT.14_M5_MIMB: Maximum ratio of Metal5 perimeter area to related MIM area is 400</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.1</name>
+   <description>ANT.1: Maximum ratio of Poly2 perimeter area to related gate oxide area: 200</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.9</name>
+   <description>ANT.16_i_ANT.9: Maximum ratio of Via1 area to related thin gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.9</name>
+   <description>ANT.16_ii_ANT.9: Maximum ratio of Via1 area to related thick gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.10</name>
+   <description>ANT.16_i_ANT.10: Maximum ratio of Via2 area to related thin gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.10</name>
+   <description>ANT.16_ii_ANT.10: Maximum ratio of Via2 area to related thick gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.11</name>
+   <description>ANT.16_i_ANT.11: Maximum ratio of Via3 area to related thin gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.11</name>
+   <description>ANT.16_ii_ANT.11: Maximum ratio of Via3 area to related thick gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_iii_ANT.15_V3_MIMB</name>
+   <description>ANT.16_iii_ANT.15_V3_MIMB: Maximum ratio of Via3 area to related MIM area is 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_i_ANT.12</name>
+   <description>ANT.16_i_ANT.12: Maximum ratio of Via4 area to related thin gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_ii_ANT.12</name>
+   <description>ANT.16_ii_ANT.12: Maximum ratio of Via4 area to related thick gate oxide area: 20</description>
+   <categories>
+   </categories>
+  </category>
+  <category>
+   <name>ANT.16_iii_ANT.15_V4_MIMB</name>
+   <description>ANT.16_iii_ANT.15_V4_MIMB: Maximum ratio of Via4 area to related MIM area is 20</description>
+   <categories>
+   </categories>
+  </category>
+ </categories>
+ <cells>
+  <cell>
+   <name>pin_load</name>
+   <variant/>
+   <layout-name/>
+   <references>
+   </references>
+  </cell>
+ </cells>
+ <items>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (78.315,-273.705;78.315,-273.345;78.915,-273.345;78.915,-273.705)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 241.4664</value>
+    <value>[#RATIO] float: 461.253868195</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (78.215,-272.455;78.215,-252.525;78.18,-252.525;78.18,-49.225;78.53,-49.225;78.53,-252.525;78.495,-252.525;78.495,-270.645;78.815,-270.645;78.815,-271.26;78.495,-271.26;78.495,-272.455)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 241.4664</value>
+    <value>[#RATIO] float: 461.253868195</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (131.835,-272.805;131.835,-272.445;132.435,-272.445;132.435,-272.805)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 240.4944</value>
+    <value>[#RATIO] float: 459.39713467</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (131.735,-271.555;131.735,-252.525;131.7,-252.525;131.7,-49.225;132.05,-49.225;132.05,-252.525;132.015,-252.525;132.015,-269.745;132.335,-269.745;132.335,-270.36;132.015,-270.36;132.015,-271.555)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 240.4944</value>
+    <value>[#RATIO] float: 459.39713467</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (437.015,-272.215;437.015,-271.855;437.615,-271.855;437.615,-272.215)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 239.8572</value>
+    <value>[#RATIO] float: 458.179942693</value>
+   </values>
+  </item>
+  <item>
+   <tags/>
+   <category>'ANT.16_ii_ANT.3'</category>
+   <cell>pin_load</cell>
+   <visited>false</visited>
+   <multiplicity>1</multiplicity>
+   <comment/>
+   <image/>
+   <values>
+    <value>polygon: (437.475,-270.965;437.475,-269.77;437.28,-269.77;437.28,-269.155;437.475,-269.155;437.475,-252.525;437.44,-252.525;437.44,-49.225;437.79,-49.225;437.79,-252.525;437.755,-252.525;437.755,-269.155;437.78,-269.155;437.78,-269.77;437.755,-269.77;437.755,-270.965)</value>
+    <value>[#GATE_AREA] float: 0.5235</value>
+    <value>[#DIODES_AREA] float: 0</value>
+    <value>[#ANT_PERIMETER] float: 239.8572</value>
+    <value>[#RATIO] float: 458.179942693</value>
+   </values>
+  </item>
+ </items>
+</report-database>

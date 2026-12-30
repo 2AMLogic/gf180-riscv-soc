@@ -103,19 +103,29 @@ for trial in mux4 paired; do
 done
 ```
 
+## Metal2 pin loads
+
+The fixed Metal2 rectangle on an SRAM Q pin can exceed the thick-gate
+antenna limit even after the mux moves closer. A test layout reproduces
+the three baseline Metal2 measurements and evaluates larger first-stage
+mux inputs at the same perimeters. [Measurements and route trial](pin-loads/README.md)
+
 ## Fleet handoff
 
-Submit **commit `f73c1f03b0395c8b4a9338742a483797f0184e69`** from a checkout
-with the host-native `batch-runner-submit` profile. The request SHA-256 is
+The fleet submission record reports two identical `heavylong` shards launched
+at 22:17 UTC on 2026-12-30 from commit `f73c1f03b0395c8b4a9338742a483797f0184e69`
+with a 21,600 s cap and request SHA-256
 `e9459246422d68deb72c1db8380d31adf5d1bd0d45b72ea38abc2096ecbb7972`.
-The submitter dry run contained this request and the verified paired netlist.
-The live attempt assigned group `rs-20261230T211732Z-f73c1f03` and stopped on
-the first upload because the profile was unavailable. No shard launched.
+The earlier attempt, `rs-20261230T211732Z-f73c1f03`, stopped on upload.
+Collection of the launched group requires a worker with the host-native
+`batch-runner-submit` profile. The collector refused that profile in this
+session before listing the shards. Their terminal states and output digests
+are unverified. [Submission record](https://github.com/2AMLogic/gf180-riscv-soc/issues/221#issuecomment-8236389263)
 
 ```bash
-test "$(git rev-parse HEAD)" = f73c1f03b0395c8b4a9338742a483797f0184e69 &&
-    layout/submit_route.sh --issue 221 --image-profile heavylong --timeout 21600 \
-        --profile batch-runner-submit --no-wait
+group=rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7e04d9f9a1a2e5
+python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
+    --collect "$group" --profile batch-runner-submit --out "build/fleet-run/$group"
 ```
 
 Grade the resulting GDS with the router, PDK antenna deck and KLT antenna ERC.
