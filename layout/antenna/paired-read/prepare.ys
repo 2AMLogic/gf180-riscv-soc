@@ -1,0 +1,6 @@
+# Run from the repository root. Both SRAM arrays instantiate the same module.
+read_verilog synth/soc_top_synth.v
+select -set read_muxes *soc_sram_d*/t:gf180mcu_fd_sc_mcu7t5v0__mux4_1
+select -assert-count 32 @read_muxes
+techmap -map layout/antenna/paired-read/mux.v @read_muxes
+write_verilog -noattr synth/soc_top_paired_read.v

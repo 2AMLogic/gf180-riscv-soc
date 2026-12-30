@@ -7,9 +7,11 @@ unchanged and publishes each shard's complete `build/fleet/` bundle and job
 metadata here. #221 then graded them ([below](#grading-221)) and adopted the
 margin-85 route (`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
 The committed stream is now the later
-[margin-92 route](#margin-92-adopted-221).
+[margin-92 route](#margin-92-adopted-221). The next
+[paired SRAM read mux trial](paired-read/README.md) shortened the placed
+pin spans on all six residual deck nets. Fleet routing and grading are pending.
 
-Every trial routes the committed netlist `synth/soc_top_synth.v`
+The margin trials route the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
 `layout/place_and_route.json` as committed at its source commit, through
 `layout/fleet_route.sh 16` on klt 0.10.14 (`.github/klt-version` there),
