@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T08:14:43Z (snapshot; compare against live labels)_
+_Generated: 2026-12-30T11:43:54Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -51,7 +51,7 @@ Issues currently being built (`loom:building`).
 
 PRs waiting on Judge (`loom:review-requested`).
 
-- **#287**: layout: adopt the margin-90 antenna route (deck 121 → 72 markers) (#221)
+_None._
 
 ## Approved (Awaiting Merge)
 
@@ -73,6 +73,7 @@ Issues carrying `loom:curated`.
 - **#280**: Remove an unused netsim import and the unread STATES constant from the multiplier-carry study tools *(hermit)*
 - **#284**: Rebase early-stage route input paths before writing the request *(hermit)*
 - **#285**: Collect candidate net sets directly in the antenna trial comparison *(hermit)*
+- **#289**: Load the pinned cell library once when building antenna controls *(hermit)*
 
 ## Epics
 
@@ -88,9 +89,9 @@ _None._
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
 | In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 3 |
-| PRs awaiting review | 1 |
+| PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 3 |
-| Architect / Hermit proposals | 4 |
+| Architect / Hermit proposals | 5 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
