@@ -88,7 +88,29 @@ def fmt(value, digits=2):
     return "—" if value is None else f"{value:.{digits}f}"
 
 
-def markdown(classification):
+def repair_table(deck, passes):
+    """Match pre-repair router violations to supported nets on the graded stream."""
+    supported = {c["net"] for group in deck for c in group["candidates"] if c["association"] == "supported"}
+    rows = []
+    for check in passes:
+        if check["repair_pass"] is None:
+            continue
+        for name, pins in check["nets"].items():
+            # OpenROAD prints e.g. macro_q\[0\][7] for the Verilog net macro_q[0][7].
+            net = name.replace(r"\[", "[").replace(r"\]", "]")
+            if net not in supported:
+                continue
+            for pin in pins:
+                for level in pin["violated_levels"]:
+                    rows.append(f"| {check['repair_pass']} | `{net}` | `{pin['pin']}` | {level['layer']} | "
+                                f"{level['ratio']:.2f} | {level['limit']:g} |")
+    if not rows:
+        return ["No supported deck net appears in the router's pre-repair violation lists."]
+    return ["| Before repair pass | Supported deck net | Router pin | Router layer | Router ratio | Limit |",
+            "|---:|---|---|---|---:|---:|", *rows]
+
+
+def markdown(classification, repair_checks=None):
     s = classification["summary"]
     lines = [
         f"The PDK deck reports **{s['deck_items']} markers in {s['deck_groups']} groups**.",
@@ -142,6 +164,8 @@ def markdown(classification):
              "[router net list](soc_top.router-antenna.json) names each net and pin flagged for repair with the "
              "layer, the router's side-area ratio and the limit it exceeded."),
         ])
+    if repair_checks is not None:
+        lines.extend(["", *repair_table(classification["deck"], repair_checks)])
     lines.extend([
         "",
         f"klt erc reports **{len(classification['klt'])} violating gates**. Each is an open defect under its model, "

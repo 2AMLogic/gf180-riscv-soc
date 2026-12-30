@@ -6,7 +6,7 @@
  <top-cell>soc_top</top-cell>
  <tags>
   <tag>
-   <name>DIODES_AREA</name>
+   <name>RATIO</name>
    <description/>
   </tag>
   <tag>
@@ -14,11 +14,11 @@
    <description/>
   </tag>
   <tag>
-   <name>RATIO</name>
+   <name>GATE_AREA</name>
    <description/>
   </tag>
   <tag>
-   <name>GATE_AREA</name>
+   <name>DIODES_AREA</name>
    <description/>
   </tag>
  </tags>
@@ -188,10 +188,10 @@
    <image/>
    <values>
     <value>polygon: (1217.225,690.7;1217.225,691.265;1217.725,691.265;1217.725,690.7)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#RATIO] float: 478.279561316</value>
+    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -204,10 +204,10 @@
    <image/>
    <values>
     <value>polygon: (1214.24,472.325;1214.24,675.625;1214.59,675.625;1214.59,675.5;1216.18,675.5;1216.18,692.07;1216.46,692.07;1216.46,675.22;1214.59,675.22;1214.59,472.325)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#RATIO] float: 478.279561316</value>
+    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -220,10 +220,10 @@
    <image/>
    <values>
     <value>polygon: (1217.125,692.695;1217.125,693.06;1217.725,693.06;1217.725,692.695)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#RATIO] float: 478.279561316</value>
+    <value>[#ANT_PERIMETER] float: 239.8572</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -235,11 +235,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (1625.3,472.325;1625.3,675.22;1624.42,675.22;1624.42,690.9;1624,690.9;1624,690.7;1623.5,690.7;1623.5,691.265;1624,691.265;1624,691.18;1624.7,691.18;1624.7,675.5;1625.3,675.5;1625.3,675.625;1625.65,675.625;1625.65,472.325)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 238.842</value>
-    <value>[#RATIO] float: 476.255234297</value>
+    <value>polygon: (1625.3,472.325;1625.3,674.66;1624.42,674.66;1624.42,690.9;1624,690.9;1624,690.7;1623.5,690.7;1623.5,691.265;1624,691.265;1624,691.18;1624.7,691.18;1624.7,674.94;1625.3,674.94;1625.3,675.625;1625.65,675.625;1625.65,472.325)</value>
+    <value>[#RATIO] float: 477.461216351</value>
+    <value>[#ANT_PERIMETER] float: 239.4468</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -252,10 +252,10 @@
    <image/>
    <values>
     <value>polygon: (1623.5,692.695;1623.5,693.06;1624.1,693.06;1624.1,692.695)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 238.842</value>
-    <value>[#RATIO] float: 476.255234297</value>
+    <value>[#RATIO] float: 477.461216351</value>
+    <value>[#ANT_PERIMETER] float: 239.4468</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -268,10 +268,10 @@
    <image/>
    <values>
     <value>polygon: (1570.86,1259.1;1570.86,1259.465;1571.46,1259.465;1571.46,1259.1)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 241.4664</value>
     <value>[#RATIO] float: 481.488334995</value>
+    <value>[#ANT_PERIMETER] float: 241.4664</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -284,10 +284,10 @@
    <image/>
    <values>
     <value>polygon: (1570.86,1260.895;1570.86,1261.46;1571.22,1261.46;1571.22,1280.3;1571.78,1280.3;1571.78,1483.3;1572.13,1483.3;1572.13,1280;1571.78,1280;1571.78,1280.02;1571.5,1280.02;1571.5,1260.98;1571.36,1260.98;1571.36,1260.895)</value>
-    <value>[#DIODES_AREA] float: 0</value>
-    <value>[#ANT_PERIMETER] float: 241.4664</value>
     <value>[#RATIO] float: 481.488334995</value>
+    <value>[#ANT_PERIMETER] float: 241.4664</value>
     <value>[#GATE_AREA] float: 0.5015</value>
+    <value>[#DIODES_AREA] float: 0</value>
    </values>
   </item>
   <item>
@@ -299,11 +299,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (155.405,447.61;155.405,448.11;155.685,448.11;155.685,447.61)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (84.045,447.61;84.045,448.11;84.325,448.11;84.325,447.61)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -315,11 +315,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (156.985,447.61;156.985,448.11;157.675,448.11;157.675,447.61)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (85.625,447.61;85.625,448.11;86.315,448.11;86.315,447.61)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -331,11 +331,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (155.405,452.84;155.405,453.84;155.685,453.84;155.685,452.84)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (84.045,452.84;84.045,453.84;84.325,453.84;84.325,452.84)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -347,11 +347,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (156.985,452.84;156.985,453.84;157.675,453.84;157.675,452.84)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (85.625,452.84;85.625,453.84;86.315,453.84;86.315,452.84)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -363,11 +363,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (156.02,469.075;156.02,472.675;156.37,472.675;156.37,469.075)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (84.66,469.075;84.66,472.675;85.01,472.675;85.01,469.075)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -379,11 +379,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (156.61,653.94;156.61,654.22;1479.71,654.22;1479.71,653.94)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1433.5164</value>
-    <value>[#RATIO] float: 575.70939759</value>
+    <value>polygon: (548.61,706.02;548.61,706.3;630.42,706.3;630.42,707.42;781.06,707.42;781.06,707.98;804.35,707.98;804.35,707.7;781.34,707.7;781.34,707.14;630.7,707.14;630.7,706.02)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -395,11 +395,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2628.695,447.61;2628.695,448.11;2629.385,448.11;2629.385,447.61)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (1016.26,706.58;1016.26,707.14;982.66,707.14;982.66,708.82;913.22,708.82;913.22,710.5;859.74,710.5;859.74,709.38;844.29,709.38;844.29,709.66;859.46,709.66;859.46,710.78;913.5,710.78;913.5,709.1;982.94,709.1;982.94,707.42;1016.54,707.42;1016.54,706.86;1104.74,706.86;1104.74,707.42;1117.95,707.42;1117.95,707.14;1105.02,707.14;1105.02,706.58)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -411,11 +411,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2630.685,447.61;2630.685,448.11;2630.965,448.11;2630.965,447.61)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (803.97,711.06;803.97,711.34;844.67,711.34;844.67,711.06)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -427,11 +427,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2628.695,452.84;2628.695,453.84;2629.385,453.84;2629.385,452.84)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (84.93,708.82;84.93,709.1;394.66,709.1;394.66,711.9;487.34,711.9;487.34,710.22;540.54,710.22;540.54,709.1;548.99,709.1;548.99,708.82;540.26,708.82;540.26,709.94;487.06,709.94;487.06,711.62;394.94,711.62;394.94,708.82)</value>
+    <value>[#RATIO] float: 456.33686747</value>
+    <value>[#ANT_PERIMETER] float: 1136.2788</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -443,11 +443,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2630.685,452.84;2630.685,453.84;2630.965,453.84;2630.965,452.84)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (173.97,1253.14;173.97,1253.42;890.59,1253.42;890.59,1253.14)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -459,11 +459,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2630,469.075;2630,472.675;2630.35,472.675;2630.35,469.075)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (1100.82,1253.7;1100.82,1254.26;1069.97,1254.26;1069.97,1254.54;1101.1,1254.54;1101.1,1253.98;1116.27,1253.98;1116.27,1253.7)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -475,11 +475,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2135.09,683.06;2135.09,683.34;2143.54,683.34;2143.54,683.9;2276.54,683.9;2276.54,683.34;2630.51,683.34;2630.51,683.06;2276.26,683.06;2276.26,683.62;2143.82,683.62;2143.82,683.06)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (923.3,1253.14;923.3,1254.26;914.9,1254.26;914.9,1255.38;890.21,1255.38;890.21,1255.66;915.18,1255.66;915.18,1254.54;923.58,1254.54;923.58,1253.42;940.1,1253.42;940.1,1253.98;957.18,1253.98;957.18,1253.42;1070.35,1253.42;1070.35,1253.14;956.9,1253.14;956.9,1253.7;940.38,1253.7;940.38,1253.14)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -491,11 +491,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (2133.46,681.94;2133.46,682.5;2015.86,682.5;2015.86,683.06;1486.66,683.06;1486.66,683.62;1467.62,683.62;1467.62,684.74;1463.7,684.74;1463.7,685.3;1411.57,685.3;1411.57,685.58;1463.98,685.58;1463.98,685.02;1467.9,685.02;1467.9,683.9;1486.94,683.9;1486.94,683.34;2016.14,683.34;2016.14,682.78;2133.74,682.78;2133.74,682.22;2135.47,682.22;2135.47,681.94)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1326.5748</value>
-    <value>[#RATIO] float: 532.760963855</value>
+    <value>polygon: (173.86,1482.95;173.86,1486.55;174.21,1486.55;174.21,1482.95)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -507,11 +507,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (722.77,1269.38;722.77,1269.66;796.51,1269.66;796.51,1269.38)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (173.245,1501.785;173.245,1502.785;173.525,1502.785;173.525,1501.785)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -523,11 +523,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (865.57,1269.38;865.57,1269.66;930.91,1269.66;930.91,1269.38)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (174.825,1501.785;174.825,1502.785;175.515,1502.785;175.515,1501.785)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -539,11 +539,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (1058.77,1269.38;1058.77,1269.66;1110.11,1269.66;1110.11,1269.38)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (173.245,1507.515;173.245,1508.015;173.525,1508.015;173.525,1507.515)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -555,11 +555,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (605.17,1269.38;605.17,1269.66;688.66,1269.66;688.66,1270.22;707.47,1270.22;707.47,1269.94;688.94,1269.94;688.94,1269.38)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (174.825,1507.515;174.825,1508.015;175.515,1508.015;175.515,1507.515)</value>
+    <value>[#RATIO] float: 412.815903614</value>
+    <value>[#ANT_PERIMETER] float: 1027.9116</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -571,11 +571,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (935.57,1269.94;935.57,1270.22;975.71,1270.22;975.71,1269.94)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (120.21,1258.74;120.21,1259.02;961.38,1259.02;961.38,1260.14;963.34,1260.14;963.34,1259.58;964.46,1259.58;964.46,1259.02;1219.31,1259.02;1219.31,1258.74;964.18,1258.74;964.18,1259.3;963.06,1259.3;963.06,1259.86;961.66,1259.86;961.66,1258.74)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -587,11 +587,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (191.89,1272.74;191.89,1273.02;605.55,1273.02;605.55,1272.74)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (120.34,1482.95;120.34,1486.55;120.69,1486.55;120.69,1482.95)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -603,11 +603,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (707.09,1273.86;707.09,1274.14;723.15,1274.14;723.15,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (119.725,1501.785;119.725,1502.785;120.005,1502.785;120.005,1501.785)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -619,11 +619,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (796.13,1273.86;796.13,1274.14;836.83,1274.14;836.83,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (121.305,1501.785;121.305,1502.785;121.995,1502.785;121.995,1501.785)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -635,11 +635,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (840.93,1273.86;840.93,1274.14;865.95,1274.14;865.95,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (119.725,1507.515;119.725,1508.015;120.005,1508.015;120.005,1507.515)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -651,11 +651,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (975.33,1273.86;975.33,1274.14;1016.03,1274.14;1016.03,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (121.305,1507.515;121.305,1508.015;121.995,1508.015;121.995,1507.515)</value>
+    <value>[#RATIO] float: 479.524337349</value>
+    <value>[#ANT_PERIMETER] float: 1194.0156</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -667,59 +667,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (1020.13,1273.86;1020.13,1274.14;1059.15,1274.14;1059.15,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>polygon: (191.89,1263.78;191.89,1264.06;1455.07,1264.06;1455.07,1263.78)</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1109.73,1273.86;1109.73,1274.14;1150.43,1274.14;1150.43,1273.86)</value>
     <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1154.53,1273.86;1154.53,1274.14;1175.07,1274.14;1175.07,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1234.1,1273.86;1234.1,1274.42;1176.93,1274.42;1176.93,1274.7;1234.38,1274.7;1234.38,1274.14;1234.99,1274.14;1234.99,1273.86)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
-    <value>[#GATE_AREA] float: 0.42</value>
    </values>
   </item>
   <item>
@@ -732,10 +684,10 @@
    <image/>
    <values>
     <value>polygon: (191.7,1482.95;191.7,1486.55;192.05,1486.55;192.05,1482.95)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -748,10 +700,10 @@
    <image/>
    <values>
     <value>polygon: (191.085,1501.785;191.085,1502.785;191.365,1502.785;191.365,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -764,10 +716,10 @@
    <image/>
    <values>
     <value>polygon: (192.665,1501.785;192.665,1502.785;193.355,1502.785;193.355,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -780,10 +732,10 @@
    <image/>
    <values>
     <value>polygon: (191.085,1507.515;191.085,1508.015;191.365,1508.015;191.365,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -796,10 +748,10 @@
    <image/>
    <values>
     <value>polygon: (192.665,1507.515;192.665,1508.015;193.355,1508.015;193.355,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1119.2148</value>
-    <value>[#RATIO] float: 449.483855422</value>
+    <value>[#RATIO] float: 549.72</value>
+    <value>[#ANT_PERIMETER] float: 1368.8028</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -811,11 +763,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (353.22,1278.9;353.22,1279.46;137.57,1279.46;137.57,1279.74;353.5,1279.74;353.5,1279.18;373.94,1279.18;373.94,1279.74;765.1,1279.74;765.1,1279.18;868.98,1279.18;868.98,1279.74;1089.95,1279.74;1089.95,1279.46;869.26,1279.46;869.26,1278.9;764.82,1278.9;764.82,1279.46;374.22,1279.46;374.22,1278.9)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (865.06,1294.02;865.06,1294.58;641.01,1294.58;641.01,1294.86;865.34,1294.86;865.34,1294.3;984.11,1294.3;984.11,1294.02)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -827,11 +779,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (138.18,1482.95;138.18,1486.55;138.53,1486.55;138.53,1482.95)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (1176.37,1294.02;1176.37,1294.3;1253.14,1294.3;1253.14,1294.86;1797.23,1294.86;1797.23,1294.58;1253.42,1294.58;1253.42,1294.02)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -843,11 +795,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (137.565,1501.785;137.565,1502.785;137.845,1502.785;137.845,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (983.73,1295.14;983.73,1295.42;1061.06,1295.42;1061.06,1295.98;1176.75,1295.98;1176.75,1295.7;1061.34,1295.7;1061.34,1295.14)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -859,11 +811,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (139.145,1501.785;139.145,1502.785;139.835,1502.785;139.835,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (640.16,1482.95;640.16,1486.55;640.51,1486.55;640.51,1482.95)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -875,11 +827,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (137.565,1507.515;137.565,1508.015;137.845,1508.015;137.845,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (638.855,1501.785;638.855,1502.785;639.545,1502.785;639.545,1501.785)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -891,11 +843,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (139.145,1507.515;139.145,1508.015;139.835,1508.015;139.835,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1035.558</value>
-    <value>[#RATIO] float: 415.886746988</value>
+    <value>polygon: (640.845,1501.785;640.845,1502.785;641.125,1502.785;641.125,1501.785)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -907,11 +859,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (824.13,1279.46;824.13,1279.74;868.19,1279.74;868.19,1279.46)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
+    <value>polygon: (638.855,1507.515;638.855,1508.015;639.545,1508.015;639.545,1507.515)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
+    <value>[#DIODES_AREA] float: 1.035</value>
    </values>
   </item>
   <item>
@@ -923,411 +875,11 @@
    <comment/>
    <image/>
    <values>
-    <value>polygon: (353.78,1279.46;353.78,1280.58;281.49,1280.58;281.49,1280.86;354.06,1280.86;354.06,1279.74;373.38,1279.74;373.38,1280.3;806.54,1280.3;806.54,1279.74;822.27,1279.74;822.27,1279.46;806.26,1279.46;806.26,1280.02;373.66,1280.02;373.66,1279.46)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
+    <value>polygon: (640.845,1507.515;640.845,1508.015;641.125,1508.015;641.125,1507.515)</value>
+    <value>[#RATIO] float: 504.628915663</value>
+    <value>[#ANT_PERIMETER] float: 1256.526</value>
     <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (867.81,1281.7;867.81,1281.98;883.31,1281.98;883.31,1281.7)</value>
     <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (882.93,1280.02;882.93,1280.3;967.54,1280.3;967.54,1281.42;1099.7,1281.42;1099.7,1281.98;1116.78,1281.98;1116.78,1281.42;1209.18,1281.42;1209.18,1280.86;1311.15,1280.86;1311.15,1280.58;1208.9,1280.58;1208.9,1281.14;1116.5,1281.14;1116.5,1281.7;1099.98,1281.7;1099.98,1281.14;967.82,1281.14;967.82,1280.02)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1352.26,1281.7;1352.26,1282.26;1310.77,1282.26;1310.77,1282.54;1352.54,1282.54;1352.54,1281.98;1387.87,1281.98;1387.87,1281.7)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (280.9,1482.95;280.9,1486.55;281.25,1486.55;281.25,1482.95)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (280.285,1501.785;280.285,1502.785;280.565,1502.785;280.565,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (281.865,1501.785;281.865,1502.785;282.555,1502.785;282.555,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (280.285,1507.515;280.285,1508.015;280.565,1508.015;280.565,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (281.865,1507.515;281.865,1508.015;282.555,1508.015;282.555,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1205.9388</value>
-    <value>[#RATIO] float: 484.312771084</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (587.81,1277.22;587.81,1277.5;689.55,1277.5;689.55,1277.22)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (218.77,1277.78;218.77,1278.06;289.71,1278.06;289.71,1277.78)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (336.93,1277.22;336.93,1277.5;453.46,1277.5;453.46,1278.06;513.71,1278.06;513.71,1277.78;453.74,1277.78;453.74,1277.22)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (883.49,1277.78;883.49,1278.06;1042.35,1278.06;1042.35,1277.78)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1459.78,1277.22;1459.78,1277.78;1412.13,1277.78;1412.13,1278.06;1460.06,1278.06;1460.06,1277.5;1476.35,1277.5;1476.35,1277.22)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (289.33,1280.02;289.33,1280.3;337.31,1280.3;337.31,1280.02)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (210.37,1280.58;210.37,1280.86;219.15,1280.86;219.15,1280.58)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1311.89,1280.58;1311.89,1280.86;1385.3,1280.86;1385.3,1281.42;1412.51,1281.42;1412.51,1281.14;1385.58,1281.14;1385.58,1280.58)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (513.33,1281.7;513.33,1281.98;588.19,1281.98;588.19,1281.7)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1163.49,1281.7;1163.49,1281.98;1312.27,1281.98;1312.27,1281.7)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (1041.97,1283.38;1041.97,1283.66;1094.1,1283.66;1094.1,1284.22;1163.87,1284.22;1163.87,1283.94;1094.38,1283.94;1094.38,1283.38)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (722.26,1283.94;722.26,1284.5;689.17,1284.5;689.17,1284.78;722.54,1284.78;722.54,1284.22;865.06,1284.22;865.06,1285.34;883.87,1285.34;883.87,1285.06;865.34,1285.06;865.34,1283.94)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (209.54,1482.95;209.54,1486.55;209.89,1486.55;209.89,1482.95)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (208.925,1501.785;208.925,1502.785;209.205,1502.785;209.205,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (210.505,1501.785;210.505,1502.785;211.195,1502.785;211.195,1501.785)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (208.925,1507.515;208.925,1508.015;209.205,1508.015;209.205,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
-   </values>
-  </item>
-  <item>
-   <tags/>
-   <category>'ANT.16_i_ANT.4'</category>
-   <cell>soc_top</cell>
-   <visited>false</visited>
-   <multiplicity>1</multiplicity>
-   <comment/>
-   <image/>
-   <values>
-    <value>polygon: (210.505,1507.515;210.505,1508.015;211.195,1508.015;211.195,1507.515)</value>
-    <value>[#DIODES_AREA] float: 1.035</value>
-    <value>[#ANT_PERIMETER] float: 1383.9012</value>
-    <value>[#RATIO] float: 555.783614458</value>
-    <value>[#GATE_AREA] float: 0.42</value>
    </values>
   </item>
  </items>

@@ -1,0 +1,192 @@
+{
+ "schema": "gf180-riscv-soc.antenna-record/1",
+ "stream": {
+  "path": "layout/out/soc_top.gds",
+  "sha256": "6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326",
+  "bytes": 55873502
+ },
+ "klt_erc": {
+  "manifest": "soc_top.klt-erc-antenna.manifest.json",
+  "status": "violations",
+  "erc_status": "clean",
+  "gate_count": 191606,
+  "violating_gates": 124,
+  "report_json_sha256": "f9d73367dae7a0b91fcd1bd65b5d3953d38d66b2ce5489d978be57400eedc45d",
+  "check_status": "match"
+ },
+ "classification": {
+  "file": "soc_top.antenna-classification.json",
+  "deck_groups": 6,
+  "deck_items": 28,
+  "deck_rules": {
+   "ANT.16_i_ANT.4": {
+    "groups": 3,
+    "items": 21
+   },
+   "ANT.16_ii_ANT.3": {
+    "groups": 3,
+    "items": 7
+   }
+  },
+  "deck_associations": {
+   "supported": {
+    "groups": 6,
+    "items": 28
+   },
+   "provisional": {
+    "groups": 0,
+    "items": 0
+   },
+   "unresolved": {
+    "groups": 0,
+    "items": 0
+   }
+  },
+  "deck_supported_nets": 6,
+  "klt_violating_gates": 124,
+  "klt_gate_associations": {
+   "supported": 124
+  },
+  "confirmed_overlapping_klt_gates": 3,
+  "router": {
+   "route_pass:0__antenna__violating__nets": 54,
+   "route_pass:0__antenna__violating__pins": 55,
+   "antenna_diodes_count": 9405,
+   "antenna__violating__nets": 0,
+   "antenna__violating__pins": 0
+  },
+  "router_passes": [
+   {
+    "detailed_route_pass": 0,
+    "antenna_violating_nets": 54,
+    "antenna_violating_pins": 55
+   },
+   {
+    "detailed_route_pass": 1,
+    "antenna_violating_nets": 9,
+    "antenna_violating_pins": 9
+   },
+   {
+    "detailed_route_pass": 2,
+    "antenna_violating_nets": 5,
+    "antenna_violating_pins": 5
+   },
+   {
+    "detailed_route_pass": 3,
+    "antenna_violating_nets": 1,
+    "antenna_violating_pins": 1
+   },
+   {
+    "detailed_route_pass": 4,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   },
+   {
+    "detailed_route_pass": 5,
+    "antenna_violating_nets": 1,
+    "antenna_violating_pins": 1
+   },
+   {
+    "detailed_route_pass": 6,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   },
+   {
+    "detailed_route_pass": 7,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   }
+  ],
+  "router_overlap": "unknown"
+ },
+ "files": {
+  "soc_top.router-antenna.json": {
+   "sha256": "33fe72cafea41249527a9ae71041bb373e87b611d8967d58541a41c3d47e8513",
+   "bytes": 24704
+  },
+  "soc_top.antenna-classification.json": {
+   "sha256": "2b4b902d570816e1232be5bd7d48e7ce46e2ab073265f2057f600cd1775b76c4",
+   "bytes": 70436
+  },
+  "soc_top.antenna-nets.json": {
+   "sha256": "003252c00fa7c86a2de38bff4b3201ee3f84273ebe65c50004ba3803e4c089dd",
+   "bytes": 64093
+  },
+  "soc_top.klt-erc-antenna.manifest.json": {
+   "sha256": "da23b92eeeca35a164fb9864136e28701e5bc274e043f9e94e094a5364556823",
+   "bytes": 507417
+  },
+  "soc_top.pdk-antenna.klayout.txt": {
+   "sha256": "92f1b164bf6519ff93f7701e2badfdcb974e725085de5f414afddacdf36639af",
+   "bytes": 13946
+  },
+  "soc_top.pdk-antenna.lyrdb": {
+   "sha256": "27cad7f938dc8f461c9a35dc72dc24aba05a44e488fe6dd8f3218918966b0a3e",
+   "bytes": 20046
+  },
+  "controls/antenna_ctrl_diode.erc.json": {
+   "sha256": "d6a7b498ebbc3726f1fc5dcbc947882104e0ace44696270eb6f28ea9adb8ea3a",
+   "bytes": 9512
+  },
+  "controls/antenna_ctrl_diode.gds": {
+   "sha256": "1a8a43bae5d8370bf4d89f882b865fd01802ba9309048e5c3d9b1798058bf11f",
+   "bytes": 6068
+  },
+  "controls/antenna_ctrl_diode.klayout.txt": {
+   "sha256": "87e085d109bbabef26320c4e929f031e262b6254742fba6b3f55c1b8f669ba3b",
+   "bytes": 13707
+  },
+  "controls/antenna_ctrl_diode.lyrdb": {
+   "sha256": "79b3c64c69eaa48181447a0c38421010412a2a4be2b9caa05345cdf0ba53bc18",
+   "bytes": 5430
+  },
+  "controls/antenna_ctrl_no_wire.erc.json": {
+   "sha256": "b6d5e0de7234c2bb6234f44db585ac478276d017a306f40f9191761ee8f905ec",
+   "bytes": 7075
+  },
+  "controls/antenna_ctrl_no_wire.gds": {
+   "sha256": "e2426b4783afea9f9694421faad1412b734bf3cc497fcdcead8897d4ea8f485f",
+   "bytes": 4278
+  },
+  "controls/antenna_ctrl_no_wire.klayout.txt": {
+   "sha256": "495c99818d40ddb13e2d8fb7d923b28ea3f99de79cf1984095e66a744f0329a5",
+   "bytes": 13722
+  },
+  "controls/antenna_ctrl_no_wire.lyrdb": {
+   "sha256": "79b3c64c69eaa48181447a0c38421010412a2a4be2b9caa05345cdf0ba53bc18",
+   "bytes": 5430
+  },
+  "controls/antenna_ctrl_thin.erc.json": {
+   "sha256": "2661026ab42d9e181975056915a13a4b26dfcfe553235874b92adf3bd2462b5f",
+   "bytes": 7109
+  },
+  "controls/antenna_ctrl_thin.gds": {
+   "sha256": "921670bf096d126b118d449db58d36d6b7a1ec465137843213813497170b6ed7",
+   "bytes": 4342
+  },
+  "controls/antenna_ctrl_thin.klayout.txt": {
+   "sha256": "454d4cc9f9c17f48fcd2ade022ddc81b3fd53e67c5f99ab04e6cf4aa40d84070",
+   "bytes": 13870
+  },
+  "controls/antenna_ctrl_thin.lyrdb": {
+   "sha256": "03960febc4dd86b924d2412db27b4dc9f995ecfeb7b855091be389ea85fcb70b",
+   "bytes": 7140
+  },
+  "controls/antenna_ctrl_unprotected.erc.json": {
+   "sha256": "9204422d91a2eb74224750cdce78cc250e9a6327e77eaf2272ccad0c8832b9f0",
+   "bytes": 9548
+  },
+  "controls/antenna_ctrl_unprotected.gds": {
+   "sha256": "de63f337ff549aad3cbe9f97297a12bad85f5bcc7bae14152eb7cfaf0f48ed49",
+   "bytes": 4342
+  },
+  "controls/antenna_ctrl_unprotected.klayout.txt": {
+   "sha256": "d1af8fca29e6a8f00970e3d8bb68f01e8584522a23b580d382a883fcbe3389e6",
+   "bytes": 13900
+  },
+  "controls/antenna_ctrl_unprotected.lyrdb": {
+   "sha256": "1123e338d78184ae7c40d2e1790d1299a800a6bb2dd1d7088c4b6421281ecf54",
+   "bytes": 7132
+  }
+ }
+}

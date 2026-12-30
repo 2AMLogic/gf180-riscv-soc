@@ -13,7 +13,7 @@ LAYOUT = Path(__file__).resolve().parents[1]
 ANTENNA = LAYOUT / "antenna"
 sys.path.insert(0, str(ANTENNA))
 
-from classify import classify, collapse_passes
+from classify import classify, collapse_passes, repair_table
 from compare_trials import figures, report
 from klt_manifest import validate_report
 from parse_lyrdb import read_items
@@ -181,6 +181,18 @@ class RecordTest(unittest.TestCase):
     def test_published_router_net_list_matches_the_route_metrics(self):
         validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
 
+    def test_margin_88_pre_repair_matches_use_full_routed_bus_names(self):
+        grade = ROUTE_OUT / "antenna-trials/grades/m88"
+        deck = json.loads((grade / "soc_top.antenna-classification.json").read_text())["deck"]
+        checks = json.loads((grade / NET_LIST).read_text())["passes"]
+        prefix = "u_fabric/g_isram_1rw.u_isram/u_array/"
+        rows = repair_table(deck, checks)[2:]
+        self.assertEqual(rows, [
+            f"| 1 | `{prefix}macro_q[0][6]` | `{prefix}_50_/I0` | Metal3 | 1141.29 | 400 |",
+            f"| 1 | `{prefix}macro_q[0][7]` | `{prefix}_49_/I0` | Metal3 | 515.17 | 400 |",
+            f"| 2 | `{prefix}macro_q[0][3]` | `{prefix}_53_/I0` | Metal3 | 875.97 | 400 |",
+        ])
+
     def test_published_trial_evidence(self):
         required = json.loads((ANTENNA / "evidence-files.json").read_text())
         grades = ROUTE_OUT / "antenna-trials/grades"
@@ -210,6 +222,21 @@ class RecordTest(unittest.TestCase):
         self.assertIn("| Supported nets | 3 | 2 |", comparison)
         self.assertIn("| Supported nets cleared | 0 | 2 |", comparison)
         self.assertIn("| Supported nets new | 0 | 1 |", comparison)
+
+    def test_retained_deck_ratio_compares_worst_supported_group_on_same_rule_and_layer(self):
+        def group(ratio, rule="A", layer="Metal3", association="supported"):
+            candidate = {"net": "q[0][7]", "net_candidates": ["q[0][7]"], "association": association}
+            return {"rule": rule, "layer": layer, "candidates": [candidate], "ratio": ratio, "items": 1}
+
+        def trial(*groups):
+            return figures({"deck": groups, "klt": [], "summary": {"router": {}}})
+
+        reference = trial(group(449.484), group(430))
+        higher = trial(group(549.720), group(450))
+        other = trial(group(600, layer="Metal2"), group(610, rule="B"), group(620, association="provisional"))
+        comparison = report({"ref": reference, "higher": higher, "other": other})
+        self.assertIn("| `A` Metal3 `q[0][7]` | 449.484 | 549.720 | — |", comparison)
+        self.assertNotIn("Retained deck nets", report({"ref": higher, "lower": reference, "other": other}))
 
     def test_manifest_publishes_final_counts_without_pin_details(self):
         with tempfile.TemporaryDirectory() as tmp:

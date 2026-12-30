@@ -1,0 +1,28 @@
+{
+ "group": "rs-20261230T162714Z-75241539-8b2b497a3d916eafd3cb1f7030eac14d",
+ "shards": [
+  {
+   "job": "rs-20261230T162714Z-75241539-8b2b497a3d916eafd3cb1f7030eac14d-s00",
+   "state": "done",
+   "ok": true,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "build/fleet"
+   ],
+   "output_provenance": {
+    "build/fleet": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "bdb21ff7c0631ac2efae7b7a4f195268787bd94b3d02adc20f9eb312b554a153"
+    }
+   },
+   "exit_code": 0,
+   "wall_seconds": 5794,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0b9d55da80622d603",
+   "missing_outputs": []
+  }
+ ]
+}

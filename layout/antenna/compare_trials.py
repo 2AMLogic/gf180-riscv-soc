@@ -5,7 +5,8 @@
 
 Markers and groups are the PDK deck's, by rule and layer. Gates and levels are
 klt erc's. Deck nets use supported and provisional candidate names. The klt
-net comparison uses supported routed names of violating gates.
+net comparison uses supported routed names of violating gates. Compare the
+worst deck ratio for each supported net under the same rule and layer.
 """
 import json
 import sys
@@ -21,12 +22,17 @@ def figures(classification):
     deck = classification["deck"]
     rules = Counter()
     nets = {}
+    ratios = {}
     for group in deck:
         key = (group["rule"], group["layer"] or "-")
         rules[(*key, "groups")] += 1
         rules[(*key, "markers")] += group["items"]
+        ratio = group["ratio"]
         for candidate in group["candidates"]:
             nets.setdefault(key, set()).update(candidate["net_candidates"])
+            if candidate["association"] == "supported" and ratio is not None:
+                net_key = (*key, candidate["net"])
+                ratios[net_key] = max(ratio, ratios.get(net_key, ratio))
     thin = [group for group in deck if group["rule"].startswith(THIN)]
     levels = Counter(level["layer"] for gate in classification["klt"] for level in gate["violating_levels"])
     return {
@@ -40,6 +46,7 @@ def figures(classification):
         "rules": rules,
         "levels": levels,
         "nets": nets,
+        "ratios": ratios,
     }
 
 
@@ -93,6 +100,15 @@ def report(named):
     out.append(table(["Deck nets against the first column", *labels], rows))
     out.append(table(["`klt erc` nets against the first column", *labels],
                      net_rows("Supported nets", [d["klt_nets"] for d in data])))
+    ratios = [d["ratios"] for d in data]
+    rows = []
+    for key, baseline in sorted(ratios[0].items()):
+        if any(key in trial and trial[key] > baseline for trial in ratios[1:]):
+            rule, layer, net = key
+            rows.append([f"`{rule}` {layer} `{net}`",
+                         *(f"{trial[key]:.3f}" if key in trial else "—" for trial in ratios)])
+    if rows:
+        out.append(table(["Retained deck nets with a higher ratio than the first column", *labels], rows))
     return "\n\n".join(out)
 
 
