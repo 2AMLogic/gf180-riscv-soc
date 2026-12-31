@@ -1,0 +1,51 @@
+{
+ "group": "rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02",
+ "shards": [
+  {
+   "job": "rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02-s00",
+   "state": "done",
+   "ok": true,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "build/fleet"
+   ],
+   "output_provenance": {
+    "build/fleet": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "06fc2c32e3218abe52a25e82c54919dc7dcf1d9e2c361eebd569f1d0433e2532"
+    }
+   },
+   "exit_code": 0,
+   "wall_seconds": 5797,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0b9d55da80622d603",
+   "missing_outputs": []
+  },
+  {
+   "job": "rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02-s01",
+   "state": "done",
+   "ok": true,
+   "partial": false,
+   "retry_count": 0,
+   "failure_reason": null,
+   "found_outputs": [
+    "build/fleet"
+   ],
+   "output_provenance": {
+    "build/fleet": {
+     "status": "new",
+     "input_sha256": null,
+     "sha256": "a01404908491f59136d1c9ba1e36f66decde1e76bbde5a68038c7e32adeeeccc"
+    }
+   },
+   "exit_code": 0,
+   "wall_seconds": 4995,
+   "instance_type": "m6i.8xlarge",
+   "image_id": "ami-0b9d55da80622d603",
+   "missing_outputs": []
+  }
+ ]
+}
