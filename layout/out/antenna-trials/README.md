@@ -17,7 +17,9 @@ the receiving mux gate area. The paired route is
 The larger-receiver route is
 [graded and not adopted](#larger-receiver-route-graded-not-adopted-221): one
 deck group remains, on a net the router also flags. Two further margins of
-that netlist have been launched and [await collection](#sized-netlist-margins-91-and-93-launched-221).
+that netlist, [91 and 93](#sized-netlist-margins-91-and-93-graded-221), clear
+the router and the PDK deck. Margin 91 is the candidate to replace the
+baseline; it is not adopted yet.
 
 The margin trials route the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -869,30 +871,88 @@ klt artifact get --all --prefix rs-20261231T000841Z-56178b27-4f071792f53c281b54d
     layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
 ```
 
-## Sized netlist, margins 91 and 93, launched (#221)
+## Sized netlist, margins 91 and 93, graded (#221)
 
-The remaining group is on a net outside the sized cells, so the next trial
-keeps the sized netlist (`synth/soc_top_sized_read.v`, sha256 `f156c4f9…`) and
-changes only `antenna_repair_ratio_margin`. One `heavylong` shard each, 21600 s
-cap, submitted 2026-12-31 02:25–02:27 UTC:
+The one deck group left at margin 92 was on a net outside the sized cells, so
+these trials keep the sized netlist (`synth/soc_top_sized_read.v`, sha256
+`f156c4f9…`) and change only `antenna_repair_ratio_margin`. One `heavylong`
+shard each (klt 0.10.14, seed 1, 16 threads). Both ended `done` on the first
+attempt with `verdict.json` `pass: true` and response `status: ok_partial`.
 
-| Margin | Source commit | Job group |
-|---|---|---|
-| 93 | `68fee8df2fcb1f9b39172cce5ca72e1af52dabc3` | `rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221` |
-| 91 | `af99a908341ef85a0b551f6d1306a6bf138b9f1f` | `rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912` |
+| Margin | Source commit | Request sha256 | Job group | Wall (s) | GDS SHA-256 |
+|---|---|---|---|---:|---|
+| 91 | `af99a908341ef85a0b551f6d1306a6bf138b9f1f` | `adaec9f5…` | `rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912` | 4454 | `08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21` |
+| 93 | `68fee8df2fcb1f9b39172cce5ca72e1af52dabc3` | `1c813ebf…` | `rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221` | 5773 | `2698a6dae81712f825dda7bbe3a31aacd2844906b21cf0d7a2e72f8282b4ffac` |
 
-Neither has been collected or graded. Collect them from a host with the
-`batch-runner-submit` profile; do not submit them again.
+Each was graded in an isolated copy of the tree (grades:
+[91](grades/m91-sized/), [93](grades/m93-sized/)), with the same deck and
+limits. The four controls gave their expected outcomes in both runs.
+
+| | margin 85 (`dbbd6465…`) | margin 92 (`6749021d…`, adopted) | sized 92 (`98506395…`) | sized 91 (`08649b3d…`) | sized 93 (`2698a6da…`) |
+|---|---:|---:|---:|---:|---:|
+| Router nets / pins, first route | 54 / 55 | 54 / 55 | 37 / 40 | 37 / 40 | 37 / 40 |
+| Router nets / pins, final | 0 / 0 | 0 / 0 | 1 / 1 | **0 / 0** | **0 / 0** |
+| Diodes | 2925 | 9405 | 8942 | 7298 | 11395 |
+| Deck markers / groups | 121 / 17 | 28 / 6 | 2 / 1 | **0 / 0** | **0 / 0** |
+| `ANT.16_i_ANT.4` Metal3 markers / groups | 114 / 14 | 21 / 3 | 0 / 0 | 0 / 0 | 0 / 0 |
+| `ANT.16_ii_ANT.3` Metal2 markers / groups | 7 / 3 | 7 / 3 | 2 / 1 | 0 / 0 | 0 / 0 |
+| `klt erc` violating gates | 120 | 124 | 48 | **48** | **50** |
+| `klt erc` violating levels, Metal2 / 3 / 4 / 5 | 8 / 101 / 103 / 120 | 8 / 104 / 109 / 124 | 5 / 45 / 46 / 48 | 5 / 40 / 43 / 48 | 6 / 43 / 45 / 50 |
+| Setup slack at `ss_125C_3v00`, in-flow estimate (ns) | — | -23.19 | -23.25 | -23.34 | -23.75 |
+| klt in-flow Fmax estimate (MHz) | — | 16.1 | 16.0 | 16.0 | 15.8 |
+
+All 17 deck groups of the margin-85 record and all 6 of margin 92 are absent
+from both gradings, and neither has a new deck group. These are the first
+streams to clear both the router and the PDK deck. `klt erc` still flags 48
+and 50 gates, so the antenna checks are not all clear.
+
+`klt erc` regressions, by supported net name:
+
+| Against | margin 91 cleared / new | margin 93 cleared / new |
+|---|---:|---:|
+| margin 85 | 116 / 44 | 116 / 46 |
+| margin 92 (adopted) | 120 / 44 | 120 / 46 |
+| sized 92 | 3 / 3 | 0 / 2 |
+
+The netlists of margins 85 and 92 differ from the sized one, so a "new" name
+against them can be a renamed or re-placed connection. Every gate is in each
+grade's classification. The timing figures are klt's in-flow estimates on the
+routed layout, not signoff Fmax and not measured. All miss the 25 MHz target.
+
+**LVS and supply ERC, margin 91.** LVS of the stream against its post-route
+Verilog is `match` with 0 errors and power match over 129,419 instances (640
+warnings, all `topology*`). Supply ERC is `erc_status: clean` with 0 findings.
+Both reports pass `--check` and are in the store
+([manifest](grades/m91-sized/physical-checks.manifest.json)); the committed
+reports under `../lvs/` and `../erc/` still belong to the margin-92 stream.
+Neither check was run on margin 93.
+
+Compare from the repository root:
 
 ```sh
-for group in rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221 \
-    rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912; do
-    python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
-        --collect "$group" --profile batch-runner-submit --out "build/fleet-run/$group"
+c=soc_top.antenna-classification.json
+g=layout/out/antenna-trials/grades
+mkdir -p build/antenna
+git show "65d2188:layout/out/antenna/$c" > build/antenna/m85-regraded.json
+for ref in m85=build/antenna/m85-regraded.json m92=$g/m92/$c sized92=$g/sized-read/$c; do
+    python3 -I layout/antenna/compare_trials.py "$ref" sized91=$g/m91-sized/$c sized93=$g/m93-sized/$c
 done
 ```
 
-A stream that clears the deck and the router still needs a repeat shard, LVS,
-supply ERC and attestations before adoption. Its netlist is the sized one, so
-adoption also has to bring `synth/soc_top_sized_read.v` (or the change that
-generates it) into the tree, with its equivalence and boot evidence.
+Both bundles are in the store, and their summaries are in git. To restore one:
+
+```sh
+klt artifact get --all --prefix rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+```
+
+### Before margin 91 can replace the baseline
+
+- A repeat shard from `af99a908`, submitted 2026-12-31 04:15 UTC as group
+  `rs-20261231T041324Z-af99a908-1d61734031314236d900a4b339e60066`. Do not
+  resubmit it. Its GDS, DEF and post-route Verilog have to be compared with
+  `08649b3d…`, `1efa82b0…` and `5e8c4856…`.
+- The netlist in the tree (`synth/soc_top_sized_read.v`, or the step that
+  generates it) with its equivalence and boot evidence.
+- The committed request, route, antenna record, LVS, supply ERC, routed
+  timing, stage evidence and attestations moved to the new stream together.

@@ -271,6 +271,29 @@ class RecordTest(unittest.TestCase):
         _, _margin85, *published = (cell.strip() for cell in row.strip("|").split("|"))
         self.assertEqual(published, expected)
 
+    def test_sized_margin_grades_clear_the_router_and_the_deck(self):
+        trials = ROUTE_OUT / "antenna-trials"
+        filename = "soc_top.antenna-classification.json"
+        for margin, group, gates in (
+                (91, "rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912", 48),
+                (93, "rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221", 50)):
+            with self.subTest(margin=margin), tempfile.TemporaryDirectory() as tmp:
+                grade = trials / f"grades/m{margin}-sized"
+                shard = trials / group / "s00/files/build/fleet"
+                output = Path(tmp) / filename
+                subprocess.run([sys.executable, "-I", str(ANTENNA / "classify.py"),
+                                str(grade / "soc_top.antenna-nets.json"),
+                                str(shard / "run/soc_top_route_metrics.json"), str(output),
+                                "--route-response", str(shard / "place_and_route.response.json")], check=True)
+                self.assertEqual(output.read_bytes(), (grade / filename).read_bytes())
+                classification = json.loads(output.read_text())
+                stream = (shard / "soc_top.gds.sha256").read_text().split()[0]
+                manifest = json.loads((grade / "manifest.json").read_text())
+                self.assertEqual(manifest["stream"]["sha256"], stream)
+                self.assertEqual(classification["deck"], [])
+                self.assertEqual(classification["summary"]["router"]["antenna__violating__nets"], 0)
+                self.assertEqual(len(classification["klt"]), gates)
+
     def test_final_router_overlap_uses_only_supported_full_names(self):
         named = {"deck_items": 1, "deck": [{
             "rule": "ANT.16_ii_ANT.3", "layer": "Metal2", "ratio": 401.0, "items": 1,
