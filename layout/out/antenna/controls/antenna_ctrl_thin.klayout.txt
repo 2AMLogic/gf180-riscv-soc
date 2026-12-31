@@ -1,158 +1,158 @@
-2026-12-30 20:32:47 +0000: Memory Usage (425696K) : Starting running GF180MCU Klayout DRC runset on [REPO]/layout/out/antenna/.grading.lBrn30/controls/.controls.FpoqXy/antenna_ctrl_thin.gds
-2026-12-30 20:32:47 +0000: Memory Usage (425696K) : Ruby Version for klayout: 3.2.3
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Input file: [REPO]/layout/out/antenna/.grading.lBrn30/controls/.controls.FpoqXy/antenna_ctrl_thin.gds
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : DRC Run Report: [REPO]/layout/out/antenna/.grading.lBrn30/controls/.controls.FpoqXy/antenna_ctrl_thin.lyrdb
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : MIM Option selected: B
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Verbose enabled: false
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Number of parallel workers: 1
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Number of threads for DRC functions: 1
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Run mode: flat
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : metal_top selected: 11K
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : metal_level selected: 5LM
-2026-12-30 20:32:47 +0000: Memory Usage (425916K) : Selected decks: antenna_contact, antenna_metal1, antenna_metal2, antenna_metal3, antenna_metal4, antenna_metal5, antenna_metaltop, antenna_poly2, antenna_via1, antenna_via2, antenna_via3, antenna_via4, antenna_via5
-2026-12-30 20:32:47 +0000: Memory Usage (427596K) : Total area of the design is 7183.1689 um^2.
-2026-12-30 20:32:47 +0000: Memory Usage (427596K) : Read in polygons from layers
-2026-12-30 20:32:47 +0000: Memory Usage (428036K) : comp has 4 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428164K) : dnwell has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428164K) : nwell has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428292K) : lvpwell has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428420K) : dualgate has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428420K) : poly2_drawn has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428548K) : nplus has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428676K) : pplus has 2 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428676K) : sab has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428804K) : esd has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428932K) : resistor has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (428932K) : fhres has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429060K) : fusetop has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429188K) : fusewindow_d has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429188K) : polyfuse has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429316K) : mvsd has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429444K) : mvpsd has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429444K) : nat has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429572K) : comp_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429700K) : poly2_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429700K) : schottky_diode has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429828K) : zener has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429956K) : res_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (429956K) : opc_drc has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430084K) : v5_xtor has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430212K) : cap_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430212K) : mos_cap_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430340K) : ind_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430468K) : diode_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430468K) : drc_bjt has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430596K) : lvs_bjt has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430724K) : mim_l_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430724K) : latchup_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430852K) : guard_ring_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430980K) : otp_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (430980K) : mtpmark has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431108K) : neo_ee_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431236K) : sramcore has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431236K) : lvs_rf has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431364K) : lvs_drain has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431492K) : hvpolyrs has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431492K) : lvs_io has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431620K) : probe_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431620K) : esd_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431748K) : lvs_source has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431876K) : well_diode_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (431876K) : ldmos_xtor has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432004K) : plfuse has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432132K) : efuse_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432260K) : mcell_feol_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432388K) : ymtp_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432388K) : dev_wf_mk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432516K) : comp_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432644K) : poly2_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432644K) : mdiode has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432772K) : ndmy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432900K) : pmndmy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (432900K) : pad has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433028K) : ubmpperi has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433156K) : ubmparray has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433284K) : ubmeplate has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433284K) : pr_bndry has 1 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433412K) : border has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433540K) : contact has 13 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433668K) : metal1_drawn has 4 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433668K) : metal1_slot has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433796K) : metal1_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (433924K) : metal1_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434052K) : metal1_blk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434180K) : metal1_res has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434180K) : via1 has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434308K) : metal2_drawn has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434436K) : metal2_slot has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434436K) : metal2_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434564K) : metal2_blk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434692K) : metal2_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434820K) : metal2_res has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434948K) : via2 has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (434948K) : metal3_drawn has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435076K) : metal3_slot has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435204K) : metal3_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435204K) : metal3_blk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435332K) : metal3_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435460K) : metal3_res has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435588K) : via3 has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435716K) : metal4_drawn has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435716K) : metal4_slot has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435844K) : metal4_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (435972K) : metal4_blk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436100K) : metal4_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436100K) : metal4_res has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436228K) : via4 has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436356K) : metal5_drawn has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436484K) : metal5_slot has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436612K) : metal5_dummy has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436612K) : metal5_blk has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436740K) : metal5_label has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (436868K) : metal5_res has 0 polygons
-2026-12-30 20:32:47 +0000: Memory Usage (441016K) : No rules requiring connectivity, skipping connectivity generation.
-2026-12-30 20:32:47 +0000: Memory Usage (441016K) : # Setup took 0.173380052 seconds
-2026-12-30 20:32:47 +0000: Memory Usage (441016K) : Starting GF180MCU DRC rules.
-2026-12-30 20:32:47 +0000: Memory Usage (441144K) : Starting DRC: executing 13 deck(s).
-2026-12-30 20:32:47 +0000: Memory Usage (441144K) : Executing deck antenna_contact from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (441456K) : Executing rule ANT.8
-2026-12-30 20:32:47 +0000: Memory Usage (442276K) : Executing deck antenna_metal1 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (442404K) : Executing rule ANT.16_i_ANT.2
-2026-12-30 20:32:47 +0000: Memory Usage (442692K) : Executing rule ANT.16_ii_ANT.2
-2026-12-30 20:32:47 +0000: Memory Usage (442692K) : Executing deck antenna_metal2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (442692K) : Executing rule ANT.16_i_ANT.3
-2026-12-30 20:32:47 +0000: Memory Usage (442948K) : Executing rule ANT.16_ii_ANT.3
-2026-12-30 20:32:47 +0000: Memory Usage (442948K) : Executing deck antenna_metal3 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (442948K) : Executing rule ANT.16_i_ANT.4
-2026-12-30 20:32:47 +0000: Memory Usage (443076K) : Executing rule ANT.16_ii_ANT.4
-2026-12-30 20:32:47 +0000: Memory Usage (443204K) : Executing deck antenna_metal4 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (443204K) : Executing rule ANT.16_i_ANT.5
-2026-12-30 20:32:47 +0000: Memory Usage (443460K) : Executing rule ANT.16_ii_ANT.5
-2026-12-30 20:32:47 +0000: Memory Usage (443588K) : Executing rule ANT.16_iii_ANT.15_M4_MIMB
-2026-12-30 20:32:47 +0000: Memory Usage (443588K) : Executing deck antenna_metal5 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (443588K) : Executing rule ANT.16_i_ANT.6
-2026-12-30 20:32:47 +0000: Memory Usage (443716K) : Executing rule ANT.16_ii_ANT.6
-2026-12-30 20:32:47 +0000: Memory Usage (443844K) : Executing rule ANT.16_iii_ANT.15_M5_MIMB
-2026-12-30 20:32:47 +0000: Memory Usage (443972K) : Executing deck antenna_metaltop from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (443972K) : Executing deck antenna_poly2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (443972K) : Executing rule ANT.1
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing deck antenna_via1 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing rule ANT.16_i_ANT.9
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing rule ANT.16_ii_ANT.9
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing deck antenna_via2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing rule ANT.16_i_ANT.10
-2026-12-30 20:32:47 +0000: Memory Usage (444100K) : Executing rule ANT.16_ii_ANT.10
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing deck antenna_via3 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_i_ANT.11
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_ii_ANT.11
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_iii_ANT.15_V3_MIMB
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing deck antenna_via4 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_i_ANT.12
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_ii_ANT.12
-2026-12-30 20:32:47 +0000: Memory Usage (444228K) : Executing rule ANT.16_iii_ANT.15_V4_MIMB
-2026-12-30 20:32:47 +0000: Memory Usage (444356K) : Executing deck antenna_via5 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
-2026-12-30 20:32:47 +0000: Memory Usage (445140K) :
-2026-12-30 20:32:47 +0000: Memory Usage (445140K) : DRC RESULT: FAILURE (3 violation(s))
-2026-12-30 20:32:47 +0000: Memory Usage (445140K) : Violated Rules:
-2026-12-30 20:32:47 +0000: Memory Usage (445140K) :   'ANT.16_ii_ANT.2'    :     3 violation(s)
-2026-12-30 20:32:47 +0000: Memory Usage (445140K) : # DRC Total Run time 0.236140207 seconds
+2026-12-31 07:24:50 +0000: Memory Usage (425040K) : Starting running GF180MCU Klayout DRC runset on [REPO]/layout/out/antenna/.grading.qnmXHn/controls/.controls.r84YiJ/antenna_ctrl_thin.gds
+2026-12-31 07:24:50 +0000: Memory Usage (425168K) : Ruby Version for klayout: 3.2.3
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Input file: [REPO]/layout/out/antenna/.grading.qnmXHn/controls/.controls.r84YiJ/antenna_ctrl_thin.gds
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : DRC Run Report: [REPO]/layout/out/antenna/.grading.qnmXHn/controls/.controls.r84YiJ/antenna_ctrl_thin.lyrdb
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : MIM Option selected: B
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Verbose enabled: false
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Number of parallel workers: 1
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Number of threads for DRC functions: 1
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Run mode: flat
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : metal_top selected: 11K
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : metal_level selected: 5LM
+2026-12-31 07:24:50 +0000: Memory Usage (425368K) : Selected decks: antenna_contact, antenna_metal1, antenna_metal2, antenna_metal3, antenna_metal4, antenna_metal5, antenna_metaltop, antenna_poly2, antenna_via1, antenna_via2, antenna_via3, antenna_via4, antenna_via5
+2026-12-31 07:24:50 +0000: Memory Usage (427352K) : Total area of the design is 7183.1689 um^2.
+2026-12-31 07:24:50 +0000: Memory Usage (427352K) : Read in polygons from layers
+2026-12-31 07:24:50 +0000: Memory Usage (427736K) : comp has 4 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (427864K) : dnwell has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (427992K) : nwell has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (427992K) : lvpwell has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428120K) : dualgate has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428248K) : poly2_drawn has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428248K) : nplus has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428376K) : pplus has 2 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428376K) : sab has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428504K) : esd has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428632K) : resistor has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428632K) : fhres has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428760K) : fusetop has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428888K) : fusewindow_d has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (428888K) : polyfuse has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429016K) : mvsd has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429144K) : mvpsd has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429144K) : nat has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429272K) : comp_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429400K) : poly2_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429400K) : schottky_diode has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429528K) : zener has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429656K) : res_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429656K) : opc_drc has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429784K) : v5_xtor has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429912K) : cap_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (429912K) : mos_cap_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430040K) : ind_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430168K) : diode_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430168K) : drc_bjt has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430296K) : lvs_bjt has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430424K) : mim_l_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430424K) : latchup_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430552K) : guard_ring_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430680K) : otp_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430680K) : mtpmark has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430808K) : neo_ee_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430936K) : sramcore has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (430936K) : lvs_rf has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431064K) : lvs_drain has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431192K) : hvpolyrs has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431192K) : lvs_io has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431320K) : probe_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431448K) : esd_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431448K) : lvs_source has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431576K) : well_diode_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431704K) : ldmos_xtor has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431704K) : plfuse has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431832K) : efuse_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (431960K) : mcell_feol_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432088K) : ymtp_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432088K) : dev_wf_mk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432216K) : comp_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432344K) : poly2_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432344K) : mdiode has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432472K) : ndmy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432600K) : pmndmy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432600K) : pad has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432728K) : ubmpperi has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432856K) : ubmparray has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432984K) : ubmeplate has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (432984K) : pr_bndry has 1 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433112K) : border has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433240K) : contact has 13 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433240K) : metal1_drawn has 4 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433368K) : metal1_slot has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433496K) : metal1_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433624K) : metal1_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433752K) : metal1_blk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433752K) : metal1_res has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (433880K) : via1 has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434008K) : metal2_drawn has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434136K) : metal2_slot has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434136K) : metal2_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434264K) : metal2_blk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434392K) : metal2_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434520K) : metal2_res has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434648K) : via2 has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434648K) : metal3_drawn has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434776K) : metal3_slot has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434904K) : metal3_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (434904K) : metal3_blk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435032K) : metal3_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435160K) : metal3_res has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435288K) : via3 has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435416K) : metal4_drawn has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435416K) : metal4_slot has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435544K) : metal4_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435672K) : metal4_blk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435672K) : metal4_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435800K) : metal4_res has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435928K) : via4 has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (435928K) : metal5_drawn has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (436184K) : metal5_slot has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (436184K) : metal5_dummy has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (436312K) : metal5_blk has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (436440K) : metal5_label has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (436568K) : metal5_res has 0 polygons
+2026-12-31 07:24:50 +0000: Memory Usage (440944K) : No rules requiring connectivity, skipping connectivity generation.
+2026-12-31 07:24:50 +0000: Memory Usage (440944K) : # Setup took 0.134081193 seconds
+2026-12-31 07:24:50 +0000: Memory Usage (440944K) : Starting GF180MCU DRC rules.
+2026-12-31 07:24:50 +0000: Memory Usage (440944K) : Starting DRC: executing 13 deck(s).
+2026-12-31 07:24:50 +0000: Memory Usage (440944K) : Executing deck antenna_contact from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (441384K) : Executing rule ANT.8
+2026-12-31 07:24:50 +0000: Memory Usage (442152K) : Executing deck antenna_metal1 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (442300K) : Executing rule ANT.16_i_ANT.2
+2026-12-31 07:24:50 +0000: Memory Usage (442720K) : Executing rule ANT.16_ii_ANT.2
+2026-12-31 07:24:50 +0000: Memory Usage (442720K) : Executing deck antenna_metal2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (442720K) : Executing rule ANT.16_i_ANT.3
+2026-12-31 07:24:50 +0000: Memory Usage (442976K) : Executing rule ANT.16_ii_ANT.3
+2026-12-31 07:24:50 +0000: Memory Usage (443104K) : Executing deck antenna_metal3 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (443104K) : Executing rule ANT.16_i_ANT.4
+2026-12-31 07:24:50 +0000: Memory Usage (443232K) : Executing rule ANT.16_ii_ANT.4
+2026-12-31 07:24:50 +0000: Memory Usage (443360K) : Executing deck antenna_metal4 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (443360K) : Executing rule ANT.16_i_ANT.5
+2026-12-31 07:24:50 +0000: Memory Usage (443616K) : Executing rule ANT.16_ii_ANT.5
+2026-12-31 07:24:50 +0000: Memory Usage (443616K) : Executing rule ANT.16_iii_ANT.15_M4_MIMB
+2026-12-31 07:24:50 +0000: Memory Usage (443744K) : Executing deck antenna_metal5 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (443744K) : Executing rule ANT.16_i_ANT.6
+2026-12-31 07:24:50 +0000: Memory Usage (443872K) : Executing rule ANT.16_ii_ANT.6
+2026-12-31 07:24:50 +0000: Memory Usage (444000K) : Executing rule ANT.16_iii_ANT.15_M5_MIMB
+2026-12-31 07:24:50 +0000: Memory Usage (444000K) : Executing deck antenna_metaltop from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444000K) : Executing deck antenna_poly2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444000K) : Executing rule ANT.1
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing deck antenna_via1 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_i_ANT.9
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_ii_ANT.9
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing deck antenna_via2 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_i_ANT.10
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_ii_ANT.10
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing deck antenna_via3 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_i_ANT.11
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_ii_ANT.11
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_iii_ANT.15_V3_MIMB
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing deck antenna_via4 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_i_ANT.12
+2026-12-31 07:24:50 +0000: Memory Usage (444256K) : Executing rule ANT.16_ii_ANT.12
+2026-12-31 07:24:50 +0000: Memory Usage (444384K) : Executing rule ANT.16_iii_ANT.15_V4_MIMB
+2026-12-31 07:24:50 +0000: Memory Usage (444384K) : Executing deck antenna_via5 from [PDK_ROOT]/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/antenna.rb
+2026-12-31 07:24:50 +0000: Memory Usage (445348K) :
+2026-12-31 07:24:50 +0000: Memory Usage (445348K) : DRC RESULT: FAILURE (3 violation(s))
+2026-12-31 07:24:50 +0000: Memory Usage (445348K) : Violated Rules:
+2026-12-31 07:24:50 +0000: Memory Usage (445348K) :   'ANT.16_ii_ANT.2'    :     3 violation(s)
+2026-12-31 07:24:50 +0000: Memory Usage (445348K) : # DRC Total Run time 0.180402151 seconds

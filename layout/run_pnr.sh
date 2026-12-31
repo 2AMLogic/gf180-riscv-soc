@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Place and route the SoC: layout/place_and_route.json through `klt
-# place-and-route` on the committed gate-level netlist (synth/soc_top_synth.v),
+# place-and-route` on the committed gate-level netlist (synth/soc_top_sized_read.v),
 # with the 8 gf180-sram macros placed from the pinned macro-level LEF.
 #
 #   layout/run_pnr.sh                      the committed request (target_stage route)

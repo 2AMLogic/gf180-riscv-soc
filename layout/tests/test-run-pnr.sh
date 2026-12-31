@@ -10,7 +10,7 @@ cp "$repo"/layout/{run_pnr.sh,check_layout.py,place_and_route.json,macro-views.l
 cp "$repo/layout/antenna/router_nets.py" layout/antenna/
 ln -s "$repo/reuse.lock.json" .
 cp "$repo/.github/klt-version" .github/
-cp "$repo/synth/soc_top_synth.v" synth/
+cp "$repo"/synth/{soc_top_synth.v,soc_top_sized_read.v,soc_top_sized_read.source.json} synth/
 ln -s "$(type -P true)" layout/fetch-sram-views.sh
 ln -s "$(type -P true)" bin/openroad
 cat > bin/klt <<'SH'

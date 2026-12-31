@@ -8,9 +8,12 @@ repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
-cp "$repo/layout/check_layout.py" "$repo/layout/route_status.py" "$repo/layout/place_and_route.json" \
+cp "$repo/layout/check_layout.py" "$repo/layout/route_status.py" \
    "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
+# The fixture routes the synthesis netlist; the derived-netlist case is below.
+jq '.netlist = "../synth/soc_top_synth.v"' "$repo/layout/place_and_route.json" > "$scratch/request.json"
+cp "$scratch/request.json" "$scratch/layout/place_and_route.json"
 cp "$repo/layout/antenna/"{evidence-files.json,router_nets.py} "$scratch/layout/antenna/"
 cat > "$scratch/layout/out/route/soc_top_route_metrics.json" <<'JSON'
 {
@@ -169,7 +172,7 @@ if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail
     echo "FAIL - a macro outside the core area passed" >&2; exit 1; fi
 grep -q 'does not fit the core area' "$scratch/fail.log"
 echo "ok - a macro that leaves the core area at the locked size fails"
-cp "$repo/layout/place_and_route.json" "$scratch/layout/"
+cp "$scratch/request.json" "$scratch/layout/place_and_route.json"
 python3 -I - "$scratch/layout/macro-views.lock.json" <<'PY'
 import json, sys
 p = json.load(open(sys.argv[1]))
@@ -183,13 +186,13 @@ echo "ok - two macros that overlap at the locked size fail"
 cp "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 
 for variant in 'del(.library)' '.library.dont_use = []' '.library = null'; do
-    jq "$variant" "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
+    jq "$variant" "$scratch/request.json" > "$scratch/layout/place_and_route.json"
     if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
         echo "FAIL - a request with the cell exclusion removed ($variant) passed" >&2; exit 1; fi
     grep -q 'library.dont_use must list the masters wider than the tap gap: it is missing or empty' "$scratch/fail.log"
 done
 echo "ok - a request whose cell exclusion is missing or empty fails"
-cp "$repo/layout/place_and_route.json" "$scratch/layout/"
+cp "$scratch/request.json" "$scratch/layout/place_and_route.json"
 
 printf '%s\n' 'module soc_top(); gf180mcu_fd_sc_mcu7t5v0__buf_20 u_buf (); endmodule' > "$scratch/synth/soc_top_synth.v"
 if (cd "$scratch" && python3 -I layout/check_layout.py request) > "$scratch/fail.log" 2>&1; then
@@ -231,3 +234,25 @@ printf 'module soc_top(); endmodule\n' > "$scratch/synth/soc_top_synth.v"
 out="$(run)"
 [[ "$out" == *"ok (8 macros, macro-level LEF, pinned views)" && "$out" != *STALE* ]]
 echo "ok - the routed netlist back in place is fresh without a record"
+
+# A routed netlist derived from the synthesis netlist is held to both digests.
+printf 'module soc_top(); endmodule\n' > "$scratch/synth/soc_top_sized_read.v"
+jq '.netlist = "../synth/soc_top_sized_read.v"' "$scratch/request.json" > "$scratch/layout/place_and_route.json"
+request_only() { (cd "$scratch" && python3 -I layout/check_layout.py request); }
+derived_record() {
+    jq -n --arg n "$(sha "$scratch/synth/soc_top_sized_read.v")" --arg s "$(sha "$scratch/synth/soc_top_synth.v")" \
+        '{netlist_sha256: $n, source_sha256: $s}' > "$scratch/synth/soc_top_sized_read.source.json"
+}
+if request_only > "$scratch/fail.log" 2>&1; then echo "FAIL - a derived netlist without a record passed" >&2; exit 1; fi
+grep -q 'has no soc_top_sized_read.source.json record' "$scratch/fail.log"
+derived_record
+request_only > /dev/null
+echo "ok - a derived netlist passes only with its record"
+for changed in soc_top_synth soc_top_sized_read; do
+    derived_record
+    printf 'module soc_top(); wire x; endmodule\n' > "$scratch/synth/$changed.v"
+    if request_only > "$scratch/fail.log" 2>&1; then echo "FAIL - a changed $changed.v passed" >&2; exit 1; fi
+    grep -q "does not match $changed.v" "$scratch/fail.log"
+    printf 'module soc_top(); endmodule\n' > "$scratch/synth/$changed.v"
+done
+echo "ok - a change to the synthesis or the derived netlist fails"

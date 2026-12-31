@@ -120,7 +120,8 @@ class ProbeReplay(unittest.TestCase):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(macro_sta.ROOT / name, dest)
 
-        self.netlist = self.put(self.root / "synth/soc_top_synth.v", "probe netlist")
+        routed = json.loads((self.root / "layout/place_and_route.json").read_text())["netlist"]
+        self.netlist = self.put((self.root / "layout" / routed).resolve(), "probe netlist")
         response = json.loads((RUN / "response.json").read_text())
         response["provenance"]["input"]["content_hash"] = "sha256:" + macro_sta.sha256(self.netlist)
         self.put(self.root / "fixture-response.json", json.dumps(response))

@@ -7,6 +7,7 @@ Gate-level netlist of `soc_top` against `gf180mcu_fd_sc_mcu7t5v0` with the
 |---|---|
 | `soc_top.request.json` | `klt synthesize` request: `soc_top` at `ISRAM_1RW=1`, `ISRAM_AW=DSRAM_AW=10`, library `gf180mcu_fd_sc_mcu7t5v0`, PDK `gf180mcuD` |
 | `soc_top_synth.v` | the netlist (generated, committed) |
+| `soc_top_sized_read.v`, `soc_top_sized_read.source.json` | the netlist that is routed (#221): `soc_top_synth.v` with larger first-stage SRAM read mux cells, and the digests of both. [`layout/antenna/paired-read/verify_sized.sh`](../layout/antenna/paired-read/verify_sized.sh) derives it, proves the changed module equivalent and boots it at gate level; redo both when `soc_top_synth.v` changes |
 | `cve2_clock_gate_icg.v` | synthesis-time stand-in for `cve2_clock_gate` (one `icgtp_2`) |
 | `gen_boot_rom.py` | generates the boot ROM constants to `build/synth/boot_rom_const.v` (untracked) from `firmware/boot/boot_rom.hex` |
 | `prepare_inputs.sh` | rewrites the two generated inputs the request lists under `build/synth/` (untracked) on every run: `boot_rom_const.v` through `gen_boot_rom.py`, and `cve2_top_nogate.v`, the converted core without `cve2_clock_gate`; `regen.sh` and `layout/timing/synth_variant.sh` call it |

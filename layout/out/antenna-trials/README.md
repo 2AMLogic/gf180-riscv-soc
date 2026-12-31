@@ -923,9 +923,9 @@ routed layout, not signoff Fmax and not measured. All miss the 25 MHz target.
 Verilog is `match` with 0 errors and power match over 129,419 instances (640
 warnings, all `topology*`). Supply ERC is `erc_status: clean` with 0 findings.
 Both reports pass `--check` and are in the store
-([manifest](grades/m91-sized/physical-checks.manifest.json)); the committed
-reports under `../lvs/` and `../erc/` still belong to the margin-92 stream.
-Neither check was run on margin 93.
+([manifest](grades/m91-sized/physical-checks.manifest.json)); they are now the
+committed reports under `../lvs/` and `../erc/`. Neither check was run on
+margin 93.
 
 Compare from the repository root:
 
@@ -946,23 +946,8 @@ klt artifact get --all --prefix rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979
     layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
 ```
 
-### Before margin 91 can replace the baseline
-
-- **A repeat shard.** The one submitted 2026-12-31 04:15 UTC from
-  `af99a908`, group
-  `rs-20261231T041324Z-af99a908-1d61734031314236d900a4b339e60066`, has no
-  output yet. Its job record reads `interrupted` (Spot reclaim, 05:47:57 UTC,
-  after 5517 s on an `m6i.4xlarge`), with one launch of its three recorded
-  as of 06:42 UTC. The fleet's reconcile timer is what relaunches such a
-  shard. Check the group before submitting anything. It was submitted with the
-  `heavy` profile's 7200 s job cap, and it had already run longer than the
-  first shard's whole 4454 s, so a relaunch or a new repeat is safer under
-  `heavylong`. When one finishes, compare its GDS, DEF and post-route Verilog
-  with `08649b3d…`, `1efa82b0…` and `5e8c4856…`.
-- **The netlist in the tree**, as a committed file the route request names.
-  Its equivalence and boot evidence is [below](#sized-netlist-equivalence-and-boot-221).
-- The committed request, route, antenna record, LVS, supply ERC, routed
-  timing, stage evidence and attestations moved to the new stream together.
+Margin 91 has since replaced the baseline; see
+[below](#margin-91-adopted-221).
 
 ## Sized netlist, equivalence and boot (#221)
 
@@ -987,3 +972,48 @@ netlist. To replay, with cocotb importable:
 scripts/fetch-sram-model.sh
 layout/antenna/paired-read/verify_sized.sh
 ```
+
+## Margin 91, adopted (#221)
+
+The margin-91 stream of the sized netlist (`08649b3d…`) replaced the margin-92
+stream of the synthesis netlist (`6749021d…`) as the committed route. It has
+fewer deck markers and groups (0 against 28 in 6) with the router clean.
+
+**Repeat.** Two Spot repeats were reclaimed, and neither had been relaunched
+when last checked at 08:22 UTC:
+
+| Group | Submitted (UTC) | Reclaimed (UTC) | After (s) |
+|---|---|---|---:|
+| `rs-20261231T041324Z-af99a908-1d61734031314236d900a4b339e60066` | 04:13 | 05:47 | 5517 |
+| `rs-20261231T070756Z-af99a908-34dc7ab68ddd085dd4fea992d7a18708` | 07:08 | 08:09 | 3617 |
+
+A third was submitted at 08:25 UTC on **on-demand** capacity under `heavylong`:
+`rs-20261231T082334Z-af99a908-9e9f4666af00d32e491ba30d982daadf`. It ran 4424 s
+on an `m6i.8xlarge` and wrote the same GDS (`08649b3d…`), DEF (`1efa82b0…`)
+and post-route Verilog (`5e8c4856…`) as the first shard, from the same request.
+
+**What is bound to the stream.** The netlist
+(`synth/soc_top_sized_read.v`), request, route outputs, the antenna record in
+[`../antenna/`](../antenna/README.md) (regraded on the committed stream, four
+controls as expected), the margin-91 LVS (`match`, 0 errors, power match) and
+supply ERC (`clean`) reports restored from the store and passing `--check`,
+stage evidence and the item 2 and 10 attestations. The routed STA still
+describes an earlier stream.
+
+**Against margin 92.** All 6 deck groups and candidate nets cleared, none new.
+`klt erc` gates fell from 124 to 48, and violating levels from 8 / 104 / 109 /
+124 to 5 / 40 / 43 / 48 (Metal2 to Metal5). By supported net name, 120 gates
+cleared and **44 are new**; the netlist differs, so a new name can be a renamed
+or re-placed connection. The in-flow setup slack at `ss_125C_3v00` moved from
+-23.19 to -23.34 ns (16.1 to 16.0 MHz, klt's estimate, not a signoff Fmax and
+not measured).
+
+Compare from the repository root:
+
+```sh
+c=soc_top.antenna-classification.json
+python3 -I layout/antenna/compare_trials.py m92=layout/out/antenna-trials/grades/m92/$c m91=layout/out/antenna/$c
+```
+
+**What remains.** The 48 `klt erc` gates. All reach contacted diffusion, which
+`klt erc` does not credit, and the router and the deck pass them.

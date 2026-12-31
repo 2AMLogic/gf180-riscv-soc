@@ -7,11 +7,12 @@ are one electrical island each, they are not shorted, and both well and
 substrate ties were checked with no finding. The report is committed as klt
 wrote it.
 
-The GDS this report checked is the route of `synth/soc_top_synth.v` as
-committed (sha256 `362202fb9731…`), made on klt 0.10.14 with the `gf180-sram`
-macros at `78d1e25`, eight antenna repair passes and
-`antenna_repair_ratio_margin: 92` (#221); it replaces the report of GDS
-`dd75f661…` (at commit `94764c0`), which read the same. Reports of earlier
+The GDS this report checked is the route of the sized read mux netlist
+`synth/soc_top_sized_read.v` (sha256 `f156c4f97124…`, derived from
+`soc_top_synth.v`), made on klt 0.10.14 with the `gf180-sram` macros at
+`78d1e25`, eight antenna repair passes and `antenna_repair_ratio_margin: 91`
+(#221); it replaces the report of GDS `6749021d…` (at commit `21d0951`), which
+read the same. Reports of earlier
 streams are at commits `dd19a20`, `65d2188`, `bfeba46`, `a037b3f` and `8b0b08f`.
 It is cited for item 11 under `evidence."11"` of
 `manifests/gf180-riscv-soc.json`, with item 4's LVS report and the
@@ -24,13 +25,13 @@ not accept
 | | |
 |---|---|
 | Engine | klt 0.10.14 (`.github/klt-version`), KLayout 0.30.14, deck `gf180mcu` (content hash `0cfbff58…`) |
-| Layout | `layout/out/soc_top.gds`, sha256 `6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326` (= `soc_top.gds.sha256`) |
+| Layout | `layout/out/soc_top.gds`, sha256 `08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21` (= `soc_top.gds.sha256`) |
 | Spec | `layout/erc-supply-spec.json`, sha256 `bbc13bca892030d62e0ff802362d4e006bb24547e5bb950087151affdb6f6cfe` |
 | Verdict | `erc_status: clean`, `erc_finding_count: 0`, nothing in `erc_coverage.skipped` or `inapplicable` |
 | Supplies | `VDD` and `VSS`: `matched_islands: 1`, `expected_islands: 1` |
 | Ties | `nwell_tie` (each merged n-well to `VDD`) and `substrate_tie` (to `VSS`), both in `erc_coverage.checked` |
 | Shorts | none through metal, and none through the substrate (`erc.supply_short.substrate` is in `checked`) |
-| Floating gates | none among 191,606 gate nets |
+| Floating gates | none among 191,620 gate nets |
 
 The report's top-level `status` is `not_checked`, and the run exits 4. That
 field is the antenna verdict, which `--findings-only` skips on purpose; the
@@ -152,6 +153,6 @@ touch the cut lines, so only the difference is evidence.
   [LVS](../lvs/README.md) power check covers every instance's supply pins.
 - **Structure only.** Nothing here says anything about IR drop,
   electromigration or tap spacing. Antenna rules are graded apart from this
-  report, on the same stream. The PDK deck reports 28 markers in 6 open
-  groups, and `klt erc` flags 124 gate nets; the router's own check reports
+  report, on the same stream. `klt erc` flags 48 gate nets, the open
+  defects; the PDK deck reports no marker, and the router's own check reports
   none after eight repair passes. [Antenna record for #221](../antenna/README.md)

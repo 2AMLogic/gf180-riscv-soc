@@ -10,11 +10,12 @@ open-source cocotb + Icarus, Yosys and OpenROAD flow.
 **Status: spec ratified (`spec/soc.md`, 2026-10-17); the origin's integration
 RTL and cocotb testbenches are stamped here, the testbenches pass on that
 RTL, and the RTL is synthesized to an interim gate-level netlist.** The
-committed layout is the route of that netlist, placed and routed with the 8
+committed layout is the route of that netlist with larger SRAM read mux
+cells, placed and routed with the 8
 `gf180-sram` macros at the pin past the sense-latch fix
 ([`spec/sram-macro-pin-decision.md`](spec/sram-macro-pin-decision.md)) and a
 power grid; it reproduces byte for byte. The in-flow timing estimate at the
-slow corner is 16.1 MHz against the 25 MHz target. It is not a signoff Fmax,
+slow corner is 16.0 MHz against the 25 MHz target. It is not a signoff Fmax,
 and nothing is measured.
 
 **Built agent-native.** Every specification, decision record, testbench, and
@@ -144,10 +145,13 @@ Item 2 (Layout) is attested from the committed routed stream,
 the stream's own sha256 and records that regenerating it produced the same
 bytes: two shards of the flow at the `gf180-sram` pin `78d1e25`, on
 independent Spot instances, wrote the same GDS (#218; #221 routed it again,
-most recently with `antenna_repair_ratio_margin: 92`;
+most recently with larger SRAM read mux cells and
+`antenna_repair_ratio_margin: 91`;
 [`layout/README.md`](layout/README.md)). The stream is the route of the
 committed netlist: the response's `provenance.input.content_hash` is the
-sha256 of `synth/soc_top_synth.v`.
+sha256 of `synth/soc_top_sized_read.v`, which is `synth/soc_top_synth.v` with
+larger first-stage SRAM read mux cells
+([`layout/README.md`](layout/README.md)).
 Before #218 the evidence was withdrawn (#215): that stream was routed from
 the previous netlist with the pre-fix macro.
 

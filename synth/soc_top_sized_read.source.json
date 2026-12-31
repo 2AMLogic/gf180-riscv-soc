@@ -1,0 +1,7 @@
+{
+  "netlist": "synth/soc_top_sized_read.v",
+  "netlist_sha256": "f156c4f97124dbcd64877393b6a03f609630ede5d822656990900375163223f6",
+  "source": "synth/soc_top_synth.v",
+  "source_sha256": "362202fb9731aabf1e06bc5b6b7bece6d96a5956c42de0ff337efa8b5c9973b0",
+  "reproduce": "layout/antenna/paired-read/verify_sized.sh"
+}

@@ -211,7 +211,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326",
+        "content_hash": "sha256:08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -220,7 +220,7 @@
             "path": "layout/out/soc_top.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326",
+          "content_hash": "sha256:08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21",
           "input_verified": true,
           "summary": "T1 item 2 (Layout): 3/3 attestation checks passed (klt signoff --attest)",
           "source": "layout/out/soc_top.gds",
@@ -232,7 +232,7 @@
           },
           "regeneration": {
             "generator": "layout/submit_route.sh",
-            "regenerated_hash": "sha256:6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326",
+            "regenerated_hash": "sha256:08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21",
             "executed_by_klt": false
           }
         }
@@ -265,7 +265,7 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:6749021dda37a6479fcc7e0cd5c83d5a5a6f8029e5a02cbb3fec0da2867f0326",
+        "content_hash": "sha256:08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -277,8 +277,8 @@
         "reference_drift": {
           "state": "current",
           "reference": "layout/out/route/soc_top.v",
-          "cited_reference_sha256": "cd0e9c5992eb07c7c9008979b3d3692a7114b790bcfb091c7e107321c84d9c12",
-          "current_reference_sha256": "cd0e9c5992eb07c7c9008979b3d3692a7114b790bcfb091c7e107321c84d9c12"
+          "cited_reference_sha256": "5e8c4856ab9fd565ee3b3a93803e374cb9ff0776c578b329df6faa19b6f76c80",
+          "current_reference_sha256": "5e8c4856ab9fd565ee3b3a93803e374cb9ff0776c578b329df6faa19b6f76c80"
         }
       }
     },
