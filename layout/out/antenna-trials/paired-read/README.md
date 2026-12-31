@@ -22,7 +22,8 @@ placed pins on each net. Units are µm. Both full-SoC runs stopped after
 detailed placement, before CTS, diode insertion and detailed routing. The
 six rows below use the SRAM output pin identified in the baseline deck
 classification. An antenna ratio depends on the routed shapes, layers and
-connected oxide and diffusion areas. The trial has no antenna grade.
+connected oxide and diffusion areas. These placement figures are not an antenna
+grade; the routed result is [below](#route-and-grade).
 
 | Baseline rule | Layer | SRAM / bank / Q bit | Baseline deck ratio (limit 400) | Mux4 pin HPWL | Paired pin HPWL |
 |---|---|---|---:|---:|---:|
@@ -110,27 +111,9 @@ antenna limit even after the mux moves closer. A test layout reproduces
 the three baseline Metal2 measurements and evaluates larger first-stage
 mux inputs at the same perimeters. [Measurements and route trial](pin-loads/README.md)
 
-## Fleet handoff
+## Route and grade
 
-The fleet submission record reports two identical `heavylong` shards launched
-at 22:17 UTC on 2026-12-30 from commit `f73c1f03b0395c8b4a9338742a483797f0184e69`
-with a 21,600 s cap and request SHA-256
-`e9459246422d68deb72c1db8380d31adf5d1bd0d45b72ea38abc2096ecbb7972`.
-The earlier attempt, `rs-20261230T211732Z-f73c1f03`, stopped on upload.
-Collection of the launched group requires a worker with the host-native
-`batch-runner-submit` profile. The collector refused that profile in this
-session before listing the shards. Their terminal states and output digests
-are unverified. [Submission record](https://github.com/2AMLogic/gf180-riscv-soc/issues/221#issuecomment-8236389263)
-
-```bash
-group=rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7e04d9f9a1a2e5
-python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
-    --collect "$group" --profile batch-runner-submit --out "build/fleet-run/$group"
-```
-
-Grade the resulting GDS with the router, PDK antenna deck and KLT antenna ERC.
-Compare it against the adopted margin-92 stream (`6749021d…`, router 0 nets /
-0 pins, 28 deck markers in 6 groups, 124 KLT gates) and the issue's margin-85
-reference (`dbbd6465…`). The six baseline groups above all remain open. The
-paired netlist also adds a logic level to the SRAM read path, whose routed
-timing remains unmeasured.
+Both fleet shards finished and agree byte for byte. The route clears every
+Metal3 thin-gate group but leaves 48 Metal2 thick-gate groups and 3 router
+violating nets, so it is not adopted.
+[Results](../README.md#paired-sram-read-mux-route-graded-not-adopted-221)

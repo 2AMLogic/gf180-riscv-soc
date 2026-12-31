@@ -12,7 +12,10 @@ The committed stream is now the later
 pin spans on all six residual deck nets. Two shards were submitted for that
 trial. A [pin-load experiment](paired-read/pin-loads/README.md) reproduced
 the three Metal2 ratios and cleared them in the test layout by increasing
-the receiving mux gate area. Full-SoC grades for both variants are pending.
+the receiving mux gate area. The paired route is
+[graded and not adopted](#paired-sram-read-mux-route-graded-not-adopted-221).
+The larger-receiver candidate has been launched and
+[awaits collection](#larger-receiver-route-launched-221).
 
 The margin trials route the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -721,3 +724,78 @@ do not pass.
   All four shards share klt 0.10.14, the image, the engine and 16 threads.
 - **The never-launched shard's fate is inferred from the bucket**, not from a
   status record: it has none.
+
+## Paired SRAM read mux route, graded, not adopted (#221)
+
+Group `rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7e04d9f9a1a2e5`, two `heavylong` shards from `f73c1f03b0395c8b4a9338742a483797f0184e69`
+(request sha256 `e9459246422d68deb72c1db8380d31adf5d1bd0d45b72ea38abc2096ecbb7972`,
+margin 92, seed 1, klt 0.10.14, 16 threads). Both ended `done` on the first
+attempt with `verdict.json` `pass: true` and response `status: ok_partial`,
+after 4899 s and 4912 s. The two shards agree byte for byte:
+
+| Output | SHA-256 |
+|---|---|
+| GDS | `7c266014a3945d9f7ffd91bdba484e8ae5e5e0294b7211fc8facf5fd4737cb84` |
+| Routed DEF | `4da6ed7c6ca2800c247a99bd5a83e401c29740322265257ace16c47cf6746142` |
+| Post-route Verilog | `13f37f39562d1d51d9a350bb17cf2a1394f6f452ac48c80bb497e2a6a59363db` |
+
+`s00` was graded in an isolated copy of the tree ([grade](grades/paired-read/)).
+
+| | margin 85 (`dbbd6465…`) | margin 92 (`6749021d…`, adopted) | paired (`7c266014…`) |
+|---|---:|---:|---:|
+| Router nets / pins, first route | 54 / 55 | 54 / 55 | 41 / 42 |
+| Router nets / pins, final | 0 / 0 | 0 / 0 | **3 / 3** |
+| Diodes | 2925 | 9405 | 8930 |
+| Deck markers / groups | 121 / 17 | 28 / 6 | **136 / 48** |
+| `ANT.16_i_ANT.4` Metal3 markers / groups | 114 / 14 | 21 / 3 | **0 / 0** |
+| `ANT.16_ii_ANT.3` Metal2 markers / groups | 7 / 3 | 7 / 3 | **136 / 48** |
+| `klt erc` violating gates | 120 | 124 | **66** |
+| `klt erc` violating levels, Metal2 / 3 / 4 / 5 | 8 / 101 / 103 / 120 | 8 / 104 / 109 / 124 | 3 / 43 / 57 / 66 |
+| Setup slack at `ss_125C_3v00`, in-flow estimate (ns) | — | -23.19 | -23.68 |
+| klt in-flow Fmax estimate (MHz) | — | 16.1 | 16.0 |
+
+This is the first graded stream with no Metal3 thin-gate group, and it has
+about half the `klt erc` gates of the adopted route. It is not adopted: it has
+more deck markers and groups, and the router is not clean. Against margin 92,
+46 deck candidate nets are new and 4 cleared; 48 `klt erc` nets are new and
+106 cleared. The Metal2 groups are what the
+[pin-load experiment](paired-read/pin-loads/README.md) predicts for a `mux2_1`
+receiver on the SRAM Q pin's Metal2 rectangle. The timing figures are klt's
+in-flow estimates on the routed layout, not signoff Fmax and not measured.
+Both miss the 25 MHz target.
+
+Compare from the repository root:
+
+```sh
+c=soc_top.antenna-classification.json
+mkdir -p build/antenna
+git show "65d2188:layout/out/antenna/$c" > build/antenna/m85-regraded.json
+for ref in m85=build/antenna/m85-regraded.json m92=layout/out/antenna-trials/grades/m92/$c; do
+    python3 -I layout/antenna/compare_trials.py "$ref" \
+        "paired=layout/out/antenna-trials/grades/paired-read/$c"
+done
+```
+
+Both bundles are in the store (103 stored files and 30 zero-byte files per
+shard), and the `s00` summaries are in git:
+
+```sh
+klt artifact get --all --prefix rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7e04d9f9a1a2e5/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+```
+
+## Larger-receiver route, launched (#221)
+
+The Metal2 findings persisted on the paired route, so the
+[sized candidate](paired-read/pin-loads/README.md#full-soc-candidate) was
+submitted from `56178b276a7b8c31f13c42cda0fa24f15da4e8cf` at 2026-12-31 00:10
+UTC: two `heavylong` shards, 21600 s cap, group
+`rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`.
+It has not been collected or graded. Collect it from a host with the
+`batch-runner-submit` profile; do not submit it again.
+
+```sh
+python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
+    --collect rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02 \
+    --profile batch-runner-submit --out build/fleet-run/sized
+```
