@@ -948,11 +948,42 @@ klt artifact get --all --prefix rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979
 
 ### Before margin 91 can replace the baseline
 
-- A repeat shard from `af99a908`, submitted 2026-12-31 04:15 UTC as group
-  `rs-20261231T041324Z-af99a908-1d61734031314236d900a4b339e60066`. Do not
-  resubmit it. Its GDS, DEF and post-route Verilog have to be compared with
-  `08649b3d…`, `1efa82b0…` and `5e8c4856…`.
-- The netlist in the tree (`synth/soc_top_sized_read.v`, or the step that
-  generates it) with its equivalence and boot evidence.
+- **A repeat shard.** The one submitted 2026-12-31 04:15 UTC from
+  `af99a908`, group
+  `rs-20261231T041324Z-af99a908-1d61734031314236d900a4b339e60066`, has no
+  output yet. Its job record reads `interrupted` (Spot reclaim, 05:47:57 UTC,
+  after 5517 s on an `m6i.4xlarge`), with one launch of its three recorded
+  as of 06:42 UTC. The fleet's reconcile timer is what relaunches such a
+  shard. Check the group before submitting anything. It was submitted with the
+  `heavy` profile's 7200 s job cap, and it had already run longer than the
+  first shard's whole 4454 s, so a relaunch or a new repeat is safer under
+  `heavylong`. When one finishes, compare its GDS, DEF and post-route Verilog
+  with `08649b3d…`, `1efa82b0…` and `5e8c4856…`.
+- **The netlist in the tree**, as a committed file the route request names.
+  Its equivalence and boot evidence is [below](#sized-netlist-equivalence-and-boot-221).
 - The committed request, route, antenna record, LVS, supply ERC, routed
   timing, stage evidence and attestations moved to the new stream together.
+
+## Sized netlist, equivalence and boot (#221)
+
+[`verify_sized.sh`](../../antenna/paired-read/verify_sized.sh) regenerates the
+sized netlist from `synth/soc_top_synth.v` with the two committed Yosys
+scripts and checks it. Run on 2026-12-31 with Yosys `0.67+post`
+(`b8e7da6f`), Icarus 13.0, cocotb 2.0.1 and open_pdks `f6eeac7`:
+
+| Check | Result |
+|---|---|
+| Regenerated netlist | sha256 `f156c4f9…`, the netlist routed at margins 91 and 93 (`git show af99a908:synth/soc_top_sized_read.v`) |
+| Modules that differ from `soc_top_synth.v` | 1 of 40, `soc_sram_d`; the text of the other 39 is identical |
+| Equivalence of `soc_sram_d`, macros as black boxes | 185 of 185 `$equiv` cells proven |
+| Planted fault: the data inputs of one `mux2_2` swapped | rejected, 1 cell unproven (`dout0[30]`) |
+| Zero-delay gate boot on the sized netlist, SRAM behavioural model | 3 of 3 tests pass |
+
+The boot run has no delays and no SDF, so it says nothing about timing. The
+planted fault of the gate boot (`soc-gate-gf180-negative`) was not run on this
+netlist. To replay, with cocotb importable:
+
+```sh
+scripts/fetch-sram-model.sh
+layout/antenna/paired-read/verify_sized.sh
+```
