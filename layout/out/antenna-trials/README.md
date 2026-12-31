@@ -821,8 +821,12 @@ after 5797 s and 4995 s. The two shards agree byte for byte:
 | `ANT.16_ii_ANT.3` Metal2 markers / groups | 7 / 3 | 7 / 3 | 136 / 48 | **2 / 1** |
 | `klt erc` violating gates | 120 | 124 | 66 | **48** |
 | `klt erc` violating levels, Metal2 / 3 / 4 / 5 | 8 / 101 / 103 / 120 | 8 / 104 / 109 / 124 | 3 / 43 / 57 / 66 | 5 / 45 / 46 / 48 |
-| Setup slack at `ss_125C_3v00`, in-flow estimate (ns) | — | -23.19 | -23.68 | -22.39 |
+| Setup slack at `ss_125C_3v00`, in-flow estimate (ns) | — | -23.19 | -23.68 | -23.25 |
 | klt in-flow Fmax estimate (MHz) | — | 16.1 | 16.0 | 16.0 |
+
+The setup slack row uses `setup_slack_ns` from the named corner in each route
+response. At that corner, sizing reduced slack by 0.066 ns relative to the
+adopted route (−23.1857 ns to −23.2517 ns).
 
 The one remaining deck group:
 
