@@ -499,15 +499,16 @@ KLayout, run the grading and copy the resulting evidence into the record.
 Pass the output directory and the route stage's OpenROAD `stdout.log` from
 the collected shard. The script checks the ordered repair passes and the
 final check against the committed route metrics before starting grading.
-The repair checks provide the flagged nets and pins. The final check
-provides counts only. When those counts are nonzero, the router record
-uses `"nets": null` for the unavailable final listing.
+The repair checks in the log name the flagged nets and pins. The final log
+block can contain counts alone. Pass the same shard's route response as the
+third argument to classify its final violation list against supported deck
+net names. Grading from the log alone leaves that overlap unknown.
 After copying the published files, run `record_manifest.py` to refresh this
 README's generated tables and the stage evidence.
 
 ```sh
 layout/antenna/run_antenna.sh build/antenna \
-    build/fleet-run/s00/files/build/fleet/run/openroad-logs/<invocation id>/stdout.log
+    "build/fleet-run/s00/files/build/fleet/run/openroad-logs/<invocation id>/stdout.log"
 python3 layout/antenna/record_manifest.py layout/out/antenna --update-docs
 python3 -I layout/check_layout.py
 ```

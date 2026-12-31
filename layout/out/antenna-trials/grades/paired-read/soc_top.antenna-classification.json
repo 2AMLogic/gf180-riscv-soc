@@ -77,7 +77,85 @@
     "antenna_violating_pins": 3
    }
   ],
-  "router_overlap": "unknown"
+  "router_overlap": "observed",
+  "final_router_listing": "complete",
+  "final_router_matches": [
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[3][15]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 415.536962751,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_39_.high_pair",
+      "pin": "I1",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 415.54,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67799",
+      "violating_layers": [
+       "Metal4",
+       "Metal5"
+      ]
+     }
+    ]
+   },
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[0][25]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 411.493409742,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_27_.low_pair",
+      "pin": "I0",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 411.49,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67153",
+      "violating_layers": [
+       "Metal3",
+       "Metal4",
+       "Metal5"
+      ]
+     }
+    ]
+   },
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[0][7]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 406.294555874,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_49_.low_pair",
+      "pin": "I0",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 406.29,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67634",
+      "violating_layers": [
+       "Metal5"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "deck": [
   {
@@ -131,7 +209,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -190,7 +269,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -243,7 +323,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -302,7 +383,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -361,7 +443,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -420,7 +503,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -479,7 +563,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -538,7 +623,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -597,7 +683,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -656,7 +743,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -715,7 +803,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -774,7 +863,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -833,7 +923,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -892,7 +983,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -945,7 +1037,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1004,7 +1097,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1063,7 +1157,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1122,7 +1217,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1175,7 +1271,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1234,7 +1331,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1293,7 +1391,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1352,7 +1451,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1411,7 +1511,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1470,7 +1571,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1529,7 +1631,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1588,7 +1691,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1647,7 +1751,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1706,7 +1811,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1765,7 +1871,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1818,7 +1925,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1877,7 +1985,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1936,7 +2045,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -1995,7 +2105,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2054,7 +2165,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2107,7 +2219,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2166,7 +2279,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2225,7 +2339,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2284,7 +2399,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2343,7 +2459,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2402,7 +2519,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2461,7 +2579,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2520,7 +2639,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2573,7 +2693,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2632,7 +2753,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2691,7 +2813,8 @@
    "association": "supported",
    "class": "open_defect",
    "klt_overlapping_gate_ids": [],
-   "klt_overlap": "unknown"
+   "klt_overlap": "unknown",
+   "final_router_nets": []
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2760,7 +2883,10 @@
    "klt_overlapping_gate_ids": [
     "gate67799"
    ],
-   "klt_overlap": "observed"
+   "klt_overlap": "observed",
+   "final_router_nets": [
+    "u_fabric/u_dsram/u_array/macro_q[3][15]"
+   ]
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2838,7 +2964,10 @@
    "klt_overlapping_gate_ids": [
     "gate67153"
    ],
-   "klt_overlap": "observed"
+   "klt_overlap": "observed",
+   "final_router_nets": [
+    "u_fabric/u_dsram/u_array/macro_q[0][25]"
+   ]
   },
   {
    "rule": "ANT.16_ii_ANT.3",
@@ -2909,7 +3038,10 @@
    "klt_overlapping_gate_ids": [
     "gate67634"
    ],
-   "klt_overlap": "observed"
+   "klt_overlap": "observed",
+   "final_router_nets": [
+    "u_fabric/u_dsram/u_array/macro_q[0][7]"
+   ]
   }
  ],
  "klt": [

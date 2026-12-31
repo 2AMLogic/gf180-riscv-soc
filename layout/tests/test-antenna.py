@@ -193,6 +193,72 @@ class RecordTest(unittest.TestCase):
             f"| 2 | `{prefix}macro_q[0][3]` | `{prefix}_53_/I0` | Metal3 | 875.97 | 400 |",
         ])
 
+    def test_paired_read_final_router_matches_reproduce_the_published_grade(self):
+        trials = ROUTE_OUT / "antenna-trials"
+        grade = trials / "grades/paired-read"
+        shard = trials / "rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7e04d9f9a1a2e5/s00/files/build/fleet"
+        filename = "soc_top.antenna-classification.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / filename
+            subprocess.run([sys.executable, "-I", str(ANTENNA / "classify.py"), str(grade / "soc_top.antenna-nets.json"),
+                            str(shard / "run/soc_top_route_metrics.json"), str(output),
+                            "--route-response", str(shard / "place_and_route.response.json")], check=True)
+            self.assertEqual(output.read_bytes(), (grade / filename).read_bytes())
+            classification = json.loads(output.read_text())
+
+        summary = classification["summary"]
+        manifest = json.loads((grade / "manifest.json").read_text())
+        self.assertEqual(manifest["classification"], {"file": filename, **summary})
+        self.assertEqual(summary["router_overlap"], "observed")
+        self.assertEqual(summary["final_router_listing"], "complete")
+        prefix = "u_fabric/u_dsram/u_array/macro_q"
+        expected = {
+            prefix + "[3][15]": (415.54, "gate67799", ["Metal4", "Metal5"]),
+            prefix + "[0][25]": (411.49, "gate67153", ["Metal3", "Metal4", "Metal5"]),
+            prefix + "[0][7]": (406.29, "gate67634", ["Metal5"]),
+        }
+        matched = [net for group in classification["deck"] for net in group["final_router_nets"]]
+        self.assertCountEqual(matched, list(expected))
+        self.assertEqual(sum(not group["final_router_nets"] for group in classification["deck"]), 45)
+        gates = {gate["gate_id"]: gate for gate in classification["klt"]}
+        self.assertCountEqual([m["net"] for m in summary["final_router_matches"]], list(expected))
+        for match in summary["final_router_matches"]:
+            net = match["net"]
+            ratio, gate_id, layers = expected[net]
+            violation, = match["router_violations"]
+            self.assertEqual((violation["layer"], violation["ratio"], violation["limit"]), ("Metal2", ratio, 400))
+            self.assertEqual((match["deck_layer"], round(match["deck_ratio"], 2)), ("Metal2", ratio))
+            self.assertEqual(match["klt_gates_on_net"], [{"gate_id": gate_id, "violating_layers": layers}])
+            self.assertEqual(gates[gate_id]["net"], net)
+            self.assertEqual([level["layer"] for level in gates[gate_id]["violating_levels"]], layers)
+
+    def test_final_router_overlap_uses_only_supported_full_names(self):
+        named = {"deck_items": 1, "deck": [{
+            "rule": "ANT.16_ii_ANT.3", "layer": "Metal2", "ratio": 401.0, "items": 1,
+            "candidates": [{"net": "sram/q[1]", "geometry_matches": True},
+                           {"net": "sram/q[2]", "geometry_matches": False}],
+        }], "klt": []}
+        entry = {"net": r"sram/q\[1\]", "instance": "mux", "pin": "I0", "check": "partial_side_area",
+                 "layer": "Metal2", "ratio": 401.0, "limit": 400.0}
+        entries = [entry, {**entry, "layer": "Metal3"}, {**entry, "net": "sram/q[2]", "pin": "I1"},
+                   {**entry, "net": "other/q[1]", "instance": "other/mux"}]
+        metrics = {"antenna__violating__nets": 3, "antenna__violating__pins": 3}
+        response = {"antenna_violation_count": 3, "antenna_violation_entry_count": 4, "antenna_violations": entries}
+        result = classify(named, metrics, response)
+        self.assertEqual(result["deck"][0]["final_router_nets"], ["sram/q[1]"])
+        match, = result["summary"]["final_router_matches"]
+        self.assertEqual([v["layer"] for v in match["router_violations"]], ["Metal2", "Metal3"])
+        self.assertEqual(match["klt_gates_on_net"], [])
+
+        partial = classify(named, metrics, {**response, "antenna_violations": entries[:1]})["summary"]
+        self.assertEqual((partial["final_router_listing"], partial["router_overlap"]), ("partial", "observed"))
+        for unavailable in (None, {**response, "antenna_violations": None, "antenna_violation_entry_count": None}):
+            self.assertEqual(classify(named, metrics, unavailable)["summary"]["router_overlap"], "unknown")
+        with self.assertRaisesRegex(ValueError, "route metrics"):
+            classify(named, {**metrics, "antenna__violating__nets": 2}, response)
+        with self.assertRaisesRegex(ValueError, "route metrics"):
+            classify(named, {**metrics, "antenna__violating__pins": 4}, response)
+
     def test_published_trial_evidence(self):
         required = json.loads((ANTENNA / "evidence-files.json").read_text())
         grades = ROUTE_OUT / "antenna-trials/grades"

@@ -93,7 +93,85 @@
     "antenna_violating_pins": 3
    }
   ],
-  "router_overlap": "unknown"
+  "router_overlap": "observed",
+  "final_router_listing": "complete",
+  "final_router_matches": [
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[3][15]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 415.536962751,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_39_.high_pair",
+      "pin": "I1",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 415.54,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67799",
+      "violating_layers": [
+       "Metal4",
+       "Metal5"
+      ]
+     }
+    ]
+   },
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[0][25]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 411.493409742,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_27_.low_pair",
+      "pin": "I0",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 411.49,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67153",
+      "violating_layers": [
+       "Metal3",
+       "Metal4",
+       "Metal5"
+      ]
+     }
+    ]
+   },
+   {
+    "net": "u_fabric/u_dsram/u_array/macro_q[0][7]",
+    "deck_rule": "ANT.16_ii_ANT.3",
+    "deck_layer": "Metal2",
+    "deck_ratio": 406.294555874,
+    "router_violations": [
+     {
+      "instance": "u_fabric/u_dsram/u_array/_49_.low_pair",
+      "pin": "I0",
+      "layer": "Metal2",
+      "check": "partial_side_area",
+      "ratio": 406.29,
+      "limit": 400.0
+     }
+    ],
+    "klt_gates_on_net": [
+     {
+      "gate_id": "gate67634",
+      "violating_layers": [
+       "Metal5"
+      ]
+     }
+    ]
+   }
+  ]
  },
  "files": {
   "soc_top.router-antenna.json": {
@@ -101,8 +179,8 @@
    "bytes": 23624
   },
   "soc_top.antenna-classification.json": {
-   "sha256": "3bdca4b7e3c061e1778774911a5f17f8f2b0bdf8feef60e018fba5c16092f578",
-   "bytes": 89247
+   "sha256": "44e032b6dd7b2008451097e14a947a6f0fce456c7bd8607d45ee7029b100749c",
+   "bytes": 92428
   },
   "soc_top.antenna-nets.json": {
    "sha256": "ab6b9e42aa07f4f1f32d1f188570da3dbe581a1fa62d33592685c07ed965c3e1",

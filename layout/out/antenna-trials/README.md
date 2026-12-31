@@ -164,8 +164,10 @@ The layout is the one `layout/submit_route.sh` collects into, so the #221
 grading takes it the same way (`layout/out/antenna/README.md`, Reproduce):
 
 ```sh
+fleet=build/fleet-run/rs-20261228T215210Z-41c23a7b/s00/files/build/fleet
 layout/antenna/run_antenna.sh build/antenna \
-    build/fleet-run/rs-20261228T215210Z-41c23a7b/s00/files/build/fleet/run/openroad-logs/c1bcc05b7b98457292ef9aa80aee7a27/stdout.log
+    "$fleet/run/openroad-logs/c1bcc05b7b98457292ef9aa80aee7a27/stdout.log" \
+    "$fleet/place_and_route.response.json"
 ```
 
 `run_antenna.sh` reads the stream it grades from `layout/out/soc_top.gds`, the
@@ -173,7 +175,8 @@ route metrics from `layout/out/route/soc_top_route_metrics.json` and the
 post-route Verilog from `layout/out/route/soc_top.v`: a trial stream has to be
 placed at those three paths in a scratch checkout first, and the committed
 files put back afterwards. It also checks the repair passes and the final
-check of the log against the metrics, so the three must come from one shard.
+check of the log against the metrics. Supply the same shard's route response
+to match its final violating nets and pins to the supported deck names.
 
 ## Grading (#221)
 
@@ -763,6 +766,11 @@ more deck markers and groups, and the router is not clean. Against margin 92,
 receiver on the SRAM Q pin's Metal2 rectangle. The timing figures are klt's
 in-flow estimates on the routed layout, not signoff Fmax and not measured.
 Both miss the 25 MHz target.
+
+All three final router nets match supported Metal2 deck groups. KLT flags
+those three nets on higher layers. The combined KLT run also found one
+island each for VDD and VSS, with zero supply ERC findings.
+[Matched nets and layer ratios](grades/paired-read/README.md)
 
 Compare from the repository root:
 
