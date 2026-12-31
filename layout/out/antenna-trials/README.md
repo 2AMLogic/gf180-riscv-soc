@@ -14,8 +14,10 @@ trial. A [pin-load experiment](paired-read/pin-loads/README.md) reproduced
 the three Metal2 ratios and cleared them in the test layout by increasing
 the receiving mux gate area. The paired route is
 [graded and not adopted](#paired-sram-read-mux-route-graded-not-adopted-221).
-The larger-receiver candidate has been launched and
-[awaits collection](#larger-receiver-route-launched-221).
+The larger-receiver route is
+[graded and not adopted](#larger-receiver-route-graded-not-adopted-221): one
+deck group remains, on a net the router also flags. Two further margins of
+that netlist have been launched and [await collection](#sized-netlist-margins-91-and-93-launched-221).
 
 The margin trials route the committed netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
@@ -792,18 +794,101 @@ klt artifact get --all --prefix rs-20261230T221552Z-f73c1f03-2c047dfa985b53202e7
     layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
 ```
 
-## Larger-receiver route, launched (#221)
+## Larger-receiver route, graded, not adopted (#221)
 
-The Metal2 findings persisted on the paired route, so the
-[sized candidate](paired-read/pin-loads/README.md#full-soc-candidate) was
-submitted from `56178b276a7b8c31f13c42cda0fa24f15da4e8cf` at 2026-12-31 00:10
-UTC: two `heavylong` shards, 21600 s cap, group
-`rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`.
-It has not been collected or graded. Collect it from a host with the
-`batch-runner-submit` profile; do not submit it again.
+Group `rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`,
+two `heavylong` shards of the [sized candidate](paired-read/pin-loads/README.md#full-soc-candidate)
+from `56178b276a7b8c31f13c42cda0fa24f15da4e8cf` (request sha256 `d5c17ed7…`,
+margin 92, seed 1, klt 0.10.14, 16 threads). Both ended `done` on the first
+attempt with `verdict.json` `pass: true` and response `status: ok_partial`,
+after 5797 s and 4995 s. The two shards agree byte for byte:
+
+| Output | SHA-256 |
+|---|---|
+| GDS | `98506395ff41963fd01b7a75b773c4853c68ca71c96ca70e48e14a4e00108206` |
+| Routed DEF | `4c42931126d4ecf3ab512af0ae2260fd69c78b0c2cb755066fa0e601d5508b18` |
+| Post-route Verilog | `e64a7f6994b6d8936be0d3b22259e7c3a8db893ab10b984f211769c0bec36e94` |
+
+`s00` was graded in an isolated copy of the tree ([grade](grades/sized-read/)).
+
+| | margin 85 (`dbbd6465…`) | margin 92 (`6749021d…`, adopted) | paired (`7c266014…`) | sized (`98506395…`) |
+|---|---:|---:|---:|---:|
+| Router nets / pins, first route | 54 / 55 | 54 / 55 | 41 / 42 | 37 / 40 |
+| Router nets / pins, final | 0 / 0 | 0 / 0 | 3 / 3 | **1 / 1** |
+| Diodes | 2925 | 9405 | 8930 | 8942 |
+| Deck markers / groups | 121 / 17 | 28 / 6 | 136 / 48 | **2 / 1** |
+| `ANT.16_i_ANT.4` Metal3 markers / groups | 114 / 14 | 21 / 3 | 0 / 0 | **0 / 0** |
+| `ANT.16_ii_ANT.3` Metal2 markers / groups | 7 / 3 | 7 / 3 | 136 / 48 | **2 / 1** |
+| `klt erc` violating gates | 120 | 124 | 66 | **48** |
+| `klt erc` violating levels, Metal2 / 3 / 4 / 5 | 8 / 101 / 103 / 120 | 8 / 104 / 109 / 124 | 3 / 43 / 57 / 66 | 5 / 45 / 46 / 48 |
+| Setup slack at `ss_125C_3v00`, in-flow estimate (ns) | — | -23.19 | -23.68 | -22.39 |
+| klt in-flow Fmax estimate (MHz) | — | 16.1 | 16.0 | 16.0 |
+
+The one remaining deck group:
+
+| Rule | Layer | Ratio | Limit | Routed name | Confidence |
+|---|---|---:|---:|---|---|
+| `ANT.16_ii_ANT.3` | Metal2 | 457.91 | 400 | `u_fabric/net2065` | supported |
+
+The router's final check names the same net, at `u_fabric/u_timer/_0639_/I0`
+(a `mux2_1`), with the same ratio. The net also reaches `D[7]` of D-SRAM banks
+0 and 1. It is not one of the SRAM read nets that the sizing changed. KLT does
+not flag it.
+
+It is not adopted because the router is not clean, although the deck counts
+are far below those of the adopted route. Against margin 92, all 6 deck
+candidate nets cleared and 1 is new; 120 `klt erc` nets cleared and 44 are
+new. The new `klt erc` names mean that 48 remaining gates are not a subset of
+the adopted route's 124. The combined KLT run found one island each for VDD
+and VSS, with zero supply ERC findings. No standalone supply signoff report or
+LVS was run on this stream. The timing figures are klt's in-flow estimates on
+the routed layout, not signoff Fmax and not measured. Both miss the 25 MHz
+target.
+
+Compare from the repository root:
 
 ```sh
-python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
-    --collect rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02 \
-    --profile batch-runner-submit --out build/fleet-run/sized
+c=soc_top.antenna-classification.json
+g=layout/out/antenna-trials/grades
+mkdir -p build/antenna
+git show "65d2188:layout/out/antenna/$c" > build/antenna/m85-regraded.json
+for ref in m85=build/antenna/m85-regraded.json m92=$g/m92/$c paired=$g/paired-read/$c; do
+    python3 -I layout/antenna/compare_trials.py "$ref" sized=$g/sized-read/$c
+done
 ```
+
+Both bundles are in the store (103 stored files and 30 zero-byte files per
+shard), and the `s00` summaries are in git:
+
+```sh
+klt artifact get --all --prefix rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02/ \
+    layout/out/antenna-trials/artifacts.manifest.json -o build/fleet-run
+```
+
+## Sized netlist, margins 91 and 93, launched (#221)
+
+The remaining group is on a net outside the sized cells, so the next trial
+keeps the sized netlist (`synth/soc_top_sized_read.v`, sha256 `f156c4f9…`) and
+changes only `antenna_repair_ratio_margin`. One `heavylong` shard each, 21600 s
+cap, submitted 2026-12-31 02:25–02:27 UTC:
+
+| Margin | Source commit | Job group |
+|---|---|---|
+| 93 | `68fee8df2fcb1f9b39172cce5ca72e1af52dabc3` | `rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221` |
+| 91 | `af99a908341ef85a0b551f6d1306a6bf138b9f1f` | `rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912` |
+
+Neither has been collected or graded. Collect them from a host with the
+`batch-runner-submit` profile; do not submit them again.
+
+```sh
+for group in rs-20261231T022442Z-68fee8df-b23215aa9d296719aa1803a22dcaf221 \
+    rs-20261231T022555Z-af99a908-8756e2bdbf91d9c1979c5e79b037e912; do
+    python3 "${REPO_SCRIPT_SUBMIT:-$HOME/GitHub/2am/infra/aws/repo-script-submit.py}" \
+        --collect "$group" --profile batch-runner-submit --out "build/fleet-run/$group"
+done
+```
+
+A stream that clears the deck and the router still needs a repeat shard, LVS,
+supply ERC and attestations before adoption. Its netlist is the sized one, so
+adoption also has to bring `synth/soc_top_sized_read.v` (or the change that
+generates it) into the tree, with its equivalence and boot evidence.

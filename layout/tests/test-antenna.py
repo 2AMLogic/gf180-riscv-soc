@@ -232,6 +232,24 @@ class RecordTest(unittest.TestCase):
             self.assertEqual(gates[gate_id]["net"], net)
             self.assertEqual([level["layer"] for level in gates[gate_id]["violating_levels"]], layers)
 
+    def test_sized_read_grade_reproduces_its_single_deck_group(self):
+        trials = ROUTE_OUT / "antenna-trials"
+        grade = trials / "grades/sized-read"
+        shard = trials / "rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02/s00/files/build/fleet"
+        filename = "soc_top.antenna-classification.json"
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / filename
+            subprocess.run([sys.executable, "-I", str(ANTENNA / "classify.py"), str(grade / "soc_top.antenna-nets.json"),
+                            str(shard / "run/soc_top_route_metrics.json"), str(output),
+                            "--route-response", str(shard / "place_and_route.response.json")], check=True)
+            self.assertEqual(output.read_bytes(), (grade / filename).read_bytes())
+            classification = json.loads(output.read_text())
+
+        group, = classification["deck"]
+        self.assertEqual((group["rule"], group["layer"], group["items"]), ("ANT.16_ii_ANT.3", "Metal2", 2))
+        self.assertEqual(group["final_router_nets"], ["u_fabric/net2065"])
+        self.assertEqual(len(classification["klt"]), 48)
+
     def test_final_router_overlap_uses_only_supported_full_names(self):
         named = {"deck_items": 1, "deck": [{
             "rule": "ANT.16_ii_ANT.3", "layer": "Metal2", "ratio": 401.0, "items": 1,
