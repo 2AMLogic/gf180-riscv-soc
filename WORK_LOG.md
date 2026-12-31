@@ -9,8 +9,38 @@ triage role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-31
+
+- **PR #316**: layout: adopt the margin-91 sized-netlist route (deck 28 -> 0 markers, klt erc 124 -> 48 gates)
+- **PR #315**: test(layout): verify the sized read mux netlist before it can be adopted
+- **PR #314**: docs(layout): grade margin 91/93 sized routes (router and PDK antenna deck clean)
+- **PR #313**: docs(layout): grade the larger-receiver route (deck 28 → 2 markers) and launch margins 91/93
+- **PR #311**: docs(layout): grade the paired SRAM read mux route and launch the larger-receiver trial
+
 ### 2026-12-30
 
+- **PR #310**: test(layout): verify a larger SRAM read mux against the Metal2 antenna limit
+- **PR #309**: Trial adjacent-bank SRAM read muxes to shorten antenna-sensitive nets
+- **PR #302**: Rebase early-stage route input paths before writing the request
+- **PR #307**: Load the GF180 library once for antenna controls
+- **PR #306**: refactor: collect antenna trial candidate nets directly
+- **PR #301**: Remove unused netsim import and STATES constant from multcarry tools
+- **PR #305**: refactor(layout): avoid rebuilding the antenna evidence allowlist
+- **PR #303**: Publish the files recorded in the antenna grading manifest
+- **PR #304**: test: share one STUB-ARGS pattern in the runner tests
+- **PR #300**: layout: adopt the margin-92 antenna route (deck 44 → 28 markers) (#221)
+- **PR #299**: docs(layout): publish margin-92 LVS and supply ERC evidence
+- **PR #297**: layout: adopt the margin-88 antenna route (deck 72 → 44 markers) (#221)
+- **PR #296**: layout: read the antenna deck report directly when naming nets
+- **PR #294**: layout: grade margin-93 and margin-95 antenna routes; baseline unchanged (#221)
+- **Issue #284** (closed): Rebase early-stage route input paths before writing the request
+- **Issue #289** (closed): Load the pinned cell library once when building antenna controls
+- **Issue #285** (closed): Collect candidate net sets directly in the antenna trial comparison
+- **Issue #280** (closed): Remove an unused netsim import and the unread STATES constant from the multiplier-carry study tools
+- **Issue #292** (closed): Avoid rebuilding the antenna evidence allowlist for every layout check
+- **Issue #295** (closed): Publish the files recorded in the antenna grading manifest
+- **Issue #298** (closed): Use one STUB-ARGS pattern in the runner tests and drop SeamFirmware.runs
+- **Issue #244** (closed): Read the antenna deck report directly when naming nets
 - **PR #291**: layout: record the margin-95 antenna route timeout (#221)
 - **PR #287**: layout: adopt the margin-90 antenna route (deck 121 → 72 markers) (#221)
 - **PR #286**: layout: collect the margin-90 antenna route shard (#283)
