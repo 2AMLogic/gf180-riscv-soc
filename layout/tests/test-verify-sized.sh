@@ -11,7 +11,8 @@ trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{bin,synth,layout/antenna/paired-read}
 cp "$repo/layout/antenna/paired-read/"{verify_sized.sh,seam_module.py,prepare.ys,size_receivers.ys} \
    "$scratch/layout/antenna/paired-read/"
-cp "$repo/layout/place_and_route.json" "$scratch/layout/"
+cp "$repo/layout/route_netlist.py" "$scratch/layout/"
+jq '.netlist = "../synth/soc_top_sized_read.v"' "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
 cp "$repo/synth/"{soc_top_synth.v,soc_top_sized_read.v} "$scratch/synth/"
 
 # The stub "regenerates" the committed sized netlist, whose digest the script
@@ -33,10 +34,34 @@ out="$(run)"
 [[ "$out" == *"verify_sized: ok" ]]
 echo "ok - the routed netlist that is the regenerated one passes"
 
+jq --arg path "$scratch/synth/soc_top_sized_read.v" '.netlist = $path' \
+    "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
+out="$(run)"
+[[ "$out" == *"verify_sized: ok" ]]
+echo "ok - an absolute spelling of the routed netlist passes"
+
 cp "$scratch/synth/soc_top_synth.v" "$scratch/synth/soc_top_sized_read.v"
 if run > "$scratch/fail.log" 2>&1; then echo "FAIL - another netlist at the routed path passed" >&2; exit 1; fi
 grep -q 'the routed netlist .*soc_top_sized_read.v differs from the regenerated' "$scratch/fail.log"
 echo "ok - another netlist at the routed path fails"
+
+# A command substitution returning the path would strip the final newline.
+absolute="$scratch/synth/soc_top_sized_read.v"$'\n'
+cp "$repo/synth/soc_top_sized_read.v" "$absolute"
+jq --arg path "$absolute" '.netlist = $path' \
+    "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
+out="$(run)"
+[[ "$out" == *"verify_sized: ok" ]]
+echo "ok - comparison uses the exact path, including a trailing newline"
+
+mkdir -p "$scratch/synth/runs/r1/results"
+ln -s runs/r1/results "$scratch/synth/current"
+cp "$repo/synth/soc_top_sized_read.v" "$scratch/synth/runs/r1/"
+jq '.netlist = "../synth/current/../soc_top_sized_read.v"' \
+    "$repo/layout/place_and_route.json" > "$scratch/layout/place_and_route.json"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - an ambiguous netlist passed" >&2; exit 1; fi
+grep -Fq 'ambiguous request.netlist' "$scratch/fail.log"
+echo "ok - regeneration cannot verify bytes reached only through an ambiguous spelling"
 
 # The path comes from the request, not from the script.
 cp "$repo/synth/soc_top_sized_read.v" "$scratch/synth/"

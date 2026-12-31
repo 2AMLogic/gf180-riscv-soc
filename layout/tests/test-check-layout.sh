@@ -8,7 +8,7 @@ repo="$(cd "$(dirname "$0")/../.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
-cp "$repo/layout/check_layout.py" "$repo/layout/route_status.py" \
+cp "$repo/layout/check_layout.py" "$repo/layout/route_netlist.py" "$repo/layout/route_status.py" \
    "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
 # The fixture routes the synthesis netlist; the derived-netlist case is below.

@@ -7,9 +7,10 @@
 #
 #   layout/antenna/paired-read/verify_sized.sh
 #
-# Needs jq, yosys, the pinned PDK under PDK_ROOT (default ~/.ciel), the fetched
-# SRAM model (scripts/fetch-sram-model.sh), iverilog and cocotb. PYTHON_BIN
-# names the python with cocotb (default python3). Writes only under build/.
+# Needs Python 3, yosys, the pinned PDK under PDK_ROOT (default ~/.ciel),
+# the fetched SRAM model (scripts/fetch-sram-model.sh), iverilog and cocotb.
+# PYTHON_BIN names the python with cocotb (default python3).
+# Writes only under build/.
 set -euo pipefail
 cd "$(dirname "$0")/../../.."
 
@@ -29,11 +30,7 @@ yosys -q -s "$out/size.ys"
 echo "$want  $out/sized.v" | sha256sum --check --strict
 # Everything below is run on the regenerated file; it speaks for the route only
 # if the committed netlist the request names holds the same bytes.
-routed="layout/$(jq -er .netlist layout/place_and_route.json)"
-cmp -s "$out/sized.v" "$routed" || {
-    echo "verify_sized: the routed netlist $routed differs from the regenerated $out/sized.v" >&2
-    exit 1
-}
+python3 -I layout/route_netlist.py layout/place_and_route.json "$out/sized.v"
 
 python3 -I layout/antenna/paired-read/seam_module.py synth/soc_top_synth.v "$out/sized.v" "$out"
 

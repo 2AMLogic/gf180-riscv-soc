@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "layout/antenna"))
 from router_nets import NET_LIST, ROUTE_METRICS, validate_record
 sys.path.insert(0, str(ROOT / "layout"))
+from route_netlist import resolve_netlist
 from route_status import route_status_ok
 
 fails = []
@@ -44,7 +45,12 @@ def check(cond, msg):
         fails.append(msg)
 
 
-req = json.loads((ROOT / "layout/place_and_route.json").read_text())
+request_path = ROOT / "layout/place_and_route.json"
+req = json.loads(request_path.read_text())
+try:
+    routed_netlist = resolve_netlist(request_path, req.get("netlist"))
+except ValueError as exc:
+    sys.exit(f"check_layout: {exc}")
 lock = json.loads((ROOT / "layout/macro-views.lock.json").read_text())
 reuse = json.loads((ROOT / "reuse.lock.json").read_text())
 
@@ -103,13 +109,15 @@ excluded = library.get("dont_use") if isinstance(library, dict) else None
 if not (isinstance(excluded, list) and excluded and all(isinstance(cell, str) and cell for cell in excluded)):
     fails.append("library.dont_use must list the masters wider than the tap gap: it is missing or empty")
     excluded = []
-def check_derived_netlist():
+
+
+def check_derived_netlist(routed_netlist):
     """A routed netlist other than the synthesis netlist is derived from it.
     Its `.source.json` record names both digests, so that neither file can
     change without the derivation being redone. Both are compared by path:
     a file elsewhere that shares the synthesis netlist's name is neither
     exempt from the record nor accepted as its source."""
-    netlist = (ROOT / "layout" / req["netlist"]).resolve()
+    netlist = routed_netlist.resolve()
     synthesis = (ROOT / "synth/soc_top_synth.v").resolve()
     if netlist == synthesis:
         return
@@ -124,9 +132,9 @@ def check_derived_netlist():
               "re-run layout/antenna/paired-read/verify_sized.sh and route again")
 
 
-check_derived_netlist()
+check_derived_netlist(routed_netlist)
 
-used = set(re.findall(r"gf180mcu_fd_sc_mcu7t5v0__[a-z0-9_]+", (ROOT / "layout" / req["netlist"]).read_text()))
+used = set(re.findall(r"gf180mcu_fd_sc_mcu7t5v0__[a-z0-9_]+", routed_netlist.read_text()))
 check(not used & set(excluded),
       "the request excludes cells the input netlist uses: " + ", ".join(sorted(used & set(excluded))))
 
@@ -160,7 +168,7 @@ def check_routed_evidence():
           and report.get("hdl_toplevel") == req["hdl_toplevel"] and report.get("gds_path"),
           "committed response must report a completed soc_top route with a GDS")
     check(report.get("power", {}).get("pdn") is True, "committed response: power.pdn is not true")
-    netlist_sha = file_sha256(ROOT / "layout" / req["netlist"])
+    netlist_sha = file_sha256(routed_netlist)
     source = report.get("provenance", {}).get("input", {})
     if source.get("content_hash") != "sha256:" + netlist_sha:
         check_stale_route(out, source.get("content_hash"), netlist_sha)

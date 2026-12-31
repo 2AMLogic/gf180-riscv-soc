@@ -108,6 +108,12 @@ class ProbeReplay(unittest.TestCase):
         path.write_text(text)
         return path
 
+    def write_probe_request(self, request):
+        netlist = Path("synth/probe.v")
+        request["netlist"] = str(Path("..") / netlist)
+        self.put(self.root / "layout/place_and_route.json", json.dumps(request))
+        self.netlist = self.put(self.root / netlist, "probe netlist")
+
     def setUp(self):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
@@ -115,13 +121,13 @@ class ProbeReplay(unittest.TestCase):
         self.run = self.root / "build/timing/test"
         for name in ("layout/timing/macro_sta.py", "layout/timing/checkpoint.py",
                      "layout/timing/probe.sh", "layout/timing/fetch-sram-liberty.sh",
-                     "scripts/fetch-import.sh", "layout/place_and_route.json", ".github/klt-version"):
+                     "scripts/fetch-import.sh", ".github/klt-version"):
             dest = self.root / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(macro_sta.ROOT / name, dest)
 
-        routed = json.loads((self.root / "layout/place_and_route.json").read_text())["netlist"]
-        self.netlist = self.put((self.root / "layout" / routed).resolve(), "probe netlist")
+        request = json.loads((macro_sta.ROOT / "layout/place_and_route.json").read_text())
+        self.write_probe_request(request)
         response = json.loads((RUN / "response.json").read_text())
         response["provenance"]["input"]["content_hash"] = "sha256:" + macro_sta.sha256(self.netlist)
         self.put(self.root / "fixture-response.json", json.dumps(response))
@@ -182,6 +188,16 @@ cat "reports/${name%.lib}.txt"
         self.assertIn(message, result.stderr)
         self.assertFalse((self.root / "engine-calls").exists())
         self.assertFalse((self.run / "macro-sta/record.json").exists())
+
+    def test_probe_fixture_preserves_an_absolute_netlist(self):
+        with tempfile.TemporaryDirectory() as external:
+            working_netlist = self.put(Path(external) / "working.v", "developer netlist")
+            request_path = self.root / "layout/place_and_route.json"
+            request = json.loads(request_path.read_text())
+            request["netlist"] = str(working_netlist)
+            self.write_probe_request(request)
+            self.probe()
+            self.assertEqual(working_netlist.read_text(), "developer netlist")
 
     def test_no_sram_paths_in_all_five_reports(self):
         self.probe()
