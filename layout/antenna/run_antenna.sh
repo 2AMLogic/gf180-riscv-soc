@@ -3,14 +3,15 @@
 # build and grade the negative controls. Requires the pinned PDK, uvx and
 # standalone KLayout. Run from the repository root.
 #
-#   layout/antenna/run_antenna.sh OUT_DIR ROUTE_LOG
+#   layout/antenna/run_antenna.sh OUT_DIR ROUTE_LOG [ROUTE_RESPONSE]
 #
 # ROUTE_LOG is the route stage's OpenROAD stdout.log of the collected route
 # shard (run/openroad-logs/<invocation id>/stdout.log); its antenna checks
-# name the nets the router flags, pass by pass. The record binds that list.
+# name the nets the router flags, pass by pass. ROUTE_RESPONSE is the same
+# shard's place_and_route.response.json, which names final router violations.
 set -euo pipefail
-if [[ $# -ne 2 || -z "$1" || -z "$2" ]]; then
-    echo "usage: $0 OUT_DIR ROUTE_LOG (route stage OpenROAD stdout.log)" >&2
+if [[ $# -lt 2 || $# -gt 3 || -z "$1" || -z "$2" ]]; then
+    echo "usage: $0 OUT_DIR ROUTE_LOG [ROUTE_RESPONSE] (route stage OpenROAD stdout.log)" >&2
     exit 2
 fi
 cd "$(dirname "$0")/../.."
@@ -18,6 +19,10 @@ cd "$(dirname "$0")/../.."
 source layout/antenna/run_common.sh
 out="$1"
 route_log="$2"
+response_args=()
+if [[ $# -eq 3 ]]; then
+    response_args=(--route-response "$3")
+fi
 mkdir -p "$out"
 out="$(cd "$out" && pwd -P)"
 scratch="$(mktemp -d "$out/.grading.XXXXXX")"
@@ -49,7 +54,8 @@ echo "PDK deck: $items item(s)"
 echo "== names and classes"
 "${klayout_python[@]}" layout/antenna/name_nets.py "$gds" "$deck" "$klt_manifest" \
     layout/out/route/soc_top.v "$nets"
-python3 -I layout/antenna/classify.py "$nets" "$metrics" "$scratch/soc_top.antenna-classification.json"
+python3 -I layout/antenna/classify.py "$nets" "$metrics" "$scratch/soc_top.antenna-classification.json" \
+    "${response_args[@]}"
 
 echo "== negative controls"
 layout/antenna/run_controls.sh "$scratch/controls"

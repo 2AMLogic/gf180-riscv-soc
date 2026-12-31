@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Classify report groups and gates without treating unresolved overlap as a pass.
 
-    python3 -I layout/antenna/classify.py <nets.json> <metrics.json> <classification.json> [--markdown]
+    classify.py NETS_JSON METRICS_JSON CLASSIFICATION_JSON [--route-response RESPONSE] [--markdown]
 """
+import argparse
 import json
 import sys
 from collections import Counter, defaultdict
@@ -32,13 +33,67 @@ def collapse_passes(passes):
             for nets, pins, span in folded]
 
 
-def classify(named, metrics):
-    deck = named["deck"]
+def routed_net_name(name):
+    """OpenROAD escapes brackets in hierarchical bus names."""
+    return name.replace(r"\[", "[").replace(r"\]", "]")
+
+
+def supported_nets(group):
+    return {candidate["net"] for candidate in group["candidates"] if candidate["association"] == "supported"}
+
+
+def final_router_overlap(deck, klt_by_net, metrics, response):
+    """Join final check entries to supported deck and KLT names, independently of layer."""
+    if response is None:
+        return {"router_overlap": "unknown"}
+
+    net_count = metrics["antenna__violating__nets"]
+    pin_count = metrics["antenna__violating__pins"]
+    if response["antenna_violation_count"] != net_count:
+        raise ValueError("final response net count disagrees with route metrics")
+    entries = response["antenna_violations"]
+    if entries is None:
+        return {"router_overlap": "unknown"}
+
+    # KLT can cap the inline listing. Keep positive matches from its prefix.
+    total = response["antenna_violation_entry_count"]
+    complete = len(entries) == total
+    by_net = defaultdict(list)
+    pins = set()
+    for entry in entries:
+        net = routed_net_name(entry["net"])
+        by_net[net].append({key: entry[key] for key in ("instance", "pin", "layer", "check", "ratio", "limit")})
+        pins.add((entry["instance"], entry["pin"]))
+    if (len(entries) > total or len(by_net) > net_count or len(pins) > pin_count
+            or (complete and (len(by_net), len(pins)) != (net_count, pin_count))):
+        raise ValueError("final response violation list disagrees with its entry count or route metrics")
+
+    matches = []
+    for group in deck:
+        group["final_router_nets"] = sorted(supported_nets(group).intersection(by_net))
+        for net in group["final_router_nets"]:
+            matches.append({
+                "net": net, "deck_rule": group["rule"], "deck_layer": group["layer"], "deck_ratio": group["ratio"],
+                "router_violations": by_net[net],
+                "klt_gates_on_net": [
+                    {"gate_id": gate["gate_id"], "violating_layers": [level["layer"] for level in gate["violating_levels"]]}
+                    for gate in klt_by_net.get(net, ())
+                ],
+            })
+    return {
+        "router_overlap": "observed" if matches else "none" if net_count == 0 else "unknown",
+        "final_router_listing": "complete" if complete else "partial",
+        "final_router_matches": matches,
+    }
+
+
+def classify(named, metrics, response=None):
+    deck = [group.copy() for group in named["deck"]]
     klt = named["klt"]
     klt_by_net = defaultdict(list)
     for gate in klt:
         if gate["net"]:
-            klt_by_net[gate["net"]].append(gate["gate_id"])
+            klt_by_net[gate["net"]].append(gate)
     deck_by_rule = defaultdict(lambda: {"groups": 0, "items": 0})
     deck_by_association = {
         status: {"groups": 0, "items": 0} for status in ("supported", "provisional", "unresolved")
@@ -50,11 +105,12 @@ def classify(named, metrics):
         for candidate in candidates:
             candidate["association"] = ("supported" if candidate["net"] and candidate["geometry_matches"]
                                         else "provisional")
-        supported = {candidate["net"] for candidate in candidates if candidate["association"] == "supported"}
+        supported = supported_nets(group)
         status = "supported" if supported else "provisional" if candidates else "unresolved"
         group["association"] = status
         group["class"] = "open_defect"
-        group["klt_overlapping_gate_ids"] = sorted({gate for name in supported for gate in klt_by_net.get(name, ())})
+        group["klt_overlapping_gate_ids"] = sorted({gate["gate_id"] for name in supported
+                                                    for gate in klt_by_net.get(name, ())})
         group["klt_overlap"] = "observed" if group["klt_overlapping_gate_ids"] else "unknown"
         supported_names.update(supported)
         overlaps.update(group["klt_overlapping_gate_ids"])
@@ -79,8 +135,8 @@ def classify(named, metrics):
         "confirmed_overlapping_klt_gates": len(overlaps),
         "router": {key: metrics[key] for key in ROUTER_METRICS if key in metrics},
         "router_passes": router_passes(metrics),
-        "router_overlap": "unknown",
     }
+    summary.update(final_router_overlap(deck, klt_by_net, metrics, response))
     return {"summary": summary, "deck": deck, "klt": klt}
 
 
@@ -90,14 +146,13 @@ def fmt(value, digits=2):
 
 def repair_table(deck, passes):
     """Match pre-repair router violations to supported nets on the graded stream."""
-    supported = {c["net"] for group in deck for c in group["candidates"] if c["association"] == "supported"}
+    supported = {net for group in deck for net in supported_nets(group)}
     rows = []
     for check in passes:
         if check["repair_pass"] is None:
             continue
         for name, pins in check["nets"].items():
-            # OpenROAD prints e.g. macro_q\[0\][7] for the Verilog net macro_q[0][7].
-            net = name.replace(r"\[", "[").replace(r"\]", "]")
+            net = routed_net_name(name)
             if net not in supported:
                 continue
             for pin in pins:
@@ -185,13 +240,17 @@ def markdown(classification, repair_checks=None):
 
 
 def main():
-    args = [arg for arg in sys.argv[1:] if arg != "--markdown"]
-    if len(args) != 3:
-        sys.exit(__doc__.strip().splitlines()[0])
-    named, metrics = (json.loads(Path(path).read_text()) for path in args[:2])
-    classification = classify(named, metrics)
-    Path(args[2]).write_text(json.dumps(classification, indent=1) + "\n")
-    if "--markdown" in sys.argv:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("nets", type=Path)
+    parser.add_argument("metrics", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--route-response", type=Path, help="place_and_route.response.json from the graded shard")
+    parser.add_argument("--markdown", action="store_true")
+    args = parser.parse_args()
+    response = json.loads(args.route_response.read_text()) if args.route_response else None
+    classification = classify(json.loads(args.nets.read_text()), json.loads(args.metrics.read_text()), response)
+    args.output.write_text(json.dumps(classification, indent=1) + "\n")
+    if args.markdown:
         print(markdown(classification))
 
 

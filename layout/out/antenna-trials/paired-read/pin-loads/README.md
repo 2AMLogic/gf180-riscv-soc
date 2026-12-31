@@ -67,20 +67,12 @@ archives contained the request and netlist below.
 | `layout/place_and_route.json` | `d5c17ed79d6aed47e1ac1bff5f5cefa28242b4d627ad5c974babef28e6b28de5` |
 | `synth/soc_top_sized_read.v` | `f156c4f97124dbcd64877393b6a03f609630ede5d822656990900375163223f6` |
 
-The sized candidate is staged for a future route. Collect and grade the
-[existing paired-read shards](../README.md#fleet-handoff) first. The three
-Metal3 thin-gate groups on margin 92 receive credit for the SRAM gate and
-diffusion. Sizing the thick-gate receiver does not increase that thin-gate
-area. Both variants need full-SoC antenna grading and routed timing.
-
-To submit the sized candidate from a fleet-enabled checkout at its source
-commit, use the same two-shard regeneration check as the first trial.
-
-```bash
-test "$(git rev-parse HEAD)" = 56178b276a7b8c31f13c42cda0fa24f15da4e8cf &&
-    layout/submit_route.sh --repeat 2 --issue 221 --image-profile heavylong \
-        --timeout 21600 --profile batch-runner-submit --no-wait
-```
+The paired route since
+[left 48 Metal2 groups](../../README.md#paired-sram-read-mux-route-graded-not-adopted-221),
+and the sized candidate was submitted as group
+`rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`.
+It is [awaiting collection](../../README.md#larger-receiver-route-launched-221)
+and has no full-SoC grade or routed timing yet.
 
 ## Replay
 
