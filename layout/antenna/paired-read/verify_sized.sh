@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # Regenerate the sized SRAM read mux netlist from synth/soc_top_synth.v and
-# check it: its digest, its equivalence to the synthesis netlist, a planted
-# fault the proof has to reject, and the three gate-level boot tests (#221).
+# check it: its digest, that it is byte for byte the netlist
+# layout/place_and_route.json routes, its equivalence to the synthesis netlist,
+# a planted fault the proof has to reject, and the three gate-level boot tests
+# (#221).
 #
 #   layout/antenna/paired-read/verify_sized.sh
 #
-# Needs yosys, the pinned PDK under PDK_ROOT (default ~/.ciel), the fetched
+# Needs jq, yosys, the pinned PDK under PDK_ROOT (default ~/.ciel), the fetched
 # SRAM model (scripts/fetch-sram-model.sh), iverilog and cocotb. PYTHON_BIN
 # names the python with cocotb (default python3). Writes only under build/.
 set -euo pipefail
@@ -25,6 +27,13 @@ sed -e "s#read_verilog synth/soc_top_paired_read.v#read_verilog $out/paired.v#" 
 yosys -q -s "$out/prepare.ys"
 yosys -q -s "$out/size.ys"
 echo "$want  $out/sized.v" | sha256sum --check --strict
+# Everything below is run on the regenerated file; it speaks for the route only
+# if the committed netlist the request names holds the same bytes.
+routed="layout/$(jq -er .netlist layout/place_and_route.json)"
+cmp -s "$out/sized.v" "$routed" || {
+    echo "verify_sized: the routed netlist $routed differs from the regenerated $out/sized.v" >&2
+    exit 1
+}
 
 python3 -I layout/antenna/paired-read/seam_module.py synth/soc_top_synth.v "$out/sized.v" "$out"
 

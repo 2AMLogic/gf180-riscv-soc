@@ -7,7 +7,8 @@ unchanged and publishes each shard's complete `build/fleet/` bundle and job
 metadata here. #221 then graded them ([below](#grading-221)) and adopted the
 margin-85 route (`dbbd6465755c1a43abe6f2be9ad95424150d07b2590e9f1c37f98708fbfa4a38`).
 The committed stream is now the later
-[margin-92 route](#margin-92-adopted-221). The next
+[margin-91 route of the sized netlist](#margin-91-adopted-221), which followed
+the [margin-92 route](#margin-92-adopted-221). After margin 92, the
 [paired SRAM read mux trial](paired-read/README.md) shortened the placed
 pin spans on all six residual deck nets. Two shards were submitted for that
 trial. A [pin-load experiment](paired-read/pin-loads/README.md) reproduced
@@ -18,10 +19,10 @@ The larger-receiver route is
 [graded and not adopted](#larger-receiver-route-graded-not-adopted-221): one
 deck group remains, on a net the router also flags. Two further margins of
 that netlist, [91 and 93](#sized-netlist-margins-91-and-93-graded-221), clear
-the router and the PDK deck. Margin 91 is the candidate to replace the
-baseline; it is not adopted yet.
+the router and the PDK deck. Margin 91 is
+[adopted](#margin-91-adopted-221) as the committed route.
 
-The margin trials route the committed netlist `synth/soc_top_synth.v`
+The margin trials route the synthesis netlist `synth/soc_top_synth.v`
 (sha256 `362202fb9731…`, the response's `provenance.input.content_hash`) with
 `layout/place_and_route.json` as committed at its source commit, through
 `layout/fleet_route.sh 16` on klt 0.10.14 (`.github/klt-version` there),
@@ -1005,8 +1006,8 @@ describes an earlier stream.
 124 to 5 / 40 / 43 / 48 (Metal2 to Metal5). By supported net name, 120 gates
 cleared and **44 are new**; the netlist differs, so a new name can be a renamed
 or re-placed connection. The in-flow setup slack at `ss_125C_3v00` moved from
--23.19 to -23.34 ns (16.1 to 16.0 MHz, klt's estimate, not a signoff Fmax and
-not measured).
+-23.19 to -23.34 ns, and klt's in-flow estimate from the aggregate slack from
+16.1 to 16.0 MHz (not a signoff Fmax and not measured).
 
 Compare from the repository root:
 

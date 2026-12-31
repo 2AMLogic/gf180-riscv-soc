@@ -50,6 +50,7 @@ item 11 is `unmet` (`check_failed`) on this route
 | `tests/test-fetch-sram-views.sh` | the fetch adapter against a local `file://` mirror: success, a corrupt and a missing view, and what it hands `scripts/fetch-import.sh`; run by `scripts/check.sh harness` |
 | `tests/test-submit-route.sh`, `tests/test-fleet-route.sh` | fresh-checkout staging with the committed request untouched, fleet repository provenance and PDK revision rejection; and the shard's gate, which rejects a partial, unvalidated or malformed exclusion (not a JSON array of strings) and a request without one; all with local fixtures |
 | `tests/test-check-layout.sh` | `check_layout.py` on a local fixture: a route of the committed netlist, one of an earlier netlist with and without the record that says so, and the cases that must fail |
+| `tests/test-verify-sized.sh` | `antenna/paired-read/verify_sized.sh` with stubbed tools: it passes when the routed netlist is the regenerated one and fails when the request names a file with other bytes |
 | `check_layout.py` | toolchain-free check run by `scripts/check.sh harness`: 8 macros, macro-level LEF only, views pinned, every macro inside the core area and no two overlapping at the size `macro-views.lock.json` records (the pinned LEF's `SIZE`, once fetched), the tap-gap exclusion present in `library.dont_use` and none of its masters in the input netlist; and, on the committed route, a completed response with `power.pdn: true` and the hash of the netlist it was made from, and a GDS that matches `soc_top.gds.sha256`. The antenna record of `out/antenna/` must belong to the same stream: its manifest names the GDS's SHA-256 and the digest of each required evidence file. A route made from an earlier netlist passes only through `netlist_staleness` in `out/stage-evidence.json`, which has to name both that netlist and the one in the tree; the run then reports the route stale |
 | `out/soc_top.gds`, `out/soc_top.gds.sha256` | the committed routed stream, and `sha256sum soc_top.gds` from that directory |
 | `out/place_and_route.response.json` | the `klt place-and-route --format json` response of the committed run, with portable paths |
@@ -101,11 +102,12 @@ This run used the image's own deck, which carries all 15 Liberty corners of
 the library. At `ss_125C_3v00`, klt's in-flow estimate on the routed layout,
 macro paths unconstrained (no macro Liberty is read; see
 [`spec/macro-layout-views-decision.md`](../spec/macro-layout-views-decision.md)):
-worst setup slack -22.4 ns at a 40 ns period (-22.2 ns on the margin-92
-stream), worst hold slack +1.72 ns, 2 544 setup-violating endpoints (a
+setup slack -23.34 ns at a 40 ns period and hold slack +1.72 ns. The
+response's aggregate `worst_slack_ns`, which is a different figure from that
+named corner, is -22.4 ns (-22.2 ns on the margin-92 stream). The run also reports 2 544 setup-violating endpoints (a
 nominal-corner count) and a clock skew of 8.1 ns. Over all 15 corners the
 response reports a worst setup slack of -167.3 ns and a worst hold slack of
-+0.33 ns. The in-flow figure is 16.0 MHz. That is **below the 25 MHz
++0.33 ns. The in-flow figure from the aggregate slack is 16.0 MHz. That is **below the 25 MHz
 target** of `spec/soc.md` and above its 12.5 MHz fallback, and it is **not a
 signoff Fmax and not measured**: it is an estimate on logic paths only.
 Post-route STA with the macro Liberty is item 5. The [timing study](timing/README.md)
@@ -157,8 +159,8 @@ in the committed route: `ami-0b9d55da80622d603` ships `gf180mcuD` at `f6eeac7`
 under `/opt/pdk`. Commit the flow changes before submitting so that
 `git archive HEAD` includes them.
 
-**The GDS reproduces byte for byte.** Two shards on independent Spot
-instances wrote the same `soc_top.gds`, sha256
+**The GDS reproduces byte for byte.** Two shards on independent instances,
+the first Spot and the repeat on-demand, wrote the same `soc_top.gds`, sha256
 `08649b3d62bafd6d0464afb7344d0608fc551110c38e59a6e1a4286c7ae80c21`:
 
 | Job | Commit | Zone | Wall (s) | Same GDS |

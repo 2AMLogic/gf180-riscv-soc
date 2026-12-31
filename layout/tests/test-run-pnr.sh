@@ -42,6 +42,10 @@ PY
 # After entering current, '..' refers to runs/r1. Both netlists exist.
 ln -s runs/r1/results synth/current
 echo 'module soc_top(); endmodule' > synth/runs/r1/soc_top_synth.v
+# It is not the synthesis netlist despite its name, so it carries a record.
+sha() { python3 -I -c 'import hashlib, sys; print(hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest())' "$1"; }
+jq -n --arg n "$(sha synth/runs/r1/soc_top_synth.v)" --arg s "$(sha synth/soc_top_synth.v)" \
+    '{netlist_sha256: $n, source_sha256: $s}' > synth/runs/r1/soc_top_synth.source.json
 jq '.netlist = "../synth/current/../soc_top_synth.v"' "$base" > changed.json
 mv changed.json "$base"
 LAYOUT_TARGET_STAGE=cts layout/run_pnr.sh --resume

@@ -106,16 +106,19 @@ if not (isinstance(excluded, list) and excluded and all(isinstance(cell, str) an
 def check_derived_netlist():
     """A routed netlist other than the synthesis netlist is derived from it.
     Its `.source.json` record names both digests, so that neither file can
-    change without the derivation being redone."""
+    change without the derivation being redone. Both are compared by path:
+    a file elsewhere that shares the synthesis netlist's name is neither
+    exempt from the record nor accepted as its source."""
     netlist = (ROOT / "layout" / req["netlist"]).resolve()
-    if netlist.name == "soc_top_synth.v":
+    synthesis = (ROOT / "synth/soc_top_synth.v").resolve()
+    if netlist == synthesis:
         return
     record_path = netlist.with_suffix(".source.json")
     if not record_path.is_file():
         fails.append(f"the routed netlist {netlist.name} has no {record_path.name} record")
         return
     record = json.loads(record_path.read_text())
-    for key, path in (("netlist_sha256", netlist), ("source_sha256", netlist.with_name("soc_top_synth.v"))):
+    for key, path in (("netlist_sha256", netlist), ("source_sha256", synthesis)):
         check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == record.get(key),
               f"{record_path.name}: {key} does not match {path.name}; "
               "re-run layout/antenna/paired-read/verify_sized.sh and route again")

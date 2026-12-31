@@ -256,3 +256,21 @@ for changed in soc_top_synth soc_top_sized_read; do
     printf 'module soc_top(); endmodule\n' > "$scratch/synth/$changed.v"
 done
 echo "ok - a change to the synthesis or the derived netlist fails"
+
+# The source is the repository's synthesis netlist, not any file of that name:
+# a copy elsewhere needs a record, and a stale sibling does not stand in.
+mkdir -p "$scratch/build/variant"
+cp "$scratch/synth/soc_top_synth.v" "$scratch/build/variant/soc_top_synth.v"
+jq '.netlist = "../build/variant/soc_top_synth.v"' "$scratch/request.json" > "$scratch/layout/place_and_route.json"
+if request_only > "$scratch/fail.log" 2>&1; then echo "FAIL - a same-named netlist without a record passed" >&2; exit 1; fi
+grep -q 'has no soc_top_synth.source.json record' "$scratch/fail.log"
+echo "ok - a netlist that only shares the synthesis netlist's name needs a record"
+cp "$scratch/synth/soc_top_sized_read.v" "$scratch/build/variant/"
+derived_record
+cp "$scratch/synth/soc_top_sized_read.source.json" "$scratch/build/variant/"
+jq '.netlist = "../build/variant/soc_top_sized_read.v"' "$scratch/request.json" > "$scratch/layout/place_and_route.json"
+request_only > /dev/null
+printf 'module soc_top(); wire y; endmodule\n' > "$scratch/synth/soc_top_synth.v"
+if request_only > "$scratch/fail.log" 2>&1; then echo "FAIL - a stale sibling copy stood in for the synthesis netlist" >&2; exit 1; fi
+grep -q 'source_sha256 does not match soc_top_synth.v' "$scratch/fail.log"
+echo "ok - the source digest is held to the repository's synthesis netlist"
