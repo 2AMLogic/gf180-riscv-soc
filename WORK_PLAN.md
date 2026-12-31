@@ -8,7 +8,7 @@ Backlog Balance counts include held items. A snapshot may lag live labels until 
 docs-maintenance PR merges.
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-30T13:43:00Z (snapshot; compare against live labels)_
+_Generated: 2026-12-31T17:47:40Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -27,7 +27,7 @@ _None._
 
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(held)*
 - **#27**: T1 item 5 (corner verification): five-corner klt sta at 25 MHz and klt functional-verification *(held)*
-- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets
+- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(held)*
 
 ## Ready
 
@@ -45,7 +45,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets
+_None._
 
 ## PRs Awaiting Review
 
@@ -65,16 +65,13 @@ Issues carrying `loom:curated`.
 
 - **#4**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#24**: T1 item 3 (DRC clean): klt drc on the routed SoC GDS with coverage disclosed *(curated)* *(held)*
-- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)*
+- **#221**: Grade antenna ratios on the routed SoC and clear the remaining violating nets *(curated)* *(held)*
 
 ## Proposed (Architect / Hermit)
 
-- **#244**: Read the antenna deck report directly when naming nets *(hermit)* *(held)*
-- **#280**: Remove an unused netsim import and the unread STATES constant from the multiplier-carry study tools *(hermit)*
-- **#284**: Rebase early-stage route input paths before writing the request *(hermit)*
-- **#285**: Collect candidate net sets directly in the antenna trial comparison *(hermit)*
-- **#289**: Load the pinned cell library once when building antenna controls *(hermit)*
-- **#292**: Avoid rebuilding the antenna evidence allowlist for every layout check *(hermit)*
+- **#308**: Reuse validated router passes in the antenna README refresh *(hermit)*
+- **#312**: Remove the unused --markdown option from the antenna classifier CLI *(hermit)*
+- **#317**: Resolve the GF180 deck once per full-route grade *(hermit)*
 
 ## Epics
 
@@ -88,11 +85,11 @@ _None._
 | Very important | 0 |
 | Important | 3 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 1 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 3 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
 | Curated | 3 |
-| Architect / Hermit proposals | 6 |
+| Architect / Hermit proposals | 3 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
