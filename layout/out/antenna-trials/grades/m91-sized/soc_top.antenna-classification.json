@@ -1,0 +1,1290 @@
+{
+ "summary": {
+  "deck_groups": 0,
+  "deck_items": 0,
+  "deck_rules": {},
+  "deck_associations": {
+   "supported": {
+    "groups": 0,
+    "items": 0
+   },
+   "provisional": {
+    "groups": 0,
+    "items": 0
+   },
+   "unresolved": {
+    "groups": 0,
+    "items": 0
+   }
+  },
+  "deck_supported_nets": 0,
+  "klt_violating_gates": 48,
+  "klt_gate_associations": {
+   "supported": 48
+  },
+  "confirmed_overlapping_klt_gates": 0,
+  "router": {
+   "route_pass:0__antenna__violating__nets": 37,
+   "route_pass:0__antenna__violating__pins": 40,
+   "antenna_diodes_count": 7298,
+   "antenna__violating__nets": 0,
+   "antenna__violating__pins": 0
+  },
+  "router_passes": [
+   {
+    "detailed_route_pass": 0,
+    "antenna_violating_nets": 37,
+    "antenna_violating_pins": 40
+   },
+   {
+    "detailed_route_pass": 1,
+    "antenna_violating_nets": 9,
+    "antenna_violating_pins": 9
+   },
+   {
+    "detailed_route_pass": 2,
+    "antenna_violating_nets": 2,
+    "antenna_violating_pins": 2
+   },
+   {
+    "detailed_route_pass": 3,
+    "antenna_violating_nets": 1,
+    "antenna_violating_pins": 1
+   },
+   {
+    "detailed_route_pass": 4,
+    "antenna_violating_nets": 1,
+    "antenna_violating_pins": 1
+   },
+   {
+    "detailed_route_pass": 5,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   },
+   {
+    "detailed_route_pass": 6,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   },
+   {
+    "detailed_route_pass": 7,
+    "antenna_violating_nets": 0,
+    "antenna_violating_pins": 0
+   }
+  ],
+  "router_overlap": "none",
+  "final_router_listing": "complete",
+  "final_router_matches": []
+ },
+ "deck": [],
+ "klt": [
+  {
+   "gate_id": "gate69085",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.6175,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal5",
+     "ratio": 493.9868,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2068",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69088",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.6175,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 421.21341,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 433.738797,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 509.827278,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2074",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69090",
+   "pin_labels": "A1,I,I0,Z",
+   "gate_area_um2": 3.043,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 403.563112,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 410.80649,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 410.80649,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2034",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69092",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 513.617622,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 535.32765,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 535.32765,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2038",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69122",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 613.472015,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 641.209933,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1237.15148,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2032",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69126",
+   "pin_labels": "A1,I,I0,Z",
+   "gate_area_um2": 2.5195,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 467.947589,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 499.428279,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1053.410895,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2035",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69130",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 553.574212,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 581.296084,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1277.740019,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2036",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69146",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 536.705587,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 542.048854,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 542.048854,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2046",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69159",
+   "pin_labels": "A1,I,I0,Z",
+   "gate_area_um2": 3.043,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal5",
+     "ratio": 407.530578,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2090",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69161",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.6175,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 446.186705,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 464.263954,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 464.263954,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2023",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69170",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 564.864279,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 605.537822,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1264.369532,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2091",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69188",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 727.666523,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 805.387249,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1144.031757,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2031",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69208",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 557.045893,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 573.915425,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 605.887918,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2041",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69283",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 538.708477,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 549.293386,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 552.537703,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2021",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69742",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 525.535912,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 540.057402,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 552.572397,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2044",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69743",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal2",
+     "ratio": 433.752674,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal3",
+     "ratio": 961.180946,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 981.230229,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1076.176934,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2043",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69757",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.4685,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 456.367247,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 470.965586,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 520.36822,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2076",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69761",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal2",
+     "ratio": 430.630611,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal3",
+     "ratio": 731.756304,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 743.459074,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1201.412082,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2027",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69763",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal2",
+     "ratio": 410.659121,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal3",
+     "ratio": 724.609456,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 760.544126,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1192.975454,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2030",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69765",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.6175,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 445.449551,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 449.66319,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 497.722789,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2071",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69766",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.094,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal2",
+     "ratio": 404.610363,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal3",
+     "ratio": 465.778462,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 510.756304,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1344.66767,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2029",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69769",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 2.6175,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 483.484241,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 508.077173,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 734.839809,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/net2070",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate69778",
+   "pin_labels": "A2,I,ZN",
+   "gate_area_um2": 1.057,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 478.138127,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 489.740776,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 1047.246168,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/_003_",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70091",
+   "pin_labels": "I,Z",
+   "gate_area_um2": 1.68,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal5",
+     "ratio": 497.899732,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/delaynet_14_clk_i",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70141",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 401.453295,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 438.93639,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 440.819102,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_50_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70159",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal4",
+     "ratio": 420.039733,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 420.039733,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_56_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70162",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 415.275836,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 449.924164,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 449.924164,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_52_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70171",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 438.011079,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 438.011079,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 438.011079,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_54_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70192",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 417.445654,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 417.445654,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 417.445654,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_53_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70193",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 412.375167,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 412.375167,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 412.375167,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_55_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70208",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 423.436103,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 423.436103,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 423.436103,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_51_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70231",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 402.240688,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 402.240688,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 402.240688,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_26_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70235",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 400.315186,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 400.315186,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 400.315186,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_25_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70245",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal4",
+     "ratio": 407.888825,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 407.888825,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_23_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70273",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 413.627889,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 413.627889,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 413.627889,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_57_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70303",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 411.007068,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 411.007068,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 411.007068,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_22_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate70770",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 532.932187,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 532.932187,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 532.932187,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_27_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate71257",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal5",
+     "ratio": 406.842025,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_29_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate71258",
+   "pin_labels": "D,I,Q",
+   "gate_area_um2": 0.4685,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal2",
+     "ratio": 414.240021,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal3",
+     "ratio": 451.617182,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 451.617182,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 451.617182,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_uart/rxs_q[0]",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate71338",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal5",
+     "ratio": 453.781853,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/u_dsram/u_array/_49_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate119954",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 406.145177,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 406.145177,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 406.145177,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_27_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121335",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal4",
+     "ratio": 419.595798,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 419.595798,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_53_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121413",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 411.674499,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 424.457689,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 424.457689,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_51_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121419",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 409.508309,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 425.586246,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 425.586246,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_54_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121437",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 419.563706,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 419.563706,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 419.563706,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_55_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121441",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 411.943075,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 411.943075,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 411.943075,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_23_.banks23",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121458",
+   "pin_labels": "I,I0,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 410.982617,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 419.572493,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 419.572493,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_52_.banks01",
+   "deck_overlap": "unknown"
+  },
+  {
+   "gate_id": "gate121527",
+   "pin_labels": "I,I1,Z",
+   "gate_area_um2": 0.5235,
+   "has_contacted_diffusion": true,
+   "violating_levels": [
+    {
+     "layer": "Metal3",
+     "ratio": 403.962942,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal4",
+     "ratio": 403.962942,
+     "limit": 400.0
+    },
+    {
+     "layer": "Metal5",
+     "ratio": 403.962942,
+     "limit": 400.0
+    }
+   ],
+   "match_count": 1,
+   "net": "u_fabric/g_isram_1rw.u_isram/u_array/_22_.banks23",
+   "deck_overlap": "unknown"
+  }
+ ]
+}
