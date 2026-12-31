@@ -1,7 +1,7 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
-  "netlist": "../synth/soc_top_synth.v",
+  "netlist": "../synth/soc_top_sized_read.v",
   "hdl_toplevel": "soc_top",
   "pdk": {
     "cell_library": "gf180mcu_fd_sc_mcu7t5v0",
@@ -116,7 +116,7 @@
   },
   "seed": 1,
   "max_antenna_repair_iterations": 8,
-  "antenna_repair_ratio_margin": 92,
+  "antenna_repair_ratio_margin": 91,
   "portable_paths": true,
   "target_stage": "route",
   "library": {

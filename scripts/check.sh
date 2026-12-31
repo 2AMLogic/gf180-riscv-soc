@@ -97,6 +97,8 @@ harness() {
     "$PY" -I layout/check_layout.py
     step layout-route-netlist-check
     layout/tests/test-check-layout.sh
+    step layout-verify-sized
+    layout/tests/test-verify-sized.sh
     step layout-antenna-record
     "$PY" -I layout/tests/test-antenna.py
     step layout-macro-sta

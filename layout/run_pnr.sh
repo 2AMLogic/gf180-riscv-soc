@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Place and route the SoC: layout/place_and_route.json through `klt
-# place-and-route` on the committed gate-level netlist (synth/soc_top_synth.v),
+# place-and-route` on the committed gate-level netlist (synth/soc_top_sized_read.v),
 # with the 8 gf180-sram macros placed from the pinned macro-level LEF.
 #
 #   layout/run_pnr.sh                      the committed request (target_stage route)
@@ -42,21 +42,26 @@ import sys
 from pathlib import Path
 
 base, stage, out = sys.argv[1:4]
-source_dir = Path(base).parent.resolve()
-out_dir = Path(out).parent.resolve()
+source_dir = Path(os.path.abspath(base)).parent
+out_dir = Path(os.path.abspath(out)).parent
+repo = Path.cwd()
+repo_from_out = Path(os.path.relpath(repo, out_dir))
+sys.path.insert(0, str(source_dir))
+from route_netlist import resolve_netlist
 
 def rebase(path):
-    # Fold only leading '..' components. A later '..' may follow a symlink.
-    anchor = source_dir
-    tail = Path(path)
-    while tail.is_relative_to(".."):
-        anchor = anchor.parent
-        tail = tail.relative_to("..")
-    return str(Path(os.path.relpath(anchor, out_dir)) / tail)
+    # Keep repo-root-relative spellings stable for existing stage checkpoints.
+    if os.path.isabs(path):
+        return path
+    return str(repo_from_out / os.path.relpath(source_dir / path, repo))
 
 r = json.loads(Path(base).read_text())
 r["target_stage"] = stage
 r["netlist"] = rebase(r["netlist"])
+try:
+    resolve_netlist(out, r["netlist"])
+except ValueError as exc:
+    sys.exit(f"run_pnr: {out}: {exc}")
 for macro in r["macros"]:
     for key in ("lef", "gds"):
         if key in macro:
