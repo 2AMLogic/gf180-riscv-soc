@@ -68,11 +68,12 @@ archives contained the request and netlist below.
 | `synth/soc_top_sized_read.v` | `f156c4f97124dbcd64877393b6a03f609630ede5d822656990900375163223f6` |
 
 The paired route since
-[left 48 Metal2 groups](../../README.md#paired-sram-read-mux-route-graded-not-adopted-221),
-and the sized candidate was submitted as group
-`rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`.
-It is [awaiting collection](../../README.md#larger-receiver-route-launched-221)
-and has no full-SoC grade or routed timing yet.
+[left 48 Metal2 groups](../../README.md#paired-sram-read-mux-route-graded-not-adopted-221).
+The sized candidate was routed as group
+`rs-20261231T000841Z-56178b27-4f071792f53c281b54d0930220185a02`
+and [leaves one deck group](../../README.md#larger-receiver-route-graded-not-adopted-221),
+on a net outside the sized cells, which the router also flags. None of the 48
+paired-route Metal2 nets remains. It is not adopted.
 
 ## Replay
 
