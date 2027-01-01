@@ -48,6 +48,18 @@ FINAL_BLOCK = """\
 REPAIR_COUNTS = {"route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1}
 
 
+def stage_stream(root):
+    """Give the scratch tree `root` the route's stream: the committed file, or
+    the store record that stands for it when the checkout does not have it."""
+    stream = ROUTE_OUT / "soc_top.gds"
+    if stream.is_file():
+        (root / "layout/out/soc_top.gds").symlink_to(stream)
+        return
+    shutil.copytree(ROUTE_OUT / "store", root / "layout/out/store")
+    (root / "manifests").mkdir()
+    shutil.copy(LAYOUT.parent / "manifests/gf180-riscv-soc.json", root / "manifests")
+
+
 class RecordTest(unittest.TestCase):
     def test_report_verdict_must_agree_with_exit_status(self):
         for verdict, status in (("pass", "clean"), ("pass_partial", "clean_partial"), ("violate", "violations")):
@@ -372,7 +384,7 @@ class RecordTest(unittest.TestCase):
             layout_out = root / "layout/out"
             out = layout_out / "antenna"
             shutil.copytree(ROUTE_OUT / "antenna", out)
-            (layout_out / "soc_top.gds").symlink_to(ROUTE_OUT / "soc_top.gds")
+            stage_stream(root)
             metrics_path = layout_out / ROUTE_METRICS
             metrics_path.parent.mkdir()
             metrics = {

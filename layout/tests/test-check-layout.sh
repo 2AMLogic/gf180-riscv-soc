@@ -9,6 +9,7 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 mkdir -p "$scratch"/{synth,manifests,layout/out/antenna,layout/out/route,layout/antenna}
 cp "$repo/layout/check_layout.py" "$repo/layout/route_netlist.py" "$repo/layout/route_status.py" \
+   "$repo/layout/route_macros.py" "$repo/layout/stored_route.py" \
    "$repo/layout/macro-views.lock.json" "$scratch/layout/"
 cp "$repo/reuse.lock.json" "$scratch/"
 # The fixture routes the synthesis netlist; the derived-netlist case is below.
@@ -86,6 +87,19 @@ run() { (cd "$scratch" && python3 -I layout/check_layout.py); }
 out="$(run)"
 [[ "$out" == *"ok (8 macros, macro-level LEF, pinned views)" && "$out" != *STALE* ]]
 echo "ok - a route made from the committed netlist passes and is not stale"
+
+# The tracked stream is compared with its sidecar, byte for byte.
+cp "$scratch/layout/out/soc_top.gds.sha256" "$scratch/sidecar"
+printf '%s  soc_top.gds\n' "$(printf 'other' | sha /dev/stdin)" > "$scratch/layout/out/soc_top.gds.sha256"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a sidecar of another stream passed" >&2; exit 1; fi
+grep -q 'soc_top.gds.sha256 does not match soc_top.gds' "$scratch/fail.log"
+cp "$scratch/sidecar" "$scratch/layout/out/soc_top.gds.sha256"
+printf 'gds!' > "$scratch/layout/out/soc_top.gds"
+if run > "$scratch/fail.log" 2>&1; then echo "FAIL - a stream changed by one byte passed" >&2; exit 1; fi
+grep -q 'soc_top.gds.sha256 does not match soc_top.gds' "$scratch/fail.log"
+printf 'gds' > "$scratch/layout/out/soc_top.gds"
+run > /dev/null
+echo "ok - a changed sidecar or a stream changed by one byte fails"
 
 # The antenna record is held to the committed stream and to its own digests.
 antenna_record 0000000000000000000000000000000000000000000000000000000000000000

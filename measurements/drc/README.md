@@ -35,6 +35,11 @@ klt drc measurements/drc/soc_top_drc.request.json --backend batch \
   backoff for 600 s instead of failing the step.
 - `portable_paths: true`, so the report can be committed.
 
+When a route's stream is in the artifact store instead of the tree, fetch it
+to `layout/out/soc_top.gds` first
+([`layout/README.md`](../../layout/README.md#retrieval-and-replaying-the-physical-checks));
+the request and the command stay as they are.
+
 ## Runs on 2026-12-24
 
 Client klt `0.10.10` (`.github/klt-version` after #215). Eight submissions

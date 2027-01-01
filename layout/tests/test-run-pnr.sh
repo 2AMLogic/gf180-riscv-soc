@@ -6,7 +6,7 @@ scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 cd "$scratch"
 mkdir -p .github bin layout/antenna synth/runs/r1/results
-cp "$repo"/layout/{run_pnr.sh,check_layout.py,macro-views.lock.json,route_netlist.py,route_status.py} layout/
+cp "$repo"/layout/{run_pnr.sh,check_layout.py,macro-views.lock.json,route_macros.py,route_netlist.py,route_status.py,stored_route.py} layout/
 cp "$repo/layout/antenna/router_nets.py" layout/antenna/
 ln -s "$repo/reuse.lock.json" .
 cp "$repo/.github/klt-version" .github/
