@@ -281,6 +281,12 @@ python3 layout/antenna/record_manifest.py layout/out/antenna --update-docs
 python3 -I layout/check_layout.py
 ```
 
+For a route whose GDS and routed Verilog are in the artifact store, fetch
+both to their paths before `run_antenna.sh`
+([`layout/README.md`](../../README.md#retrieval-and-replaying-the-physical-checks)).
+`record_manifest.py` and `check_layout.py` need neither: they take the
+stream's sha256 from the selected store manifest.
+
 The [published file list](../../antenna/evidence-files.json) includes the
 GDS, reports, and logs of all four controls. The manifest and its validation
 use that list. SRAM-internal antenna checking remains outside the scope of

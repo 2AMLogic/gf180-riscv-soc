@@ -22,6 +22,12 @@ reports the route as stale. The antenna record of the route
 (layout/out/antenna) is held to the same stream: its manifest names the
 GDS's sha256 and the digests of the record's files. The complete router
 net list must agree with the route metrics.
+
+A route whose stream is in the artifact store (stored_route.py) is held to the
+same checks without its bytes: the stream's sha256 is then the one the
+selected manifest records, on the word of the committed store verification,
+and a copy in the checkout must be those bytes. The excerpt of the routed
+netlist's SRAM instances (route_macros.py) is held to the netlist either way.
 """
 import hashlib
 import json
@@ -33,11 +39,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "layout/antenna"))
 from router_nets import NET_LIST, ROUTE_METRICS, validate_record
 sys.path.insert(0, str(ROOT / "layout"))
+import route_macros
+import stored_route
 from route_netlist import resolve_netlist
 from route_status import route_status_ok
 
 fails = []
 stale = []
+held = []
 
 
 def check(cond, msg):
@@ -152,7 +161,15 @@ def check_routed_evidence():
     gds = out / "soc_top.gds"
     digest = out / "soc_top.gds.sha256"
     response = out / "place_and_route.response.json"
-    missing = [p.name for p in (gds, digest, response) if not p.is_file()]
+    # A selected store revision stands for the outputs it names, and only a
+    # sound one: its record, its custody evidence and the adoption rules.
+    problems = stored_route.adoption_problems(ROOT)
+    if problems:
+        fails.extend(problems)
+        return
+    record = stored_route.load(ROOT)
+    in_store = record is not None and not gds.is_file()
+    missing = [p.name for p in (gds, digest, response) if not p.is_file() and not (in_store and p == gds)]
     if len(missing) == 3:
         # Before item 2 is claimed, a checkout can contain only stage evidence.
         manifest = json.loads((ROOT / "manifests/gf180-riscv-soc.json").read_text())
@@ -162,7 +179,12 @@ def check_routed_evidence():
         fails.append("routed evidence missing: " + ", ".join(missing))
         return
 
-    check(gds.stat().st_size > 0, f"{gds.name} is empty")
+    if in_store:
+        gds_sha = record[stored_route.STREAM]["sha256"]
+        held.append(stored_route.selected_revision(ROOT))
+    else:
+        check(gds.stat().st_size > 0, f"{gds.name} is empty")
+        gds_sha = file_sha256(gds)
     report = json.loads(response.read_text())
     check(route_status_ok(report) and report.get("stage_reached") == "route"
           and report.get("hdl_toplevel") == req["hdl_toplevel"] and report.get("gds_path"),
@@ -172,9 +194,9 @@ def check_routed_evidence():
     source = report.get("provenance", {}).get("input", {})
     if source.get("content_hash") != "sha256:" + netlist_sha:
         check_stale_route(out, source.get("content_hash"), netlist_sha)
-    gds_sha = file_sha256(gds)
     check(digest.read_text().split() == [gds_sha, gds.name],
           f"{digest.name} does not match {gds.name}")
+    fails.extend(route_macros.problems(ROOT))
     check_antenna_record(out, gds_sha)
 
 
@@ -254,6 +276,9 @@ if fails:
         print("  -", f)
     sys.exit(1)
 print("check_layout: ok (8 macros, macro-level LEF, pinned views)")
+for revision in held:
+    print(f"check_layout: the routed stream is in the artifact store ({revision}): its sha256 is the "
+          "selected manifest's, on the committed store verification; no layout was read")
 for routed, netlist_sha in stale:
     print(f"check_layout: the committed route is STALE against the netlist: routed from {routed}, "
           f"the netlist is {netlist_sha} (layout/out/stage-evidence.json, netlist_staleness)")

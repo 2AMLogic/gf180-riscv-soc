@@ -76,6 +76,10 @@ uvx --from "klayout-tools==0.10.14" \
     klt lvs --check layout/out/lvs/soc_top.lvs.pass.report.json
 ```
 
+For a route whose GDS, Verilog and report are in the artifact store, fetch
+them to these paths first
+([`layout/README.md`](../../README.md#retrieval-and-replaying-the-physical-checks)).
+
 It exits 0: it re-hashes the GDS, the Verilog, the pin-order files and the deck
 and finds them consistent with the recorded `match`. `klt signoff` (the pinned
 release) grades item 4 from this report with the GDS sha256 as its

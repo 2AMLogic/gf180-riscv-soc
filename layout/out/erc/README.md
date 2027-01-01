@@ -92,7 +92,9 @@ $KLT erc --check layout/out/erc/soc_top.erc-supply.report.json    # exit 0
 ```
 
 `--check` re-hashes the GDS, the spec and the deck. It needs no PDK
-installation and does not rerun the ERC; add `--rerun` for that.
+installation and does not rerun the ERC; add `--rerun` for that. For a route
+whose GDS is in the artifact store, fetch it to `layout/out/soc_top.gds` first
+([`layout/README.md`](../../README.md#retrieval-and-replaying-the-physical-checks)).
 
 ## Negative controls
 

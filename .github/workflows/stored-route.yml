@@ -1,0 +1,69 @@
+name: stored route
+
+# The isolated compatibility test of a store-held route (scripts/check.sh
+# stored): `klt artifact put`, `verify` and `get` against a local test store,
+# and `klt signoff` on a checkout without the route's three large outputs.
+#
+# WHY IT IS ITS OWN WORKFLOW: grading a store-held layout offline needs
+# 2AMLogic/klayout-tools#12465, which no release up to 0.10.18 contains, and
+# that build needs Python 3.11 or later. The signoff workflow keeps the
+# production pin (.github/klt-version) and its Python 3.10; this job installs
+# the merge commit named in .github/klt-stored-route-commit beside the pinned
+# release and changes neither. It is not a required check. When a release
+# carries the support, the adoption of a stored route moves the production pin
+# and this job's commit pin goes away (layout/README.md).
+#
+# NOTHING HERE REACHES THE FLEET STORE: the store is
+# layout/tests/store_broker.py on 127.0.0.1, filled from the tracked route.
+#
+# WHEN IT RUNS: on manual dispatch, and on a pull request that changes the
+# record's checker, its tests, either pin, the block manifest or a store
+# record.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/stored-route.yml
+      - .github/klt-stored-route-commit
+      - .github/klt-version
+      - scripts/check.sh
+      - layout/stored_route.py
+      - layout/route_macros.py
+      - layout/check_layout.py
+      - layout/tests/store_broker.py
+      - layout/tests/store_fixture.py
+      - layout/tests/test-stored-route-klt.py
+      - layout/out/store/**
+      - manifests/**
+
+permissions:
+  contents: read
+
+jobs:
+  stored-route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the klt that grades a stored layout and the pinned klt
+        run: |
+          set -euo pipefail
+          commit="$(tr -d '[:space:]' < .github/klt-stored-route-commit)"
+          [[ "$commit" =~ ^[0-9a-f]{40}$ ]]
+          python3 -m venv "$RUNNER_TEMP/klt-stored"
+          python3 -m venv "$RUNNER_TEMP/klt-pinned"
+          "$RUNNER_TEMP/klt-stored/bin/pip" install "git+https://github.com/2AMLogic/klayout-tools@${commit}"
+          "$RUNNER_TEMP/klt-pinned/bin/pip" install "klayout-tools==$(cat .github/klt-version)"
+          "$RUNNER_TEMP/klt-stored/bin/klt" --version
+          "$RUNNER_TEMP/klt-pinned/bin/klt" --version
+
+      - name: Retrieval and grading against the test store
+        run: |
+          STORED_ROUTE_KLT="$RUNNER_TEMP/klt-stored/bin/klt" \
+          STORED_ROUTE_PINNED_KLT="$RUNNER_TEMP/klt-pinned/bin/klt" \
+              scripts/check.sh stored

@@ -10,14 +10,18 @@
 #   scripts/check.sh harness  the toolchain-free gate: stamped-file hashes,
 #                             record lint, fixture tests (including the ACT4
 #                             tools), regen failure-path tests, the synthesis
-#                             input tests and layout flow tests. It runs on
+#                             input tests and layout flow tests, among them
+#                             the record of a store-held route on fixtures
+#                             (layout/stored_route.py). It runs on
 #                             the Python 3.10 pinned by
 #                             .github/workflows/signoff.yml. The item-10
 #                             attestation runs this group
 #                             (manifests/item10-inventory.json).
 #   scripts/check.sh lint     antenna connectivity and report tests (with the
 #                             KLayout wheel from layout/tests/requirements.txt),
-#                             harness, then the RTL lint
+#                             harness, then the RTL lint. Under lint the
+#                             harness also runs the KLayout antenna tests in
+#                             its checkout without the route's large outputs
 #   scripts/check.sh suites   the cocotb suites: the origin's benches on the
 #                             stamped RTL with the origin's behavioural SRAM
 #                             wrapper (at the gf180 target configuration), then
@@ -40,6 +44,19 @@
 #                             are in the harness group without the simulator.
 #                             Not in all: verification.yml, which runs that,
 #                             installs no PDK
+#   scripts/check.sh stored   the isolated compatibility test of a store-held
+#                             route: `klt artifact put`, `verify` and `get`
+#                             against a local test store, and `klt signoff` on
+#                             a checkout without the route's large outputs.
+#                             Needs a klt that grades a store-held layout
+#                             offline (2AMLogic/klayout-tools#12465; no
+#                             release up to 0.10.18 does) in STORED_ROUTE_KLT
+#                             and the klt of .github/klt-version in
+#                             STORED_ROUTE_PINNED_KLT, each a command line;
+#                             .github/workflows/stored-route.yml installs both.
+#                             Not in all, and not the production pin: the
+#                             tracked route and the signoff workflow stay the
+#                             record (layout/README.md)
 #   scripts/check.sh all      lint, then the suites
 #
 # Not in any group: the architecture tests (make -C verification archtest,
@@ -101,6 +118,9 @@ harness() {
     layout/tests/test-verify-sized.sh
     step layout-antenna-record
     "$PY" -I layout/tests/test-antenna.py
+    step layout-stored-route
+    "$PY" -I layout/stored_route.py check
+    "$PY" -I layout/tests/test-stored-route.py
     step layout-macro-sta
     "$PY" -I layout/tests/test-macro-sta.py
     step layout-routed-sta
@@ -120,6 +140,8 @@ harness() {
 lint() {
     step layout-antenna-klayout
     "$PY" -I layout/tests/test-antenna-klayout.py -v
+    # The harness's checkout without the large outputs runs them too.
+    export STORED_ROUTE_KLAYOUT=1
     harness
     step lint-rtl
     verification/tools/lint_rtl.sh
@@ -137,12 +159,20 @@ gate() {
     make -C verification soc-gate-gf180 soc-gate-gf180-negative
 }
 
+stored() {
+    step stored-route-compatibility
+    : "${STORED_ROUTE_KLT:?set it to a klt command that grades a store-held layout}"
+    : "${STORED_ROUTE_PINNED_KLT:?set it to the klt command of .github/klt-version}"
+    "$PY" -I layout/tests/test-stored-route-klt.py -v
+}
+
 case "${1:-}" in
     stamped) stamped ;;
     harness) harness ;;
     lint) lint ;;
     suites) suites ;;
     gate) gate ;;
+    stored) stored ;;
     all) lint; suites ;;
-    *) echo "usage: $0 stamped|harness|lint|suites|gate|all" >&2; exit 2 ;;
+    *) echo "usage: $0 stamped|harness|lint|suites|gate|stored|all" >&2; exit 2 ;;
 esac

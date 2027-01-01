@@ -5,12 +5,19 @@
 
 With --update-docs, refresh the generated section of the record README
 and the antenna entry in layout/out/stage-evidence.json.
+
+The stream is bound by its sha256 and size: the file's own when the checkout
+has it, else those of the selected store manifest (layout/stored_route.py).
 """
 import argparse
 import hashlib
 import json
+import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from stored_route import RecordError, identity
 
 from classify import markdown
 from parse_lyrdb import read_items
@@ -116,7 +123,10 @@ def main():
     klt = read_json(out / KLT_MANIFEST)
     classification = read_json(out / CLASSIFICATION)
     summary = checked_summary(out, klt, classification)
-    stream_sha = sha256(STREAM)
+    try:
+        stream_sha, stream_bytes = identity(Path.cwd(), STREAM.as_posix())
+    except RecordError as error:
+        parser.exit(1, f"record_manifest: {error}\n")
     if klt["provenance"]["input"]["content_hash"] != "sha256:" + stream_sha:
         parser.exit(1, "record_manifest: the klt erc manifest was graded on another stream\n")
     files = {name: {"sha256": sha256(out / name), "bytes": (out / name).stat().st_size} for name in required}
@@ -128,7 +138,7 @@ def main():
                 parser.exit(1, f"record_manifest: {name} was graded on another control layout\n")
     manifest = {
         "schema": "gf180-riscv-soc.antenna-record/1",
-        "stream": {"path": str(STREAM), "sha256": stream_sha, "bytes": STREAM.stat().st_size},
+        "stream": {"path": str(STREAM), "sha256": stream_sha, "bytes": stream_bytes},
         "klt_erc": {"manifest": KLT_MANIFEST, "status": klt["status"], "erc_status": klt["erc_status"],
                     "gate_count": klt["gate_count"], "violating_gates": len(klt["violating_gates"]),
                     "report_json_sha256": klt["manifest_of"]["report_json_sha256"],

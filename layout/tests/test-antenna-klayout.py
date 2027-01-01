@@ -202,7 +202,10 @@ class ConnectivityTest(unittest.TestCase):
         self.assertEqual([r["match_count"] for r in rows], [1, 1, 0, 0, 2, 0, 0])
 
     def test_sram_bus_pin_uses_msb_first_concatenation(self):
-        nets = verilog_nets((LAYOUT / "out/route/soc_top.v").read_text())
+        # The routed netlist's macro statements, which check_layout.py holds
+        # to the netlist: the netlist itself may be in the artifact store.
+        nets = verilog_nets((LAYOUT / "out/route/soc_top.macros.v").read_text())
+        self.assertEqual(len(nets), 8)
         macro = "u_fabric/g_isram_1rw.u_isram/u_array/g_macro[0].u_macro"
         net = "u_fabric/g_isram_1rw.u_isram/u_array/macro_q[0]"
         for bit in (0, 7, 31):
