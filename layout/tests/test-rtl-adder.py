@@ -1,9 +1,11 @@
-"""Offline regressions for operand-to-sum depth and historical comparisons."""
+"""Offline regressions for operand-to-sum depth, historical comparisons and the run collector."""
 import json
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
+from unittest import mock
 
 ADDER_DIR = Path(__file__).resolve().parents[1] / "timing/adder"
 sys.path.insert(0, str(ADDER_DIR))
@@ -175,6 +177,127 @@ class Comparison(unittest.TestCase):
         path.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError, "test.lib SHA-256"):
             rtl_compare.check_inputs(self.root, self.root)
+
+
+class Collect(unittest.TestCase):
+    """analyze.collect() on the committed baseline report, one of its worst paths per corner."""
+
+    RUN = ADDER_DIR.parent / "runs/baseline"
+    # Slowest last, so the limiting corner is not the first one read.
+    SLACKS = (-3.0, -2.0, -1.0, -4.0, -5.0)
+
+    def setUp(self):
+        # The collector leaves its inputs to be closed when they are dropped.
+        quiet = warnings.catch_warnings()
+        quiet.__enter__()
+        self.addCleanup(quiet.__exit__, None, None, None)
+        warnings.simplefilter("ignore", ResourceWarning)
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        root = Path(temp.name)
+        self.synth, self.build, self.out = root / "synth", root / "pnr", root / "results"
+        self.synth.mkdir()
+        (self.build / "sta").mkdir(parents=True)
+        (self.build / "out").mkdir()
+        recorded = RESULTS / "baseline"
+        for src, dst in (("synth.request.json", self.synth / "soc_top.request.json"),
+                         ("synth.response.json", self.synth / "response.json"),
+                         ("pnr.request.json", self.build / "request.json"),
+                         ("pnr.response.json", self.build / "response.json"),
+                         ("soc_top_cts_metrics.json", self.build / "out/soc_top_cts_metrics.json")):
+            dst.write_bytes((recorded / src).read_bytes())
+        (self.build / "cells.tsv").write_text(
+            f"\\{analyze.ALU}_1_\t{analyze.LIB}nand2_1\t10.5\nfill_1\t{analyze.LIB}fill_1\t2.0\n")
+        lines = (self.RUN / "sta.txt").read_text().splitlines()
+        begin = lines.index("===KLT220_PROP_PATHS_BEGIN===") + 1
+        end = lines.index("===KLT220_PROP_PATHS_END===")
+        paths = list(analyze.parse_sta.split_paths(lines[begin:end]))
+        summary = json.loads((self.RUN / "sta.json").read_text())
+        self.reports = {}
+        for i, corner in enumerate(analyze.CORNERS):
+            # Drop the first i paths: each corner gets another worst path of the report.
+            kept = [line for path in paths[i:] for line in path]
+            self.reports[corner] = "\n".join(lines[:begin] + kept + lines[end:]) + "\n"
+            self.report(corner).write_text(self.reports[corner])
+            self.report(corner).with_suffix(".json").write_text(json.dumps(dict(
+                summary, paths=summary["paths"][i:],
+                propagated=dict(summary["propagated"], worst_setup_slack_ns=self.SLACKS[i]))))
+
+    def report(self, corner):
+        return self.build / "sta" / f"{corner}.txt"
+
+    def edit_summary(self, corner, change):
+        path = self.report(corner).with_suffix(".json")
+        record = json.loads(path.read_text())
+        change(record)
+        path.write_text(json.dumps(record))
+
+    def collect(self):
+        return analyze.collect("fixture", self.build, self.synth, self.out)
+
+    def published(self):
+        """{corner: stages} of every worst path written to the results."""
+        return {path.stem.removeprefix("worst_path_"): json.loads(path.read_text())
+                for path in self.out.glob("worst_path_*.json")}
+
+    def test_publishes_the_checked_stages_of_the_limiting_corner(self):
+        limiting = analyze.CORNERS[4]
+        stages = {corner: analyze.worst_path(self.report(corner)) for corner in analyze.CORNERS}
+        self.assertEqual(len({json.dumps(s) for s in stages.values()}), 5)
+        with mock.patch.object(analyze, "worst_path", wraps=analyze.worst_path) as parse:
+            entry = self.collect()
+        # One read of each report: the limiting one is not parsed again to be written.
+        self.assertEqual([call.args[0] for call in parse.call_args_list],
+                         [f"{self.build}/sta/{corner}.txt" for corner in analyze.CORNERS])
+        self.assertEqual(entry["limiting_corner"], limiting)
+        self.assertEqual(list(entry), ["netlist_sha256", "synth_area_um2", "post_cts_stdcell_um2",
+                                       "post_cts_alu_um2", "post_cts_adder_um2", "klt_in_flow",
+                                       "corners", "limiting_corner"])
+        self.assertEqual(list(self.published()), [limiting])
+        self.assertEqual((self.out / f"worst_path_{limiting}.json").read_text(),
+                         json.dumps(stages[limiting], indent=1) + "\n")
+        for corner, path in stages.items():
+            blocks = entry["corners"][corner]["blocks"]
+            self.assertEqual(entry["corners"][corner]["logic_depth"], len(path))
+            self.assertEqual(sum(b["cells"] for b in blocks.values()), len(path))
+            self.assertEqual({b: sum(1 for s in path if s["block"] == b) for b in blocks},
+                             {b: blocks[b]["cells"] for b in blocks})
+
+    def test_report_replaced_after_its_check(self):
+        """What is published is what was checked, not a later read of the file."""
+        limiting = analyze.CORNERS[4]
+        checked = analyze.worst_path(self.report(limiting))
+        parse = analyze.worst_path
+
+        def parse_then_replace(report):
+            stages = parse(report)
+            if str(report) == str(self.report(limiting)):
+                self.report(limiting).write_text(self.reports[analyze.CORNERS[1]])
+            return stages
+
+        with mock.patch.object(analyze, "worst_path", side_effect=parse_then_replace):
+            entry = self.collect()
+        self.assertEqual(self.published(), {limiting: checked})
+        self.assertEqual(len(checked), entry["corners"][limiting]["logic_depth"])
+        self.assertNotEqual(checked, analyze.worst_path(self.report(limiting)))
+
+    def test_tied_slack_keeps_the_first_corner(self):
+        for corner in (analyze.CORNERS[1], analyze.CORNERS[3]):
+            self.edit_summary(corner, lambda record: record["propagated"].update(worst_setup_slack_ns=-9.0))
+        entry = self.collect()
+        self.assertEqual(entry["limiting_corner"], analyze.CORNERS[1])
+        self.assertEqual(self.published(),
+                         {analyze.CORNERS[1]: analyze.worst_path(self.report(analyze.CORNERS[1]))})
+
+    def test_depth_mismatch_in_a_non_limiting_corner(self):
+        corner = analyze.CORNERS[2]
+        depth = len(analyze.worst_path(self.report(corner)))
+        self.edit_summary(corner, lambda record: record["paths"][0].update(logic_depth=depth + 1))
+        with self.assertRaises(SystemExit) as refused:
+            self.collect()
+        self.assertEqual(str(refused.exception),
+                         f"analyze: fixture {corner}: {depth} stages, depth {depth + 1}")
+        self.assertEqual(self.published(), {})
 
 
 if __name__ == "__main__":
