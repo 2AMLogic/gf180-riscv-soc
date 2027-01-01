@@ -46,6 +46,19 @@ FINAL_BLOCK = """\
 ===KLT_ANTENNA_VIOLATIONS_END===
 """
 REPAIR_COUNTS = {"route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1}
+# Run the script argv[2] on the arguments after it, then report on stderr how
+# many times it opened a file named argv[1]. Only io.open reports a mode; on
+# Python 3.9 a pathlib open also reports the os.open beneath it, without one.
+COUNT_OPENS = """\
+import atexit, os, runpy, sys
+name, script = sys.argv[1:3]
+opens = []
+sys.addaudithook(lambda event, args: event == "open" and args[1] and str(args[0]).endswith(name) and opens.append(event))
+atexit.register(lambda: print(f"{name}: {len(opens)} opens", file=sys.stderr))
+del sys.argv[:2]
+sys.path.insert(0, os.path.dirname(script))
+runpy.run_path(script, run_name="__main__")
+"""
 
 
 def stage_stream(root):
@@ -191,7 +204,16 @@ class RecordTest(unittest.TestCase):
             self.assertEqual(json.loads(outputs[0])["passes"][0]["repair_pass"], 1)
 
     def test_published_router_net_list_matches_the_route_metrics(self):
-        validate_record(ROUTE_OUT / "antenna" / NET_LIST, ROUTE_OUT / ROUTE_METRICS)
+        path = ROUTE_OUT / "antenna" / NET_LIST
+        passes = validate_record(path, ROUTE_OUT / ROUTE_METRICS)
+        self.assertEqual(passes, json.loads(path.read_text())["passes"])
+
+    def test_counts_only_final_check_adds_no_repair_row(self):
+        passes = parse((REPAIR_BLOCK + FINAL_BLOCK.replace("Found 0", "Found 1")).splitlines())
+        validate_passes(passes, {**REPAIR_COUNTS, "antenna__violating__nets": 1, "antenna__violating__pins": 1})
+        self.assertIsNone(passes[-1]["nets"])
+        deck = [{"candidates": [{"net": "net_a", "association": "supported"}]}]
+        self.assertEqual(repair_table(deck, passes)[2:], ["| 1 | `net_a` | `u1/I` | Metal3 | 444.23 | 400 |"])
 
     def test_margin_88_pre_repair_matches_use_full_routed_bus_names(self):
         grade = ROUTE_OUT / "antenna-trials/grades/m88"
@@ -384,6 +406,8 @@ class RecordTest(unittest.TestCase):
             layout_out = root / "layout/out"
             out = layout_out / "antenna"
             shutil.copytree(ROUTE_OUT / "antenna", out)
+            docs = [out / "README.md", Path(shutil.copy(ROUTE_OUT / "stage-evidence.json", layout_out))]
+            published = [path.read_bytes() for path in docs]
             stage_stream(root)
             metrics_path = layout_out / ROUTE_METRICS
             metrics_path.parent.mkdir()
@@ -411,15 +435,35 @@ class RecordTest(unittest.TestCase):
             result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out)],
                                     cwd=root, text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
-            manifest = json.loads(manifest_path.read_text())
-            self.assertEqual(manifest["files"][NET_LIST]["sha256"], hashlib.sha256(router.read_bytes()).hexdigest())
+            manifest = manifest_path.read_bytes()
+            self.assertEqual(json.loads(manifest)["files"][NET_LIST], {
+                "sha256": hashlib.sha256(router.read_bytes()).hexdigest(), "bytes": router.stat().st_size})
+            self.assertEqual([path.read_bytes() for path in docs], published)
+
+            # The refresh reads the net list once to check it and once for its
+            # digest, and renders the tables from the passes it checked.
+            result = subprocess.run([sys.executable, "-c", COUNT_OPENS, NET_LIST, str(ANTENNA / "record_manifest.py"),
+                                     str(out), "--update-docs"], cwd=root, text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn(f"{NET_LIST}: 2 opens", result.stderr)
+            self.assertEqual(manifest_path.read_bytes(), manifest)
+            tables = docs[0].read_text()
+            self.assertIn("and 1 nets and 1 pins on the final route", tables)
+            self.assertIn("No supported deck net appears in the router's pre-repair violation lists.", tables)
+            self.assertEqual(json.loads(docs[1].read_text())["antenna"]["router"], metrics)
 
     def test_manifest_refuses_incomplete_router_evidence(self):
         with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "antenna"
+            root = Path(tmp)
+            layout_out = root / "layout/out"
+            out = layout_out / "antenna"
             shutil.copytree(ROUTE_OUT / "antenna", out)
-            manifest = out / "manifest.json"
-            published = manifest.read_bytes()
+            stage_stream(root)
+            (layout_out / ROUTE_METRICS).parent.mkdir()
+            shutil.copy(ROUTE_OUT / ROUTE_METRICS, layout_out / ROUTE_METRICS)
+            outputs = [out / "manifest.json", out / "README.md",
+                       Path(shutil.copy(ROUTE_OUT / "stage-evidence.json", layout_out))]
+            published = [path.read_bytes() for path in outputs]
             source = json.loads((out / NET_LIST).read_text())
             passes = source["passes"]
             cases = {
@@ -428,19 +472,24 @@ class RecordTest(unittest.TestCase):
                 "out of order": ([passes[1], passes[0], *passes[2:]], "ordered repair passes"),
                 "missing final": (passes[:-1], "ordered repair passes"),
                 "wrong pass total": ([{**passes[0], "of": 1}, *passes[1:]], "inconsistent repair pass total"),
+                "wrong net count": ([{**passes[0], "net_violations": 0}, *passes[1:]], "repair pass 1 reports"),
                 "wrong final count": (
                     [*passes[:-1], {**passes[-1], "pin_violations": 1, "nets": None}], "final block reports"),
                 "missing net listing": ([{**passes[0], "nets": {}}, *passes[1:]], "repair pass 1 lists"),
                 "unavailable repair listing": ([{**passes[0], "nets": None}, *passes[1:]], "invalid net listing"),
             }
-            for case, (states, error) in cases.items():
-                with self.subTest(case=case):
-                    (out / NET_LIST).write_text(json.dumps({**source, "passes": states}))
-                    result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out)],
-                                            cwd=LAYOUT.parent, text=True, capture_output=True)
-                    self.assertEqual(result.returncode, 1, result.stderr)
-                    self.assertIn(error, result.stderr)
-                    self.assertEqual(manifest.read_bytes(), published)
+            records = {case: ({**source, "passes": states}, error) for case, (states, error) in cases.items()}
+            records["wrong schema"] = ({**source, "schema": source["schema"] + "0"}, "unexpected router net list schema")
+            for case, (record, error) in records.items():
+                (out / NET_LIST).write_text(json.dumps(record))
+                for flags in ([], ["--update-docs"]):
+                    with self.subTest(case=case, flags=flags):
+                        result = subprocess.run([sys.executable, str(ANTENNA / "record_manifest.py"), str(out), *flags],
+                                                cwd=root, text=True, capture_output=True)
+                        self.assertEqual(result.returncode, 1, result.stderr)
+                        self.assertIn("record_manifest: invalid router antenna evidence: ", result.stderr)
+                        self.assertIn(error, result.stderr)
+                        self.assertEqual([path.read_bytes() for path in outputs], published)
 
     def test_grading_rejects_missing_or_incomplete_log_before_tool_setup(self):
         with tempfile.TemporaryDirectory() as tmp:
