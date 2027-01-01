@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Classify report groups and gates without treating unresolved overlap as a pass.
 
-    classify.py NETS_JSON METRICS_JSON CLASSIFICATION_JSON [--route-response RESPONSE] [--markdown]
+    classify.py NETS_JSON METRICS_JSON CLASSIFICATION_JSON [--route-response RESPONSE]
 """
 import argparse
 import json
@@ -245,13 +245,10 @@ def main():
     parser.add_argument("metrics", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--route-response", type=Path, help="place_and_route.response.json from the graded shard")
-    parser.add_argument("--markdown", action="store_true")
     args = parser.parse_args()
     response = json.loads(args.route_response.read_text()) if args.route_response else None
     classification = classify(json.loads(args.nets.read_text()), json.loads(args.metrics.read_text()), response)
     args.output.write_text(json.dumps(classification, indent=1) + "\n")
-    if args.markdown:
-        print(markdown(classification))
 
 
 if __name__ == "__main__":
