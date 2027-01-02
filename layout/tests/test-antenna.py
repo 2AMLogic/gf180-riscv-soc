@@ -46,6 +46,66 @@ FINAL_BLOCK = """\
 ===KLT_ANTENNA_VIOLATIONS_END===
 """
 REPAIR_COUNTS = {"route_pass:0__antenna__violating__nets": 1, "route_pass:0__antenna__violating__pins": 1}
+EVIDENCE = json.loads((ANTENNA / "evidence-files.json").read_text())
+# What klt erc and the PDK deck must say of each control: flagged or not.
+CONTROL_VERDICTS = {"unprotected": (True, True), "diode": (True, False), "thin": (False, True),
+                    "no_wire": (False, False)}
+# Stands in for uvx (klt, and klt's python) and for klayout. It logs each call
+# and writes the smallest outputs the toolchain-free scripts accept.
+TOOL_STUB = r"""
+import gzip, hashlib, json, os, sys
+from pathlib import Path
+
+name, args = Path(sys.argv[0]).name, sys.argv[1:]
+with open(os.environ["ANTENNA_TEST_CALLS"], "a") as calls:
+    calls.write(json.dumps([name, *args]) + "\n")
+fail = os.environ.get("ANTENNA_TEST_FAIL")
+FLAGGED = {"unprotected": (1, 3), "diode": (1, 0), "thin": (0, 3), "no_wire": (0, 0)}  # klt gates, deck items
+
+
+def control(gds):
+    return Path(gds).stem.removeprefix("antenna_ctrl_")
+
+
+if name == "klayout":
+    options = dict(args[i + 1].split("=", 1) for i, arg in enumerate(args) if arg == "-rd")
+    items = 1 if (fail, control(options["input"])) == ("control verdict", "diode") else \
+        FLAGGED.get(control(options["input"]), (1, 0))[1]
+    item = "<item><category>'ANT.16_i_ANT.2'</category><cell>c</cell><values/></item>"
+    Path(options["report"]).write_text(f"<report-database><top-cell>{options['topcell']}</top-cell>"
+                                       f"<items>{item * items}</items></report-database>")
+    sys.exit()
+args = args[3:]  # after --from klayout-tools==<pin> klt|python
+if args[:2] == ["pdk", "find"]:
+    # As klt does for another open_pdks revision: it names the root and exits 6.
+    print(json.dumps({"root": os.environ["ANTENNA_TEST_PDK"]}))
+    sys.exit(6 if fail == "lookup" else 0)
+if args[:2] == ["erc", "--check"]:
+    print(json.dumps({"status": "match"}))
+elif args[0] == "erc":
+    gds, report = Path(args[1]), Path(args[args.index("-o") + 1])
+    if (fail, control(gds)) == ("control erc", "thin"):
+        sys.exit(1)
+    violate = FLAGGED.get(control(gds), (1, 0))[0]
+    data = json.dumps({
+        "pdk": "gf180mcu", "status": "violations" if violate else "clean", "erc_status": "clean", "gate_count": 1,
+        "gates": [{"gate_id": "gate1", "antenna_verdict": "violate" if violate else "pass"}],
+        "provenance": {"input": {"content_hash": "sha256:" + hashlib.sha256(gds.read_bytes()).hexdigest()}},
+    }).encode()
+    report.write_bytes(gzip.compress(data) if report.suffix == ".gz" else data)
+    sys.exit(3 if violate else 0)
+elif args[0].endswith("make_controls.py"):
+    for key in FLAGGED:
+        Path(args[2], f"antenna_ctrl_{key}.gds").write_text(key)
+elif args[0].endswith("check_deck_report.py"):
+    print(Path(args[1]).read_text().count("<item>"))
+elif args[0].endswith("name_nets.py"):
+    gates = json.loads(Path(args[3]).read_text())["violating_gates"]
+    Path(args[5]).write_text(json.dumps({"deck_items": 0, "deck": [],
+                                         "klt": [{**gate, "net": None} for gate in gates]}))
+else:
+    sys.exit(f"unexpected tool call: {sys.argv}")
+"""
 
 
 def stage_stream(root):
@@ -58,6 +118,16 @@ def stage_stream(root):
     shutil.copytree(ROUTE_OUT / "store", root / "layout/out/store")
     (root / "manifests").mkdir()
     shutil.copy(LAYOUT.parent / "manifests/gf180-riscv-soc.json", root / "manifests")
+
+
+def tree(directory):
+    """Every path under `directory`, with each file's bytes."""
+    return {path.relative_to(directory).as_posix(): path.read_bytes() if path.is_file() else None
+            for path in directory.rglob("*")}
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 class RecordTest(unittest.TestCase):
@@ -480,6 +550,128 @@ class RecordTest(unittest.TestCase):
             with self.subTest(control=control):
                 items = list(read_items(record / "controls" / f"antenna_ctrl_{control}.lyrdb"))
                 self.assertEqual(bool(items), flagged)
+
+
+class RunnerTest(unittest.TestCase):
+    """Both runners end to end on a scratch tree, with uvx and klayout stubbed."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.tmp = Path(tmp.name)
+        self.root = root = self.tmp / "repo"
+        shutil.copytree(ANTENNA, root / "layout/antenna", ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copy(LAYOUT / "stored_route.py", root / "layout")
+        (root / ".github").mkdir()
+        for pin in ("klt-version", "open-pdks-revision"):
+            shutil.copy(LAYOUT.parent / ".github" / pin, root / ".github")
+        metrics = root / "layout/out" / ROUTE_METRICS
+        metrics.parent.mkdir(parents=True)
+        metrics.write_text(json.dumps({**REPAIR_COUNTS, "antenna__violating__nets": 0,
+                                       "antenna__violating__pins": 0}))
+        (root / "layout/out/soc_top.gds").write_text("stream")
+        self.log = self.tmp / "route.log"
+        self.log.write_text(REPAIR_BLOCK + FINAL_BLOCK)
+        tools = self.tmp / "bin"
+        tools.mkdir()
+        for name in ("uvx", "klayout"):
+            (tools / name).write_text(f"#!{sys.executable} -I{TOOL_STUB}")
+            (tools / name).chmod(0o755)
+        self.calls = self.tmp / "calls"
+        self.pdk = self.tmp / "pdk"
+        self.env = {**os.environ, "PATH": f"{tools}:{os.environ['PATH']}",
+                    "ANTENNA_TEST_CALLS": str(self.calls), "ANTENNA_TEST_PDK": str(self.pdk)}
+        self.env.pop("ANTENNA_TEST_FAIL", None)
+
+    def run_script(self, script, *args, fail=None):
+        """Run a runner of the scratch tree. Returns its result and the tool calls it made."""
+        self.calls.write_text("")
+        result = subprocess.run(["bash", str(self.root / "layout/antenna" / script), *map(str, args)],
+                                text=True, capture_output=True,
+                                env=self.env if fail is None else {**self.env, "ANTENNA_TEST_FAIL": fail})
+        return result, [json.loads(line) for line in self.calls.read_text().splitlines()]
+
+    def assert_one_pinned_lookup(self, calls):
+        version, revision = ((LAYOUT.parent / ".github" / pin).read_text().strip()
+                             for pin in ("klt-version", "open-pdks-revision"))
+        pinned = ["uvx", "--from", f"klayout-tools=={version}"]
+        self.assertEqual([call for call in calls if call[4:6] == ["pdk", "find"]], [[
+            *pinned, "klt", "pdk", "find", "--pdk", "gf180mcuD", "--expect-version", f"open_pdks {revision}",
+            "--format", "json"]])
+        # Every later call uses that pin and the deck of the root the lookup named.
+        deck = f"{self.pdk}/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc"
+        for call in calls:
+            if call[0] == "klayout":
+                self.assertEqual(call[1:4], ["-b", "-r", deck])
+            else:
+                self.assertEqual(call[:3], pinned)
+
+    def assert_controls(self, directory):
+        self.assertEqual(sorted(tree(directory)),
+                         sorted(name.removeprefix("controls/") for name in EVIDENCE if name.startswith("controls/")))
+        for control, verdict in CONTROL_VERDICTS.items():
+            with self.subTest(control=control):
+                stem = f"antenna_ctrl_{control}"
+                report = json.loads((directory / f"{stem}.erc.json").read_text())
+                self.assertEqual(report["provenance"]["input"]["content_hash"],
+                                 "sha256:" + sha256(directory / f"{stem}.gds"))
+                self.assertEqual((report["status"] == "violations",
+                                  bool(list(read_items(directory / f"{stem}.lyrdb")))), verdict)
+
+    def test_full_grade_resolves_the_deck_once_and_publishes_its_manifest(self):
+        out = self.tmp / "fresh/out"
+        result, calls = self.run_script("run_antenna.sh", out, self.log)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assert_one_pinned_lookup(calls)
+        self.assertEqual(sum(call[0] == "klayout" for call in calls), 5, "the SoC and the four controls")
+
+        # The published record is the 22 files and their manifest: no scratch is left.
+        published = tree(out)
+        self.assertEqual(sorted(published), sorted([*EVIDENCE, "manifest.json", "controls"]))
+        manifest = json.loads(published["manifest.json"])
+        self.assertEqual(list(manifest["files"]), EVIDENCE)
+        for name, entry in manifest["files"].items():
+            self.assertEqual(entry, {"sha256": sha256(out / name), "bytes": len(published[name])}, name)
+        stream = sha256(self.root / "layout/out/soc_top.gds")
+        self.assertEqual(manifest["stream"]["sha256"], stream)
+        graded = json.loads(published["soc_top.klt-erc-antenna.manifest.json"])
+        self.assertEqual(graded["provenance"]["input"]["content_hash"], "sha256:" + stream)
+        self.assert_controls(out / "controls")
+
+    def test_standalone_controls_resolve_the_deck_once(self):
+        supplied = self.tmp / "supplied"
+        for args, out in (([supplied], supplied), ([], self.root / "build/antenna/controls")):
+            with self.subTest(args=args):
+                result, calls = self.run_script("run_controls.sh", *args)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assert_one_pinned_lookup(calls)
+                self.assertEqual(sum(call[0] == "klayout" for call in calls), 4)
+                self.assert_controls(out)
+
+    def test_failed_lookup_or_control_publishes_nothing(self):
+        full, controls = self.tmp / "full", self.tmp / "controls"
+        for prior in (full / "manifest.json", full / NET_LIST, full / "controls/antenna_ctrl_thin.gds",
+                      controls / "antenna_ctrl_thin.gds"):
+            prior.parent.mkdir(parents=True, exist_ok=True)
+            prior.write_text("prior")
+        errors = {"lookup": "", "control erc": "klt erc failed for",
+                  "control verdict": "unexpected tool verdict for antenna_ctrl_diode"}
+        for script, out, args in (("run_antenna.sh", full, [self.log]), ("run_controls.sh", controls, [])):
+            before = tree(out)
+            for fail, error in errors.items():
+                with self.subTest(script=script, fail=fail):
+                    result, calls = self.run_script(script, out, *args, fail=fail)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(error, result.stderr)
+                    self.assertNotIn(": ok", result.stdout)
+                    self.assert_one_pinned_lookup(calls)
+                    # A failed lookup grades nothing. A control fails the full grade after its SoC stage.
+                    if fail == "lookup":
+                        self.assertEqual(len(calls), 1)
+                    else:
+                        self.assertEqual(any(call[4:5] == ["layout/antenna/name_nets.py"] for call in calls),
+                                         script == "run_antenna.sh")
+                    self.assertEqual(tree(out), before, "prior output changed or scratch left behind")
 
 
 if __name__ == "__main__":

@@ -416,7 +416,7 @@ class CleanCheckoutTest(unittest.TestCase):
     def test_3_the_antenna_record_tests_still_run_every_assertion(self):
         result = self.run_check("layout/tests/test-antenna.py", "-v")
         self.assertEqual(result.returncode, 0, result.stderr[-3000:])
-        self.assertRegex(result.stderr, r"Ran 21 tests")
+        self.assertRegex(result.stderr, r"Ran 24 tests")
         self.assertNotIn("skipped", result.stderr)
         self.assertIn("test_manifest_publishes_final_counts_without_pin_details", result.stderr)
 
