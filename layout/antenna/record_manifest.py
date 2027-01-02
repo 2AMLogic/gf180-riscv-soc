@@ -70,12 +70,12 @@ def checked_summary(out, klt, classification):
     return summary
 
 
-def update_docs(out, manifest, classification):
+def update_docs(out, manifest, classification, passes):
     readme = out / "README.md"
     text = readme.read_text()
     before, remainder = text.split(README_START, 1)
     _, after = remainder.split(README_END, 1)
-    tables = markdown(classification, read_json(out / NET_LIST)["passes"])
+    tables = markdown(classification, passes)
     readme.write_text(f"{before}{README_START}\n\n{tables}\n\n{README_END}{after}")
     stage_path = STREAM.with_name("stage-evidence.json")
     stage = read_json(stage_path)
@@ -116,7 +116,7 @@ def main():
     if missing:
         parser.exit(1, f"record_manifest: missing required evidence: {', '.join(missing)}\n")
     try:
-        validate_record(out / NET_LIST, STREAM.parent / ROUTE_METRICS)
+        passes = validate_record(out / NET_LIST, STREAM.parent / ROUTE_METRICS)
     except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"record_manifest: invalid router antenna evidence: {error}\n")
 
@@ -148,7 +148,7 @@ def main():
     }
     write_json(out / "manifest.json", manifest)
     if args.update_docs:
-        update_docs(out, manifest, classification)
+        update_docs(out, manifest, classification, passes)
     print(f"record_manifest: {out}/manifest.json: {len(required)} files bound to {stream_sha[:12]}…")
 
 

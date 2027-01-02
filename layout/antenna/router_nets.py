@@ -168,10 +168,12 @@ def validate_passes(passes, metrics):
 
 
 def validate_record(path, metrics_path):
+    """The passes of the net list at `path`, checked against the route metrics."""
     record = json.loads(path.read_text())
     if record["schema"] != SCHEMA:
         raise ValueError("unexpected router net list schema")
     validate_passes(record["passes"], json.loads(metrics_path.read_text()))
+    return record["passes"]
 
 
 def main():
