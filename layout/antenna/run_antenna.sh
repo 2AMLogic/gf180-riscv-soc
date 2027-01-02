@@ -58,7 +58,9 @@ python3 -I layout/antenna/classify.py "$nets" "$metrics" "$scratch/soc_top.anten
     "${response_args[@]}"
 
 echo "== negative controls"
-layout/antenna/run_controls.sh "$scratch/controls"
+# The same tools and PDK root as the SoC grade: no second lookup.
+mkdir "$scratch/controls"
+grade_controls "$scratch/controls"
 python3 layout/antenna/record_manifest.py "$scratch"
 # Publish the files this run's manifest records, then the manifest. Full reports
 # and intermediates stay out of it.
