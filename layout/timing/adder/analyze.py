@@ -232,6 +232,7 @@ def collect(v, build, synth, out):
             "nominal_hold_slack_ns")},
         "corners": {},
     }
+    stages_by_corner = {}  # each corner's checked stages; the limiting one is published
     for corner in CORNERS:
         sta = json.load(open(f"{build}/sta/{corner}.json"))
         sta["header"]["odb"] = f"{build}/out/soc_top_cts.odb (not committed)"
@@ -240,7 +241,7 @@ def collect(v, build, synth, out):
             json.dump(sta, fh, indent=1)
             fh.write("\n")
         path = sta["paths"][0]
-        stages = worst_path(f"{build}/sta/{corner}.txt")
+        stages = stages_by_corner[corner] = worst_path(f"{build}/sta/{corner}.txt")
         if len(stages) != path["logic_depth"]:
             sys.exit(f"analyze: {v} {corner}: {len(stages)} stages, depth {path['logic_depth']}")
         blocks = {}
@@ -258,7 +259,7 @@ def collect(v, build, synth, out):
     worst = min(entry["corners"], key=lambda c: entry["corners"][c]["worst_setup_slack_ns"])
     entry["limiting_corner"] = worst
     with open(os.path.join(out, f"worst_path_{worst}.json"), "w") as fh:
-        json.dump(worst_path(f"{build}/sta/{worst}.txt"), fh, indent=1)
+        json.dump(stages_by_corner[worst], fh, indent=1)
         fh.write("\n")
     return entry
 
